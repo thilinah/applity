@@ -240,3 +240,4 @@ cd wp
 npx wp-env stop                # pause
 npx wp-env destroy             # full reset (volumes too)
 ```
+
