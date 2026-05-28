@@ -14,9 +14,9 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-3">
+    <nav className="bg-white dark:bg-gray-800 border-b-4 border-amber-300/70 dark:border-amber-500/40 px-6 py-3">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" aria-label="Applity home" className="flex items-center">
+        <Link to="/" aria-label="Applity home" className="flex items-center gap-3">
           <img
             src="/applity-logo.svg"
             alt="Applity"
@@ -25,6 +25,7 @@ export default function Navbar() {
             width={592}
             height={260}
           />
+          <span className="kids-sticker hidden sm:inline-flex" aria-hidden>KIDS</span>
         </Link>
 
         <div className="flex items-center gap-6">

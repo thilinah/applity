@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../api/auth';
 import { useAuthStore } from '../store/authStore';
+import { Rocket, Sparkle } from '../components/Kids/KidArt';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
@@ -28,9 +29,13 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
-        <h1 className="text-2xl font-bold text-center mb-6 text-gray-900 dark:text-white">Create Account</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-pink-50 to-indigo-50 dark:from-amber-900/20 dark:via-pink-900/20 dark:to-indigo-900/20 px-4">
+      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 border-4 border-amber-200 dark:border-amber-700 relative">
+        <Rocket className="absolute -top-16 left-1/2 -translate-x-1/2 w-24 h-auto kid-bounce" />
+        <Sparkle className="absolute -top-2 left-4 w-5 h-5 text-pink-400 kid-sparkle" />
+        <Sparkle className="absolute -top-2 right-4 w-5 h-5 text-cyan-400 kid-sparkle" style={{ animationDelay: '0.7s' }} />
+        <h1 className="text-2xl font-extrabold text-center mb-2 mt-2 text-gray-900 dark:text-white">Start coding today!</h1>
+        <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-5">Pick a name, you’ll be writing real code in a minute. 🎉</p>
         {error && <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

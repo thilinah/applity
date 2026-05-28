@@ -124,7 +124,7 @@ export default function LessonPage() {
     <div className="w-full px-4 lg:px-6 py-6">
       {/* Header */}
       <div className="mb-5">
-        <Link to="/curriculum" className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm inline-block">&larr; Back to Curriculum</Link>
+        <Link to={lesson.module?.course?.id ? `/curriculum/${lesson.module.course.id}` : '/curriculum'} className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm inline-block">&larr; Back to course</Link>
         <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mt-2">{lesson.title}</h1>
         {hasSteps && (
           <div className="mt-3 max-w-md">

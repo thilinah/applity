@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import CurriculumPage from './pages/CurriculumPage';
+import CoursePage from './pages/CoursePage';
 import LessonPage from './pages/LessonPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import ProfilePage from './pages/ProfilePage';
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/curriculum" element={<ProtectedRoute><CurriculumPage /></ProtectedRoute>} />
+          <Route path="/curriculum/:courseId" element={<ProtectedRoute><CoursePage /></ProtectedRoute>} />
           <Route path="/lesson/:moduleId/:lessonId" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
           <Route path="/challenges" element={<ProtectedRoute><ChallengePage /></ProtectedRoute>} />
           <Route path="/playground" element={<ProtectedRoute><PlaygroundPage /></ProtectedRoute>} />

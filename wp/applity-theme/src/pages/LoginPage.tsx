@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../api/auth';
 import { useAuthStore } from '../store/authStore';
+import { RobotMascot } from '../components/Kids/KidArt';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -27,9 +28,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
-        <h1 className="text-2xl font-bold text-center mb-6 text-gray-900 dark:text-white">Welcome Back</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-pink-50 to-amber-50 dark:from-indigo-900/20 dark:via-pink-900/20 dark:to-amber-900/20 px-4">
+      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 border-4 border-indigo-200 dark:border-indigo-700 relative">
+        <RobotMascot className="absolute -top-16 left-1/2 -translate-x-1/2 w-24 h-auto kid-bounce" />
+        <h1 className="text-2xl font-extrabold text-center mb-2 mt-2 text-gray-900 dark:text-white">Welcome Back!</h1>
+        <p className="text-center text-sm text-gray-500 dark:text-gray-400 mb-5">Time to keep building things. 🚀</p>
         {error && <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
