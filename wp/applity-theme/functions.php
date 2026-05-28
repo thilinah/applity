@@ -100,6 +100,18 @@ add_filter( 'script_loader_tag', function ( $tag, $handle ) {
 }, 10, 2 );
 
 /**
+ * Hide the WP admin toolbar on the front-end for everyone except site admins.
+ * Students/teachers signing up through the SPA shouldn't see a WP-shaped bar
+ * floating above the Applity navbar. Admin screens are untouched.
+ */
+add_filter( 'show_admin_bar', function ( $show ) {
+	if ( is_admin() ) {
+		return $show;
+	}
+	return current_user_can( 'manage_options' ) ? $show : false;
+} );
+
+/**
  * SPA route catcher. Any of these top-level paths should render front-page.php
  * so React Router can take over. Anything else (wp-admin, wp-login, wp-json,
  * uploads, etc.) is left alone.
