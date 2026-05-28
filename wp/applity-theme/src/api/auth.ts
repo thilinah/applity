@@ -1,0 +1,24 @@
+import api from './client';
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: 'STUDENT' | 'TEACHER' | 'ADMIN';
+  xp?: number;
+  streakDays?: number;
+  avatarUrl?: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export const authApi = {
+  signup: (data: { email: string; password: string; name: string; role: string }) =>
+    api.post<AuthResponse>('/auth/signup', data),
+  login: (data: { email: string; password: string }) =>
+    api.post<AuthResponse>('/auth/login', data),
+  me: () => api.get<User>('/auth/me'),
+};

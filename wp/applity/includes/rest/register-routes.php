@@ -1,0 +1,265 @@
+<?php
+/**
+ * REST routes for /wp-json/applity/v1. Mirrors the Express routes 1:1.
+ *
+ * Auth: WP cookie + nonce (REST default). For signup/login we don't require
+ * existing auth.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once APPLITY_PLUGIN_DIR . 'includes/services/helpers.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/auth.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/course.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/progress.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/grade.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/invitation.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/services/languages.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/rest/execute.php';
+
+function applity_register_rest_routes(): void {
+	$ns = APPLITY_REST_NAMESPACE;
+
+	// ─── AUTH ────────────────────────────────────────
+	register_rest_route( $ns, '/auth/signup', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_signup',
+		'permission_callback' => '__return_true',
+	] );
+	register_rest_route( $ns, '/auth/login', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_login',
+		'permission_callback' => '__return_true',
+	] );
+	register_rest_route( $ns, '/auth/me', [
+		'methods'             => 'GET',
+		'callback'            => 'applity_rest_me',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/auth/logout', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_logout',
+		'permission_callback' => 'applity_require_login',
+	] );
+
+	// ─── COURSES ─────────────────────────────────────
+	register_rest_route( $ns, '/courses', [
+		'methods'             => 'GET',
+		'callback'            => fn() => rest_ensure_response( applity_list_courses() ),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/courses/(?P<id>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => applity_get_course( (int) $r['id'] ),
+		'permission_callback' => 'applity_require_login',
+	] );
+
+	// ─── LESSONS ─────────────────────────────────────
+	register_rest_route( $ns, '/lessons/(?P<id>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => applity_get_lesson( (int) $r['id'] ),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/lessons/(?P<lessonId>\d+)/steps', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => rest_ensure_response(
+			applity_get_steps_for_lesson( (int) $r['lessonId'] )
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+
+	// ─── PROGRESS ────────────────────────────────────
+	register_rest_route( $ns, '/progress/lesson', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_update_lesson_progress',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/progress/course/(?P<courseId>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => applity_get_course_progress(
+			applity_current_user_id(),
+			(int) $r['courseId']
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/progress/step/(?P<stepId>\d+)/complete', [
+		'methods'             => 'POST',
+		'callback'            => fn( WP_REST_Request $r ) => applity_complete_step(
+			applity_current_user_id(),
+			(int) $r['stepId']
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/progress/step/(?P<stepId>\d+)/attempt-failed', [
+		'methods'             => 'POST',
+		'callback'            => fn( WP_REST_Request $r ) => rest_ensure_response(
+			applity_record_failed_attempt( applity_current_user_id(), (int) $r['stepId'] )
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/progress/steps/(?P<lessonId>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => rest_ensure_response(
+			applity_get_step_progress( applity_current_user_id(), (int) $r['lessonId'] )
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/progress/challenge/(?P<challengeId>\d+)/submit', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_submit_challenge',
+		'permission_callback' => 'applity_require_login',
+	] );
+
+	// ─── GRADES ──────────────────────────────────────
+	register_rest_route( $ns, '/grades/course/(?P<courseId>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => rest_ensure_response(
+			applity_get_student_grades( applity_current_user_id(), (int) $r['courseId'] )
+		),
+		'permission_callback' => 'applity_require_login',
+	] );
+
+	// ─── INVITATIONS ─────────────────────────────────
+	register_rest_route( $ns, '/invitations', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_create_invitation',
+		'permission_callback' => applity_require_role( 'TEACHER' ),
+	] );
+	register_rest_route( $ns, '/invitations/accept', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_accept_invitation',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/invitations/students', [
+		'methods'             => 'GET',
+		'callback'            => fn() => rest_ensure_response( applity_get_teacher_students( applity_current_user_id() ) ),
+		'permission_callback' => applity_require_role( 'TEACHER' ),
+	] );
+
+	// ─── CONFIG ──────────────────────────────────────
+	register_rest_route( $ns, '/config', [
+		'methods'             => 'GET',
+		'callback'            => fn() => rest_ensure_response( [ 'languages' => applity_get_languages() ] ),
+		'permission_callback' => '__return_true',
+	] );
+
+	// ─── EXECUTE (Rust) ──────────────────────────────
+	register_rest_route( $ns, '/execute', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_execute_rust',
+		'permission_callback' => 'applity_require_login',
+	] );
+}
+
+// ─── CONTROLLER FUNCTIONS ───────────────────────────────────────
+
+function applity_rest_signup( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$email    = sanitize_email( (string) $r->get_param( 'email' ) );
+	$password = (string) $r->get_param( 'password' );
+	$name     = sanitize_text_field( (string) $r->get_param( 'name' ) );
+	// Public signup is student-only; teacher/admin accounts are provisioned via wp-admin.
+	$role     = 'STUDENT';
+
+	if ( ! is_email( $email ) || strlen( $password ) < 6 || strlen( $name ) < 1 ) {
+		return new WP_Error( 'applity_validation', 'Invalid signup payload.', [ 'status' => 400 ] );
+	}
+
+	$result = applity_signup( $email, $password, $name, $role );
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+	return new WP_REST_Response( $result, 201 );
+}
+
+function applity_rest_login( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$email    = sanitize_email( (string) $r->get_param( 'email' ) );
+	$password = (string) $r->get_param( 'password' );
+	if ( ! is_email( $email ) || $password === '' ) {
+		return new WP_Error( 'applity_validation', 'Invalid login payload.', [ 'status' => 400 ] );
+	}
+	$result = applity_login( $email, $password );
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+	return new WP_REST_Response( $result, 200 );
+}
+
+function applity_rest_me(): WP_REST_Response|WP_Error {
+	$payload = applity_user_payload( applity_current_user_id() );
+	if ( ! $payload ) {
+		return new WP_Error( 'applity_not_found', 'User not found.', [ 'status' => 404 ] );
+	}
+	return new WP_REST_Response( $payload, 200 );
+}
+
+function applity_rest_logout(): WP_REST_Response {
+	wp_logout();
+	return new WP_REST_Response( [ 'ok' => true ], 200 );
+}
+
+function applity_rest_update_lesson_progress( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$lesson_id = (int) $r->get_param( 'lessonId' );
+	$status    = (string) $r->get_param( 'status' );
+	if ( ! in_array( $status, [ 'IN_PROGRESS', 'COMPLETED' ], true ) || $lesson_id <= 0 ) {
+		return new WP_Error( 'applity_validation', 'Invalid payload.', [ 'status' => 400 ] );
+	}
+	return new WP_REST_Response(
+		applity_update_lesson_progress( applity_current_user_id(), $lesson_id, $status ),
+		200
+	);
+}
+
+function applity_rest_submit_challenge( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$challenge_id = (int) $r['challengeId'];
+	$code         = (string) $r->get_param( 'code' );
+	$score        = (int) $r->get_param( 'score' );
+	$passed       = (bool) $r->get_param( 'passed' );
+	$results      = $r->get_param( 'results' );
+
+	if ( $challenge_id <= 0 ) {
+		return new WP_Error( 'applity_validation', 'Invalid challenge.', [ 'status' => 400 ] );
+	}
+	$submission = applity_submit_challenge( applity_current_user_id(), $challenge_id, $code, $score, $passed, $results );
+
+	// Recalculate grades by walking up challenge → module → course.
+	$challenge_post = get_post( $challenge_id );
+	if ( $challenge_post ) {
+		$module_id = (int) get_post_meta( $challenge_post->ID, '_applity_parent_id', true );
+		$course_id = $module_id ? (int) get_post_meta( $module_id, '_applity_parent_id', true ) : 0;
+		if ( $course_id ) {
+			applity_recalculate_grades( applity_current_user_id(), $course_id );
+		}
+	}
+
+	return new WP_REST_Response( $submission, 201 );
+}
+
+function applity_rest_create_invitation( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$course_id = (int) $r->get_param( 'courseId' );
+	$max_uses  = $r->get_param( 'maxUses' );
+	$expires_at = $r->get_param( 'expiresAt' );
+	if ( $course_id <= 0 ) {
+		return new WP_Error( 'applity_validation', 'Invalid courseId.', [ 'status' => 400 ] );
+	}
+	$payload = applity_create_invitation(
+		applity_current_user_id(),
+		$course_id,
+		$max_uses !== null ? (int) $max_uses : null,
+		$expires_at ? sanitize_text_field( (string) $expires_at ) : null
+	);
+	return new WP_REST_Response( $payload, 201 );
+}
+
+function applity_rest_accept_invitation( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$token  = sanitize_text_field( (string) $r->get_param( 'token' ) );
+	if ( ! $token ) {
+		return new WP_Error( 'applity_validation', 'Token required.', [ 'status' => 400 ] );
+	}
+	$result = applity_accept_invitation( $token, applity_current_user_id() );
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+	return new WP_REST_Response( $result, 200 );
+}

@@ -1,0 +1,18 @@
+{
+  "name": "applity-wp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "wp-env harness for the Applity WordPress port.",
+  "scripts": {
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "destroy": "wp-env destroy",
+    "clean": "wp-env clean",
+    "logs": "wp-env logs",
+    "cli": "wp-env run cli wp",
+    "seed": "wp-env run cli wp applity seed"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^10.11.0"
+  }
+}

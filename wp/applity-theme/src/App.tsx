@@ -1,0 +1,39 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useSettingsStore } from './store/settingsStore';
+import Navbar from './components/Layout/Navbar';
+import ProtectedRoute from './components/Auth/ProtectedRoute';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/SignupPage';
+import CurriculumPage from './pages/CurriculumPage';
+import LessonPage from './pages/LessonPage';
+import PlaygroundPage from './pages/PlaygroundPage';
+import ProfilePage from './pages/ProfilePage';
+import ChallengePage from './pages/ChallengePage';
+
+export default function App() {
+  const { darkMode } = useSettingsStore();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/curriculum" element={<ProtectedRoute><CurriculumPage /></ProtectedRoute>} />
+          <Route path="/lesson/:moduleId/:lessonId" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
+          <Route path="/challenges" element={<ProtectedRoute><ChallengePage /></ProtectedRoute>} />
+          <Route path="/playground" element={<ProtectedRoute><PlaygroundPage /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
+}

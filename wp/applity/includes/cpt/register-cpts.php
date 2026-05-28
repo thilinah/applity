@@ -1,0 +1,101 @@
+<?php
+/**
+ * Custom post types for Applity content. Hierarchy is course → module →
+ * lesson → step, plus challenges attached to modules. Parent/child is tracked
+ * with a `_applity_parent_id` post meta on each child so we can index on it.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function applity_register_cpts(): void {
+	$base_args = [
+		'public'              => false,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => true,
+		'supports'            => [ 'title', 'editor', 'custom-fields', 'page-attributes' ],
+		'has_archive'         => false,
+		'exclude_from_search' => true,
+		'menu_icon'           => 'dashicons-welcome-learn-more',
+	];
+
+	register_post_type( 'applity_course', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Applity Courses',
+			'singular_name' => 'Course',
+			'menu_name'     => 'Applity',
+		],
+		'menu_position' => 30,
+	] ) );
+
+	register_post_type( 'applity_module', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Modules',
+			'singular_name' => 'Module',
+		],
+		'show_in_menu' => 'edit.php?post_type=applity_course',
+	] ) );
+
+	register_post_type( 'applity_lesson', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Lessons',
+			'singular_name' => 'Lesson',
+		],
+		'show_in_menu' => 'edit.php?post_type=applity_course',
+	] ) );
+
+	register_post_type( 'applity_step', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Steps',
+			'singular_name' => 'Step',
+		],
+		'show_in_menu' => 'edit.php?post_type=applity_course',
+	] ) );
+
+	register_post_type( 'applity_challenge', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Challenges',
+			'singular_name' => 'Challenge',
+		],
+		'show_in_menu' => 'edit.php?post_type=applity_course',
+	] ) );
+
+	// Common meta keys (shown_in_rest=true so the block editor can read them).
+	$register = function ( string $post_type, string $key, string $type = 'string' ) {
+		register_post_meta( $post_type, $key, [
+			'type'         => $type,
+			'single'       => true,
+			'show_in_rest' => true,
+			'auth_callback' => fn() => current_user_can( 'edit_posts' ),
+		] );
+	};
+
+	foreach ( [ 'applity_course', 'applity_module', 'applity_lesson', 'applity_step', 'applity_challenge' ] as $pt ) {
+		$register( $pt, '_applity_parent_id', 'integer' );
+		$register( $pt, '_applity_slug', 'string' );
+		$register( $pt, '_applity_sort_order', 'integer' );
+	}
+
+	$register( 'applity_course', '_applity_language', 'string' );
+	$register( 'applity_course', '_applity_lock_lessons', 'boolean' );
+	$register( 'applity_course', '_applity_cover_image', 'string' );
+	$register( 'applity_course', '_applity_is_published', 'boolean' );
+	$register( 'applity_course', '_applity_description', 'string' );
+
+	$register( 'applity_lesson', '_applity_starter_code', 'string' );
+
+	$register( 'applity_step', '_applity_instructions', 'string' );
+	$register( 'applity_step', '_applity_starter_code', 'string' );
+	$register( 'applity_step', '_applity_expected_output', 'string' );
+	$register( 'applity_step', '_applity_hint', 'string' );
+	$register( 'applity_step', '_applity_code_check', 'string' );
+	$register( 'applity_step', '_applity_xp', 'integer' );
+
+	$register( 'applity_challenge', '_applity_difficulty', 'string' );
+	$register( 'applity_challenge', '_applity_starter_code', 'string' );
+	$register( 'applity_challenge', '_applity_test_cases', 'string' );
+	$register( 'applity_challenge', '_applity_max_score', 'integer' );
+	$register( 'applity_challenge', '_applity_description', 'string' );
+}
