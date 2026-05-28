@@ -1,0 +1,23 @@
+{
+  "name": "applity",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Root entry point — runs every wp/ and wp/applity-theme/ command without cd-ing.",
+  "scripts": {
+    "install:all": "npm --prefix wp install && npm --prefix wp/applity-theme install",
+
+    "start": "npm --prefix wp run start",
+    "stop": "npm --prefix wp run stop",
+    "destroy": "npm --prefix wp run destroy",
+    "clean": "npm --prefix wp run clean",
+    "logs": "npm --prefix wp run logs",
+
+    "cli": "npm --prefix wp run cli --",
+    "seed": "npm --prefix wp run seed",
+    "import-courses": "npm --prefix wp run cli -- applity import-courses",
+
+    "build": "npm --prefix wp/applity-theme run build",
+    "dev": "npm --prefix wp/applity-theme run dev",
+    "lint": "npm --prefix wp/applity-theme run lint"
+  }
+}

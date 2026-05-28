@@ -1,12 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { useSettingsStore } from '../../store/settingsStore';
 import { themeAsset } from '../../api/client';
 import XpBadge from '../XpBadge';
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
-  const { darkMode, toggleDarkMode } = useSettingsStore();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -55,9 +53,6 @@ export default function Navbar() {
               </Link>
             </>
           )}
-          <button onClick={toggleDarkMode} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Toggle theme">
-            {darkMode ? '\u2600\uFE0F' : '\uD83C\uDF19'}
-          </button>
         </div>
       </div>
     </nav>

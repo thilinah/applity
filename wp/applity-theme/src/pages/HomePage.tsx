@@ -67,7 +67,7 @@ export default function HomePage() {
             />
           </h1>
           <p className="mt-2 text-lg md:text-2xl text-gray-700 dark:text-gray-300 font-mono">
-            Learn to code the way the legends did. Not by dragging and dropping code blocks like in Scratch.
+            Learn to code the way the legends did. Not by dragging and dropping code blocks.
           </p>
 
           {/* Primary CTA (was "Continue Learning") at the TOP of the page. */}

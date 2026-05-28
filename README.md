@@ -3,9 +3,10 @@
 A WordPress theme + plugin that runs the Applity learn-to-code app inside WordPress, powered by `@wordpress/env` (Docker). The React SPA from `../client` lives inside the theme; the Express backend from `../server` is reimplemented as a WP plugin (CPTs, custom tables, REST API).
 
 ```
+package.json              ← root: proxies every command into wp/ and wp/applity-theme/
 wp/
 ├── .wp-env.json          ← wp-env config (ports, plugins, themes)
-├── package.json          ← wp-env scripts
+├── package.json          ← wp-env scripts (called by root)
 ├── applity/              ← PLUGIN (CPTs, REST, CLI, admin UI)
 └── applity-theme/        ← THEME (SPA shell + Vite-built React bundle)
 ```
@@ -22,19 +23,12 @@ wp/
 
 ## First-time setup
 
+Run everything from the **repo root** — the top-level `package.json` proxies every command into `wp/` and `wp/applity-theme/`.
+
 ```bash
-# 1. install wp-env in wp/
-cd wp
-npm install
-
-# 2. install the theme's React/Vite deps and build the SPA bundle
-cd applity-theme
-npm install
-npm run build
-cd ..
-
-# 3. boot WordPress (downloads core on first run; ~1 min)
-npx wp-env start
+npm run install:all     # installs wp-env + theme deps
+npm run build           # builds the SPA bundle into wp/applity-theme/assets/build/
+npm run start           # boots WordPress (downloads core on first run; ~1 min)
 ```
 
 WordPress is now live at **http://localhost:7812**.
@@ -58,9 +52,8 @@ WordPress is now live at **http://localhost:7812**.
 Run both commands once to populate users + all three courses:
 
 ```bash
-cd /Users/thilinahasantha/TestProjects/lang-learn-wp/wp
-npx wp-env run cli wp applity seed              # demo users + badges
-npx wp-env run cli wp applity import-courses    # Python + JavaScript + PHP courses
+npm run seed              # demo users + badges
+npm run import-courses    # Python + JavaScript + PHP courses
 ```
 
 Then visit **http://localhost:7812/curriculum** and log in as `student@applity.dev / student123`.
@@ -70,8 +63,7 @@ Both commands are idempotent — re-running is safe.
 ### Demo users + badges
 
 ```bash
-cd wp
-npx wp-env run cli wp applity seed
+npm run seed
 ```
 
 Creates:
@@ -86,17 +78,16 @@ Idempotent — re-running is safe.
 
 ### Importing the Python / JavaScript / PHP courses
 
-The plugin ships three pre-extracted course JSON files under `applity/seeds/courses/` (12 modules × ~20 steps × 12 challenges per language). Import them all at once:
+The plugin ships three pre-extracted course JSON files under `wp/applity/seeds/courses/` (12 modules × ~20 steps × 12 challenges per language). Import them all at once:
 
 ```bash
-cd wp
-npx wp-env run cli wp applity import-courses
+npm run import-courses
 ```
 
-Or import specific files:
+Or import a specific file (paths are relative to the container, not the repo):
 
 ```bash
-npx wp-env run cli wp applity import-courses \
+npm run cli -- applity import-courses \
   /var/www/html/wp-content/plugins/applity/seeds/courses/js-zero-to-algorithms.json
 ```
 
@@ -139,10 +130,9 @@ Permanently deleting a Course in wp-admin cascades to all child modules/lessons/
 
 ## Dev loop — editing the SPA
 
-The theme bundles a Vite build at `applity-theme/assets/build/`. After any edit under `applity-theme/src/`:
+The theme bundles a Vite build at `wp/applity-theme/assets/build/`. After any edit under `wp/applity-theme/src/`:
 
 ```bash
-cd wp/applity-theme
 npm run build
 ```
 
@@ -154,45 +144,50 @@ The theme reads `assets/build/.vite/manifest.json` to find hashed entry filename
 
 ## Dev loop — editing the plugin
 
-PHP changes under `applity/` are picked up on the next request. No restart needed.
+PHP changes under `wp/applity/` are picked up on the next request. No restart needed.
 
 If you change the activator (custom tables, roles), deactivate + reactivate the plugin:
 
 ```bash
-npx wp-env run cli wp plugin deactivate applity
-npx wp-env run cli wp plugin activate applity
+npm run cli -- plugin deactivate applity
+npm run cli -- plugin activate applity
 ```
 
 ---
 
-## Useful wp-env commands
+## Root scripts
+
+Every command below runs from the **repo root**. They proxy into `wp/` (wp-env) or `wp/applity-theme/` (Vite) so you don't need to `cd`.
 
 ```bash
-cd wp
-
 # lifecycle
-npx wp-env start                          # boot (or reload after config change)
-npx wp-env stop                           # stop containers (data preserved)
-npx wp-env destroy                        # nuke containers + volumes (data lost)
-npx wp-env clean all                      # reset DB without destroying images
-npx wp-env logs                           # tail container logs
+npm run start                # boot wp-env (or reload after config change)
+npm run stop                 # stop containers (data preserved)
+npm run destroy              # nuke containers + volumes (data lost)
+npm run clean                # reset DB without destroying images
+npm run logs                 # tail container logs
 
-# WP-CLI inside the container
-npx wp-env run cli wp plugin list
-npx wp-env run cli wp option get permalink_structure
-npx wp-env run cli wp user list
-npx wp-env run cli wp post list --post_type=applity_course
-npx wp-env run cli wp applity seed
+# seeding
+npm run seed                 # demo users + badges
+npm run import-courses       # all bundled course JSON files
 
-# shell into the wp-cli container
-npx wp-env run cli bash
+# WP-CLI inside the container (append your subcommand after `--`)
+npm run cli -- plugin list
+npm run cli -- option get permalink_structure
+npm run cli -- user list
+npm run cli -- post list --post_type=applity_course
+
+# SPA build
+npm run build                # production build
+npm run dev                  # Vite dev server (not wired to wp-env; rarely used)
+npm run lint                 # ESLint
 ```
 
 If REST URLs return 404 from Apache (only on a fresh install), enable pretty permalinks once:
 
 ```bash
-npx wp-env run cli wp rewrite structure '/%postname%/'
-npx wp-env run cli wp rewrite flush
+npm run cli -- rewrite structure '/%postname%/'
+npm run cli -- rewrite flush
 ```
 
 ---
@@ -201,13 +196,15 @@ npx wp-env run cli wp rewrite flush
 
 All endpoints live under `/wp-json/applity/v1/`. Auth is WP cookie + `X-WP-Nonce`. The theme localizes `window.applityConfig.{restUrl, nonce, currentUser}` so the React app picks them up automatically.
 
-Selected endpoints (full list in `applity/includes/rest/register-routes.php`):
+Selected endpoints (full list in `wp/applity/includes/rest/register-routes.php`):
 
 ```
 POST   /auth/signup            (public; always creates STUDENT)
 POST   /auth/login
 GET    /auth/me
 POST   /auth/logout
+POST   /auth/forgot-password   (public; sends reset email — response is identical regardless of whether the email exists)
+POST   /auth/reset-password    (public; takes { login, key, password })
 
 GET    /courses
 GET    /courses/{id}
@@ -236,8 +233,7 @@ POST   /execute                (rust only; runs rustc on the server)
 ## Tearing down
 
 ```bash
-cd wp
-npx wp-env stop                # pause
-npx wp-env destroy             # full reset (volumes too)
+npm run stop                   # pause containers (data preserved)
+npm run destroy                # full reset (containers + volumes)
 ```
 
