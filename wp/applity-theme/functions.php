@@ -128,6 +128,8 @@ add_action( 'template_redirect', function () {
 	$spa_prefixes = [
 		'/login',
 		'/signup',
+		'/forgot-password',
+		'/reset-password',
 		'/curriculum',
 		'/lesson',
 		'/challenges',

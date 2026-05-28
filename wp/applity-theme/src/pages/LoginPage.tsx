@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../api/auth';
-import { setNonce } from '../api/client';
+import { refreshNonceFromServer } from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { RobotMascot } from '../components/Kids/KidArt';
 
@@ -19,10 +19,11 @@ export default function LoginPage() {
     setError('');
     try {
       const { data } = await authApi.login({ email, password });
-      // Swap the page-load (logged-out) nonce for the fresh one bound to this
-      // user, otherwise the very next REST call uses a stale nonce and the
-      // courses list comes back empty until a hard reload.
-      if (data.nonce) setNonce(data.nonce);
+      // The page-load nonce is bound to the logged-out user; swap it for one
+      // bound to the just-set auth cookie before any other REST call fires.
+      // Without this, /courses comes back 401 until a hard reload regenerates
+      // the nonce server-side.
+      await refreshNonceFromServer();
       setAuth(data.user, data.token);
       navigate('/curriculum');
     } catch (err: any) {
@@ -61,7 +62,10 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <p className="text-center mt-4 text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-center mt-3 text-sm">
+          <Link to="/forgot-password" className="text-indigo-600 hover:underline">Forgot password?</Link>
+        </p>
+        <p className="text-center mt-2 text-sm text-gray-600 dark:text-gray-400">
           Don't have an account? <Link to="/signup" className="text-indigo-600 hover:underline">Sign up</Link>
         </p>
       </div>

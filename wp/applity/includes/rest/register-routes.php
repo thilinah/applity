@@ -43,6 +43,16 @@ function applity_register_rest_routes(): void {
 		'callback'            => 'applity_rest_logout',
 		'permission_callback' => 'applity_require_login',
 	] );
+	register_rest_route( $ns, '/auth/forgot-password', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_forgot_password',
+		'permission_callback' => '__return_true',
+	] );
+	register_rest_route( $ns, '/auth/reset-password', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_reset_password',
+		'permission_callback' => '__return_true',
+	] );
 
 	// ─── COURSES ─────────────────────────────────────
 	register_rest_route( $ns, '/courses', [
@@ -197,6 +207,31 @@ function applity_rest_me(): WP_REST_Response|WP_Error {
 function applity_rest_logout(): WP_REST_Response {
 	wp_logout();
 	return new WP_REST_Response( [ 'ok' => true ], 200 );
+}
+
+function applity_rest_forgot_password( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$email = sanitize_email( (string) $r->get_param( 'email' ) );
+	if ( ! is_email( $email ) ) {
+		return new WP_Error( 'applity_validation', 'Enter a valid email address.', [ 'status' => 400 ] );
+	}
+	// Returns success-shape regardless of whether the email matches an account —
+	// avoids leaking which addresses are registered.
+	$result = applity_forgot_password( $email );
+	return new WP_REST_Response( $result, 200 );
+}
+
+function applity_rest_reset_password( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$login    = sanitize_text_field( (string) $r->get_param( 'login' ) );
+	$key      = sanitize_text_field( (string) $r->get_param( 'key' ) );
+	$password = (string) $r->get_param( 'password' );
+	if ( $login === '' || $key === '' ) {
+		return new WP_Error( 'applity_validation', 'Missing reset token.', [ 'status' => 400 ] );
+	}
+	$result = applity_reset_password( $login, $key, $password );
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+	return new WP_REST_Response( $result, 200 );
 }
 
 function applity_rest_update_lesson_progress( WP_REST_Request $r ): WP_REST_Response|WP_Error {

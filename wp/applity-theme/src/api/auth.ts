@@ -23,4 +23,8 @@ export const authApi = {
   login: (data: { email: string; password: string }) =>
     api.post<AuthResponse>('/auth/login', data),
   me: () => api.get<User>('/auth/me'),
+  forgotPassword: (data: { email: string }) =>
+    api.post<{ ok: true }>('/auth/forgot-password', data),
+  resetPassword: (data: { login: string; key: string; password: string }) =>
+    api.post<{ ok: true }>('/auth/reset-password', data),
 };

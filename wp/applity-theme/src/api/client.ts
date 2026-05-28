@@ -53,14 +53,43 @@ api.interceptors.response.use(
 );
 
 /**
- * Replace the REST nonce — call after login/signup with the fresh nonce the
- * server returns. The original nonce embedded on initial page load is bound
- * to the logged-out session; subsequent authenticated requests would fail
- * without this swap (until a hard reload regenerates the nonce server-side).
+ * Replace the REST nonce — call with a fresh nonce after login/signup.
+ * The original nonce embedded on initial page load is bound to the logged-out
+ * session; subsequent authenticated requests would fail without this swap
+ * (until a hard reload regenerates the nonce server-side).
  */
 export function setNonce(nonce: string): void {
   if (!nonce) return;
   config.nonce = nonce;
+}
+
+/**
+ * Fetch a fresh wp_rest nonce from /wp-admin/admin-ajax.php?action=rest-nonce.
+ *
+ * Why this exists: when the SPA logs the user in via REST, wp_set_auth_cookie()
+ * sets the cookie in the *response* headers — but PHP's $_COOKIE for that same
+ * request is still empty, so any nonce wp_create_nonce() produces inside the
+ * login handler is hashed against an empty session token and won't validate on
+ * the next request. The admin-ajax endpoint runs in a NEW request where the
+ * browser has already echoed the auth cookie back, so the nonce it emits is
+ * bound to the real session token.
+ */
+export async function refreshNonceFromServer(): Promise<void> {
+  try {
+    const base = config.siteUrl.replace(/\/$/, '');
+    const res  = await fetch(`${base}/wp-admin/admin-ajax.php?action=rest-nonce`, {
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    if (!res.ok) return;
+    const fresh = (await res.text()).trim();
+    // Valid REST nonces are 10 hex chars. "0" is admin-ajax's "not logged in".
+    if (/^[a-f0-9]{10}$/.test(fresh)) {
+      setNonce(fresh);
+    }
+  } catch {
+    // best-effort — fall through to whatever nonce we already have
+  }
 }
 
 /**

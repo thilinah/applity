@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../api/auth';
-import { setNonce } from '../api/client';
+import { refreshNonceFromServer } from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { Rocket, Sparkle } from '../components/Kids/KidArt';
 
@@ -20,7 +20,7 @@ export default function SignupPage() {
     setError('');
     try {
       const { data } = await authApi.signup({ email, password, name, role: 'STUDENT' });
-      if (data.nonce) setNonce(data.nonce);
+      await refreshNonceFromServer();
       setAuth(data.user, data.token);
       navigate('/curriculum');
     } catch (err: any) {
