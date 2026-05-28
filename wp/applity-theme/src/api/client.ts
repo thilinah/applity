@@ -52,5 +52,17 @@ api.interceptors.response.use(
   }
 );
 
+/**
+ * Resolve a path inside the theme's public/ folder to an absolute URL.
+ * Use this for static assets (logo, favicon, icon sprite) so they load from
+ * /wp-content/themes/applity-theme/public/<file> on both wp-env and
+ * WordPress.com Atomic (nginx serves these natively; no PHP shim needed).
+ */
+export function themeAsset(pathInPublic: string): string {
+  const base = config.themeUrl.replace(/\/$/, '');
+  const rel  = pathInPublic.startsWith('/') ? pathInPublic : `/${pathInPublic}`;
+  return `${base}/public${rel}`;
+}
+
 export { config as applityConfig };
 export default api;

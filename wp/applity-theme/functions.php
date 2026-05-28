@@ -100,32 +100,6 @@ add_filter( 'script_loader_tag', function ( $tag, $handle ) {
 }, 10, 2 );
 
 /**
- * Serve theme/public/* (logo, favicon, icons sprite) at the site root so the
- * React code's hardcoded absolute paths keep working. Only allow a small
- * allowlist of files to avoid turning the theme dir into a public mirror.
- */
-add_action( 'template_redirect', function () {
-	$request_uri = $_SERVER['REQUEST_URI'] ?? '/';
-	$path        = parse_url( $request_uri, PHP_URL_PATH ) ?: '/';
-
-	$public_files = [
-		'/applity-logo.svg' => 'image/svg+xml',
-		'/favicon.svg'      => 'image/svg+xml',
-		'/icons.svg'        => 'image/svg+xml',
-	];
-
-	if ( isset( $public_files[ $path ] ) ) {
-		$file = get_template_directory() . '/public' . $path;
-		if ( file_exists( $file ) ) {
-			header( 'Content-Type: ' . $public_files[ $path ] );
-			header( 'Cache-Control: public, max-age=3600' );
-			readfile( $file );
-			exit;
-		}
-	}
-}, 0 );
-
-/**
  * SPA route catcher. Any of these top-level paths should render front-page.php
  * so React Router can take over. Anything else (wp-admin, wp-login, wp-json,
  * uploads, etc.) is left alone.

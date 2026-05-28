@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { themeAsset } from '../api/client';
 import { RobotMascot, Rocket, Sparkle, Planet } from '../components/Kids/KidArt';
 
 // The drifting code-symbol background. Keeps the home page feeling "alive"
@@ -58,7 +59,7 @@ export default function HomePage() {
               h1 wraps it so screen readers still get the "Applity" name. */}
           <h1 className="mx-auto">
             <img
-              src="/applity-logo.svg"
+              src={themeAsset('applity-logo.svg')}
               alt="Applity"
               className="mx-auto w-full max-w-md md:max-w-lg h-auto drop-shadow-[0_10px_30px_rgba(99,102,241,0.25)] applity-logo-float"
               width={592}

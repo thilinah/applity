@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
+import { themeAsset } from '../../api/client';
 import XpBadge from '../XpBadge';
 
 export default function Navbar() {
@@ -18,7 +19,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" aria-label="Applity home" className="flex items-center gap-3">
           <img
-            src="/applity-logo.svg"
+            src={themeAsset('applity-logo.svg')}
             alt="Applity"
             className="h-9 w-auto"
             /* Native dimensions help the browser reserve space before the SVG loads. */
