@@ -53,6 +53,17 @@ api.interceptors.response.use(
 );
 
 /**
+ * Replace the REST nonce — call after login/signup with the fresh nonce the
+ * server returns. The original nonce embedded on initial page load is bound
+ * to the logged-out session; subsequent authenticated requests would fail
+ * without this swap (until a hard reload regenerates the nonce server-side).
+ */
+export function setNonce(nonce: string): void {
+  if (!nonce) return;
+  config.nonce = nonce;
+}
+
+/**
  * Resolve a path inside the theme's public/ folder to an absolute URL.
  * Use this for static assets (logo, favicon, icon sprite) so they load from
  * /wp-content/themes/applity-theme/public/<file> on both wp-env and

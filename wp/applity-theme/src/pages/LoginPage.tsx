@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authApi } from '../api/auth';
+import { setNonce } from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { RobotMascot } from '../components/Kids/KidArt';
 
@@ -18,6 +19,10 @@ export default function LoginPage() {
     setError('');
     try {
       const { data } = await authApi.login({ email, password });
+      // Swap the page-load (logged-out) nonce for the fresh one bound to this
+      // user, otherwise the very next REST call uses a stale nonce and the
+      // courses list comes back empty until a hard reload.
+      if (data.nonce) setNonce(data.nonce);
       setAuth(data.user, data.token);
       navigate('/curriculum');
     } catch (err: any) {

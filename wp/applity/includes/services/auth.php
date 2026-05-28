@@ -45,6 +45,10 @@ function applity_signup( string $email, string $password, string $name, string $
 
 	return [
 		'user'  => applity_user_payload( $user_id ),
+		// Fresh nonce bound to the now-logged-in user — the SPA stashes this on
+		// window.applityConfig so subsequent REST calls authenticate correctly
+		// without a hard page reload.
+		'nonce' => wp_create_nonce( 'wp_rest' ),
 		// The React app still accepts a token field; cookie auth makes it a no-op.
 		'token' => '',
 	];
@@ -66,6 +70,7 @@ function applity_login( string $email, string $password ): array|WP_Error {
 
 	return [
 		'user'  => applity_user_payload( $user->ID ),
+		'nonce' => wp_create_nonce( 'wp_rest' ),
 		'token' => '',
 	];
 }

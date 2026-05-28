@@ -13,6 +13,8 @@ export interface User {
 export interface AuthResponse {
   user: User;
   token: string;
+  /** Fresh wp_rest nonce bound to the now-logged-in user. */
+  nonce?: string;
 }
 
 export const authApi = {
