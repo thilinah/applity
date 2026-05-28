@@ -1,21 +1,77 @@
-name: Publish Website
+name: Deploy to WordPress.com
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+
+# Builds the Applity theme bundle and packages the plugin + theme into an
+# artifact named `wpcom` whose contents land at /wp-content/ on the
+# WordPress.com Business site (see Deployments → Advanced setup).
+#
+# Final on-server layout:
+#   /wp-content/plugins/applity/...
+#   /wp-content/themes/applity-theme/...   (with assets/build/ already built)
 jobs:
   Publish-Website:
     name: Publish-Website
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
-      - name: Upload the artifact
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: wp/applity-theme/package-lock.json
+
+      - name: Install theme deps
+        working-directory: wp/applity-theme
+        run: npm ci
+
+      - name: Build SPA bundle (Vite)
+        working-directory: wp/applity-theme
+        run: npm run build
+
+      - name: Stage artifact (wp-content layout)
+        run: |
+          set -euxo pipefail
+          mkdir -p dist/plugins dist/themes
+
+          # Plugin — ship everything in wp/applity/ except editor cruft.
+          rsync -a \
+            --exclude='node_modules' \
+            --exclude='.DS_Store' \
+            wp/applity/ dist/plugins/applity/
+
+          # Theme — ship only the runtime files: PHP shell, built bundle,
+          # public assets. The Vite source/toolchain is intentionally dropped
+          # since the bundle was already built in the previous step.
+          rsync -a \
+            --exclude='node_modules' \
+            --exclude='src' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='tsconfig*.json' \
+            --exclude='vite.config.ts' \
+            --exclude='eslint.config.js' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            wp/applity-theme/ dist/themes/applity-theme/
+
+          # Sanity: the Vite manifest must be present, otherwise functions.php
+          # has no way to find the hashed entry filenames and the SPA won't load.
+          test -f dist/themes/applity-theme/assets/build/.vite/manifest.json
+
+      - name: Upload wpcom artifact
         uses: actions/upload-artifact@v4
         with:
           name: wpcom
-          path: |
-            .
-            !.git*
+          path: dist
           retention-days: 1
+          # The Vite manifest lives at assets/build/.vite/manifest.json — hidden
+          # by default, so we explicitly opt it in.
+          include-hidden-files: true
