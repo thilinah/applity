@@ -37,18 +37,23 @@ export default function CurriculumPage() {
     return () => { active = false; };
   }, []);
 
-  // Lesson locking is a per-course setting (course.lockLessons). When OFF
-  // (the default) every lesson and challenge is open. When ON, lessons unlock
-  // sequentially course-wide (each needs the previous one COMPLETED) and a
-  // module's challenge unlocks only once all its lessons are COMPLETED.
-  // (Section-by-section gating inside a lesson is always on, in LessonPage.)
+  // Gating model:
+  //  - Modules are independent — the first lesson of every module is always
+  //    open, even if previous modules aren't complete.
+  //  - Within a module, lessons unlock sequentially: lesson N requires lesson
+  //    N-1 COMPLETED. (Step-by-step gating inside a lesson is enforced in
+  //    LessonPage.)
+  //  - A module's challenge unlocks only once every lesson in that module is
+  //    COMPLETED.
+  //  - Teachers/admins are never locked.
   const gatesFor = (course: Course) => {
-    const locking = !!course.lockLessons && !isStaff;
+    const locking = !isStaff;
     const unlockedLesson: Record<string, boolean> = {};
     const moduleDone: Record<string, boolean> = {};
-    let prevCompleted = true; // the very first lesson is always open
     for (const mod of course.modules) {
       let allDone = (mod.lessons?.length ?? 0) > 0;
+      // Reset per module — first lesson of each module is always unlocked.
+      let prevCompleted = true;
       for (const lesson of mod.lessons || []) {
         unlockedLesson[lesson.id] = locking ? prevCompleted : true;
         const done = lessonStatus[lesson.id] === 'COMPLETED';

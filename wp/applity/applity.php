@@ -22,6 +22,7 @@ define( 'APPLITY_REST_NAMESPACE', 'applity/v1' );
 require_once APPLITY_PLUGIN_DIR . 'includes/class-activator.php';
 require_once APPLITY_PLUGIN_DIR . 'includes/class-roles.php';
 require_once APPLITY_PLUGIN_DIR . 'includes/cpt/register-cpts.php';
+require_once APPLITY_PLUGIN_DIR . 'includes/cascade-delete.php';
 require_once APPLITY_PLUGIN_DIR . 'includes/services/languages.php';
 require_once APPLITY_PLUGIN_DIR . 'includes/services/auth.php';
 require_once APPLITY_PLUGIN_DIR . 'includes/services/course.php';
@@ -39,7 +40,8 @@ add_action( 'init', 'applity_register_cpts' );
 add_action( 'rest_api_init', 'applity_register_rest_routes' );
 add_action( 'admin_menu', 'applity_register_settings_page' );
 
-// Load the WP-CLI command when running under WP-CLI.
+// Load the WP-CLI commands when running under WP-CLI.
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once APPLITY_PLUGIN_DIR . 'includes/cli/seed-command.php';
+	require_once APPLITY_PLUGIN_DIR . 'includes/cli/import-courses-command.php';
 }
