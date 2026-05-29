@@ -1,69 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { courseApi, type Course } from '../api/courses';
-import { progressApi } from '../api/progress';
-import { useAuthStore } from '../store/authStore';
 
-// Same language theme map as CurriculumPage — keeps both views visually consistent.
-const LANG_THEME: Record<string, { emoji: string; accent: string; border: string }> = {
-  python:     { emoji: '🐍', accent: 'from-emerald-100 via-amber-50 to-amber-50 dark:from-emerald-900/30 dark:via-amber-900/10 dark:to-amber-900/10', border: 'border-emerald-300' },
-  javascript: { emoji: '⚡', accent: 'from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-900/30 dark:via-yellow-900/10 dark:to-orange-900/10', border: 'border-amber-300'   },
-  php:        { emoji: '🐘', accent: 'from-violet-100 via-indigo-50 to-pink-50 dark:from-violet-900/30 dark:via-indigo-900/10 dark:to-pink-900/10',   border: 'border-violet-300'  },
-  rust:       { emoji: '🦀', accent: 'from-orange-100 via-amber-50 to-rose-50 dark:from-orange-900/30 dark:via-amber-900/10 dark:to-rose-900/10',     border: 'border-orange-300'  },
-  kids:       { emoji: '🎈', accent: 'from-pink-100 via-rose-50 to-amber-50 dark:from-pink-900/30 dark:via-rose-900/10 dark:to-amber-900/10',         border: 'border-pink-300'    },
+// Same language theme map used elsewhere — keeps the visual identity consistent
+// from the curriculum list down to the per-module cards.
+const LANG_THEME: Record<string, { emoji: string; accent: string; border: string; chip: string }> = {
+  python:     { emoji: '🐍', accent: 'from-emerald-100 via-amber-50 to-amber-50 dark:from-emerald-900/30 dark:via-amber-900/10 dark:to-amber-900/10', border: 'border-emerald-300', chip: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+  javascript: { emoji: '⚡', accent: 'from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-900/30 dark:via-yellow-900/10 dark:to-orange-900/10', border: 'border-amber-300',   chip: 'bg-amber-100 text-amber-800 border-amber-300' },
+  php:        { emoji: '🐘', accent: 'from-violet-100 via-indigo-50 to-pink-50 dark:from-violet-900/30 dark:via-indigo-900/10 dark:to-pink-900/10',   border: 'border-violet-300',  chip: 'bg-violet-100 text-violet-800 border-violet-300' },
+  rust:       { emoji: '🦀', accent: 'from-orange-100 via-amber-50 to-rose-50 dark:from-orange-900/30 dark:via-amber-900/10 dark:to-rose-900/10',     border: 'border-orange-300',  chip: 'bg-orange-100 text-orange-800 border-orange-300' },
+  kids:       { emoji: '🎈', accent: 'from-pink-100 via-rose-50 to-amber-50 dark:from-pink-900/30 dark:via-rose-900/10 dark:to-amber-900/10',         border: 'border-pink-300',    chip: 'bg-pink-100 text-pink-800 border-pink-300' },
 };
 const themeFor = (lang?: string) => LANG_THEME[lang ?? 'python'] ?? LANG_THEME.python;
 
 export default function CoursePage() {
   const { courseId } = useParams();
-  const { user } = useAuthStore();
-  const isStaff = user?.role === 'TEACHER' || user?.role === 'ADMIN';
   const [course, setCourse] = useState<Course | null>(null);
-  const [lessonStatus, setLessonStatus] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!courseId) return;
     let active = true;
-    courseApi.get(courseId).then(({ data }) => {
-      if (!active) return;
-      setCourse(data);
-      // Per-course progress for lesson lock + completion tick.
-      progressApi.getCourseProgress(courseId).then(({ data: prog }: { data: any }) => {
-        if (!active) return;
-        const map: Record<string, string> = {};
-        for (const mod of prog?.modules || []) {
-          for (const lesson of mod.lessons || []) {
-            map[lesson.id] = lesson.progress?.[0]?.status || 'NOT_STARTED';
-          }
-        }
-        setLessonStatus(map);
-      }).catch(() => {});
-    }).finally(() => { if (active) setLoading(false); });
+    courseApi.get(courseId)
+      .then(({ data }) => { if (active) setCourse(data); })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [courseId]);
-
-  // Same gating rules as before: modules are independent (first lesson always
-  // open), within a module lessons are sequential, module's challenge needs
-  // every lesson in that module COMPLETED. Teachers/admins bypass everything.
-  const gates = (() => {
-    const unlockedLesson: Record<string, boolean> = {};
-    const moduleDone: Record<string, boolean> = {};
-    if (!course) return { unlockedLesson, moduleDone };
-    const locking = !isStaff;
-    for (const mod of course.modules ?? []) {
-      let allDone = (mod.lessons?.length ?? 0) > 0;
-      let prevCompleted = true;
-      for (const lesson of mod.lessons ?? []) {
-        unlockedLesson[lesson.id] = locking ? prevCompleted : true;
-        const done = lessonStatus[lesson.id] === 'COMPLETED';
-        if (!done) allDone = false;
-        prevCompleted = done;
-      }
-      moduleDone[mod.id] = locking ? allDone : true;
-    }
-    return { unlockedLesson, moduleDone };
-  })();
 
   if (loading) return <div className="p-8 text-center text-gray-500">Loading course...</div>;
   if (!course) {
@@ -76,7 +38,6 @@ export default function CoursePage() {
   }
 
   const theme = themeFor(course.language);
-  const { unlockedLesson, moduleDone } = gates;
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
@@ -90,65 +51,47 @@ export default function CoursePage() {
         <p className="text-gray-700 dark:text-gray-300 mt-2">{course.description}</p>
       </header>
 
-      <div className="space-y-3">
-        {course.modules.map((mod) => (
-          <div key={mod.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-800">
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-2">{mod.title}</h3>
-            <div className="flex flex-wrap gap-2">
-              {mod.lessons?.map((lesson) => {
-                const unlocked = unlockedLesson[lesson.id];
-                const completed = lessonStatus[lesson.id] === 'COMPLETED';
-                if (!unlocked) {
-                  return (
-                    <span
-                      key={lesson.id}
-                      title="Complete the previous lesson to unlock this one"
-                      className="text-sm bg-gray-100 dark:bg-gray-700/40 text-gray-400 dark:text-gray-600 px-3 py-1 rounded-full cursor-not-allowed select-none"
-                    >
-                      {'\u{1F512}'} {lesson.title}
+      <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Modules</h2>
+
+      <div className="grid sm:grid-cols-2 gap-5">
+        {course.modules.map((mod) => {
+          const lessonCount = mod.lessons?.length ?? 0;
+          const challengeCount = mod.challenges?.length ?? 0;
+          return (
+            <Link
+              key={mod.id}
+              to={`/curriculum/${course.id}/module/${mod.id}`}
+              className={`block bg-white dark:bg-gray-800 rounded-2xl p-5 border-2 ${theme.border} transition hover:-translate-y-1 hover:shadow-lg`}
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl border-2 ${theme.chip}`}
+                  aria-hidden
+                >
+                  {theme.emoji}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-extrabold text-gray-900 dark:text-white">
+                    {mod.title}
+                  </h3>
+                  {mod.description && (
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">{mod.description}</p>
+                  )}
+                  <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                    <span className="rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5">
+                      {lessonCount} lesson{lessonCount === 1 ? '' : 's'}
                     </span>
-                  );
-                }
-                return (
-                  <Link
-                    key={lesson.id}
-                    to={`/lesson/${mod.id}/${lesson.id}`}
-                    className={`text-sm px-3 py-1 rounded-full ${
-                      completed
-                        ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-900/50'
-                        : 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50'
-                    }`}
-                  >
-                    {completed ? '✓ ' : ''}{lesson.title}
-                  </Link>
-                );
-              })}
-              {mod.challenges?.map((challenge) => {
-                const unlocked = moduleDone[mod.id];
-                if (!unlocked) {
-                  return (
-                    <span
-                      key={challenge.id}
-                      title="Complete all lessons in this module to unlock the challenge"
-                      className="text-sm bg-gray-100 dark:bg-gray-700/40 text-gray-400 dark:text-gray-600 px-3 py-1 rounded-full cursor-not-allowed select-none"
-                    >
-                      {'\u{1F512}'} Challenge: {challenge.title}
-                    </span>
-                  );
-                }
-                return (
-                  <Link
-                    key={challenge.id}
-                    to={`/challenges?id=${challenge.id}`}
-                    className="text-sm bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-3 py-1 rounded-full hover:bg-amber-100 dark:hover:bg-amber-900/50"
-                  >
-                    Challenge: {challenge.title}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+                    {challengeCount > 0 && (
+                      <span className="rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2.5 py-0.5">
+                        {challengeCount} challenge{challengeCount === 1 ? '' : 's'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

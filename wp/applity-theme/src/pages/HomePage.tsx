@@ -51,7 +51,7 @@ export default function HomePage() {
           {/* Small playful sticker above the wordmark — sets the audience expectation up front. */}
           <div className="mb-3 flex justify-center">
             <span className="kids-sticker">
-              <span aria-hidden>🧑‍🚀</span> BUILT FOR KIDS · AGES 8–14
+              <span aria-hidden>🧑‍🚀</span> BUILT FOR FUTURE ENGINEERS
             </span>
           </div>
 

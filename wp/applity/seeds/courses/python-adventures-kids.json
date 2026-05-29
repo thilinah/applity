@@ -1,6 +1,6 @@
 {
   "slug": "python-adventures-kids",
-  "title": "Python Programming: From Zero to Algorithms",
+  "title": "Python Programming Basics",
   "description": "A complete first-programming course for ages 11-14, no experience needed. Start from output and variables and build, lesson by lesson, all the way to functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "python",
   "lockLessons": false,
@@ -1114,7 +1114,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🌱 Your very first steps as a coder. Talk to the computer with print, put values into boxes called variables, and bend words to your will."
     },
     {
       "slug": "conditionals-1",
@@ -1856,7 +1857,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🛤️ Teach your code to choose. Yes/no questions, two roads, and the magic of if / else that turns one program into many."
     },
     {
       "slug": "loops-1",
@@ -2573,7 +2575,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🔁 Stop copy-pasting forever. Loops let you do the same job 5 or 50,000 times without typing it twice."
     },
     {
       "slug": "data-types-operators",
@@ -3321,7 +3324,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🏷️ What's really inside your variables? Numbers, words, true/false — plus how to safely turn one type into another."
     },
     {
       "slug": "conditionals-2",
@@ -4042,7 +4046,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🪜 More than two roads. Stack else-if ladders, nest decisions inside decisions, and combine questions with and / or / not."
     },
     {
       "slug": "loops-2",
@@ -5068,7 +5073,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns."
     },
     {
       "slug": "functions",
@@ -5773,7 +5779,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🧰 Build your own commands. Functions bundle work into a name you can reuse — your first taste of real coding power."
     },
     {
       "slug": "strings-in-depth",
@@ -6792,7 +6799,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🧵 Words are sequences. Slice them, search them, transform them — string superpowers for handling real-world text."
     },
     {
       "slug": "collections",
@@ -7799,7 +7807,8 @@
           "maxScore": 100,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "📋 One variable, many things. Lists, tuples, dictionaries, sets — the boxes that hold everything else in computing."
     },
     {
       "slug": "reading-code-recursion",
@@ -8495,7 +8504,8 @@
           "maxScore": 150,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🔍 Be a code detective. Trace bugs line by line, then meet recursion — functions that call themselves like Russian dolls."
     },
     {
       "slug": "searching-and-sorting",
@@ -9482,7 +9492,8 @@
           "maxScore": 200,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🏆 The classic algorithms every coder learns. Recipes for finding things and putting them in order, plus how fast each one is."
     },
     {
       "slug": "data-structures",
@@ -10156,7 +10167,8 @@
           "maxScore": 250,
           "sortOrder": 1
         }
-      ]
+      ],
+      "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."
     }
   ]
 }

@@ -56,10 +56,11 @@ function applity_serialize_course( WP_Post $course, bool $with_children = true )
 
 function applity_serialize_module( WP_Post $module, bool $with_children = true ): array {
 	$payload = [
-		'id'        => (string) $module->ID,
-		'title'     => $module->post_title,
-		'slug'      => get_post_meta( $module->ID, '_applity_slug', true ) ?: $module->post_name,
-		'sortOrder' => (int) get_post_meta( $module->ID, '_applity_sort_order', true ),
+		'id'          => (string) $module->ID,
+		'title'       => $module->post_title,
+		'slug'        => get_post_meta( $module->ID, '_applity_slug', true ) ?: $module->post_name,
+		'description' => get_post_meta( $module->ID, '_applity_description', true ) ?: '',
+		'sortOrder'   => (int) get_post_meta( $module->ID, '_applity_sort_order', true ),
 	];
 	if ( $with_children ) {
 		$payload['lessons']    = array_map( 'applity_serialize_lesson', applity_children( 'applity_lesson', $module->ID ) );

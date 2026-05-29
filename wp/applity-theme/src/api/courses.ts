@@ -20,7 +20,7 @@ export interface Lesson {
   starterCode: string | null;
   sortOrder: number;
   steps?: LessonStep[];
-  module?: { course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' } };
+  module?: { id?: string; course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' } };
 }
 
 export interface Challenge {
@@ -37,6 +37,7 @@ export interface Module {
   id: string;
   title: string;
   slug: string;
+  description?: string;
   sortOrder: number;
   lessons: Lesson[];
   challenges: Challenge[];

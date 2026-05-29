@@ -78,6 +78,8 @@ function applity_register_cpts(): void {
 		$register( $pt, '_applity_sort_order', 'integer' );
 	}
 
+	$register( 'applity_module', '_applity_description', 'string' );
+
 	$register( 'applity_course', '_applity_language', 'string' );
 	$register( 'applity_course', '_applity_lock_lessons', 'boolean' );
 	$register( 'applity_course', '_applity_cover_image', 'string' );

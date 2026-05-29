@@ -24,7 +24,7 @@ export default function Navbar() {
             width={592}
             height={260}
           />
-          <span className="kids-sticker hidden sm:inline-flex" aria-hidden>KIDS</span>
+          <span className="kids-sticker hidden sm:inline-flex" aria-hidden>$ ./code</span>
         </Link>
 
         <div className="flex items-center gap-6">
