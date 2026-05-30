@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Tailwind v4 defaults to `prefers-color-scheme: dark` for the `dark:`
+   variant. We want the theme toggle in the navbar to drive it manually, so
+   register `dark` as a class-based variant that activates whenever any
+   ancestor (typically <html>) carries the `.dark` class. App.tsx adds /
+   removes that class based on the settings store. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --color-primary: #6366f1;
   --color-primary-dark: #4f46e5;
@@ -376,6 +383,21 @@ body {
 }
 .happy-hop { animation: happyHop 0.9s ease-in-out 2; }
 
+/* "Next Step" button — keeps gently flashing once it appears so the kid
+   notices the way forward after a correct answer. Pulsing indigo glow ring
+   + tiny scale breath, infinite. */
+@keyframes nextStepFlash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.65), 0 2px 6px rgba(0, 0, 0, 0.1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0), 0 4px 12px rgba(99, 102, 241, 0.35);
+    transform: scale(1.04);
+  }
+}
+.next-step-flash { animation: nextStepFlash 1.4s ease-out infinite; }
+
 /* Respect prefers-reduced-motion: kill all animations for accessibility. */
 @media (prefers-reduced-motion: reduce) {
   .applity-gradient, .applity-logo-float, .caret, .typed, .term-line, .float-char,
@@ -384,7 +406,8 @@ body {
   .kid-sparkle, .kids-sticker,
   .coach-talk, .coach-caret,
   .task-pulse, .task-stripe, .task-badge,
-  .pupil-roll, .happy-hop {
+  .pupil-roll, .happy-hop,
+  .next-step-flash {
     animation: none !important;
   }
   .typed { width: auto; }

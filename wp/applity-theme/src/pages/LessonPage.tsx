@@ -357,12 +357,14 @@ export default function LessonPage() {
               )}
 
               {/* Next step button — appears under the speech bubble so the
-                  kid sees the cheer + the way forward together. */}
+                  kid sees the cheer + the way forward together. Keeps
+                  flashing (pulsing indigo glow + slight breath) until they
+                  click it, so the way forward is impossible to miss. */}
               {stepResult?.passed && currentStepIndex < steps.length - 1 && (
                 <div className="mb-4">
                   <button
                     onClick={nextStep}
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-md"
+                    className="next-step-flash bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold"
                   >
                     Next Step &rarr;
                   </button>

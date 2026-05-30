@@ -1,10 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
+import { useSettingsStore } from '../../store/settingsStore';
 import { themeAsset } from '../../api/client';
+import { SunnyIcon, MoonyIcon } from '../Kids/KidArt';
 import XpBadge from '../XpBadge';
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
+  const { darkMode, toggleDarkMode } = useSettingsStore();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -53,6 +56,21 @@ export default function Navbar() {
               </Link>
             </>
           )}
+          {/* Theme toggle — smiling sun when in dark mode (click for light),
+              sleepy moon when in light mode (click for dark). Kid-friendly
+              SVG icons instead of system emoji so they look the same in every
+              browser and never get re-coloured by the OS emoji font. */}
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            className="p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition kid-bounce"
+            title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle theme"
+          >
+            {darkMode
+              ? <SunnyIcon className="w-7 h-7" />
+              : <MoonyIcon className="w-7 h-7" />}
+          </button>
         </div>
       </div>
     </nav>

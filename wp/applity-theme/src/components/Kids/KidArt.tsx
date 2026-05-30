@@ -341,6 +341,57 @@ export function Rocket(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/**
+ * SunnyIcon — smiling sun with 8 rays. Used for the "switch to light mode"
+ * button on the navbar (shown while in dark mode). 32×32 viewBox.
+ */
+export function SunnyIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      {/* rays */}
+      <g stroke="#f59e0b" strokeWidth="2.4" strokeLinecap="round">
+        <line x1="16"   y1="2"    x2="16"   y2="6"   />
+        <line x1="16"   y1="26"   x2="16"   y2="30"  />
+        <line x1="2"    y1="16"   x2="6"    y2="16"  />
+        <line x1="26"   y1="16"   x2="30"   y2="16"  />
+        <line x1="5.5"  y1="5.5"  x2="8.5"  y2="8.5" />
+        <line x1="23.5" y1="23.5" x2="26.5" y2="26.5"/>
+        <line x1="5.5"  y1="26.5" x2="8.5"  y2="23.5"/>
+        <line x1="23.5" y1="8.5"  x2="26.5" y2="5.5" />
+      </g>
+      {/* sun body */}
+      <circle cx="16" cy="16" r="7.5" fill="#fbbf24" stroke="#b45309" strokeWidth="1.4" />
+      {/* face */}
+      <circle cx="12.8" cy="14.5" r="1.2" fill="#451a03" />
+      <circle cx="19.2" cy="14.5" r="1.2" fill="#451a03" />
+      <path d="M 12 18 Q 16 21 20 18" stroke="#451a03" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * MoonyIcon — sleepy crescent-vibe moon with closed-eye smile and tiny
+ * sparkle stars. Used for the "switch to dark mode" button on the navbar
+ * (shown while in light mode). 32×32 viewBox.
+ */
+export function MoonyIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props}>
+      {/* sparkles */}
+      <path d="M 27.5 5.5 L 28.4 7.5 L 30.4 8 L 28.4 8.5 L 27.5 10.5 L 26.6 8.5 L 24.6 8 L 26.6 7.5 Z" fill="#fbbf24" />
+      <circle cx="4"  cy="23" r="1.3" fill="#fbbf24" />
+      <circle cx="27" cy="25" r="1"   fill="#a5b4fc" />
+      {/* moon body */}
+      <circle cx="15" cy="16" r="9" fill="#e0e7ff" stroke="#4338ca" strokeWidth="1.4" />
+      {/* sleepy eyes (curved like ^_^) */}
+      <path d="M 10 14.5 Q 11.5 16.5 13 14.5" stroke="#312e81" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M 17 14.5 Q 18.5 16.5 20 14.5" stroke="#312e81" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      {/* tiny smile */}
+      <path d="M 12 19 Q 15 21 18 19" stroke="#312e81" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** A four-point sparkle, perfect for decorating empty space. */
 export function Sparkle(props: SVGProps<SVGSVGElement>) {
   return (
