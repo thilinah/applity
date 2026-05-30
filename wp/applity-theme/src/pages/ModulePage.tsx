@@ -159,27 +159,27 @@ export default function ModulePage() {
 
       {(mod.challenges?.length ?? 0) > 0 && (
         <>
-          <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">Challenges</h2>
+          <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">Challenge Steps</h2>
           <div className="flex flex-wrap gap-2">
             {mod.challenges?.map((challenge) => {
               if (!challengesUnlocked) {
                 return (
                   <span
                     key={challenge.id}
-                    title="Complete all lessons in this module to unlock the challenge"
+                    title="Complete all lessons in this module to unlock this challenge step"
                     className="text-sm bg-gray-100 dark:bg-gray-700/40 text-gray-400 dark:text-gray-600 px-3 py-1 rounded-full cursor-not-allowed select-none"
                   >
-                    {'\u{1F512}'} Challenge: {challenge.title}
+                    {'\u{1F512}'} {challenge.title}
                   </span>
                 );
               }
               return (
                 <Link
                   key={challenge.id}
-                  to={`/challenges?id=${challenge.id}`}
+                  to={`/curriculum/${course.id}/module/${mod.id}/challenge/${challenge.id}`}
                   className="text-sm bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-3 py-1 rounded-full hover:bg-amber-100 dark:hover:bg-amber-900/50"
                 >
-                  Challenge: {challenge.title}
+                  🧩 {challenge.title}
                 </Link>
               );
             })}

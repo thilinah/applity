@@ -1,0 +1,1692 @@
+{
+  "slug": "php-common-functions",
+  "title": "PHP: Common Functions",
+  "description": "A practical tour of the PHP functions you actually use every day — for strings, arrays, associative arrays, numbers, set operations, and the powerful array_* toolbox. Learn each one through a tiny task, then write it yourself.",
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 25,
+  "minAge": 14,
+  "modules": [
+    {
+      "slug": "strings",
+      "title": "Module 1: Strings",
+      "description": "Text is everywhere — names, messages, file paths, JSON. These are the PHP string functions you reach for daily.",
+      "sortOrder": 1,
+      "quickReference": "# 🔤 Strings — Quick Reference\n\n```php\nstrlen($s)             // number of characters\n\"$name is $age\"        // interpolation in double quotes\n\"ab\" . \"cd\"            // concatenate with .\nstr_repeat(\"ab\", 3)    // -> \"ababab\"\n$s[0], $s[-1]          // first / last char\nsubstr($s, 2, 3)       // substring (start, length)\n\nstrtolower($s) / strtoupper($s)\ntrim($s)               // trim whitespace\nstr_replace(\"a\",\"b\",$s)    // swap all\nstr_contains($s, \"x\")  // contains? -> bool\nstrpos($s, \"x\")        // first index, or false\n\nexplode(\",\", $s)       // \"a,b\" -> [\"a\",\"b\"]\nimplode(\",\", $arr)     // [\"a\",\"b\"] -> \"a,b\"\nstr_starts_with($s,\"http\"), str_ends_with($s,\".pdf\")\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "building-strings",
+          "title": "Building and inspecting strings",
+          "content": "# Strings\n\nA string is a sequence of characters. You build them, measure them, and pull pieces out by position.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Variables expand inside double quotes (`\"$name\"`) but not single quotes.",
+          "steps": [
+            {
+              "title": "strlen(): how long is it?",
+              "instructions": "`strlen($s)` counts the characters, spaces included.",
+              "starterCode": "$name = \"Ada Lovelace\";\necho strlen($name);\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: strlen(): how long is it?",
+              "instructions": "`strlen($s)` counts the characters, spaces included.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Interpolation: embed values",
+              "instructions": "Inside double quotes, `$variables` are replaced with their value.",
+              "starterCode": "$user = \"sam\";\n$score = 42;\necho \"$user scored $score points\";\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Interpolation: embed values",
+              "instructions": "Inside double quotes, `$variables` are replaced with their value.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Concatenate and repeat",
+              "instructions": "`.` joins strings; `str_repeat` repeats one. Use `\"\\n\"` for a line break.",
+              "starterCode": "echo str_repeat(\"ha\", 3) . \"\\n\";\necho \"foo\" . \"bar\";\n",
+              "expectedOutput": "hahaha\nfoobar",
+              "hint": "PHP uses a dot (.) to join strings, not +.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Concatenate and repeat",
+              "instructions": "`.` joins strings; `str_repeat` repeats one. Use `\"\\n\"` for a line break.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "hahaha\nfoobar",
+              "hint": "PHP uses a dot (.) to join strings, not +.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Indexing with []",
+              "instructions": "`$s[0]` is the first character; `$s[-1]` reads from the end.",
+              "starterCode": "$word = \"PHP rocks\";\necho $word[0] . \"\\n\";\necho $word[-1];\n",
+              "expectedOutput": "P\ns",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Indexing with []",
+              "instructions": "`$s[0]` is the first character; `$s[-1]` reads from the end.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "P\ns",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "searching-strings",
+          "title": "Searching and transforming",
+          "content": "# Cleaning and searching text\n\nReal-world text is messy. These functions return a **new** string — the original is unchanged.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Booleans are printed with `json_encode` here, because `echo true` shows \"1\" and `echo false` shows nothing.",
+          "steps": [
+            {
+              "title": "strtolower() and strtoupper()",
+              "instructions": "Normalise case before comparing user input.",
+              "starterCode": "echo strtolower(\"HELLO\") . \"\\n\";\necho strtoupper(\"hello\");\n",
+              "expectedOutput": "hello\nHELLO",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: strtolower() and strtoupper()",
+              "instructions": "Normalise case before comparing user input.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "hello\nHELLO",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "trim(): remove surrounding whitespace",
+              "instructions": "Essential for cleaning up form input.",
+              "starterCode": "$raw = \"   alice@example.com  \";\necho trim($raw);\n",
+              "expectedOutput": "alice@example.com",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: trim(): remove surrounding whitespace",
+              "instructions": "Essential for cleaning up form input.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "alice@example.com",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "str_replace(): swap substrings",
+              "instructions": "`str_replace(old, new, subject)` swaps every occurrence.",
+              "starterCode": "echo str_replace(\"/\", \".\", \"a/b/c\");\n",
+              "expectedOutput": "a.b.c",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: str_replace(): swap substrings",
+              "instructions": "`str_replace(old, new, subject)` swaps every occurrence.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "a.b.c",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "str_contains() and strpos()",
+              "instructions": "`str_contains` gives a boolean; `strpos` gives the position.",
+              "starterCode": "$msg = \"error: disk full\";\necho json_encode(str_contains($msg, \"error\")) . \"\\n\";\necho strpos($msg, \"disk\");\n",
+              "expectedOutput": "true\n7",
+              "hint": "strpos returns the index; str_contains is the cleaner yes/no check.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: str_contains() and strpos()",
+              "instructions": "`str_contains` gives a boolean; `strpos` gives the position.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true\n7",
+              "hint": "strpos returns the index; str_contains is the cleaner yes/no check.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "split-join",
+          "title": "Splitting and joining",
+          "content": "# Between strings and arrays\n\n`explode` turns text into an array; `implode` turns an array back into text. With `substr`, that covers most parsing.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`implode(sep, arr)` is the inverse of `explode(sep, text)`.",
+          "steps": [
+            {
+              "title": "explode(): text into an array",
+              "instructions": "`explode(sep, text)` breaks a string into an array.",
+              "starterCode": "echo json_encode(explode(\",\", \"red,green,blue\"));\n",
+              "expectedOutput": "[\"red\",\"green\",\"blue\"]",
+              "hint": "We json_encode the array so it prints as [\"red\",\"green\",\"blue\"].",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: explode(): text into an array",
+              "instructions": "`explode(sep, text)` breaks a string into an array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"red\",\"green\",\"blue\"]",
+              "hint": "We json_encode the array so it prints as [\"red\",\"green\",\"blue\"].",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "implode(): array into text",
+              "instructions": "`implode(sep, arr)` glues an array into a string.",
+              "starterCode": "$words = [\"learn\", \"php\", \"fast\"];\necho implode(\"-\", $words);\n",
+              "expectedOutput": "learn-php-fast",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: implode(): array into text",
+              "instructions": "`implode(sep, arr)` glues an array into a string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "learn-php-fast",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "substr(): substring by length",
+              "instructions": "`substr($s, start, length)` returns part of a string.",
+              "starterCode": "$s = \"2026-05-31\";\necho substr($s, 0, 4) . \"\\n\";\necho substr($s, 5, 2);\n",
+              "expectedOutput": "2026\n05",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: substr(): substring by length",
+              "instructions": "`substr($s, start, length)` returns part of a string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2026\n05",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "str_starts_with() and str_ends_with()",
+              "instructions": "Quick prefix/suffix checks returning a boolean.",
+              "starterCode": "$f = \"report.pdf\";\necho json_encode(str_ends_with($f, \".pdf\")) . \"\\n\";\necho json_encode(str_starts_with($f, \"report\"));\n",
+              "expectedOutput": "true\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: str_starts_with() and str_ends_with()",
+              "instructions": "Quick prefix/suffix checks returning a boolean.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "arrays",
+      "title": "Module 2: Arrays",
+      "description": "In PHP the array is a single, flexible type — it covers ordered lists here, and key-value maps in the next module.",
+      "sortOrder": 2,
+      "quickReference": "# 📋 Arrays (lists) — Quick Reference\n\n```php\ncount($arr)            // how many items\n$arr[0], $arr[count($arr)-1]   // first / last\narray_slice($arr, 1, 2)        // sub-range\n\n$arr[] = $x;           // push to end\narray_splice($arr, $i, 0, [$x])    // insert\narray_splice($arr, $i, 1)          // remove 1\narray_pop($arr)                    // remove & return last\n\nsort($arr)             // sort in place (numeric/string)\narray_reverse($arr)    // reversed copy\nin_array($x, $arr)     // contains? -> bool\narray_search($x, $arr) // first index, or false\n\nforeach ($arr as $v) { ... }\nforeach ($arr as $i => $v) { ... }\narray_merge($a, $b)    // concatenate\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "creating-arrays",
+          "title": "Creating and accessing",
+          "content": "# Arrays as lists\n\nAn ordered, mutable list of values, indexed from 0.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Append with `$arr[] = $value;` — PHP picks the next index for you.",
+          "steps": [
+            {
+              "title": "count() and indexing",
+              "instructions": "`count($arr)` counts items; `$arr[$i]` reads one.",
+              "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\necho count($colors) . \"\\n\";\necho $colors[1];\n",
+              "expectedOutput": "3\ngreen",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: count() and indexing",
+              "instructions": "`count($arr)` counts items; `$arr[$i]` reads one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\ngreen",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "$arr[] : push to the end",
+              "instructions": "Assigning to `$arr[]` appends a new item.",
+              "starterCode": "$nums = [1, 2, 3];\n$nums[] = 4;\necho json_encode($nums);\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "json_encode prints the array as [1,2,3,4].",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: $arr[] : push to the end",
+              "instructions": "Assigning to `$arr[]` appends a new item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "json_encode prints the array as [1,2,3,4].",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_slice(): copy a sub-range",
+              "instructions": "`array_slice($arr, start, length)` returns a new array.",
+              "starterCode": "$letters = [\"a\", \"b\", \"c\", \"d\", \"e\"];\necho json_encode(array_slice($letters, 1, 2));\n",
+              "expectedOutput": "[\"b\",\"c\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_slice(): copy a sub-range",
+              "instructions": "`array_slice($arr, start, length)` returns a new array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"b\",\"c\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "The last item",
+              "instructions": "Use `$arr[count($arr) - 1]` for the last element.",
+              "starterCode": "$queue = [\"first\", \"second\", \"third\"];\necho $queue[count($queue) - 1];\n",
+              "expectedOutput": "third",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: The last item",
+              "instructions": "Use `$arr[count($arr) - 1]` for the last element.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "third",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-arrays",
+          "title": "Modifying arrays",
+          "content": "# Changing an array\n\n`array_splice` is the swiss-army knife for inserting and removing at a position.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`array_splice($arr, index, deleteCount, [items])` removes and inserts in one call.",
+          "steps": [
+            {
+              "title": "array_splice(): insert at a position",
+              "instructions": "`array_splice($arr, $i, 0, [$value])` inserts without deleting.",
+              "starterCode": "$plan = [\"wake\", \"work\", \"sleep\"];\narray_splice($plan, 1, 0, [\"coffee\"]);\necho json_encode($plan);\n",
+              "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: array_splice(): insert at a position",
+              "instructions": "`array_splice($arr, $i, 0, [$value])` inserts without deleting.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "array_splice() and array_pop()",
+              "instructions": "`array_splice($arr, $i, 1)` deletes by index; `array_pop` removes the last item.",
+              "starterCode": "$nums = [10, 20, 30];\narray_splice($nums, 1, 1);\n$last = array_pop($nums);\necho json_encode($nums) . \"\\n\";\necho $last;\n",
+              "expectedOutput": "[10]\n30",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: array_splice() and array_pop()",
+              "instructions": "`array_splice($arr, $i, 1)` deletes by index; `array_pop` removes the last item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[10]\n30",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "sort(): order in place",
+              "instructions": "`sort($arr)` reorders the array in place (and reindexes it).",
+              "starterCode": "$data = [3, 1, 2];\nsort($data);\necho json_encode($data);\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": "sort mutates the array directly and returns true, not the sorted array.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: sort(): order in place",
+              "instructions": "`sort($arr)` reorders the array in place (and reindexes it).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": "sort mutates the array directly and returns true, not the sorted array.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "array_reverse(): flip the order",
+              "instructions": "`array_reverse` returns a reversed copy.",
+              "starterCode": "$steps = [1, 2, 3];\necho json_encode(array_reverse($steps));\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: array_reverse(): flip the order",
+              "instructions": "`array_reverse` returns a reversed copy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-arrays",
+          "title": "Iterating arrays",
+          "content": "# Looping over arrays\n\n`foreach` is the everyday loop; `in_array` and `array_search` answer membership questions.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`foreach ($arr as $i => $v)` gives you the index and the value together.",
+          "steps": [
+            {
+              "title": "foreach and in_array()",
+              "instructions": "Loop values directly; `in_array` tests membership.",
+              "starterCode": "foreach ([\"a\", \"b\", \"c\"] as $c) {\n  echo $c . \"\\n\";\n}\necho json_encode(in_array(\"b\", [\"a\", \"b\", \"c\"]));\n",
+              "expectedOutput": "a\nb\nc\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: foreach and in_array()",
+              "instructions": "Loop values directly; `in_array` tests membership.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "a\nb\nc\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "foreach with an index",
+              "instructions": "`foreach ($arr as $i => $v)` gives position and value.",
+              "starterCode": "foreach ([\"Mo\", \"Jo\"] as $i => $name) {\n  echo \"$i $name\\n\";\n}\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: foreach with an index",
+              "instructions": "`foreach ($arr as $i => $v)` gives position and value.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_search(): find a position",
+              "instructions": "`array_search(value, arr)` returns the first matching index, or false.",
+              "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\necho array_search(\"b\", $votes);\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_search(): find a position",
+              "instructions": "`array_search(value, arr)` returns the first matching index, or false.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "array_merge(): combine arrays",
+              "instructions": "`array_merge($a, $b)` joins two arrays into one.",
+              "starterCode": "$a = [1, 2];\n$b = [3, 4];\necho json_encode(array_merge($a, $b));\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: array_merge(): combine arrays",
+              "instructions": "`array_merge($a, $b)` joins two arrays into one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "assoc-arrays",
+      "title": "Module 3: Associative arrays",
+      "description": "The same array type, now with string keys — PHP's dictionary. Model anything with named fields.",
+      "sortOrder": 3,
+      "quickReference": "# 🗂️ Associative Arrays — Quick Reference\n\n```php\n$u = [\"name\" => \"Ada\", \"age\" => 36];\n$u[\"name\"]             // read by key\n$u[\"age\"] ?? \"default\" // fallback if missing\narray_key_exists(\"name\", $u)   // key exists? -> bool\n\n$u[\"city\"] = \"London\"; // add or overwrite\narray_merge($a, $b)    // merge (later wins)\nunset($u[\"age\"]);      // remove a key\n\narray_keys($u)         // [\"name\", \"age\"]\narray_values($u)       // [\"Ada\", 36]\nforeach ($u as $k => $v) { ... }\narray_sum($u)          // total the values\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "creating-assoc",
+          "title": "Creating and accessing",
+          "content": "# Associative arrays\n\nKeys map to values with `=>`. You look up values by key instead of by position.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Use `??` to supply a fallback when a key might be missing.",
+          "steps": [
+            {
+              "title": "Create and read by key",
+              "instructions": "Build with `[\"key\" => value]` and read with `$arr[\"key\"]`.",
+              "starterCode": "$user = [\"name\" => \"Ada\", \"age\" => 36];\necho $user[\"name\"];\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create and read by key",
+              "instructions": "Build with `[\"key\" => value]` and read with `$arr[\"key\"]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "?? : fallback for missing keys",
+              "instructions": "The null coalescing operator `??` returns the right side when the key is absent.",
+              "starterCode": "$user = [\"name\" => \"Ada\"];\necho $user[\"age\"] ?? \"unknown\";\n",
+              "expectedOutput": "unknown",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: ?? : fallback for missing keys",
+              "instructions": "The null coalescing operator `??` returns the right side when the key is absent.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "unknown",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_key_exists(): does the key exist?",
+              "instructions": "Returns a boolean for whether a key is present.",
+              "starterCode": "$config = [\"debug\" => true];\necho json_encode(array_key_exists(\"debug\", $config)) . \"\\n\";\necho json_encode(array_key_exists(\"verbose\", $config));\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_key_exists(): does the key exist?",
+              "instructions": "Returns a boolean for whether a key is present.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "count() and nested access",
+              "instructions": "`count` counts keys; chain `[]` to reach into nested arrays.",
+              "starterCode": "$data = [\"a\" => [\"b\" => 9]];\necho count($data) . \"\\n\";\necho $data[\"a\"][\"b\"];\n",
+              "expectedOutput": "1\n9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: count() and nested access",
+              "instructions": "`count` counts keys; chain `[]` to reach into nested arrays.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1\n9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-assoc",
+          "title": "Modifying associative arrays",
+          "content": "# Updating a map\n\nAssign to add or overwrite, merge to combine, `unset` to remove.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Assigning a new key adds it; assigning an existing key overwrites it.",
+          "steps": [
+            {
+              "title": "Add or overwrite a key",
+              "instructions": "Assign to a key to set it.",
+              "starterCode": "$scores = [\"sam\" => 1];\n$scores[\"jo\"] = 5;\n$scores[\"sam\"] = 2;\necho json_encode($scores);\n",
+              "expectedOutput": "{\"sam\":2,\"jo\":5}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add or overwrite a key",
+              "instructions": "Assign to a key to set it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"sam\":2,\"jo\":5}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "array_merge(): merge maps",
+              "instructions": "`array_merge` combines maps; later keys win on a clash.",
+              "starterCode": "$base = [\"a\" => 1];\n$base = array_merge($base, [\"b\" => 2, \"a\" => 9]);\necho json_encode($base);\n",
+              "expectedOutput": "{\"a\":9,\"b\":2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: array_merge(): merge maps",
+              "instructions": "`array_merge` combines maps; later keys win on a clash.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"a\":9,\"b\":2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "unset(): remove a key",
+              "instructions": "`unset($arr[\"key\"])` removes an entry.",
+              "starterCode": "$d = [\"x\" => 1, \"y\" => 2];\nunset($d[\"y\"]);\necho json_encode($d);\n",
+              "expectedOutput": "{\"x\":1}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: unset(): remove a key",
+              "instructions": "`unset($arr[\"key\"])` removes an entry.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"x\":1}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Build a tally with ??",
+              "instructions": "Default a missing count to 0, then increment — the classic counter pattern.",
+              "starterCode": "$counts = [];\n$counts[\"a\"] = ($counts[\"a\"] ?? 0) + 1;\n$counts[\"a\"] = ($counts[\"a\"] ?? 0) + 1;\necho json_encode($counts);\n",
+              "expectedOutput": "{\"a\":2}",
+              "hint": "($counts[\"a\"] ?? 0) is 0 the first time, so the count starts cleanly.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Build a tally with ??",
+              "instructions": "Default a missing count to 0, then increment — the classic counter pattern.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"a\":2}",
+              "hint": "($counts[\"a\"] ?? 0) is 0 the first time, so the count starts cleanly.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-assoc",
+          "title": "Iterating associative arrays",
+          "content": "# Looping over a map\n\n`array_keys`, `array_values`, and `foreach ... as $k => $v` cover the iteration jobs.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Looping `as $k => $v` gives the key and value at once.",
+          "steps": [
+            {
+              "title": "array_keys() and array_values()",
+              "instructions": "Get arrays of just the keys or just the values.",
+              "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\necho json_encode(array_keys($inv)) . \"\\n\";\necho json_encode(array_values($inv));\n",
+              "expectedOutput": "[\"apple\",\"pear\"]\n[3,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: array_keys() and array_values()",
+              "instructions": "Get arrays of just the keys or just the values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"apple\",\"pear\"]\n[3,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "foreach as key => value",
+              "instructions": "Loop both the key and the value together.",
+              "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\nforeach ($prices as $name => $cost) {\n  echo \"$name $cost\\n\";\n}\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: foreach as key => value",
+              "instructions": "Loop both the key and the value together.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_sum(): total the values",
+              "instructions": "`array_sum` adds up all the values.",
+              "starterCode": "$cart = [\"a\" => 10, \"b\" => 25];\necho array_sum($cart);\n",
+              "expectedOutput": "35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_sum(): total the values",
+              "instructions": "`array_sum` adds up all the values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Build a map in a loop",
+              "instructions": "Assign computed keys to grow a map.",
+              "starterCode": "$squares = [];\nforeach ([1, 2, 3] as $n) {\n  $squares[$n] = $n * $n;\n}\necho json_encode($squares);\n",
+              "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Build a map in a loop",
+              "instructions": "Assign computed keys to grow a map.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "Module 4: Numbers and math",
+      "description": "Arithmetic operators and PHP's built-in math functions — everything for calculations.",
+      "sortOrder": 4,
+      "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```php\n7 + 3, 7 - 3, 7 * 3, 8 / 2   // arithmetic\nintdiv(17, 5)                // integer division -> 3\n17 % 5                       // remainder -> 2\n2 ** 10                      // power -> 1024\n\nintval(\"42\"), floatval(\"3.1\")\nround(3.14159, 2)            // -> 3.14\nabs(-8)                      // -> 8\nmin($arr), max($arr)\narray_sum($arr)              // total\npow(2, 8), sqrt(144)\nfloor(4.7), ceil(4.1), M_PI\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "arithmetic",
+          "title": "Arithmetic and conversion",
+          "content": "# Numbers\n\nPHP has `int` and `float` types. These operators and converters cover everyday maths.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`intdiv($a, $b)` does integer division; `/` may give a float.",
+          "steps": [
+            {
+              "title": "The core operators",
+              "instructions": "Add, subtract, multiply, divide.",
+              "starterCode": "echo (7 + 3) . \"\\n\";\necho (7 - 3) . \"\\n\";\necho (7 * 3) . \"\\n\";\necho (8 / 2);\n",
+              "expectedOutput": "10\n4\n21\n4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The core operators",
+              "instructions": "Add, subtract, multiply, divide.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "10\n4\n21\n4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "intdiv() and %: whole groups and remainder",
+              "instructions": "`intdiv` is integer division; `%` gives the remainder.",
+              "starterCode": "echo intdiv(17, 5) . \"\\n\";\necho 17 % 5;\n",
+              "expectedOutput": "3\n2",
+              "hint": "intdiv(17, 5) is 3 whole groups; 17 % 5 is 2 left over.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: intdiv() and %: whole groups and remainder",
+              "instructions": "`intdiv` is integer division; `%` gives the remainder.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\n2",
+              "hint": "intdiv(17, 5) is 3 whole groups; 17 % 5 is 2 left over.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "** : powers",
+              "instructions": "`$a ** $b` raises a to the power b.",
+              "starterCode": "echo (2 ** 10) . \"\\n\";\necho (9 ** 0.5);\n",
+              "expectedOutput": "1024\n3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: ** : powers",
+              "instructions": "`$a ** $b` raises a to the power b.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1024\n3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "intval(), floatval(), round()",
+              "instructions": "Convert text to numbers, and round to a number of decimals.",
+              "starterCode": "echo intval(\"42\") . \"\\n\";\necho floatval(\"3.14\") . \"\\n\";\necho round(3.14159, 2);\n",
+              "expectedOutput": "42\n3.14\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: intval(), floatval(), round()",
+              "instructions": "Convert text to numbers, and round to a number of decimals.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "42\n3.14\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "math-functions",
+          "title": "Built-in math functions",
+          "content": "# Math functions\n\nPHP ships these globally — no import needed.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`min` and `max` accept either several arguments or a single array.",
+          "steps": [
+            {
+              "title": "abs(): distance from zero",
+              "instructions": "`abs` strips the sign.",
+              "starterCode": "echo abs(-8) . \"\\n\";\necho abs(8);\n",
+              "expectedOutput": "8\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: abs(): distance from zero",
+              "instructions": "`abs` strips the sign.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "8\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "min() and max()",
+              "instructions": "Smallest and largest of an array.",
+              "starterCode": "$temps = [14, 9, 21, 17];\necho min($temps) . \"\\n\";\necho max($temps);\n",
+              "expectedOutput": "9\n21",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: min() and max()",
+              "instructions": "Smallest and largest of an array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "9\n21",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_sum() and range()",
+              "instructions": "`array_sum` totals an array; `range(a, b)` builds a list of numbers.",
+              "starterCode": "echo array_sum([10, 20, 30]) . \"\\n\";\necho array_sum(range(1, 4));\n",
+              "expectedOutput": "60\n10",
+              "hint": "range(1, 4) is [1, 2, 3, 4], which sums to 10.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_sum() and range()",
+              "instructions": "`array_sum` totals an array; `range(a, b)` builds a list of numbers.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "60\n10",
+              "hint": "range(1, 4) is [1, 2, 3, 4], which sums to 10.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "pow() and sqrt()",
+              "instructions": "Powers and square roots.",
+              "starterCode": "echo pow(2, 8) . \"\\n\";\necho sqrt(144);\n",
+              "expectedOutput": "256\n12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: pow() and sqrt()",
+              "instructions": "Powers and square roots.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "256\n12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "more-math",
+          "title": "Rounding and constants",
+          "content": "# Rounding and constants\n\nControl rounding direction, use π, and format big numbers.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "PHP exposes π as the constant `M_PI`.",
+          "steps": [
+            {
+              "title": "floor() and ceil()",
+              "instructions": "Round down (`floor`) or always up (`ceil`).",
+              "starterCode": "echo floor(4.7) . \"\\n\";\necho ceil(4.1);\n",
+              "expectedOutput": "4\n5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: floor() and ceil()",
+              "instructions": "Round down (`floor`) or always up (`ceil`).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4\n5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "M_PI: circle area",
+              "instructions": "Use the constant `M_PI` for accurate geometry.",
+              "starterCode": "$r = 2;\necho round(M_PI * $r ** 2, 2);\n",
+              "expectedOutput": "12.57",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: M_PI: circle area",
+              "instructions": "Use the constant `M_PI` for accurate geometry.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "fmod(): floating-point remainder",
+              "instructions": "`fmod` is `%` for floats.",
+              "starterCode": "echo fmod(17.5, 5);\n",
+              "expectedOutput": "2.5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: fmod(): floating-point remainder",
+              "instructions": "`fmod` is `%` for floats.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2.5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "number_format(): thousands separators",
+              "instructions": "Format a number with grouped thousands.",
+              "starterCode": "echo number_format(1234567);\n",
+              "expectedOutput": "1,234,567",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: number_format(): thousands separators",
+              "instructions": "Format a number with grouped thousands.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1,234,567",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sets-and-destructuring",
+      "title": "Module 5: Set operations and destructuring",
+      "description": "PHP has no Set type — arrays do the job with array_unique, array_intersect, and array_diff. Plus list destructuring.",
+      "sortOrder": 5,
+      "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```php\narray_unique($arr)                 // drop duplicates\nin_array($x, $arr)                 // membership -> bool\n\n// set operations on arrays\narray_unique(array_merge($a, $b))  // union\narray_intersect($a, $b)            // intersection\narray_diff($a, $b)                 // difference\n\n[$x, $y] = [10, 20];               // list destructuring\n[\"name\" => $name] = $user;        // by key\n[$a, $b] = [$b, $a];               // swap\nfunction f() { return [1, 2]; }    // return multiple\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "unique-arrays",
+          "title": "Unique values",
+          "content": "# Unique values\n\n`array_unique` removes duplicates — PHP's stand-in for a set.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`array_unique` keeps original keys, so wrap it in `array_values` to reindex.",
+          "steps": [
+            {
+              "title": "array_unique(): drop duplicates",
+              "instructions": "`array_unique` removes repeated values. `array_values` reindexes the result.",
+              "starterCode": "$tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\necho json_encode(array_values(array_unique($tags)));\n",
+              "expectedOutput": "[\"a\",\"b\",\"c\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: array_unique(): drop duplicates",
+              "instructions": "`array_unique` removes repeated values. `array_values` reindexes the result.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"a\",\"b\",\"c\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "in_array(): membership",
+              "instructions": "`in_array(value, arr)` tests whether a value is present.",
+              "starterCode": "$allowed = [\"admin\", \"editor\"];\necho json_encode(in_array(\"admin\", $allowed)) . \"\\n\";\necho json_encode(in_array(\"guest\", $allowed));\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: in_array(): membership",
+              "instructions": "`in_array(value, arr)` tests whether a value is present.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Count unique values",
+              "instructions": "Wrap `array_unique` in `count` to count distinct items.",
+              "starterCode": "$s = [1, 2, 2, 3, 3, 3];\necho count(array_unique($s));\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Count unique values",
+              "instructions": "Wrap `array_unique` in `count` to count distinct items.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Sort the unique values",
+              "instructions": "Combine `array_unique` and `sort` to get a clean, ordered set.",
+              "starterCode": "$s = [3, 1, 2, 2, 1];\n$u = array_unique($s);\nsort($u);\necho json_encode($u);\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Sort the unique values",
+              "instructions": "Combine `array_unique` and `sort` to get a clean, ordered set.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "set-operations",
+          "title": "Set operations",
+          "content": "# Comparing arrays\n\n`array_merge`, `array_intersect`, and `array_diff` answer \"combined, shared, different\".",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "These functions keep original keys — `array_values` reindexes for clean JSON.",
+          "steps": [
+            {
+              "title": "Union: array_merge + array_unique",
+              "instructions": "Merge both, then drop duplicates.",
+              "starterCode": "$a = [1, 2, 3];\n$b = [3, 4];\n$u = array_values(array_unique(array_merge($a, $b)));\nsort($u);\necho json_encode($u);\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Union: array_merge + array_unique",
+              "instructions": "Merge both, then drop duplicates.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "array_intersect(): shared items",
+              "instructions": "`array_intersect` keeps only items present in both.",
+              "starterCode": "$a = [1, 2, 3];\n$b = [2, 3, 4];\necho json_encode(array_values(array_intersect($a, $b)));\n",
+              "expectedOutput": "[2,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: array_intersect(): shared items",
+              "instructions": "`array_intersect` keeps only items present in both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_diff(): in a but not b",
+              "instructions": "`array_diff($a, $b)` keeps items of a that are not in b.",
+              "starterCode": "$all = [\"sam\", \"jo\", \"kim\"];\n$paid = [\"jo\"];\necho json_encode(array_values(array_diff($all, $paid)));\n",
+              "expectedOutput": "[\"sam\",\"kim\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_diff(): in a but not b",
+              "instructions": "`array_diff($a, $b)` keeps items of a that are not in b.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"sam\",\"kim\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Symmetric difference",
+              "instructions": "Items in exactly one array: combine both one-way diffs.",
+              "starterCode": "$a = [1, 2];\n$b = [1, 2, 3];\n$sym = array_merge(array_diff($a, $b), array_diff($b, $a));\necho json_encode(array_values($sym));\n",
+              "expectedOutput": "[3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Symmetric difference",
+              "instructions": "Items in exactly one array: combine both one-way diffs.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "destructuring",
+          "title": "Destructuring and multiple returns",
+          "content": "# List destructuring\n\nPull values straight out of arrays into variables — and return several values at once.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "A function can return an array, and the caller destructures it with `[$a, $b] = ...`.",
+          "steps": [
+            {
+              "title": "List destructuring",
+              "instructions": "Assign several variables from an array in one line.",
+              "starterCode": "[$x, $y] = [10, 20];\necho $x . \"\\n\";\necho $y;\n",
+              "expectedOutput": "10\n20",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: List destructuring",
+              "instructions": "Assign several variables from an array in one line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "10\n20",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Destructure by key",
+              "instructions": "Pull named entries out of an associative array.",
+              "starterCode": "[\"name\" => $name] = [\"name\" => \"Ada\", \"age\" => 36];\necho $name;\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Destructure by key",
+              "instructions": "Pull named entries out of an associative array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Swap two variables",
+              "instructions": "Destructuring swaps in one clean line — no temp variable.",
+              "starterCode": "$a = 1;\n$b = 2;\n[$a, $b] = [$b, $a];\necho \"$a $b\";\n",
+              "expectedOutput": "2 1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Swap two variables",
+              "instructions": "Destructuring swaps in one clean line — no temp variable.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Return multiple values",
+              "instructions": "Return an array and destructure it at the call site.",
+              "starterCode": "function minMax($xs) {\n  return [min($xs), max($xs)];\n}\n[$lo, $hi] = minMax([4, 9, 1]);\necho \"$lo $hi\";\n",
+              "expectedOutput": "1 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Return multiple values",
+              "instructions": "Return an array and destructure it at the call site.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "array-functions",
+      "title": "Module 6: Powerful array functions",
+      "description": "PHP's array_* functions are a deep toolbox — map, filter, reduce and friends make data transforms clean.",
+      "sortOrder": 6,
+      "quickReference": "# 🛠️ Array Functions — Quick Reference\n\n```php\narray_map(fn($x) => $x * 2, $arr)        // transform each\narray_filter($arr, fn($x) => $x > 0)     // keep matching\narray_column($rows, \"name\")              // pluck a column\narray_combine($keys, $vals)              // zip into a map\n\narray_reduce($arr, fn($c, $x) => $c + $x, 0)   // fold\nusort($arr, fn($a, $b) => $a - $b)       // sort by compare\narray_reverse($arr)                      // reversed copy\n\nin_array(true, $arr, true)               // any true?\ncount(array_filter($arr)) === count($arr) // all truthy?\nrange(1, 5)                              // [1,2,3,4,5]\n```",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "transform-select",
+          "title": "Transform and select",
+          "content": "# array_map and array_filter\n\nThese return new arrays without touching the original — the heart of functional PHP. Arrow functions (`fn($x) => ...`) keep them short.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`array_filter` keeps original keys — wrap in `array_values` to reindex.",
+          "steps": [
+            {
+              "title": "array_map(): transform every item",
+              "instructions": "`array_map(fn, arr)` applies a function to each item.",
+              "starterCode": "$nums = [1, 2, 3];\necho json_encode(array_map(fn($n) => $n * $n, $nums));\n",
+              "expectedOutput": "[1,4,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: array_map(): transform every item",
+              "instructions": "`array_map(fn, arr)` applies a function to each item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,4,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "array_filter(): keep matching items",
+              "instructions": "`array_filter(arr, fn)` keeps items where `fn` returns true.",
+              "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\necho json_encode(array_values(array_filter($nums, fn($n) => $n % 2 === 0)));\n",
+              "expectedOutput": "[2,4,6]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: array_filter(): keep matching items",
+              "instructions": "`array_filter(arr, fn)` keeps items where `fn` returns true.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2,4,6]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "array_column(): pluck a field",
+              "instructions": "`array_column(rows, key)` pulls one field out of each row.",
+              "starterCode": "$users = [[\"n\" => \"a\", \"age\" => 30], [\"n\" => \"b\", \"age\" => 17]];\necho json_encode(array_column($users, \"n\"));\n",
+              "expectedOutput": "[\"a\",\"b\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: array_column(): pluck a field",
+              "instructions": "`array_column(rows, key)` pulls one field out of each row.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"a\",\"b\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "array_combine(): keys + values into a map",
+              "instructions": "`array_combine(keys, values)` zips two arrays into an associative array.",
+              "starterCode": "echo json_encode(array_combine([\"a\", \"b\"], [1, 2]));\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: array_combine(): keys + values into a map",
+              "instructions": "`array_combine(keys, values)` zips two arrays into an associative array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "aggregating",
+          "title": "Aggregating sequences",
+          "content": "# Reduce and sort\n\nFold a whole array to one answer, or reorder it with a custom comparison.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`array_reduce` is the general tool behind sum, product, and custom folds.",
+          "steps": [
+            {
+              "title": "array_reduce(): fold to one value",
+              "instructions": "`array_reduce(arr, fn, start)` combines items into a single result.",
+              "starterCode": "echo array_reduce([4, 8, 2, 6], fn($c, $n) => $c + $n, 0);\n",
+              "expectedOutput": "20",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: array_reduce(): fold to one value",
+              "instructions": "`array_reduce(arr, fn, start)` combines items into a single result.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "20",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "array_sum(), min(), max()",
+              "instructions": "Three one-call summaries over an array.",
+              "starterCode": "$xs = [4, 8, 2, 6];\necho array_sum($xs) . \"\\n\";\necho min($xs) . \"\\n\";\necho max($xs);\n",
+              "expectedOutput": "20\n2\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: array_sum(), min(), max()",
+              "instructions": "Three one-call summaries over an array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "20\n2\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "usort(): sort by a key",
+              "instructions": "Pass a compare function — here, sort by string length.",
+              "starterCode": "$words = [\"pear\", \"apple\", \"fig\"];\nusort($words, fn($a, $b) => strlen($a) - strlen($b));\necho json_encode($words);\n",
+              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+              "hint": "usort sorts in place; strlen($a) - strlen($b) sorts shortest-first.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: usort(): sort by a key",
+              "instructions": "Pass a compare function — here, sort by string length.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+              "hint": "usort sorts in place; strlen($a) - strlen($b) sorts shortest-first.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "array_reverse(): reversed copy",
+              "instructions": "`array_reverse` returns the array back-to-front.",
+              "starterCode": "echo json_encode(array_reverse([1, 2, 3]));\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: array_reverse(): reversed copy",
+              "instructions": "`array_reverse` returns the array back-to-front.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "test-build",
+          "title": "Test and build",
+          "content": "# Any, all, and building up\n\nAnswer yes/no questions over a whole array, and build new structures with reduce.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "For \"all truthy\", compare the filtered count to the original count.",
+          "steps": [
+            {
+              "title": "Any true? in_array",
+              "instructions": "`in_array(true, $arr, true)` checks whether any item is true.",
+              "starterCode": "$flags = [false, false, true];\necho json_encode(in_array(true, $flags, true));\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Any true? in_array",
+              "instructions": "`in_array(true, $arr, true)` checks whether any item is true.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "All truthy? array_filter + count",
+              "instructions": "`array_filter` drops falsy items; if the count is unchanged, all were truthy.",
+              "starterCode": "$checks = [true, true, false];\necho json_encode(count(array_filter($checks)) === count($checks)) . \"\\n\";\n$ok = [true, true];\necho json_encode(count(array_filter($ok)) === count($ok));\n",
+              "expectedOutput": "false\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: All truthy? array_filter + count",
+              "instructions": "`array_filter` drops falsy items; if the count is unchanged, all were truthy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "false\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "range(): a sequence of numbers",
+              "instructions": "`range(start, stop)` builds an inclusive list of numbers.",
+              "starterCode": "echo json_encode(range(1, 5));\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: range(): a sequence of numbers",
+              "instructions": "`range(start, stop)` builds an inclusive list of numbers.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Build a count map with array_reduce()",
+              "instructions": "Tally occurrences into an associative array.",
+              "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\n$counts = array_reduce($votes, function ($acc, $v) {\n  $acc[$v] = ($acc[$v] ?? 0) + 1;\n  return $acc;\n}, []);\necho json_encode($counts);\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Build a count map with array_reduce()",
+              "instructions": "Tally occurrences into an associative array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

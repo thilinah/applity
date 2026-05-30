@@ -1,0 +1,1692 @@
+{
+  "slug": "python-common-functions",
+  "title": "Python: Common Functions",
+  "description": "A practical tour of the Python functions and methods you actually use every day — for strings, lists, dictionaries, numbers, sets, tuples, and the essential built-ins. Learn each one through a tiny task, then write it yourself.",
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 5,
+  "minAge": 14,
+  "modules": [
+    {
+      "slug": "strings",
+      "title": "Module 1: Strings",
+      "description": "Text is everywhere — names, messages, file paths, JSON. These are the string tools you reach for daily.",
+      "sortOrder": 1,
+      "quickReference": "# 🔤 Strings — Quick Reference\n\nStrings are immutable sequences of characters. Every method returns a **new** string.\n\n```python\nlen(s)                 # number of characters\nf\"{name} is {age}\"     # f-string: embed expressions\n\"ab\" + \"cd\"            # concatenate -> \"abcd\"\n\"ab\" * 3               # repeat      -> \"ababab\"\ns[0], s[-1]            # first / last character\ns[2:5]                 # slice (start:stop, stop excluded)\n\ns.lower(), s.upper()   # change case\ns.strip()              # trim surrounding whitespace\ns.replace(\"a\", \"b\")    # swap all occurrences\n\"x\" in s               # contains?  -> bool\ns.find(\"x\")            # index of first \"x\", or -1\n\ns.split(\",\")           # \"a,b\" -> [\"a\", \"b\"]\n\",\".join([\"a\", \"b\"])   # [\"a\",\"b\"] -> \"a,b\"\ns.startswith(\"http\")   # prefix check -> bool\ns.endswith(\".pdf\")     # suffix check -> bool\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "building-strings",
+          "title": "Building and inspecting strings",
+          "content": "# Strings\n\nA string is a sequence of characters. You build them, measure them, and pull pieces out by position. Master these four and most text work becomes mechanical.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "f-strings (`f\"...\"`) are the modern way to build text — embed any expression in `{}`.",
+          "steps": [
+            {
+              "title": "len(): how long is it?",
+              "instructions": "Call `len(s)` to count the characters in a string, including spaces.",
+              "starterCode": "name = \"Ada Lovelace\"\nprint(len(name))\n",
+              "expectedOutput": "12",
+              "hint": "len counts every character, spaces included.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: len(): how long is it?",
+              "instructions": "Call `len(s)` to count the characters in a string, including spaces.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12",
+              "hint": "len counts every character, spaces included.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "f-strings: embed values",
+              "instructions": "Prefix a string with `f` and drop any expression inside `{}`. It replaces clumsy concatenation.",
+              "starterCode": "user = \"sam\"\nscore = 42\nprint(f\"{user} scored {score} points\")\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: f-strings: embed values",
+              "instructions": "Prefix a string with `f` and drop any expression inside `{}`. It replaces clumsy concatenation.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Concatenate and repeat: + and *",
+              "instructions": "`+` glues strings together; `*` repeats one. Both return a new string.",
+              "starterCode": "print(\"ha\" * 3)\nprint(\"foo\" + \"bar\")\n",
+              "expectedOutput": "hahaha\nfoobar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Concatenate and repeat: + and *",
+              "instructions": "`+` glues strings together; `*` repeats one. Both return a new string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "hahaha\nfoobar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Indexing: grab one character",
+              "instructions": "Strings are zero-indexed. `s[0]` is the first character; `s[-1]` is the last.",
+              "starterCode": "word = \"Python\"\nprint(word[0])\nprint(word[-1])\n",
+              "expectedOutput": "P\nn",
+              "hint": "Negative indexes count from the end: -1 is the last character.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Indexing: grab one character",
+              "instructions": "Strings are zero-indexed. `s[0]` is the first character; `s[-1]` is the last.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "P\nn",
+              "hint": "Negative indexes count from the end: -1 is the last character.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "searching-strings",
+          "title": "Searching and transforming",
+          "content": "# Cleaning and searching text\n\nReal-world text is messy: stray whitespace, inconsistent case, substrings to find or swap. These methods all return a **new** string — the original never changes.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "String methods never mutate — `s.upper()` returns a new string, `s` is untouched.",
+          "steps": [
+            {
+              "title": "lower() and upper()",
+              "instructions": "Normalise case before comparing user input. Returns a new string.",
+              "starterCode": "print(\"HELLO\".lower())\nprint(\"hello\".upper())\n",
+              "expectedOutput": "hello\nHELLO",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: lower() and upper()",
+              "instructions": "Normalise case before comparing user input. Returns a new string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "hello\nHELLO",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "strip(): trim whitespace",
+              "instructions": "`strip()` removes leading/trailing whitespace — essential for cleaning form input.",
+              "starterCode": "raw = \"   alice@example.com  \"\nprint(raw.strip())\n",
+              "expectedOutput": "alice@example.com",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: strip(): trim whitespace",
+              "instructions": "`strip()` removes leading/trailing whitespace — essential for cleaning form input.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "alice@example.com",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "replace(): swap substrings",
+              "instructions": "`replace(old, new)` returns a copy with every occurrence swapped.",
+              "starterCode": "path = \"a/b/c\"\nprint(path.replace(\"/\", \".\"))\n",
+              "expectedOutput": "a.b.c",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: replace(): swap substrings",
+              "instructions": "`replace(old, new)` returns a copy with every occurrence swapped.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "a.b.c",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "in and find(): does it contain?",
+              "instructions": "`in` gives a True/False; `find()` returns the index (or -1 if absent).",
+              "starterCode": "msg = \"error: disk full\"\nprint(\"error\" in msg)\nprint(msg.find(\"disk\"))\n",
+              "expectedOutput": "True\n7",
+              "hint": "Use `in` for a yes/no, `find` when you need the position.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: in and find(): does it contain?",
+              "instructions": "`in` gives a True/False; `find()` returns the index (or -1 if absent).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\n7",
+              "hint": "Use `in` for a yes/no, `find` when you need the position.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "split-join",
+          "title": "Splitting and joining",
+          "content": "# Between strings and lists\n\n`split` turns text into a list; `join` turns a list back into text. Together with slicing, they cover most parsing and formatting jobs.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`\"x\".join(items)` is the inverse of `text.split(\"x\")`.",
+          "steps": [
+            {
+              "title": "split(): text into a list",
+              "instructions": "`split(sep)` breaks a string into a list of pieces. With no argument it splits on whitespace.",
+              "starterCode": "csv = \"red,green,blue\"\nprint(csv.split(\",\"))\n",
+              "expectedOutput": "['red', 'green', 'blue']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: split(): text into a list",
+              "instructions": "`split(sep)` breaks a string into a list of pieces. With no argument it splits on whitespace.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['red', 'green', 'blue']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "join(): list into text",
+              "instructions": "Call `join` on the separator: `sep.join(list_of_strings)`.",
+              "starterCode": "words = [\"learn\", \"python\", \"fast\"]\nprint(\"-\".join(words))\n",
+              "expectedOutput": "learn-python-fast",
+              "hint": "The separator goes before .join, the list goes inside.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: join(): list into text",
+              "instructions": "Call `join` on the separator: `sep.join(list_of_strings)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "learn-python-fast",
+              "hint": "The separator goes before .join, the list goes inside.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Slicing: substrings by range",
+              "instructions": "`s[start:stop]` returns characters from start up to (not including) stop.",
+              "starterCode": "s = \"2026-05-31\"\nprint(s[0:4])\nprint(s[5:7])\n",
+              "expectedOutput": "2026\n05",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Slicing: substrings by range",
+              "instructions": "`s[start:stop]` returns characters from start up to (not including) stop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2026\n05",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "startswith() and endswith()",
+              "instructions": "Quick prefix/suffix checks that return a boolean.",
+              "starterCode": "f = \"report.pdf\"\nprint(f.endswith(\".pdf\"))\nprint(f.startswith(\"report\"))\n",
+              "expectedOutput": "True\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: startswith() and endswith()",
+              "instructions": "Quick prefix/suffix checks that return a boolean.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lists",
+      "title": "Module 2: Lists",
+      "description": "The list is Python's workhorse container — ordered, indexable, growable. If you only master one collection, make it this.",
+      "sortOrder": 2,
+      "quickReference": "# 📋 Lists — Quick Reference\n\nOrdered, mutable sequences. The default container for \"a bunch of things\".\n\n```python\nlen(lst)               # how many items\nlst[0], lst[-1]        # first / last\nlst[1:3]               # slice -> new list\n\nlst.append(x)          # add to end (in place)\nlst.insert(i, x)       # add at index i\nlst.remove(x)          # delete first matching value\nlst.pop()              # remove & return last (or pop(i))\n\nsorted(lst)            # new sorted list (original kept)\nlst.sort()             # sort in place\nlst.reverse()          # reverse in place\nlst.count(x)           # occurrences of x\nlst.index(x)           # first position of x\n\nfor i, v in enumerate(lst):    # index + value\n    ...\n[expr for x in lst]            # list comprehension\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "creating-lists",
+          "title": "Creating and accessing",
+          "content": "# Lists\n\nAn ordered, mutable sequence. You access items by index and add to them as you go.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Indexes start at 0; `lst[-1]` is always the last item.",
+          "steps": [
+            {
+              "title": "len() and indexing",
+              "instructions": "A list holds items in order. `len` counts them; `lst[i]` reads one.",
+              "starterCode": "colors = [\"red\", \"green\", \"blue\"]\nprint(len(colors))\nprint(colors[1])\n",
+              "expectedOutput": "3\ngreen",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: len() and indexing",
+              "instructions": "A list holds items in order. `len` counts them; `lst[i]` reads one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\ngreen",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "append(): add to the end",
+              "instructions": "`append` mutates the list in place, growing it by one.",
+              "starterCode": "nums = [1, 2, 3]\nnums.append(4)\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 3, 4]",
+              "hint": "append changes the list itself and returns None — don't assign its result.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: append(): add to the end",
+              "instructions": "`append` mutates the list in place, growing it by one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4]",
+              "hint": "append changes the list itself and returns None — don't assign its result.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Slicing a list",
+              "instructions": "`lst[start:stop]` returns a new list with a sub-range.",
+              "starterCode": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(letters[1:3])\nprint(letters[:2])\n",
+              "expectedOutput": "['b', 'c']\n['a', 'b']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Slicing a list",
+              "instructions": "`lst[start:stop]` returns a new list with a sub-range.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['b', 'c']\n['a', 'b']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Negative index: the last item",
+              "instructions": "`lst[-1]` is the last element, `lst[-2]` the second-to-last.",
+              "starterCode": "queue = [\"first\", \"second\", \"third\"]\nprint(queue[-1])\n",
+              "expectedOutput": "third",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Negative index: the last item",
+              "instructions": "`lst[-1]` is the last element, `lst[-2]` the second-to-last.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "third",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-lists",
+          "title": "Modifying lists",
+          "content": "# Changing a list\n\nLists are mutable — you insert, remove, and reorder in place. Know the difference between methods that mutate and functions that return a copy.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`sort()` mutates in place and returns None; `sorted()` returns a new list.",
+          "steps": [
+            {
+              "title": "insert(): add at a position",
+              "instructions": "`insert(index, value)` shifts everything after it to the right.",
+              "starterCode": "plan = [\"wake\", \"work\", \"sleep\"]\nplan.insert(1, \"coffee\")\nprint(plan)\n",
+              "expectedOutput": "['wake', 'coffee', 'work', 'sleep']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: insert(): add at a position",
+              "instructions": "`insert(index, value)` shifts everything after it to the right.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['wake', 'coffee', 'work', 'sleep']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "remove() and pop()",
+              "instructions": "`remove(value)` deletes by value; `pop(i)` deletes by index and returns it.",
+              "starterCode": "nums = [10, 20, 30]\nnums.remove(20)\nlast = nums.pop()\nprint(nums)\nprint(last)\n",
+              "expectedOutput": "[10]\n30",
+              "hint": "remove takes a value, pop takes an index (or none = last).",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: remove() and pop()",
+              "instructions": "`remove(value)` deletes by value; `pop(i)` deletes by index and returns it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[10]\n30",
+              "hint": "remove takes a value, pop takes an index (or none = last).",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "sort() vs sorted()",
+              "instructions": "`sort()` reorders in place; `sorted()` leaves the original and returns a new list.",
+              "starterCode": "data = [3, 1, 2]\nprint(sorted(data))\nprint(data)\ndata.sort()\nprint(data)\n",
+              "expectedOutput": "[1, 2, 3]\n[3, 1, 2]\n[1, 2, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: sort() vs sorted()",
+              "instructions": "`sort()` reorders in place; `sorted()` leaves the original and returns a new list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3]\n[3, 1, 2]\n[1, 2, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "reverse(): flip the order",
+              "instructions": "`reverse()` mutates the list to run back-to-front.",
+              "starterCode": "steps = [1, 2, 3]\nsteps.reverse()\nprint(steps)\n",
+              "expectedOutput": "[3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: reverse(): flip the order",
+              "instructions": "`reverse()` mutates the list to run back-to-front.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-lists",
+          "title": "Iterating and building",
+          "content": "# Looping over lists\n\nIterating is where lists earn their keep. Comprehensions let you build a new list from an old one in a single readable line.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "A list comprehension `[expr for x in xs]` replaces a build-up loop.",
+          "steps": [
+            {
+              "title": "for loop and in",
+              "instructions": "Loop directly over items — no index needed. `in` tests membership.",
+              "starterCode": "for c in [\"a\", \"b\", \"c\"]:\n    print(c)\nprint(\"b\" in [\"a\", \"b\", \"c\"])\n",
+              "expectedOutput": "a\nb\nc\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: for loop and in",
+              "instructions": "Loop directly over items — no index needed. `in` tests membership.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "a\nb\nc\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "enumerate(): index + value",
+              "instructions": "`enumerate` gives you the position and the item together.",
+              "starterCode": "for i, name in enumerate([\"Mo\", \"Jo\"]):\n    print(i, name)\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": "enumerate yields (index, value) pairs you can unpack.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: enumerate(): index + value",
+              "instructions": "`enumerate` gives you the position and the item together.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": "enumerate yields (index, value) pairs you can unpack.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "List comprehension",
+              "instructions": "Build a new list in one line: `[expr for item in iterable]`.",
+              "starterCode": "squares = [n * n for n in range(1, 5)]\nprint(squares)\n",
+              "expectedOutput": "[1, 4, 9, 16]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: List comprehension",
+              "instructions": "Build a new list in one line: `[expr for item in iterable]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 9, 16]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "count() and index()",
+              "instructions": "`count(v)` tallies occurrences; `index(v)` finds the first position.",
+              "starterCode": "votes = [\"a\", \"b\", \"a\", \"a\"]\nprint(votes.count(\"a\"))\nprint(votes.index(\"b\"))\n",
+              "expectedOutput": "3\n1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: count() and index()",
+              "instructions": "`count(v)` tallies occurrences; `index(v)` finds the first position.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\n1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dicts",
+      "title": "Module 3: Dictionaries",
+      "description": "Key-value lookups in (effectively) constant time. Dicts model anything with named fields — a user, a config, a tally.",
+      "sortOrder": 3,
+      "quickReference": "# 🗂️ Dictionaries — Quick Reference\n\nKey → value mappings with fast lookup.\n\n```python\nd = {\"name\": \"Ada\", \"age\": 36}\nd[\"name\"]              # read by key (KeyError if missing)\nd.get(\"age\", 0)        # read with default if missing\n\"name\" in d            # key exists? -> bool\nlen(d)                 # number of keys\n\nd[\"city\"] = \"London\"   # add or overwrite\nd.update({\"a\": 1})     # merge another dict in\nd.pop(\"age\")           # remove & return a value\ndel d[\"name\"]          # remove a key\nd.setdefault(\"k\", 0)   # get-or-insert\n\nd.keys(), d.values()   # views of keys / values\nfor k, v in d.items(): # loop key + value\n    ...\nsum(d.values())        # total numeric values\n{k: expr for ...}      # dict comprehension\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "creating-dicts",
+          "title": "Creating and accessing",
+          "content": "# Dictionaries\n\nA mapping from keys to values. You look up values by key instead of by position.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Use `get(key, default)` to avoid a KeyError when a key might be missing.",
+          "steps": [
+            {
+              "title": "Create and index by key",
+              "instructions": "Build with `{key: value}` and read with `d[key]`.",
+              "starterCode": "user = {\"name\": \"Ada\", \"age\": 36}\nprint(user[\"name\"])\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create and index by key",
+              "instructions": "Build with `{key: value}` and read with `d[key]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Ada",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "get(): safe lookup with default",
+              "instructions": "`get(key, default)` returns the default instead of crashing when the key is absent.",
+              "starterCode": "user = {\"name\": \"Ada\"}\nprint(user.get(\"age\", \"unknown\"))\n",
+              "expectedOutput": "unknown",
+              "hint": "Plain d[key] raises KeyError if missing; get() returns the default.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: get(): safe lookup with default",
+              "instructions": "`get(key, default)` returns the default instead of crashing when the key is absent.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "unknown",
+              "hint": "Plain d[key] raises KeyError if missing; get() returns the default.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "in: does the key exist?",
+              "instructions": "`key in d` checks for a key (not a value) and returns a boolean.",
+              "starterCode": "config = {\"debug\": True}\nprint(\"debug\" in config)\nprint(\"verbose\" in config)\n",
+              "expectedOutput": "True\nFalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: in: does the key exist?",
+              "instructions": "`key in d` checks for a key (not a value) and returns a boolean.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\nFalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "len() and nested access",
+              "instructions": "`len` counts keys; chain `[]` to reach into nested dicts.",
+              "starterCode": "data = {\"a\": {\"b\": 9}}\nprint(len(data))\nprint(data[\"a\"][\"b\"])\n",
+              "expectedOutput": "1\n9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: len() and nested access",
+              "instructions": "`len` counts keys; chain `[]` to reach into nested dicts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1\n9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-dicts",
+          "title": "Modifying dictionaries",
+          "content": "# Updating a dict\n\nDicts are mutable: assign to add or overwrite, and a handful of methods cover the rest.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Assigning to a new key adds it; assigning to an existing key overwrites it.",
+          "steps": [
+            {
+              "title": "Add or overwrite a key",
+              "instructions": "Assign to a key to set it. New key = insert; existing key = replace.",
+              "starterCode": "scores = {\"sam\": 1}\nscores[\"jo\"] = 5\nscores[\"sam\"] = 2\nprint(scores)\n",
+              "expectedOutput": "{'sam': 2, 'jo': 5}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add or overwrite a key",
+              "instructions": "Assign to a key to set it. New key = insert; existing key = replace.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{'sam': 2, 'jo': 5}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "update(): merge another dict",
+              "instructions": "`update` copies all key-values from another dict in, overwriting clashes.",
+              "starterCode": "base = {\"a\": 1}\nbase.update({\"b\": 2, \"a\": 9})\nprint(base)\n",
+              "expectedOutput": "{'a': 9, 'b': 2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: update(): merge another dict",
+              "instructions": "`update` copies all key-values from another dict in, overwriting clashes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{'a': 9, 'b': 2}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "pop() and del",
+              "instructions": "`pop(key)` removes and returns a value; `del d[key]` just removes.",
+              "starterCode": "d = {\"x\": 1, \"y\": 2}\nval = d.pop(\"x\")\ndel d[\"y\"]\nprint(val)\nprint(d)\n",
+              "expectedOutput": "1\n{}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: pop() and del",
+              "instructions": "`pop(key)` removes and returns a value; `del d[key]` just removes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1\n{}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "setdefault(): get-or-insert",
+              "instructions": "`setdefault(key, default)` returns the value, inserting the default first if the key is new.",
+              "starterCode": "counts = {}\ncounts.setdefault(\"a\", 0)\ncounts[\"a\"] += 1\nprint(counts)\n",
+              "expectedOutput": "{'a': 1}",
+              "hint": "Great for building tallies without checking \"if key in dict\" first.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: setdefault(): get-or-insert",
+              "instructions": "`setdefault(key, default)` returns the value, inserting the default first if the key is new.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{'a': 1}",
+              "hint": "Great for building tallies without checking \"if key in dict\" first.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-dicts",
+          "title": "Iterating dictionaries",
+          "content": "# Looping over a dict\n\nIterate keys, values, or both. A dict comprehension builds a mapping in one line.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Looping a dict directly gives keys; use `.items()` for key+value pairs.",
+          "steps": [
+            {
+              "title": "keys() and values()",
+              "instructions": "`keys()` and `values()` give views you can loop or list.",
+              "starterCode": "inv = {\"apple\": 3, \"pear\": 5}\nprint(list(inv.keys()))\nprint(list(inv.values()))\n",
+              "expectedOutput": "['apple', 'pear']\n[3, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: keys() and values()",
+              "instructions": "`keys()` and `values()` give views you can loop or list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['apple', 'pear']\n[3, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "items(): key and value together",
+              "instructions": "Loop `for k, v in d.items()` to get both at once.",
+              "starterCode": "prices = {\"tea\": 2, \"coffee\": 3}\nfor name, cost in prices.items():\n    print(name, cost)\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: items(): key and value together",
+              "instructions": "Loop `for k, v in d.items()` to get both at once.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Summing values",
+              "instructions": "Pass `d.values()` to `sum` to total them.",
+              "starterCode": "cart = {\"a\": 10, \"b\": 25}\nprint(sum(cart.values()))\n",
+              "expectedOutput": "35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Summing values",
+              "instructions": "Pass `d.values()` to `sum` to total them.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Dict comprehension",
+              "instructions": "Build a dict in one line: `{k: expr for ...}`.",
+              "starterCode": "squares = {n: n * n for n in range(1, 4)}\nprint(squares)\n",
+              "expectedOutput": "{1: 1, 2: 4, 3: 9}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Dict comprehension",
+              "instructions": "Build a dict in one line: `{k: expr for ...}`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "{1: 1, 2: 4, 3: 9}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "Module 4: Numbers and math",
+      "description": "Arithmetic operators, the number-crunching built-ins, and the math module — everything for calculations.",
+      "sortOrder": 4,
+      "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```python\n7 + 3, 7 - 3, 7 * 3    # arithmetic\n8 / 2                  # true division -> 4.0 (always float)\n17 // 5                # floor division -> 3\n17 % 5                 # remainder      -> 2\n2 ** 10                # power          -> 1024\n\nint(\"42\"), float(\"3.1\")    # parse from text\nround(3.14159, 2)          # -> 3.14\nabs(-8)                    # -> 8\nmin(xs), max(xs), sum(xs)  # over a list\npow(2, 8)                  # same as 2 ** 8\ndivmod(17, 5)              # -> (3, 2)  (// and % together)\n\nimport math\nmath.sqrt(144)             # 12.0\nmath.floor(4.7), math.ceil(4.1)\nmath.pi                    # 3.14159...\nmath.gcd(12, 18), math.factorial(5)\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "arithmetic",
+          "title": "Arithmetic and conversion",
+          "content": "# Numbers\n\nPython has two everyday number types: `int` and `float`. The operators and converters here cover almost all day-to-day maths.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`/` always gives a float; `//` floor-divides and keeps the type.",
+          "steps": [
+            {
+              "title": "The core operators",
+              "instructions": "Add, subtract, multiply, divide. Note `/` always returns a float.",
+              "starterCode": "print(7 + 3)\nprint(7 - 3)\nprint(7 * 3)\nprint(8 / 2)\n",
+              "expectedOutput": "10\n4\n21\n4.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The core operators",
+              "instructions": "Add, subtract, multiply, divide. Note `/` always returns a float.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "10\n4\n21\n4.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "// and %: floor-divide and remainder",
+              "instructions": "`//` drops the fractional part; `%` gives the remainder (great for \"every Nth\").",
+              "starterCode": "print(17 // 5)\nprint(17 % 5)\n",
+              "expectedOutput": "3\n2",
+              "hint": "17 // 5 is 3 (whole groups), 17 % 5 is 2 (left over).",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: // and %: floor-divide and remainder",
+              "instructions": "`//` drops the fractional part; `%` gives the remainder (great for \"every Nth\").\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\n2",
+              "hint": "17 // 5 is 3 (whole groups), 17 % 5 is 2 (left over).",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "** : powers",
+              "instructions": "`a ** b` raises a to the power b.",
+              "starterCode": "print(2 ** 10)\nprint(9 ** 0.5)\n",
+              "expectedOutput": "1024\n3.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: ** : powers",
+              "instructions": "`a ** b` raises a to the power b.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1024\n3.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "int(), float(), round()",
+              "instructions": "Convert between types and round to a given number of decimals.",
+              "starterCode": "print(int(\"42\"))\nprint(float(\"3.14\"))\nprint(round(3.14159, 2))\n",
+              "expectedOutput": "42\n3.14\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: int(), float(), round()",
+              "instructions": "Convert between types and round to a given number of decimals.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "42\n3.14\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "number-builtins",
+          "title": "Built-in number functions",
+          "content": "# Number built-ins\n\nThese come with Python — no import needed — and turn up constantly when working with collections of numbers.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`sum`, `min`, and `max` all take an iterable like a list.",
+          "steps": [
+            {
+              "title": "abs(): distance from zero",
+              "instructions": "`abs` strips the sign.",
+              "starterCode": "print(abs(-8))\nprint(abs(8))\n",
+              "expectedOutput": "8\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: abs(): distance from zero",
+              "instructions": "`abs` strips the sign.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "8\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "min() and max()",
+              "instructions": "Smallest and largest of several values or of a list.",
+              "starterCode": "temps = [14, 9, 21, 17]\nprint(min(temps))\nprint(max(temps))\n",
+              "expectedOutput": "9\n21",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: min() and max()",
+              "instructions": "Smallest and largest of several values or of a list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "9\n21",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "sum(): total a list",
+              "instructions": "Add up every number in an iterable.",
+              "starterCode": "print(sum([10, 20, 30]))\nprint(sum(range(1, 5)))\n",
+              "expectedOutput": "60\n10",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: sum(): total a list",
+              "instructions": "Add up every number in an iterable.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "60\n10",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "pow() and divmod()",
+              "instructions": "`pow(a, b)` equals `a ** b`; `divmod(a, b)` returns `(quotient, remainder)`.",
+              "starterCode": "print(pow(2, 8))\nprint(divmod(17, 5))\n",
+              "expectedOutput": "256\n(3, 2)",
+              "hint": "divmod gives you // and % in one call, as a tuple.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: pow() and divmod()",
+              "instructions": "`pow(a, b)` equals `a ** b`; `divmod(a, b)` returns `(quotient, remainder)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "256\n(3, 2)",
+              "hint": "divmod gives you // and % in one call, as a tuple.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "math-module",
+          "title": "The math module",
+          "content": "# import math\n\nFor anything beyond basic arithmetic — roots, rounding direction, constants — reach for the standard `math` module.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "You must `import math` once before using `math.sqrt`, `math.pi`, etc.",
+          "steps": [
+            {
+              "title": "math.sqrt(): square root",
+              "instructions": "Import the module, then call `math.sqrt`.",
+              "starterCode": "import math\nprint(math.sqrt(144))\n",
+              "expectedOutput": "12.0",
+              "hint": "Remember the import math line at the top.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: math.sqrt(): square root",
+              "instructions": "Import the module, then call `math.sqrt`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.0",
+              "hint": "Remember the import math line at the top.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "floor() and ceil()",
+              "instructions": "Round down (`floor`) or always up (`ceil`).",
+              "starterCode": "import math\nprint(math.floor(4.7))\nprint(math.ceil(4.1))\n",
+              "expectedOutput": "4\n5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: floor() and ceil()",
+              "instructions": "Round down (`floor`) or always up (`ceil`).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4\n5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "math.pi and constants",
+              "instructions": "Use `math.pi` for accurate geometry.",
+              "starterCode": "import math\nr = 2\nprint(round(math.pi * r ** 2, 2))\n",
+              "expectedOutput": "12.57",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: math.pi and constants",
+              "instructions": "Use `math.pi` for accurate geometry.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "gcd() and factorial()",
+              "instructions": "Handy number-theory helpers built right in.",
+              "starterCode": "import math\nprint(math.gcd(12, 18))\nprint(math.factorial(5))\n",
+              "expectedOutput": "6\n120",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: gcd() and factorial()",
+              "instructions": "Handy number-theory helpers built right in.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "6\n120",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sets-and-tuples",
+      "title": "Module 5: Sets and tuples",
+      "description": "Two specialised collections: sets for uniqueness and fast membership, tuples for fixed, unchangeable records.",
+      "sortOrder": 5,
+      "quickReference": "# 🎯 Sets & Tuples — Quick Reference\n\n**Sets** — unordered, unique items, fast membership.\n\n```python\ns = {1, 2, 3}\ns.add(4)               # add (duplicates ignored)\ns.discard(2)           # remove if present (no error)\nset([1, 1, 2])         # dedup a list -> {1, 2}\nx in s                 # fast membership test\n\na | b   # union          a & b   # intersection\na - b   # difference     a ^ b   # symmetric difference\na <= b  # subset?\n```\n\n**Tuples** — ordered, **immutable** records.\n\n```python\npoint = (3, 4)\npoint[0]               # index like a list\nx, y = point           # unpacking\na, b = b, a            # swap in one line\n\ndef min_max(xs):       # return several values\n    return min(xs), max(xs)\nlo, hi = min_max(data)\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "sets-basics",
+          "title": "Sets: unique collections",
+          "content": "# Sets\n\nAn unordered collection of **unique** items. Duplicates vanish automatically and membership tests are very fast.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "A set drops duplicates instantly — `set(my_list)` is the idiomatic dedup.",
+          "steps": [
+            {
+              "title": "Create a set and add to it",
+              "instructions": "Build with `{...}` or `set()`, then `add` items. Duplicates are ignored.",
+              "starterCode": "s = {1, 2}\ns.add(3)\ns.add(2)\nprint(sorted(s))\n",
+              "expectedOutput": "[1, 2, 3]",
+              "hint": "We sort before printing because sets have no fixed order.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create a set and add to it",
+              "instructions": "Build with `{...}` or `set()`, then `add` items. Duplicates are ignored.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3]",
+              "hint": "We sort before printing because sets have no fixed order.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Dedup a list",
+              "instructions": "Wrap a list in `set()` to remove duplicates.",
+              "starterCode": "tags = [\"a\", \"b\", \"a\", \"c\", \"b\"]\nprint(sorted(set(tags)))\n",
+              "expectedOutput": "['a', 'b', 'c']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Dedup a list",
+              "instructions": "Wrap a list in `set()` to remove duplicates.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['a', 'b', 'c']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Fast membership with in",
+              "instructions": "`in` on a set is much faster than on a list for big collections.",
+              "starterCode": "allowed = {\"admin\", \"editor\"}\nprint(\"admin\" in allowed)\nprint(\"guest\" in allowed)\n",
+              "expectedOutput": "True\nFalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Fast membership with in",
+              "instructions": "`in` on a set is much faster than on a list for big collections.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\nFalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "len() and discard()",
+              "instructions": "`len` counts unique items; `discard` removes one without erroring if absent.",
+              "starterCode": "s = {1, 2, 3}\ns.discard(2)\ns.discard(99)\nprint(len(s))\nprint(sorted(s))\n",
+              "expectedOutput": "2\n[1, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: len() and discard()",
+              "instructions": "`len` counts unique items; `discard` removes one without erroring if absent.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2\n[1, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "set-operations",
+          "title": "Set operations",
+          "content": "# Comparing sets\n\nSets shine when you ask \"what's shared, what's combined, what's different\" between two collections.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`|` union, `&` intersection, `-` difference, `^` symmetric difference.",
+          "steps": [
+            {
+              "title": "Union: | ",
+              "instructions": "`a | b` is everything in either set.",
+              "starterCode": "a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a | b))\n",
+              "expectedOutput": "[1, 2, 3, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Union: | ",
+              "instructions": "`a | b` is everything in either set.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Intersection: &",
+              "instructions": "`a & b` is only the items in both.",
+              "starterCode": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b))\n",
+              "expectedOutput": "[2, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Intersection: &",
+              "instructions": "`a & b` is only the items in both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Difference: -",
+              "instructions": "`a - b` is items in a but not b.",
+              "starterCode": "all_users = {\"sam\", \"jo\", \"kim\"}\npaid = {\"jo\"}\nprint(sorted(all_users - paid))\n",
+              "expectedOutput": "['kim', 'sam']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Difference: -",
+              "instructions": "`a - b` is items in a but not b.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['kim', 'sam']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Subset and symmetric difference",
+              "instructions": "`<=` tests subset; `^` gives items in exactly one set.",
+              "starterCode": "a = {1, 2}\nb = {1, 2, 3}\nprint(a <= b)\nprint(sorted(a ^ b))\n",
+              "expectedOutput": "True\n[3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Subset and symmetric difference",
+              "instructions": "`<=` tests subset; `^` gives items in exactly one set.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\n[3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "tuples",
+          "title": "Tuples: fixed records",
+          "content": "# Tuples\n\nLike a list, but **immutable** — once created it can't change. Perfect for fixed records and for returning several values at once.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Tuples are immutable; they're ideal for grouping values that belong together.",
+          "steps": [
+            {
+              "title": "Create and index a tuple",
+              "instructions": "Use parentheses (or just commas). Index like a list.",
+              "starterCode": "point = (3, 4)\nprint(point[0])\nprint(point[1])\n",
+              "expectedOutput": "3\n4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create and index a tuple",
+              "instructions": "Use parentheses (or just commas). Index like a list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3\n4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Tuple unpacking",
+              "instructions": "Assign several variables at once from a tuple.",
+              "starterCode": "x, y = (10, 20)\nprint(x)\nprint(y)\n",
+              "expectedOutput": "10\n20",
+              "hint": "The number of variables must match the tuple length.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Tuple unpacking",
+              "instructions": "Assign several variables at once from a tuple.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "10\n20",
+              "hint": "The number of variables must match the tuple length.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Swap with tuples",
+              "instructions": "Unpacking lets you swap two variables in one clean line.",
+              "starterCode": "a, b = 1, 2\na, b = b, a\nprint(a, b)\n",
+              "expectedOutput": "2 1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Swap with tuples",
+              "instructions": "Unpacking lets you swap two variables in one clean line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Return multiple values",
+              "instructions": "A function can return a tuple — callers unpack it.",
+              "starterCode": "def min_max(xs):\n    return min(xs), max(xs)\nlo, hi = min_max([4, 9, 1])\nprint(lo, hi)\n",
+              "expectedOutput": "1 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Return multiple values",
+              "instructions": "A function can return a tuple — callers unpack it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "builtins",
+      "title": "Module 6: Essential built-in functions",
+      "description": "The always-available functions that make loops shorter and data transforms cleaner — the glue of idiomatic Python.",
+      "sortOrder": 6,
+      "quickReference": "# 🛠️ Essential Built-ins — Quick Reference\n\nAlways available — no import needed.\n\n```python\nlen(x)                 # size of any collection\nrange(1, 5)            # 1, 2, 3, 4 (stop excluded)\n\nfor i, v in enumerate(xs):     # index + value\n    ...\nfor a, b in zip(xs, ys):       # walk two lists together\n    ...\n\nsum(xs), min(xs), max(xs)      # aggregate\nsorted(xs)                     # ordered copy\nsorted(xs, key=len)            # sort by a computed value\nlist(reversed(xs))             # backwards\n\nlist(map(fn, xs))              # transform each item\nlist(filter(fn, xs))           # keep items where fn is True\nany(xs)                        # at least one truthy?\nall(xs)                        # every item truthy?\n```\n",
+      "challenges": [],
+      "lessons": [
+        {
+          "slug": "looping-helpers",
+          "title": "Looping helpers",
+          "content": "# Built-ins for loops\n\n`range`, `enumerate`, and `zip` remove the manual index-bookkeeping that clutters loops in other languages.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`zip` pairs up two sequences position-by-position.",
+          "steps": [
+            {
+              "title": "len(): size of anything",
+              "instructions": "`len` works on strings, lists, dicts, sets, tuples — any sized collection.",
+              "starterCode": "print(len(\"hello\"))\nprint(len([1, 2, 3]))\n",
+              "expectedOutput": "5\n3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: len(): size of anything",
+              "instructions": "`len` works on strings, lists, dicts, sets, tuples — any sized collection.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "5\n3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "range(): a sequence of numbers",
+              "instructions": "`range(start, stop)` counts up to (not including) stop.",
+              "starterCode": "for n in range(1, 4):\n    print(n)\n",
+              "expectedOutput": "1\n2\n3",
+              "hint": "range(1, 4) yields 1, 2, 3 — stop is excluded.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: range(): a sequence of numbers",
+              "instructions": "`range(start, stop)` counts up to (not including) stop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1\n2\n3",
+              "hint": "range(1, 4) yields 1, 2, 3 — stop is excluded.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "enumerate(): index + value",
+              "instructions": "Loop with a running index without managing a counter yourself.",
+              "starterCode": "for i, c in enumerate([\"x\", \"y\"]):\n    print(i, c)\n",
+              "expectedOutput": "0 x\n1 y",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: enumerate(): index + value",
+              "instructions": "Loop with a running index without managing a counter yourself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "0 x\n1 y",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "zip(): walk two lists together",
+              "instructions": "`zip` pairs items by position; loop them in lockstep.",
+              "starterCode": "names = [\"Mo\", \"Jo\"]\nages = [30, 25]\nfor name, age in zip(names, ages):\n    print(name, age)\n",
+              "expectedOutput": "Mo 30\nJo 25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: zip(): walk two lists together",
+              "instructions": "`zip` pairs items by position; loop them in lockstep.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Mo 30\nJo 25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "aggregating",
+          "title": "Aggregating sequences",
+          "content": "# Summarising data\n\nReduce a whole collection to a single answer, or reorder it, with one call.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`sorted(xs, key=...)` sorts by a computed value without changing the items.",
+          "steps": [
+            {
+              "title": "sum(), min(), max()",
+              "instructions": "Three one-call summaries over an iterable.",
+              "starterCode": "nums = [4, 8, 2, 6]\nprint(sum(nums))\nprint(min(nums))\nprint(max(nums))\n",
+              "expectedOutput": "20\n2\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: sum(), min(), max()",
+              "instructions": "Three one-call summaries over an iterable.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "20\n2\n8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "sorted(): ordered copy",
+              "instructions": "`sorted` returns a new ordered list; the original is untouched.",
+              "starterCode": "words = [\"pear\", \"apple\", \"fig\"]\nprint(sorted(words))\n",
+              "expectedOutput": "['apple', 'fig', 'pear']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: sorted(): ordered copy",
+              "instructions": "`sorted` returns a new ordered list; the original is untouched.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['apple', 'fig', 'pear']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "sorted() with a key",
+              "instructions": "Pass `key=` to sort by a derived value — here, by length.",
+              "starterCode": "words = [\"pear\", \"apple\", \"fig\"]\nprint(sorted(words, key=len))\n",
+              "expectedOutput": "['fig', 'pear', 'apple']",
+              "hint": "key takes a function applied to each item before comparing.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: sorted() with a key",
+              "instructions": "Pass `key=` to sort by a derived value — here, by length.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['fig', 'pear', 'apple']",
+              "hint": "key takes a function applied to each item before comparing.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "reversed(): iterate backwards",
+              "instructions": "`reversed` gives a backwards iterator — wrap in list() to materialise.",
+              "starterCode": "print(list(reversed([1, 2, 3])))\n",
+              "expectedOutput": "[3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: reversed(): iterate backwards",
+              "instructions": "`reversed` gives a backwards iterator — wrap in list() to materialise.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "transform-test",
+          "title": "Transform and test",
+          "content": "# Functional helpers\n\n`map` and `filter` transform and select; `any` and `all` answer yes/no questions over a whole collection.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`any` is True if at least one item is truthy; `all` needs every item truthy.",
+          "steps": [
+            {
+              "title": "map(): transform every item",
+              "instructions": "`map(fn, xs)` applies a function to each item. Wrap in list() to see it.",
+              "starterCode": "nums = [1, 2, 3]\nprint(list(map(str, nums)))\n",
+              "expectedOutput": "['1', '2', '3']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: map(): transform every item",
+              "instructions": "`map(fn, xs)` applies a function to each item. Wrap in list() to see it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['1', '2', '3']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "filter(): keep matching items",
+              "instructions": "`filter(fn, xs)` keeps items where fn returns True.",
+              "starterCode": "nums = [1, 2, 3, 4, 5, 6]\nevens = filter(lambda n: n % 2 == 0, nums)\nprint(list(evens))\n",
+              "expectedOutput": "[2, 4, 6]",
+              "hint": "lambda n: n % 2 == 0 is a tiny inline function returning True for evens.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: filter(): keep matching items",
+              "instructions": "`filter(fn, xs)` keeps items where fn returns True.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 4, 6]",
+              "hint": "lambda n: n % 2 == 0 is a tiny inline function returning True for evens.",
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "any(): is at least one true?",
+              "instructions": "`any` short-circuits to True on the first truthy item.",
+              "starterCode": "flags = [False, False, True]\nprint(any(flags))\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: any(): is at least one true?",
+              "instructions": "`any` short-circuits to True on the first truthy item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "all(): are they all true?",
+              "instructions": "`all` is True only when every item is truthy.",
+              "starterCode": "checks = [True, True, False]\nprint(all(checks))\nprint(all([True, True]))\n",
+              "expectedOutput": "False\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: all(): are they all true?",
+              "instructions": "`all` is True only when every item is truthy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "False\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import CurriculumPage from './pages/CurriculumPage';
 import CoursePage from './pages/CoursePage';
 import ModulePage from './pages/ModulePage';
+import ModuleChallengePage from './pages/ModuleChallengePage';
 import LessonPage from './pages/LessonPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import ProfilePage from './pages/ProfilePage';
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/curriculum" element={<ProtectedRoute><CurriculumPage /></ProtectedRoute>} />
           <Route path="/curriculum/:courseId" element={<ProtectedRoute><CoursePage /></ProtectedRoute>} />
           <Route path="/curriculum/:courseId/module/:moduleId" element={<ProtectedRoute><ModulePage /></ProtectedRoute>} />
+          <Route path="/curriculum/:courseId/module/:moduleId/challenge/:challengeId" element={<ProtectedRoute><ModuleChallengePage /></ProtectedRoute>} />
           <Route path="/lesson/:moduleId/:lessonId" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
           <Route path="/challenges" element={<ProtectedRoute><ChallengePage /></ProtectedRoute>} />
           <Route path="/playground" element={<ProtectedRoute><PlaygroundPage /></ProtectedRoute>} />

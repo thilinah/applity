@@ -1104,17 +1104,56 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Cinema Tickets",
-          "description": "# Challenge: Cinema Tickets\n\nA cinema charges 8 per adult ticket and 5 per child ticket. A family buys 2 adult tickets and 3 child tickets.\n\nPrint the adult cost, the child cost, and the total. Output must be exactly:\n```\nAdults: 16\nChildren: 15\nTotal: 31\n```",
+          "title": "Name Tag",
+          "description": "# Challenge: Name Tag\n\nWrite a function `make_label(name, age)` that returns a label string in the form `\"<name> is <age>\"`.\n\nUse an f-string to build the result.\n\n```\nmake_label(\"Sam\", 9)  ->  \"Sam is 9\"\n```",
           "difficulty": "EASY",
-          "starterCode": "# Calculate and print the costs\nadults = 2 * 8\nchildren = 3 * 5\n",
+          "starterCode": "def make_label(name, age):\n    # Return a label like \"Sam is 9\"\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Adults: 16\nChildren: 15\nTotal: 31"
+              "args": [
+                "Sam",
+                9
+              ],
+              "expected": "Sam is 9",
+              "label": "Sam, 9"
+            },
+            {
+              "args": [
+                "Ada",
+                10
+              ],
+              "expected": "Ada is 10",
+              "label": "Ada, 10"
+            },
+            {
+              "args": [
+                "Mia",
+                7
+              ],
+              "expected": "Mia is 7",
+              "label": "Mia, 7"
+            },
+            {
+              "args": [
+                "Leo",
+                12
+              ],
+              "expected": "Leo is 12",
+              "label": "hidden"
+            },
+            {
+              "args": [
+                "Zoe",
+                8
+              ],
+              "expected": "Zoe is 8",
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "make_label",
+          "topic": "strings",
           "sortOrder": 1
         }
       ],
@@ -1849,17 +1888,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Grade Bands",
-          "description": "# Challenge: Grade Bands\n\nTurn a test score into a letter grade using an `if / elif / else` chain. Set `score = 82` and apply these bands:\n- 90 or more: A\n- 80 or more: B\n- 70 or more: C\n- 60 or more: D\n- otherwise: F\n\nFor `score = 82`, output must be exactly:\n```\nGrade: B\n```",
+          "title": "Even or Odd",
+          "description": "# Challenge: Even or Odd\n\nWrite a function `is_even(n)` that returns `True` when `n` is even and `False` when it is odd.\n\nThe modulo operator `%` gives the remainder of a division.\n\n```\nis_even(4)  ->  True\nis_even(7)  ->  False\n```",
           "difficulty": "EASY",
-          "starterCode": "score = 82\n# Print the correct \"Grade: X\" line\n",
+          "starterCode": "def is_even(n):\n    # Return True if n is even, otherwise False\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Grade: B"
+              "args": [
+                4
+              ],
+              "expected": true,
+              "label": "4 is even"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": false,
+              "label": "7 is odd"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "label": "0 is even"
+            },
+            {
+              "args": [
+                -2
+              ],
+              "expected": true,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                13
+              ],
+              "expected": false,
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "is_even",
+          "topic": "conditionals",
           "sortOrder": 1
         }
       ],
@@ -2569,17 +2642,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Star Triangle",
-          "description": "# Challenge: Star Triangle\n\nUse a loop and string repetition (`\"*\" * i`) to print a left-aligned triangle of 5 rows. Output must be exactly:\n```\n*\n**\n***\n****\n*****\n```",
+          "title": "Sum to N",
+          "description": "# Challenge: Sum to N\n\nWrite a function `sum_to(n)` that returns the sum of all whole numbers from `1` up to and including `n`.\n\nUse a loop and an accumulator variable.\n\n```\nsum_to(5)  ->  15   (1 + 2 + 3 + 4 + 5)\n```",
           "difficulty": "EASY",
-          "starterCode": "# Loop from 1 to 5 and print \"*\" * i each time\n",
+          "starterCode": "def sum_to(n):\n    # Return 1 + 2 + ... + n\n    total = 0\n    # your loop here\n    return total\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "*\n**\n***\n****\n*****"
+              "args": [
+                5
+              ],
+              "expected": 15,
+              "label": "1..5"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": 1,
+              "label": "just 1"
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": 55,
+              "label": "1..10"
+            },
+            {
+              "args": [
+                3
+              ],
+              "expected": 6,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                100
+              ],
+              "expected": 5050,
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "sum_to",
+          "topic": "loops",
           "sortOrder": 1
         }
       ],
@@ -3320,17 +3427,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Celsius to Fahrenheit",
-          "description": "# Challenge: Celsius to Fahrenheit\n\nConvert 25 degrees Celsius to Fahrenheit using the formula `F = C * 9 / 5 + 32`. Set `c = 25` and print the result. Output must be exactly:\n```\n77.0\n```\n\n(It is `77.0`, not `77`, because `/` produces a decimal.)",
-          "difficulty": "EASY",
-          "starterCode": "c = 25\n# Compute F = c * 9 / 5 + 32 and print it\n",
+          "title": "Digit Sum",
+          "description": "# Challenge: Digit Sum\n\nWrite a function `digit_sum(n)` that returns the sum of the digits of a non-negative whole number `n`.\n\nHint: you can turn a number into text with `str(n)` and turn a digit back with `int(d)`.\n\n```\ndigit_sum(123)  ->  6   (1 + 2 + 3)\n```",
+          "difficulty": "MEDIUM",
+          "starterCode": "def digit_sum(n):\n    # Return the sum of the digits of n\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "77.0"
+              "args": [
+                123
+              ],
+              "expected": 6,
+              "label": "1+2+3"
+            },
+            {
+              "args": [
+                49
+              ],
+              "expected": 13,
+              "label": "4+9"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 0,
+              "label": "zero"
+            },
+            {
+              "args": [
+                1000
+              ],
+              "expected": 1,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                99999
+              ],
+              "expected": 45,
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "digit_sum",
+          "topic": "types",
           "sortOrder": 1
         }
       ],
@@ -4044,17 +4185,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Leap Year",
-          "description": "# Challenge: Leap Year\n\nA year is a leap year if it is divisible by 4, **except** century years which must also be divisible by 400. Set `year = 2024` and print `True` if it is a leap year, otherwise `False`.\n\nThe rule: divisible by 4 **and** (not divisible by 100 **or** divisible by 400).\n\nFor `year = 2024`, output must be exactly:\n```\nTrue\n```",
+          "title": "Letter Grade",
+          "description": "# Challenge: Letter Grade\n\nWrite a function `letter_grade(score)` that returns a letter for a test score:\n\n- `90` or above -> `\"A\"`\n- `80`-`89` -> `\"B\"`\n- `70`-`79` -> `\"C\"`\n- `60`-`69` -> `\"D\"`\n- below `60` -> `\"F\"`\n\nUse `if` / `elif` / `else`.\n\n```\nletter_grade(85)  ->  \"B\"\n```",
           "difficulty": "MEDIUM",
-          "starterCode": "year = 2024\n# Print \"True\" or \"False\" using the leap-year rule\n",
+          "starterCode": "def letter_grade(score):\n    # Return 'A', 'B', 'C', 'D' or 'F'\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "True"
+              "args": [
+                95
+              ],
+              "expected": "A",
+              "label": "95 -> A"
+            },
+            {
+              "args": [
+                85
+              ],
+              "expected": "B",
+              "label": "85 -> B"
+            },
+            {
+              "args": [
+                72
+              ],
+              "expected": "C",
+              "label": "72 -> C"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": "D",
+              "label": "hidden"
+            },
+            {
+              "args": [
+                40
+              ],
+              "expected": "F",
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "letter_grade",
+          "topic": "conditionals",
           "sortOrder": 1
         }
       ],
@@ -5074,17 +5249,56 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Number Triangle",
-          "description": "# Challenge: Number Triangle\n\nUse nested loops to print a triangle where row `i` contains the numbers 1 to `i` separated by single spaces, for `i` from 1 to 5. Build each row, then `.strip()` off the trailing space before printing. Output must be exactly:\n```\n1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n```",
+          "title": "Greatest Common Divisor",
+          "description": "# Challenge: Greatest Common Divisor\n\nWrite a function `gcd(a, b)` that returns the largest number that divides **both** `a` and `b`.\n\nUse a `while` loop with Euclid's method: repeatedly replace `(a, b)` with `(b, a % b)` until `b` is `0`. The answer is then `a`.\n\n```\ngcd(12, 8)  ->  4\n```",
           "difficulty": "MEDIUM",
-          "starterCode": "# Build each row with an inner loop, then strip and print\nfor i in range(1, 6):\n    row = \"\"\n    \n",
+          "starterCode": "def gcd(a, b):\n    # Return the greatest common divisor of a and b\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+              "args": [
+                12,
+                8
+              ],
+              "expected": 4,
+              "label": "12 & 8"
+            },
+            {
+              "args": [
+                54,
+                24
+              ],
+              "expected": 6,
+              "label": "54 & 24"
+            },
+            {
+              "args": [
+                7,
+                13
+              ],
+              "expected": 1,
+              "label": "coprime"
+            },
+            {
+              "args": [
+                100,
+                10
+              ],
+              "expected": 10,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                17,
+                17
+              ],
+              "expected": 17,
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "gcd",
+          "topic": "loops",
           "sortOrder": 1
         }
       ],
@@ -5782,17 +5996,61 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Max of Three (function)",
-          "description": "# Challenge: Max of Three\n\nWrite a function `max_of_three(a, b, c)` that returns the largest of its three arguments (without using `max()`). Then print `max_of_three(4, 9, 7)` and `max_of_three(20, 5, 8)`. Output must be exactly:\n```\n9\n20\n```",
+          "title": "Max of Three",
+          "description": "# Challenge: Max of Three\n\nWrite a function `max_of_three(a, b, c)` that returns the largest of its three arguments.\n\nDo it with your own `if` statements — don't use the built-in `max()`.\n\n```\nmax_of_three(4, 9, 7)  ->  9\n```",
           "difficulty": "MEDIUM",
-          "starterCode": "def max_of_three(a, b, c):\n    \n\nprint(max_of_three(4, 9, 7))\nprint(max_of_three(20, 5, 8))\n",
+          "starterCode": "def max_of_three(a, b, c):\n    # Return the largest of a, b, c (don't use max())\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "9\n20"
+              "args": [
+                4,
+                9,
+                7
+              ],
+              "expected": 9,
+              "label": "middle biggest"
+            },
+            {
+              "args": [
+                20,
+                5,
+                8
+              ],
+              "expected": 20,
+              "label": "first biggest"
+            },
+            {
+              "args": [
+                1,
+                1,
+                1
+              ],
+              "expected": 1,
+              "label": "all equal"
+            },
+            {
+              "args": [
+                -5,
+                -2,
+                -9
+              ],
+              "expected": -2,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                10,
+                10,
+                3
+              ],
+              "expected": 10,
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "max_of_three",
+          "topic": "functions",
           "sortOrder": 1
         }
       ],
@@ -6805,17 +7063,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Palindrome Check",
-          "description": "# Challenge: Palindrome Check\n\nA palindrome reads the same forwards and backwards. Set `word = \"racecar\"` and print whether it is a palindrome by comparing it to its reverse. Output must be exactly:\n```\nTrue\n```",
+          "title": "Count the Vowels",
+          "description": "# Challenge: Count the Vowels\n\nWrite a function `count_vowels(s)` that returns how many vowels (`a`, `e`, `i`, `o`, `u`) are in the string `s`.\n\nCount both upper and lower case letters.\n\n```\ncount_vowels(\"hello\")  ->  2\n```",
           "difficulty": "MEDIUM",
-          "starterCode": "word = \"racecar\"\n# Print whether word equals its reverse\n",
+          "starterCode": "def count_vowels(s):\n    # Count the vowels (a, e, i, o, u) in s\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "True"
+              "args": [
+                "hello"
+              ],
+              "expected": 2,
+              "label": "e, o"
+            },
+            {
+              "args": [
+                "sky"
+              ],
+              "expected": 0,
+              "label": "no vowels"
+            },
+            {
+              "args": [
+                "aeiou"
+              ],
+              "expected": 5,
+              "label": "all vowels"
+            },
+            {
+              "args": [
+                "Programming"
+              ],
+              "expected": 3,
+              "label": "hidden (mixed case)"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": 0,
+              "label": "hidden (empty)"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "count_vowels",
+          "topic": "strings",
           "sortOrder": 1
         }
       ],
@@ -7816,17 +8108,78 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Top Scorer",
-          "description": "# Challenge: Top Scorer\n\nGiven a list of `(name, score)` tuples, find and print the name of the highest scorer.\n\n```python\ndata = [(\"Sam\", 82), (\"Ana\", 95), (\"Lee\", 88)]\n```\n\nOutput must be exactly:\n```\nAna\n```",
+          "title": "Word Counts",
+          "description": "# Challenge: Word Counts\n\nWrite a function `word_counts(words)` that takes a list of words and returns a dictionary mapping each word to the number of times it appears.\n\n```\nword_counts([\"a\", \"b\", \"a\"])  ->  {\"a\": 2, \"b\": 1}\n```",
           "difficulty": "MEDIUM",
-          "starterCode": "data = [(\"Sam\", 82), (\"Ana\", 95), (\"Lee\", 88)]\n# Track the best name and score as you loop, then print the name\n",
+          "starterCode": "def word_counts(words):\n    # Return a dict mapping each word to how many times it appears\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Ana"
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": {
+                "a": 2,
+                "b": 1
+              },
+              "label": "a twice"
+            },
+            {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "expected": {
+                "x": 1
+              },
+              "label": "single word"
+            },
+            {
+              "args": [
+                [
+                  "go",
+                  "go",
+                  "go",
+                  "stop"
+                ]
+              ],
+              "expected": {
+                "go": 3,
+                "stop": 1
+              },
+              "label": "counts"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": {},
+              "label": "hidden (empty)"
+            },
+            {
+              "args": [
+                [
+                  "red",
+                  "blue",
+                  "red",
+                  "blue"
+                ]
+              ],
+              "expected": {
+                "red": 2,
+                "blue": 2
+              },
+              "label": "hidden"
             }
           ],
           "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "word_counts",
+          "topic": "collections",
           "sortOrder": 1
         }
       ],
@@ -8515,17 +8868,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Recursive Power",
-          "description": "# Challenge: Recursive Power\n\nWrite a recursive function `power(base, exp)` that computes `base` raised to `exp` **without** using `**`. The base case is `exp == 0` (returns 1). Then print `power(2, 10)`. Output must be exactly:\n```\n1024\n```",
-          "difficulty": "HARD",
-          "starterCode": "def power(base, exp):\n    \n\nprint(power(2, 10))\n",
+          "title": "Factorial (recursion)",
+          "description": "# Challenge: Factorial\n\nWrite a function `factorial(n)` that returns `n!` = `1 * 2 * ... * n`, using **recursion** (the function calls itself).\n\nRemember the base case: `factorial(0)` is `1`.\n\n```\nfactorial(5)  ->  120\n```",
+          "difficulty": "MEDIUM",
+          "starterCode": "def factorial(n):\n    # Return n! using recursion\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "1024"
+              "args": [
+                0
+              ],
+              "expected": 1,
+              "label": "base case"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": 1,
+              "label": "1!"
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": 120,
+              "label": "5!"
+            },
+            {
+              "args": [
+                6
+              ],
+              "expected": 720,
+              "label": "hidden"
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": 3628800,
+              "label": "hidden"
             }
           ],
-          "maxScore": 150,
+          "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "factorial",
+          "topic": "recursion",
           "sortOrder": 1
         }
       ],
@@ -9506,17 +9893,73 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Sort then Search",
-          "description": "# Challenge: Sort then Search\n\nCombine two algorithms. Given `data = [38, 27, 43, 3, 9, 82, 10]`:\n1. Sort it (use bubble sort or any sort you wrote) and print the sorted list.\n2. Use binary search on the **sorted** list to find `43` and print its index.\n\nOutput must be exactly:\n```\n[3, 9, 10, 27, 38, 43, 82]\n5\n```",
-          "difficulty": "HARD",
-          "starterCode": "# Define bubble_sort and binary_search\ndata = [38, 27, 43, 3, 9, 82, 10]\n# 1) sort and print  2) binary search for 43 and print the index\n",
+          "title": "Linear Search",
+          "description": "# Challenge: Linear Search\n\nWrite a function `linear_search(values, target)` that returns the **index** of the first time `target` appears in the list `values`, or `-1` if it is not there.\n\n```\nlinear_search([3, 7, 1, 9], 9)  ->  3\nlinear_search([3, 7, 1, 9], 4)  ->  -1\n```",
+          "difficulty": "MEDIUM",
+          "starterCode": "def linear_search(values, target):\n    # Return the index of target in values, or -1 if not found\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "[3, 9, 10, 27, 38, 43, 82]\n5"
+              "args": [
+                [
+                  3,
+                  7,
+                  1,
+                  9
+                ],
+                9
+              ],
+              "expected": 3,
+              "label": "found at end"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  7,
+                  1,
+                  9
+                ],
+                7
+              ],
+              "expected": 1,
+              "label": "found early"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  7,
+                  1,
+                  9
+                ],
+                4
+              ],
+              "expected": -1,
+              "label": "not found"
+            },
+            {
+              "args": [
+                [],
+                5
+              ],
+              "expected": -1,
+              "label": "hidden (empty)"
+            },
+            {
+              "args": [
+                [
+                  5
+                ],
+                5
+              ],
+              "expected": 0,
+              "label": "hidden (first)"
             }
           ],
-          "maxScore": 200,
+          "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "linear_search",
+          "topic": "searching",
           "sortOrder": 1
         }
       ],
@@ -10183,17 +10626,51 @@
       "challenges": [
         {
           "slug": "challenge-1",
-          "title": "Capstone: Word Frequency Report",
-          "description": "# Capstone: Word Frequency Report\n\nBring it all together — a dictionary, a loop, sorting, and a search for the maximum.\n\n```python\nwords = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"]\n```\n\nCount how often each word appears. Print `word: count` for each word in **alphabetical order**, then print the most common word. Output must be exactly:\n```\napple: 3\nbanana: 2\ncherry: 1\nMost common: apple\n```",
+          "title": "Balanced Parentheses",
+          "description": "# Challenge: Balanced Parentheses\n\nWrite a function `is_balanced(s)` that returns `True` if every opening `(` in the string `s` has a matching closing `)` in the right order, and `False` otherwise.\n\nUse a **stack**: push on `(`, pop on `)`. The string contains only `(` and `)` characters.\n\n```\nis_balanced(\"(())\")  ->  True\nis_balanced(\"(()\")   ->  False\n```",
           "difficulty": "HARD",
-          "starterCode": "words = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"]\n# 1) build a counts dict  2) print \"word: count\" sorted by key  3) print the most common\n",
+          "starterCode": "def is_balanced(s):\n    # Return True if the parentheses in s are balanced\n    pass\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "apple: 3\nbanana: 2\ncherry: 1\nMost common: apple"
+              "args": [
+                "()"
+              ],
+              "expected": true,
+              "label": "simple pair"
+            },
+            {
+              "args": [
+                "(())"
+              ],
+              "expected": true,
+              "label": "nested"
+            },
+            {
+              "args": [
+                "(()"
+              ],
+              "expected": false,
+              "label": "missing close"
+            },
+            {
+              "args": [
+                ")("
+              ],
+              "expected": false,
+              "label": "hidden (wrong order)"
+            },
+            {
+              "args": [
+                "((()))"
+              ],
+              "expected": true,
+              "label": "hidden (deep)"
             }
           ],
-          "maxScore": 250,
+          "maxScore": 100,
+          "visibleTestCount": 3,
+          "functionName": "is_balanced",
+          "topic": "data-structures",
           "sortOrder": 1
         }
       ],
