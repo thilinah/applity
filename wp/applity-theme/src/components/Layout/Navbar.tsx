@@ -59,7 +59,7 @@ export default function Navbar() {
           {user ? (
             <>
               <Link to="/curriculum" className={linkClass}>Courses</Link>
-              <Link to="/playground" className={linkClass}>Sandbox</Link>
+              <Link to="/challenges" className={linkClass}>Challenges</Link>
               <Link to="/profile" className={linkClass}>Profile</Link>
               <XpBadge xp={user.xp ?? 0} />
               <button onClick={handleLogout} className="text-gray-500 hover:text-red-500 text-sm">
@@ -131,7 +131,7 @@ export default function Navbar() {
               {user ? (
                 <>
                   <Link to="/curriculum" className={mobileLinkClass}>📚 Courses</Link>
-                  <Link to="/playground" className={mobileLinkClass}>🧪 Sandbox</Link>
+                  <Link to="/challenges" className={mobileLinkClass}>🧩 Challenges</Link>
                   <Link to="/profile" className={mobileLinkClass}>👤 Profile</Link>
                   <hr className="my-1 border-gray-200 dark:border-gray-700" />
                   <button

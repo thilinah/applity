@@ -26,9 +26,16 @@ if ( ! class_exists( 'WP_CLI' ) ) {
 class Applity_Import_Courses_CLI {
 	/**
 	 * @param string[] $args  Optional file paths. If empty, imports the bundled JSON files.
+	 *
+	 * A file is treated as a course if it has a top-level `slug` + `modules`.
+	 * Files without `modules` but with a top-level `challenges` array are
+	 * imported as STANDALONE challenges (no parent module / course).
 	 */
 	public function __invoke( array $args, array $assoc_args ): void {
-		$files = $args ?: glob( APPLITY_PLUGIN_DIR . 'seeds/courses/*.json' ) ?: [];
+		$files = $args ?: array_merge(
+			glob( APPLITY_PLUGIN_DIR . 'seeds/courses/*.json' ) ?: [],
+			glob( APPLITY_PLUGIN_DIR . 'seeds/challenges/*.json' ) ?: []
+		);
 		if ( ! $files ) {
 			WP_CLI::error( 'No JSON files found. Run wp/scripts/export-courses.ts first.' );
 		}
@@ -42,8 +49,22 @@ class Applity_Import_Courses_CLI {
 			}
 			$raw  = file_get_contents( $file );
 			$data = json_decode( $raw, true );
-			if ( ! is_array( $data ) || empty( $data['slug'] ) ) {
+			if ( ! is_array( $data ) ) {
 				WP_CLI::warning( "  · skipping (invalid JSON): {$file}" );
+				continue;
+			}
+
+			// Standalone challenge pack: top-level { challenges: [...] } only.
+			if ( empty( $data['modules'] ) && ! empty( $data['challenges'] ) && is_array( $data['challenges'] ) ) {
+				WP_CLI::log( "Importing standalone challenges from {$file} …" );
+				$count = $this->import_standalone_challenges( $data['challenges'] );
+				$totals['challenges'] += $count;
+				WP_CLI::log( "  · {$count} standalone challenge(s)" );
+				continue;
+			}
+
+			if ( empty( $data['slug'] ) ) {
+				WP_CLI::warning( "  · skipping (no slug): {$file}" );
 				continue;
 			}
 			WP_CLI::log( "Importing {$file} …" );
@@ -61,6 +82,69 @@ class Applity_Import_Courses_CLI {
 			'Imported %d course(s): %d modules, %d lessons, %d steps, %d challenges.',
 			$totals['courses'], $totals['modules'], $totals['lessons'], $totals['steps'], $totals['challenges']
 		) );
+	}
+
+	/**
+	 * Import a flat list of challenges that have no parent module / course.
+	 * Each challenge MUST carry its own `slug`, `language`, and `minAge`.
+	 * Re-runs upsert by slug under the global "standalone/" namespace.
+	 */
+	private function import_standalone_challenges( array $challenges ): int {
+		$count = 0;
+		$seen  = [];
+		foreach ( $challenges as $idx => $challenge ) {
+			if ( empty( $challenge['slug'] ) ) {
+				continue;
+			}
+			$slug = 'standalone/' . $challenge['slug'];
+			$id   = $this->upsert_post( 'applity_challenge', $slug, [
+				'post_title'   => (string) ( $challenge['title'] ?? '' ),
+				'post_content' => '',
+			], [
+				'_applity_slug'               => $slug,
+				// Standalone challenges have no parent module — 0 means "global".
+				'_applity_parent_id'          => 0,
+				'_applity_sort_order'         => (int) ( $challenge['sortOrder'] ?? $idx + 1 ),
+				'_applity_description'        => (string) ( $challenge['description'] ?? '' ),
+				'_applity_difficulty'         => (string) ( $challenge['difficulty'] ?? 'EASY' ),
+				'_applity_starter_code'       => (string) ( $challenge['starterCode'] ?? '' ),
+				'_applity_test_cases'         => wp_json_encode( $challenge['testCases'] ?? [] ),
+				'_applity_max_score'          => (int) ( $challenge['maxScore'] ?? 100 ),
+				'_applity_language'           => (string) ( $challenge['language'] ?? 'python' ),
+				'_applity_min_age'            => (int) ( $challenge['minAge'] ?? 0 ),
+				'_applity_function_name'      => (string) ( $challenge['functionName'] ?? '' ),
+				'_applity_visible_test_count' => (int) ( $challenge['visibleTestCount'] ?? 3 ),
+				'_applity_topic'              => (string) ( $challenge['topic'] ?? '' ),
+			] );
+			$seen[] = $id;
+			$count++;
+		}
+
+		// Prune standalone challenges that used to exist but no longer appear
+		// in the JSON. We identify "standalone" by the prefix "standalone/" in
+		// their slug — module-attached challenges live under a different
+		// namespace, so this scoped prune won't touch them.
+		$existing = get_posts( [
+			'post_type'      => 'applity_challenge',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_query'     => [
+				[ 'key' => '_applity_parent_id', 'value' => 0, 'compare' => '=', 'type' => 'NUMERIC' ],
+			],
+			'no_found_rows'  => true,
+		] );
+		foreach ( $existing as $eid ) {
+			$existing_slug = (string) get_post_meta( $eid, '_applity_slug', true );
+			if ( strpos( $existing_slug, 'standalone/' ) !== 0 ) {
+				continue;
+			}
+			if ( ! in_array( (int) $eid, array_map( 'intval', $seen ), true ) ) {
+				wp_delete_post( (int) $eid, true );
+			}
+		}
+
+		return $count;
 	}
 
 	private function import_course( array $data ): array {
@@ -141,18 +225,26 @@ class Applity_Import_Courses_CLI {
 
 			foreach ( (array) ( $module['challenges'] ?? [] ) as $c_idx => $challenge ) {
 				$challenge_slug = $this->compound_slug( $module_slug, $challenge['slug'] ?? ( 'challenge-' . ( $c_idx + 1 ) ) );
+				// Module-attached challenges inherit the course's language by
+				// default so the picker can group them next to standalones.
+				$course_language = (string) ( $data['language'] ?? 'python' );
 				$challenge_id   = $this->upsert_post( 'applity_challenge', $challenge_slug, [
 					'post_title'   => (string) ( $challenge['title'] ?? '' ),
 					'post_content' => '',
 				], [
-					'_applity_slug'         => $challenge_slug,
-					'_applity_parent_id'    => $module_id,
-					'_applity_sort_order'   => (int) ( $challenge['sortOrder'] ?? $c_idx + 1 ),
-					'_applity_description'  => (string) ( $challenge['description'] ?? '' ),
-					'_applity_difficulty'   => (string) ( $challenge['difficulty'] ?? 'EASY' ),
-					'_applity_starter_code' => (string) ( $challenge['starterCode'] ?? '' ),
-					'_applity_test_cases'   => wp_json_encode( $challenge['testCases'] ?? [] ),
-					'_applity_max_score'    => (int) ( $challenge['maxScore'] ?? 100 ),
+					'_applity_slug'               => $challenge_slug,
+					'_applity_parent_id'          => $module_id,
+					'_applity_sort_order'         => (int) ( $challenge['sortOrder'] ?? $c_idx + 1 ),
+					'_applity_description'        => (string) ( $challenge['description'] ?? '' ),
+					'_applity_difficulty'         => (string) ( $challenge['difficulty'] ?? 'EASY' ),
+					'_applity_starter_code'       => (string) ( $challenge['starterCode'] ?? '' ),
+					'_applity_test_cases'         => wp_json_encode( $challenge['testCases'] ?? [] ),
+					'_applity_max_score'          => (int) ( $challenge['maxScore'] ?? 100 ),
+					'_applity_language'           => (string) ( $challenge['language'] ?? $course_language ),
+					'_applity_min_age'            => (int) ( $challenge['minAge'] ?? ( $data['minAge'] ?? 0 ) ),
+					'_applity_function_name'      => (string) ( $challenge['functionName'] ?? '' ),
+					'_applity_visible_test_count' => (int) ( $challenge['visibleTestCount'] ?? 3 ),
+					'_applity_topic'              => (string) ( $challenge['topic'] ?? '' ),
 				] );
 				$seen_challenges[] = $challenge_id;
 				$stats['challenges']++;

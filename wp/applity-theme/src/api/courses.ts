@@ -30,14 +30,44 @@ export interface Lesson {
   };
 }
 
+/** Single test case as seen on the wire. Standalone function challenges add
+ *  an `args` array — the values to pass to the student's function. Legacy
+ *  module-attached challenges still use `{ input, expectedOutput }`. */
+export interface ChallengeTestCase {
+  /** Function args (modern). For multi-arg functions this is the full list. */
+  args?: any[];
+  /** stdin contents (legacy module challenges that read input). */
+  input?: string;
+  /** Expected return value for function-style challenges (any JSON value). */
+  expected?: any;
+  /** Expected stdout for legacy "print this exactly" challenges. */
+  expectedOutput?: string;
+  /** Free-text label shown next to the case in the UI ("Empty list", etc). */
+  label?: string;
+}
+
 export interface Challenge {
   id: string;
   title: string;
+  slug?: string;
   description: string;
   difficulty: 'EASY' | 'MEDIUM' | 'HARD';
   starterCode: string;
-  testCases: Array<{ input: string; expectedOutput: string }>;
+  /** Only the FIRST `visibleTestCount` cases (default 3) are sent on public
+   *  routes. The rest are kept on the server so users can't peek at answers. */
+  testCases: ChallengeTestCase[];
+  visibleTestCount?: number;
+  totalTestCount?: number;
   maxScore: number;
+  sortOrder?: number;
+  /** Standalone-challenge fields. */
+  language?: 'python' | 'php' | 'javascript' | 'rust';
+  /** Recommended minimum age in years (0 = unspecified). */
+  minAge?: number;
+  /** Name of the function the student must implement (e.g. "is_even"). */
+  functionName?: string;
+  /** Optional topic / category (e.g. "loops", "strings"). */
+  topic?: string;
 }
 
 export interface Module {

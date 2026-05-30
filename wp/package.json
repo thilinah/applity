@@ -10,7 +10,8 @@
     "clean": "wp-env clean",
     "logs": "wp-env logs",
     "cli": "wp-env run cli wp",
-    "seed": "wp-env run cli wp applity seed"
+    "seed": "wp-env run cli wp applity seed",
+    "import-courses": "wp-env run cli wp applity import-courses"
   },
   "devDependencies": {
     "@wordpress/env": "^10.11.0"

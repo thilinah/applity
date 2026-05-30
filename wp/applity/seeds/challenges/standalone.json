@@ -1,0 +1,6179 @@
+{
+  "slug": "standalone-challenges",
+  "challenges": [
+    {
+      "slug": "a7-add-two",
+      "title": "Add two numbers",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "add",
+      "starterCode": "def add(a, b):\n    # return the sum\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5,
+          "label": "small numbers"
+        },
+        {
+          "args": [
+            10,
+            4
+          ],
+          "expected": 14,
+          "label": "larger"
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0,
+          "label": "zeros"
+        },
+        {
+          "args": [
+            -1,
+            1
+          ],
+          "expected": 0,
+          "label": "negative + positive"
+        },
+        {
+          "args": [
+            100,
+            250
+          ],
+          "expected": 350,
+          "label": "hundreds"
+        }
+      ],
+      "description": "Return the sum of `a` and `b`.\n\n**Examples:**\n- `add(2, 3) → 5`\n- `add(10, 4) → 14`\n\n_Implement the function `add` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 1
+    },
+    {
+      "slug": "a7-double",
+      "title": "Double it",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "double",
+      "starterCode": "def double(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 14
+        },
+        {
+          "args": [
+            -3
+          ],
+          "expected": -6
+        },
+        {
+          "args": [
+            50
+          ],
+          "expected": 100
+        }
+      ],
+      "description": "Return `n` times 2.\n\n**Examples:**\n- `double(4) → 8`\n\n_Implement the function `double` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 2
+    },
+    {
+      "slug": "a7-square",
+      "title": "Square it",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "square",
+      "starterCode": "def square(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 25
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 100
+        }
+      ],
+      "description": "Return `n` multiplied by itself.\n\n**Examples:**\n- `square(3) → 9`\n\n_Implement the function `square` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 3
+    },
+    {
+      "slug": "a7-bigger",
+      "title": "Which is bigger?",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "bigger",
+      "starterCode": "def bigger(a, b):\n    return a\n",
+      "testCases": [
+        {
+          "args": [
+            3,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            10,
+            2
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            5,
+            5
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            -1,
+            -5
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            0,
+            9
+          ],
+          "expected": 9
+        }
+      ],
+      "description": "Return the larger of `a` and `b`. If they are equal, return either.\n\n**Examples:**\n- `bigger(3, 7) → 7`\n\n_Implement the function `bigger` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 4
+    },
+    {
+      "slug": "a7-is-even",
+      "title": "Is it even?",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "is_even",
+      "starterCode": "def is_even(n):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            99
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Return `True` if `n` is even, otherwise `False`.\n\n**Examples:**\n- `is_even(4) → True`\n- `is_even(7) → False`\n\n_Implement the function `is_even` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 5
+    },
+    {
+      "slug": "a7-say-hello",
+      "title": "Say hello",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "greet",
+      "starterCode": "def greet(name):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "Sam"
+          ],
+          "expected": "Hello, Sam!"
+        },
+        {
+          "args": [
+            "Lila"
+          ],
+          "expected": "Hello, Lila!"
+        },
+        {
+          "args": [
+            "Theo"
+          ],
+          "expected": "Hello, Theo!"
+        },
+        {
+          "args": [
+            "Rex"
+          ],
+          "expected": "Hello, Rex!"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "Hello, Applity!"
+        }
+      ],
+      "description": "Return a greeting like \"Hello, NAME!\" (with the exclamation).\n\n**Examples:**\n- `greet(\"Sam\") → \"Hello, Sam!\"`\n\n_Implement the function `greet` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 6
+    },
+    {
+      "slug": "a7-count-letters",
+      "title": "Count the letters",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "letter_count",
+      "starterCode": "def letter_count(word):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "cat"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "dog"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": 7
+        }
+      ],
+      "description": "Return the number of characters in `word`.\n\n**Examples:**\n- `letter_count(\"cat\") → 3`\n\n_Implement the function `letter_count` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 7
+    },
+    {
+      "slug": "a7-half",
+      "title": "Cut in half",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "half",
+      "starterCode": "def half(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            10
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 3.5
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            -4
+          ],
+          "expected": -2
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": 50
+        }
+      ],
+      "description": "Return `n` divided by 2. Use regular division — the answer might be a decimal.\n\n**Examples:**\n- `half(10) → 5.0`\n- `half(7) → 3.5`\n\n_Implement the function `half` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 8
+    },
+    {
+      "slug": "a7-three-times",
+      "title": "Three times",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "triple",
+      "starterCode": "def triple(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            -2
+          ],
+          "expected": -6
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 30
+        }
+      ],
+      "description": "Return `n` multiplied by 3.\n\n**Examples:**\n- `triple(4) → 12`\n\n_Implement the function `triple` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 9
+    },
+    {
+      "slug": "a7-is-positive",
+      "title": "Is it positive?",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "is_positive",
+      "starterCode": "def is_positive(n):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            5
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            -1
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -99
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Return `True` if `n` is greater than 0.\n\n**Examples:**\n- `is_positive(5) → True`\n\n_Implement the function `is_positive` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 10
+    },
+    {
+      "slug": "a7-shout",
+      "title": "SHOUT",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "shout",
+      "starterCode": "def shout(word):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "hi"
+          ],
+          "expected": "HI"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "HELLO"
+        },
+        {
+          "args": [
+            "CaT"
+          ],
+          "expected": "CAT"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "applity"
+          ],
+          "expected": "APPLITY"
+        }
+      ],
+      "description": "Return the word in UPPER CASE.\n\n**Examples:**\n- `shout(\"hi\") → \"HI\"`\n\n_Implement the function `shout` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 11
+    },
+    {
+      "slug": "a7-whisper",
+      "title": "whisper",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "whisper",
+      "starterCode": "def whisper(word):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "HI"
+          ],
+          "expected": "hi"
+        },
+        {
+          "args": [
+            "Hello"
+          ],
+          "expected": "hello"
+        },
+        {
+          "args": [
+            "cAT"
+          ],
+          "expected": "cat"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "APPLITY"
+          ],
+          "expected": "applity"
+        }
+      ],
+      "description": "Return the word in lower case.\n\n**Examples:**\n- `whisper(\"HI\") → \"hi\"`\n\n_Implement the function `whisper` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 12
+    },
+    {
+      "slug": "a7-sum-three",
+      "title": "Sum of three",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "sum3",
+      "starterCode": "def sum3(a, b, c):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            1,
+            2,
+            3
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            10,
+            20,
+            30
+          ],
+          "expected": 60
+        },
+        {
+          "args": [
+            -1,
+            1,
+            5
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            100,
+            200,
+            300
+          ],
+          "expected": 600
+        }
+      ],
+      "description": "Add three numbers and return the total.\n\n**Examples:**\n- `sum3(1, 2, 3) → 6`\n\n_Implement the function `sum3` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 13
+    },
+    {
+      "slug": "a7-first-letter",
+      "title": "First letter",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "first_letter",
+      "starterCode": "def first_letter(word):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "dog"
+          ],
+          "expected": "d"
+        },
+        {
+          "args": [
+            "Apple"
+          ],
+          "expected": "A"
+        },
+        {
+          "args": [
+            "z"
+          ],
+          "expected": "z"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "h"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "A"
+        }
+      ],
+      "description": "Return the first character of `word`. The word will always have at least 1 character.\n\n**Examples:**\n- `first_letter(\"dog\") → \"d\"`\n\n_Implement the function `first_letter` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 14
+    },
+    {
+      "slug": "a7-last-letter",
+      "title": "Last letter",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "last_letter",
+      "starterCode": "def last_letter(word):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "dog"
+          ],
+          "expected": "g"
+        },
+        {
+          "args": [
+            "Apple"
+          ],
+          "expected": "e"
+        },
+        {
+          "args": [
+            "z"
+          ],
+          "expected": "z"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "o"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "y"
+        }
+      ],
+      "description": "Return the last character of `word`. The word will always have at least 1 character.\n\n**Examples:**\n- `last_letter(\"dog\") → \"g\"`\n\n_Implement the function `last_letter` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 15
+    },
+    {
+      "slug": "a7-abs-value",
+      "title": "Make it positive",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "positive",
+      "starterCode": "def positive(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            -5
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            -100
+          ],
+          "expected": 100
+        },
+        {
+          "args": [
+            42
+          ],
+          "expected": 42
+        }
+      ],
+      "description": "Return the positive version of `n`. If it is already positive, return it unchanged.\n\n**Examples:**\n- `positive(-5) → 5`\n- `positive(3) → 3`\n\n_Implement the function `positive` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 16
+    },
+    {
+      "slug": "a7-subtract",
+      "title": "Subtract",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "subtract",
+      "starterCode": "def subtract(a, b):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            10,
+            4
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            5,
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            0,
+            7
+          ],
+          "expected": -7
+        },
+        {
+          "args": [
+            -3,
+            -8
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            100,
+            25
+          ],
+          "expected": 75
+        }
+      ],
+      "description": "Return `a` minus `b`.\n\n**Examples:**\n- `subtract(10, 4) → 6`\n\n_Implement the function `subtract` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 17
+    },
+    {
+      "slug": "a7-multiply",
+      "title": "Multiply",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "multiply",
+      "starterCode": "def multiply(a, b):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            0,
+            99
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            -2,
+            5
+          ],
+          "expected": -10
+        },
+        {
+          "args": [
+            10,
+            10
+          ],
+          "expected": 100
+        }
+      ],
+      "description": "Return `a` multiplied by `b`.\n\n**Examples:**\n- `multiply(3, 4) → 12`\n\n_Implement the function `multiply` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 18
+    },
+    {
+      "slug": "a7-is-zero",
+      "title": "Is it zero?",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "is_zero",
+      "starterCode": "def is_zero(n):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            -1
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `True` if `n` equals 0.\n\n**Examples:**\n- `is_zero(0) → True`\n- `is_zero(7) → False`\n\n_Implement the function `is_zero` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 19
+    },
+    {
+      "slug": "a7-repeat-word",
+      "title": "Say it three times",
+      "language": "python",
+      "minAge": 7,
+      "functionName": "three_times",
+      "starterCode": "def three_times(word):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "ha"
+          ],
+          "expected": "hahaha"
+        },
+        {
+          "args": [
+            "x"
+          ],
+          "expected": "xxx"
+        },
+        {
+          "args": [
+            "ab"
+          ],
+          "expected": "ababab"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "cat"
+          ],
+          "expected": "catcatcat"
+        }
+      ],
+      "description": "Return the word stuck together 3 times.\n\n**Examples:**\n- `three_times(\"ha\") → \"hahaha\"`\n\n_Implement the function `three_times` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 34,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 20
+    },
+    {
+      "slug": "a9-sum-list",
+      "title": "Sum a list",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "sum_list",
+      "starterCode": "def sum_list(numbers):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              5,
+              -5,
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": 5
+        }
+      ],
+      "description": "Return the sum of every number in `numbers`. If the list is empty, return 0.\n\n**Examples:**\n- `sum_list([1,2,3]) → 6`\n\n_Implement the function `sum_list` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 21
+    },
+    {
+      "slug": "a9-max-list",
+      "title": "Biggest in the list",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "biggest",
+      "starterCode": "def biggest(numbers):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              7,
+              1,
+              9
+            ]
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              -1,
+              -5,
+              -3
+            ]
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              100,
+              50,
+              200,
+              25
+            ]
+          ],
+          "expected": 200
+        }
+      ],
+      "description": "Return the largest number in `numbers`. The list is never empty.\n\n**Examples:**\n- `biggest([3, 7, 1, 9]) → 9`\n\n_Implement the function `biggest` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 22
+    },
+    {
+      "slug": "a9-count-evens",
+      "title": "Count even numbers",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "count_evens",
+      "starterCode": "def count_evens(numbers):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              5
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "expected": 3
+        }
+      ],
+      "description": "Return how many numbers in `numbers` are even.\n\n**Examples:**\n- `count_evens([1,2,3,4]) → 2`\n\n_Implement the function `count_evens` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 23
+    },
+    {
+      "slug": "a9-reverse-string",
+      "title": "Reverse a string",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "reverse",
+      "starterCode": "def reverse(s):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "cat"
+          ],
+          "expected": "tac"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "olleh"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": "a"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "ytilppA"
+        }
+      ],
+      "description": "Return the characters of `s` in the opposite order.\n\n**Examples:**\n- `reverse(\"cat\") → \"tac\"`\n\n_Implement the function `reverse` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 24
+    },
+    {
+      "slug": "a9-count-vowels",
+      "title": "Count vowels",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "count_vowels",
+      "starterCode": "def count_vowels(s):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "Hello"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "xyz"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "AEIOU"
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "programming"
+          ],
+          "expected": 3
+        }
+      ],
+      "description": "Return how many vowels (a, e, i, o, u — lower or upper case) are in `s`.\n\n**Examples:**\n- `count_vowels(\"Hello\") → 2`\n\n_Implement the function `count_vowels` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 25
+    },
+    {
+      "slug": "a9-multiply-list",
+      "title": "Multiply each",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "multiply_each",
+      "starterCode": "def multiply_each(numbers, factor):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            10
+          ],
+          "expected": [
+            10,
+            20,
+            30
+          ]
+        },
+        {
+          "args": [
+            [],
+            5
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              4
+            ],
+            0
+          ],
+          "expected": [
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            1
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              -1,
+              -2,
+              -3
+            ],
+            -1
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "description": "Return a NEW list where each number from `numbers` has been multiplied by `factor`.\n\n**Examples:**\n- `multiply_each([1,2,3], 10) → [10, 20, 30]`\n\n_Implement the function `multiply_each` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 26
+    },
+    {
+      "slug": "a9-average",
+      "title": "Average",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "average",
+      "starterCode": "def average(nums):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            [
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              10,
+              20
+            ]
+          ],
+          "expected": 15
+        }
+      ],
+      "description": "Return the average (mean) of the numbers in `nums`. The list will never be empty.\n\n**Examples:**\n- `average([2,4,6]) → 4.0`\n\n_Implement the function `average` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 27
+    },
+    {
+      "slug": "a9-is-palindrome",
+      "title": "Is it a palindrome?",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "is_palindrome",
+      "starterCode": "def is_palindrome(s):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            "noon"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "racecar"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `True` if `s` reads the same backwards as forwards.\n\n**Examples:**\n- `is_palindrome(\"noon\") → True`\n\n_Implement the function `is_palindrome` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 28
+    },
+    {
+      "slug": "a9-count-down",
+      "title": "Count down",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "countdown",
+      "starterCode": "def countdown(n):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            3
+          ],
+          "expected": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            1
+          ]
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        }
+      ],
+      "description": "Return a list counting down from `n` to 1.\n\n**Examples:**\n- `countdown(3) → [3, 2, 1]`\n\n_Implement the function `countdown` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 29
+    },
+    {
+      "slug": "a9-count-up",
+      "title": "Count up",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "count_up",
+      "starterCode": "def count_up(n):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            1
+          ]
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "description": "Return a list counting from 1 up to and including `n`.\n\n**Examples:**\n- `count_up(4) → [1, 2, 3, 4]`\n\n_Implement the function `count_up` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 30
+    },
+    {
+      "slug": "a9-js-add",
+      "title": "Add (JS)",
+      "language": "javascript",
+      "minAge": 9,
+      "functionName": "add",
+      "starterCode": "function add(a, b) {\n  return 0;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            10,
+            4
+          ],
+          "expected": 14
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            -1,
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            100,
+            250
+          ],
+          "expected": 350
+        }
+      ],
+      "description": "Return the sum of `a` and `b`.\n\n**Examples:**\n- `add(2, 3) → 5`\n\n_Implement the function `add` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 31
+    },
+    {
+      "slug": "a9-js-is-even",
+      "title": "Is it even? (JS)",
+      "language": "javascript",
+      "minAge": 9,
+      "functionName": "isEven",
+      "starterCode": "function isEven(n) {\n  return false;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            -2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            99
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Return `true` if `n` is even.\n\n**Examples:**\n- `isEven(4) → true`\n\n_Implement the function `isEven` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 32
+    },
+    {
+      "slug": "a9-js-greet",
+      "title": "Greet (JS)",
+      "language": "javascript",
+      "minAge": 9,
+      "functionName": "greet",
+      "starterCode": "function greet(name) {\n  return \"\";\n}\n",
+      "testCases": [
+        {
+          "args": [
+            "Sam"
+          ],
+          "expected": "Hello, Sam!"
+        },
+        {
+          "args": [
+            "Lila"
+          ],
+          "expected": "Hello, Lila!"
+        },
+        {
+          "args": [
+            "Theo"
+          ],
+          "expected": "Hello, Theo!"
+        },
+        {
+          "args": [
+            "Rex"
+          ],
+          "expected": "Hello, Rex!"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "Hello, Applity!"
+        }
+      ],
+      "description": "Return \"Hello, NAME!\" for the given name.\n\n**Examples:**\n- `greet(\"Sam\") → \"Hello, Sam!\"`\n\n_Implement the function `greet` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 33
+    },
+    {
+      "slug": "a9-min-list",
+      "title": "Smallest in the list",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "smallest",
+      "starterCode": "def smallest(numbers):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              7,
+              1,
+              9
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              -1,
+              -5,
+              -3
+            ]
+          ],
+          "expected": -5
+        },
+        {
+          "args": [
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              100,
+              50,
+              200,
+              25
+            ]
+          ],
+          "expected": 25
+        }
+      ],
+      "description": "Return the smallest number in `numbers`. The list is never empty.\n\n**Examples:**\n- `smallest([3, 7, 1, 9]) → 1`\n\n_Implement the function `smallest` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 34
+    },
+    {
+      "slug": "a9-count-word",
+      "title": "Count word in sentence",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "count_word",
+      "starterCode": "def count_word(sentence, word):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "cat dog cat",
+            "cat"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "hello world",
+            "hi"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "a a a a a",
+            "a"
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            "",
+            "cat"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "the quick brown fox",
+            "the"
+          ],
+          "expected": 1
+        }
+      ],
+      "description": "Return how many times `word` appears as a whole word (split by spaces) in `sentence`.\n\n**Examples:**\n- `count_word(\"cat dog cat\", \"cat\") → 2`\n\n_Implement the function `count_word` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 35
+    },
+    {
+      "slug": "a9-product-list",
+      "title": "Multiply them all",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "product",
+      "starterCode": "def product(nums):\n    return 1\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 24
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              2,
+              0,
+              99
+            ]
+          ],
+          "expected": 0
+        }
+      ],
+      "description": "Return the product of every number in `nums`. Empty list → return 1.\n\n**Examples:**\n- `product([2, 3, 4]) → 24`\n\n_Implement the function `product` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 36
+    },
+    {
+      "slug": "a9-repeat-string",
+      "title": "Repeat a string",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "repeat",
+      "starterCode": "def repeat(s, n):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "ab",
+            3
+          ],
+          "expected": "ababab"
+        },
+        {
+          "args": [
+            "x",
+            5
+          ],
+          "expected": "xxxxx"
+        },
+        {
+          "args": [
+            "cat",
+            0
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "",
+            10
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "ha",
+            1
+          ],
+          "expected": "ha"
+        }
+      ],
+      "description": "Return `s` repeated `n` times.\n\n**Examples:**\n- `repeat(\"ab\", 3) → \"ababab\"`\n\n_Implement the function `repeat` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 37
+    },
+    {
+      "slug": "a9-grade",
+      "title": "Letter grade",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "grade",
+      "starterCode": "def grade(score):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            82
+          ],
+          "expected": "B"
+        },
+        {
+          "args": [
+            95
+          ],
+          "expected": "A"
+        },
+        {
+          "args": [
+            70
+          ],
+          "expected": "C"
+        },
+        {
+          "args": [
+            59
+          ],
+          "expected": "F"
+        },
+        {
+          "args": [
+            60
+          ],
+          "expected": "D"
+        }
+      ],
+      "description": "Convert a percentage score (0–100) to a letter grade. Bands: 90+ = \"A\", 80+ = \"B\", 70+ = \"C\", 60+ = \"D\", otherwise \"F\".\n\n**Examples:**\n- `grade(82) → \"B\"`\n\n_Implement the function `grade` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 38
+    },
+    {
+      "slug": "a9-celsius-to-f",
+      "title": "Celsius to Fahrenheit",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "to_fahrenheit",
+      "starterCode": "def to_fahrenheit(c):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 32
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": 212
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 41
+        },
+        {
+          "args": [
+            -40
+          ],
+          "expected": -40
+        },
+        {
+          "args": [
+            25
+          ],
+          "expected": 77
+        }
+      ],
+      "description": "Convert `c` °C to °F using the formula `F = C * 9/5 + 32`. Tests use whole-number inputs that produce whole-number outputs.\n\n**Examples:**\n- `to_fahrenheit(0) → 32`\n- `to_fahrenheit(100) → 212`\n\n_Implement the function `to_fahrenheit` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 39
+    },
+    {
+      "slug": "a9-contains-letter",
+      "title": "Has a letter?",
+      "language": "python",
+      "minAge": 9,
+      "functionName": "contains",
+      "starterCode": "def contains(s, c):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            "apple",
+            "p"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "apple",
+            "z"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            "a"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "banana",
+            "a"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "hello",
+            "l"
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `True` if `s` contains the character `c`.\n\n**Examples:**\n- `contains(\"apple\", \"p\") → True`\n\n_Implement the function `contains` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 38,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 40
+    },
+    {
+      "slug": "a11-fizzbuzz",
+      "title": "FizzBuzz",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "fizzbuzz",
+      "starterCode": "def fizzbuzz(n):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            5
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz"
+          ]
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz",
+            "Fizz",
+            "7",
+            "8",
+            "Fizz",
+            "Buzz",
+            "11",
+            "Fizz",
+            "13",
+            "14",
+            "FizzBuzz"
+          ]
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz"
+          ]
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": []
+        }
+      ],
+      "description": "For each i from 1 to `n`, return \"Fizz\" if divisible by 3, \"Buzz\" if by 5, \"FizzBuzz\" if both, else the number as a STRING. Return a list of those strings.\n\n**Examples:**\n- `fizzbuzz(5) → [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]`\n\n_Implement the function `fizzbuzz` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "control flow",
+      "visibleTestCount": 3,
+      "sortOrder": 41
+    },
+    {
+      "slug": "a11-sort-asc",
+      "title": "Sort ascending",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "sort_asc",
+      "starterCode": "def sort_asc(nums):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": [
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              10,
+              -1,
+              5,
+              -3,
+              2
+            ]
+          ],
+          "expected": [
+            -3,
+            -1,
+            2,
+            5,
+            10
+          ]
+        }
+      ],
+      "description": "Return a new list with the numbers from `nums` in ascending order.\n\n**Examples:**\n- `sort_asc([3,1,2]) → [1,2,3]`\n\n_Implement the function `sort_asc` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "sorting",
+      "visibleTestCount": 3,
+      "sortOrder": 42
+    },
+    {
+      "slug": "a11-anagram",
+      "title": "Are they anagrams?",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "is_anagram",
+      "starterCode": "def is_anagram(a, b):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            "listen",
+            "silent"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "hello",
+            "world"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "",
+            ""
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "abc",
+            "cab"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "abc",
+            "abcd"
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Return `True` if `a` and `b` use the exact same letters (case-sensitive, ignoring order).\n\n**Examples:**\n- `is_anagram(\"listen\",\"silent\") → True`\n\n_Implement the function `is_anagram` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 43
+    },
+    {
+      "slug": "a11-fibonacci",
+      "title": "Nth Fibonacci",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "fib",
+      "starterCode": "def fib(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            6
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 55
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": 610
+        }
+      ],
+      "description": "Return the `n`th Fibonacci number where fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, ...\n\n**Examples:**\n- `fib(6) → 8`\n\n_Implement the function `fib` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "recursion",
+      "visibleTestCount": 3,
+      "sortOrder": 44
+    },
+    {
+      "slug": "a11-factorial",
+      "title": "Factorial",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "factorial",
+      "starterCode": "def factorial(n):\n    return 1\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 5040
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 3628800
+        }
+      ],
+      "description": "Return n! = n * (n-1) * (n-2) * ... * 1. Note: 0! = 1.\n\n**Examples:**\n- `factorial(5) → 120`\n\n_Implement the function `factorial` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 45
+    },
+    {
+      "slug": "a11-is-prime",
+      "title": "Is it prime?",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "is_prime",
+      "starterCode": "def is_prime(n):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            7
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            97
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Return `True` if `n` is a prime number (greater than 1 and only divisible by 1 and itself). 0 and 1 are NOT prime.\n\n**Examples:**\n- `is_prime(7) → True`\n- `is_prime(9) → False`\n\n_Implement the function `is_prime` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 46
+    },
+    {
+      "slug": "a11-gcd",
+      "title": "Greatest common divisor",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "gcd",
+      "starterCode": "def gcd(a, b):\n    return 1\n",
+      "testCases": [
+        {
+          "args": [
+            12,
+            18
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            7,
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            100,
+            75
+          ],
+          "expected": 25
+        },
+        {
+          "args": [
+            1,
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            48,
+            36
+          ],
+          "expected": 12
+        }
+      ],
+      "description": "Return the greatest common divisor of `a` and `b` (both positive integers).\n\n**Examples:**\n- `gcd(12, 18) → 6`\n\n_Implement the function `gcd` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 47
+    },
+    {
+      "slug": "a11-title-case",
+      "title": "Title-case a sentence",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "title_case",
+      "starterCode": "def title_case(s):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "the quick fox"
+          ],
+          "expected": "The Quick Fox"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "Hello"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "ALREADY UPPER"
+          ],
+          "expected": "Already Upper"
+        },
+        {
+          "args": [
+            "mixed CASE words"
+          ],
+          "expected": "Mixed Case Words"
+        }
+      ],
+      "description": "Return the sentence with the first letter of every word in upper case and the rest lower. Words are split by single spaces.\n\n**Examples:**\n- `title_case(\"the quick fox\") → \"The Quick Fox\"`\n\n_Implement the function `title_case` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 48
+    },
+    {
+      "slug": "a11-uniq",
+      "title": "Remove duplicates",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "uniq",
+      "starterCode": "def uniq(items):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              3,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": [
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "a",
+              "c"
+            ]
+          ],
+          "expected": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        }
+      ],
+      "description": "Return a list with duplicate items removed, keeping the FIRST occurrence and preserving order.\n\n**Examples:**\n- `uniq([1,2,1,3,2]) → [1,2,3]`\n\n_Implement the function `uniq` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 49
+    },
+    {
+      "slug": "a11-sum-digits",
+      "title": "Sum of digits",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "sum_digits",
+      "starterCode": "def sum_digits(n):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            123
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            99999
+          ],
+          "expected": 45
+        },
+        {
+          "args": [
+            1024
+          ],
+          "expected": 7
+        }
+      ],
+      "description": "Return the sum of the decimal digits of the non-negative integer `n`.\n\n**Examples:**\n- `sum_digits(123) → 6`\n\n_Implement the function `sum_digits` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 50
+    },
+    {
+      "slug": "a11-js-sort",
+      "title": "Sort ascending (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "sortAsc",
+      "starterCode": "function sortAsc(nums) {\n  return [];\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": [
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              10,
+              -1,
+              5,
+              -3,
+              2
+            ]
+          ],
+          "expected": [
+            -3,
+            -1,
+            2,
+            5,
+            10
+          ]
+        }
+      ],
+      "description": "Return a new array with the numbers from `nums` sorted ascending (smallest first).\n\n**Examples:**\n- `sortAsc([3,1,2]) → [1,2,3]`\n\n_Implement the function `sortAsc` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "sorting",
+      "visibleTestCount": 3,
+      "sortOrder": 51
+    },
+    {
+      "slug": "a11-js-reverse",
+      "title": "Reverse a string (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "reverse",
+      "starterCode": "function reverse(s) {\n  return \"\";\n}\n",
+      "testCases": [
+        {
+          "args": [
+            "cat"
+          ],
+          "expected": "tac"
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": "olleh"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": "a"
+        },
+        {
+          "args": [
+            "Applity"
+          ],
+          "expected": "ytilppA"
+        }
+      ],
+      "description": "Return the characters of `s` in reverse order.\n\n**Examples:**\n- `reverse(\"cat\") → \"tac\"`\n\n_Implement the function `reverse` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 52
+    },
+    {
+      "slug": "a11-js-count-vowels",
+      "title": "Count vowels (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "countVowels",
+      "starterCode": "function countVowels(s) {\n  return 0;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            "Hello"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "xyz"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "AEIOU"
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "programming"
+          ],
+          "expected": 3
+        }
+      ],
+      "description": "Return the number of vowels (a,e,i,o,u — any case) in `s`.\n\n**Examples:**\n- `countVowels(\"Hello\") → 2`\n\n_Implement the function `countVowels` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 53
+    },
+    {
+      "slug": "a11-php-sum",
+      "title": "Sum a list (PHP)",
+      "language": "php",
+      "minAge": 11,
+      "functionName": "sumList",
+      "starterCode": "function sumList(array $numbers): int|float {\n    return 0;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              5,
+              -5,
+              10
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": 5
+        }
+      ],
+      "description": "Return the sum of every number in the array `$numbers`. Empty array → 0.\n\n**Examples:**\n- `sumList([1,2,3]) → 6`\n\n_Implement the function `sumList` in **PHP**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 54
+    },
+    {
+      "slug": "a11-php-palindrome",
+      "title": "Palindrome (PHP)",
+      "language": "php",
+      "minAge": 11,
+      "functionName": "isPalindrome",
+      "starterCode": "function isPalindrome(string $s): bool {\n    return false;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            "noon"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "racecar"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `true` if `$s` reads the same forwards as backwards.\n\n**Examples:**\n- `isPalindrome(\"noon\") → true`\n\n_Implement the function `isPalindrome` in **PHP**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 55
+    },
+    {
+      "slug": "a11-minmax",
+      "title": "Min and max",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "min_max",
+      "starterCode": "def min_max(nums):\n    return [0, 0]\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              5,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": [
+            7,
+            7
+          ]
+        },
+        {
+          "args": [
+            [
+              -1,
+              -5,
+              -2
+            ]
+          ],
+          "expected": [
+            -5,
+            -1
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              100,
+              50,
+              200
+            ]
+          ],
+          "expected": [
+            50,
+            200
+          ]
+        }
+      ],
+      "description": "Return a list `[smallest, largest]` from `nums`. The list is never empty.\n\n**Examples:**\n- `min_max([3,1,5,2]) → [1, 5]`\n\n_Implement the function `min_max` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 56
+    },
+    {
+      "slug": "a11-count-occurrences",
+      "title": "Count occurrences",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "count_occurrences",
+      "starterCode": "def count_occurrences(items, target):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              3,
+              1
+            ],
+            1
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [],
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "a",
+              "a"
+            ],
+            "a"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              7,
+              7,
+              7,
+              7
+            ],
+            7
+          ],
+          "expected": 4
+        }
+      ],
+      "description": "Return how many times `target` appears in the list `items`.\n\n**Examples:**\n- `count_occurrences([1,2,1,3,1], 1) → 3`\n\n_Implement the function `count_occurrences` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 57
+    },
+    {
+      "slug": "a11-caesar",
+      "title": "Caesar cipher (+3)",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "caesar",
+      "starterCode": "def caesar(s, shift):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "abc",
+            3
+          ],
+          "expected": "def"
+        },
+        {
+          "args": [
+            "xyz",
+            1
+          ],
+          "expected": "yza"
+        },
+        {
+          "args": [
+            "hello",
+            0
+          ],
+          "expected": "hello"
+        },
+        {
+          "args": [
+            "",
+            5
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "hello, world!",
+            1
+          ],
+          "expected": "ifmmp, xpsme!"
+        }
+      ],
+      "description": "Shift each LOWERCASE letter in `s` by `shift` positions forward (wrap z→a). Leave non-lowercase characters unchanged.\n\n**Examples:**\n- `caesar(\"abc\", 3) → \"def\"`\n- `caesar(\"xyz\", 1) → \"yza\"`\n\n_Implement the function `caesar` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 58
+    },
+    {
+      "slug": "a11-window-sum",
+      "title": "Largest sum of two neighbours",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "best_pair_sum",
+      "starterCode": "def best_pair_sum(nums):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              4,
+              2,
+              8,
+              3
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            [
+              -1,
+              -2,
+              -3,
+              -4
+            ]
+          ],
+          "expected": -3
+        },
+        {
+          "args": [
+            [
+              10,
+              1,
+              1,
+              1,
+              10
+            ]
+          ],
+          "expected": 11
+        }
+      ],
+      "description": "Return the largest sum of two consecutive numbers in `nums`. `nums` has at least 2 items.\n\n**Examples:**\n- `best_pair_sum([1,4,2,8,3]) → 10`\n\n_Implement the function `best_pair_sum` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 59
+    },
+    {
+      "slug": "a11-flatten",
+      "title": "Flatten one level",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "flatten",
+      "starterCode": "def flatten(lists):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [],
+              []
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "expected": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "description": "Given a list of lists, return a single flat list with the items in order.\n\n**Examples:**\n- `flatten([[1,2],[3]]) → [1,2,3]`\n\n_Implement the function `flatten` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 60
+    },
+    {
+      "slug": "a11-js-factorial",
+      "title": "Factorial (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "factorial",
+      "starterCode": "function factorial(n) {\n  return 1;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 5040
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 3628800
+        }
+      ],
+      "description": "Return n! = n * (n-1) * ... * 1, with 0! = 1.\n\n**Examples:**\n- `factorial(5) → 120`\n\n_Implement the function `factorial` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 61
+    },
+    {
+      "slug": "a11-js-fizzbuzz",
+      "title": "FizzBuzz (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "fizzbuzz",
+      "starterCode": "function fizzbuzz(n) {\n  return [];\n}\n",
+      "testCases": [
+        {
+          "args": [
+            5
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz"
+          ]
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz"
+          ]
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            15
+          ],
+          "expected": [
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz",
+            "Fizz",
+            "7",
+            "8",
+            "Fizz",
+            "Buzz",
+            "11",
+            "Fizz",
+            "13",
+            "14",
+            "FizzBuzz"
+          ]
+        }
+      ],
+      "description": "Return an array of strings for i from 1 to `n` with FizzBuzz rules (3 → Fizz, 5 → Buzz, both → FizzBuzz, else the number as a STRING).\n\n**Examples:**\n- `fizzbuzz(5) → [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]`\n\n_Implement the function `fizzbuzz` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "control flow",
+      "visibleTestCount": 3,
+      "sortOrder": 62
+    },
+    {
+      "slug": "a11-js-is-prime",
+      "title": "Is it prime? (JS)",
+      "language": "javascript",
+      "minAge": 11,
+      "functionName": "isPrime",
+      "starterCode": "function isPrime(n) {\n  return false;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            7
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            9
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            97
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `true` if `n` is prime.\n\n**Examples:**\n- `isPrime(7) → true`\n\n_Implement the function `isPrime` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 63
+    },
+    {
+      "slug": "a11-word-count",
+      "title": "Word count",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "word_count",
+      "starterCode": "def word_count(s):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "the quick fox"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "hello"
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "   "
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "a  b\tc\nd"
+          ],
+          "expected": 4
+        }
+      ],
+      "description": "Return how many words are in `s`. Words are runs of non-whitespace. Empty/whitespace-only string → 0.\n\n**Examples:**\n- `word_count(\"the quick fox\") → 3`\n\n_Implement the function `word_count` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 64
+    },
+    {
+      "slug": "a11-range-sum",
+      "title": "Sum a range",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "range_sum",
+      "starterCode": "def range_sum(start, end):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            1,
+            5
+          ],
+          "expected": 15
+        },
+        {
+          "args": [
+            1,
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5,
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1,
+            100
+          ],
+          "expected": 5050
+        },
+        {
+          "args": [
+            -3,
+            3
+          ],
+          "expected": 0
+        }
+      ],
+      "description": "Return the sum of every integer from `start` to `end` (inclusive). If start > end, return 0.\n\n**Examples:**\n- `range_sum(1, 5) → 15`\n\n_Implement the function `range_sum` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 65
+    },
+    {
+      "slug": "a11-php-factorial",
+      "title": "Factorial (PHP)",
+      "language": "php",
+      "minAge": 11,
+      "functionName": "factorial",
+      "starterCode": "function factorial(int $n): int {\n    return 1;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            5
+          ],
+          "expected": 120
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 5040
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 3628800
+        }
+      ],
+      "description": "Return n! (with 0! = 1).\n\n**Examples:**\n- `factorial(5) → 120`\n\n_Implement the function `factorial` in **PHP**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 66
+    },
+    {
+      "slug": "a11-even-odd-label",
+      "title": "Even or odd",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "parity",
+      "starterCode": "def parity(n):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            4
+          ],
+          "expected": "even"
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": "odd"
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": "even"
+        },
+        {
+          "args": [
+            -3
+          ],
+          "expected": "odd"
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": "even"
+        }
+      ],
+      "description": "Return \"even\" if `n` is even, otherwise \"odd\".\n\n**Examples:**\n- `parity(4) → \"even\"`\n\n_Implement the function `parity` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "conditionals",
+      "visibleTestCount": 3,
+      "sortOrder": 67
+    },
+    {
+      "slug": "a11-power",
+      "title": "Power",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "power",
+      "starterCode": "def power(base, exp):\n    return 1\n",
+      "testCases": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 81
+        },
+        {
+          "args": [
+            2,
+            10
+          ],
+          "expected": 1024
+        },
+        {
+          "args": [
+            5,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 1000
+        },
+        {
+          "args": [
+            1,
+            99
+          ],
+          "expected": 1
+        }
+      ],
+      "description": "Return `base` raised to `exp` (non-negative integer `exp`). power(2,10) → 1024.\n\n**Examples:**\n- `power(3, 4) → 81`\n\n_Implement the function `power` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "math",
+      "visibleTestCount": 3,
+      "sortOrder": 68
+    },
+    {
+      "slug": "a11-intersection",
+      "title": "Common items",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "common",
+      "starterCode": "def common(a, b):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            [],
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              3
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "expected": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "description": "Return a SORTED list of items that appear in BOTH lists (no duplicates).\n\n**Examples:**\n- `common([1,2,3], [2,3,4]) → [2, 3]`\n\n_Implement the function `common` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 73,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 69
+    },
+    {
+      "slug": "a11-first-index",
+      "title": "Find first index",
+      "language": "python",
+      "minAge": 11,
+      "functionName": "find_index",
+      "starterCode": "def find_index(items, target):\n    return -1\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              10,
+              20,
+              30
+            ],
+            20
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            99
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [],
+            1
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              5
+            ],
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            "c"
+          ],
+          "expected": 2
+        }
+      ],
+      "description": "Return the index of the first occurrence of `target` in `items`. If not found, return -1.\n\n**Examples:**\n- `find_index([10,20,30], 20) → 1`\n\n_Implement the function `find_index` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 42,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 70
+    },
+    {
+      "slug": "a12-account-ops",
+      "title": "Bank account ledger",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "process_ops",
+      "starterCode": "def process_ops(ops):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                "deposit",
+                100
+              ],
+              [
+                "withdraw",
+                30
+              ]
+            ]
+          ],
+          "expected": 70
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              [
+                "withdraw",
+                50
+              ]
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              [
+                "deposit",
+                50
+              ],
+              [
+                "deposit",
+                50
+              ],
+              [
+                "withdraw",
+                200
+              ]
+            ]
+          ],
+          "expected": 100
+        },
+        {
+          "args": [
+            [
+              [
+                "deposit",
+                200
+              ],
+              [
+                "withdraw",
+                50
+              ],
+              [
+                "withdraw",
+                50
+              ],
+              [
+                "withdraw",
+                50
+              ]
+            ]
+          ],
+          "expected": 50
+        }
+      ],
+      "description": "Process a list of ops on a starting balance of 0. Each op is `[\"deposit\", amount]` or `[\"withdraw\", amount]`. Withdrawals that exceed the balance are IGNORED. Return the final balance.\n\n**Examples:**\n- `process_ops([[\"deposit\",100],[\"withdraw\",30]]) → 70`\n\n_Implement the function `process_ops` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "OOP",
+      "visibleTestCount": 3,
+      "sortOrder": 71
+    },
+    {
+      "slug": "a12-linear-search",
+      "title": "Linear search",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "linear_search",
+      "starterCode": "def linear_search(items, target):\n    return -1\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              3,
+              1,
+              4,
+              1,
+              5
+            ],
+            4
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [],
+            7
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            99
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            "c"
+          ],
+          "expected": 2
+        }
+      ],
+      "description": "Return the index of `target` in `items`, or -1 if not present. Use a linear scan.\n\n**Examples:**\n- `linear_search([3,1,4,1,5], 4) → 2`\n\n_Implement the function `linear_search` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 44,
+      "topic": "algorithms",
+      "visibleTestCount": 3,
+      "sortOrder": 72
+    },
+    {
+      "slug": "a12-binary-search",
+      "title": "Binary search",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "binary_search",
+      "starterCode": "def binary_search(items, target):\n    return -1\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              7,
+              9
+            ],
+            7
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              7,
+              9
+            ],
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              7,
+              9
+            ],
+            9
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              7,
+              9
+            ],
+            4
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [],
+            5
+          ],
+          "expected": -1
+        }
+      ],
+      "description": "Given a SORTED list `items` and a `target`, return the index where target is found, or -1.\n\n**Examples:**\n- `binary_search([1,3,5,7,9], 7) → 3`\n\n_Implement the function `binary_search` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "algorithms",
+      "visibleTestCount": 3,
+      "sortOrder": 73
+    },
+    {
+      "slug": "a12-bubble-sort",
+      "title": "Bubble sort",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "bubble_sort",
+      "starterCode": "def bubble_sort(nums):\n    return list(nums)\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              5,
+              2,
+              4,
+              1,
+              3
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": [
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "expected": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              10,
+              -1,
+              5,
+              0,
+              7
+            ]
+          ],
+          "expected": [
+            -1,
+            0,
+            5,
+            7,
+            10
+          ]
+        }
+      ],
+      "description": "Implement bubble sort: return a NEW list with the numbers from `nums` in ascending order. (Don't use `sorted()` or `.sort()` — write the loop yourself.)\n\n**Examples:**\n- `bubble_sort([5,2,4,1,3]) → [1,2,3,4,5]`\n\n_Implement the function `bubble_sort` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "algorithms",
+      "visibleTestCount": 3,
+      "sortOrder": 74
+    },
+    {
+      "slug": "a12-js-flatten",
+      "title": "Flatten one level (JS)",
+      "language": "javascript",
+      "minAge": 12,
+      "functionName": "flatten",
+      "starterCode": "function flatten(lists) {\n  return [];\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [],
+              []
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ]
+          ],
+          "expected": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "description": "Given an array of arrays, return one flat array of the items in order.\n\n**Examples:**\n- `flatten([[1,2],[3]]) → [1,2,3]`\n\n_Implement the function `flatten` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 44,
+      "topic": "arrays",
+      "visibleTestCount": 3,
+      "sortOrder": 75
+    },
+    {
+      "slug": "a12-js-chunk",
+      "title": "Chunk an array (JS)",
+      "language": "javascript",
+      "minAge": 12,
+      "functionName": "chunk",
+      "starterCode": "function chunk(items, size) {\n  return [];\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            2
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ]
+          ]
+        },
+        {
+          "args": [
+            [],
+            3
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            1
+          ],
+          "expected": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          "expected": [
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            2
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ],
+      "description": "Split `items` into sub-arrays of size `size` (the last chunk may be smaller).\n\n**Examples:**\n- `chunk([1,2,3,4,5], 2) → [[1,2],[3,4],[5]]`\n\n_Implement the function `chunk` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "arrays",
+      "visibleTestCount": 3,
+      "sortOrder": 76
+    },
+    {
+      "slug": "a12-js-zip",
+      "title": "Zip two arrays (JS)",
+      "language": "javascript",
+      "minAge": 12,
+      "functionName": "zip",
+      "starterCode": "function zip(a, b) {\n  return [];\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              "a"
+            ],
+            [
+              2,
+              "b"
+            ],
+            [
+              3,
+              "c"
+            ]
+          ]
+        },
+        {
+          "args": [
+            [],
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              "a"
+            ],
+            [
+              2,
+              "b"
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              "x"
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            [
+              "x",
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              true,
+              false
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "expected": [
+            [
+              true,
+              1
+            ],
+            [
+              false,
+              0
+            ]
+          ]
+        }
+      ],
+      "description": "Return an array of `[a[i], b[i]]` pairs for as long as BOTH arrays have an item.\n\n**Examples:**\n- `zip([1,2,3],[\"a\",\"b\",\"c\"]) → [[1,\"a\"],[2,\"b\"],[3,\"c\"]]`\n\n_Implement the function `zip` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "arrays",
+      "visibleTestCount": 3,
+      "sortOrder": 77
+    },
+    {
+      "slug": "a12-php-bubble",
+      "title": "Bubble sort (PHP)",
+      "language": "php",
+      "minAge": 12,
+      "functionName": "bubbleSort",
+      "starterCode": "function bubbleSort(array $nums): array {\n    return $nums;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              5,
+              2,
+              4,
+              1,
+              3
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": [
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              3,
+              3
+            ]
+          ],
+          "expected": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              10,
+              -1,
+              5,
+              0,
+              7
+            ]
+          ],
+          "expected": [
+            -1,
+            0,
+            5,
+            7,
+            10
+          ]
+        }
+      ],
+      "description": "Implement bubble sort yourself — don't use the built-in sort. Return the sorted array ascending.\n\n**Examples:**\n- `bubbleSort([5,2,4,1,3]) → [1,2,3,4,5]`\n\n_Implement the function `bubbleSort` in **PHP**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "algorithms",
+      "visibleTestCount": 3,
+      "sortOrder": 78
+    },
+    {
+      "slug": "a12-recursive-power",
+      "title": "Recursive power",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "power",
+      "starterCode": "def power(base, exp):\n    return 1\n",
+      "testCases": [
+        {
+          "args": [
+            2,
+            5
+          ],
+          "expected": 32
+        },
+        {
+          "args": [
+            3,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 1000
+        },
+        {
+          "args": [
+            5,
+            1
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            2,
+            10
+          ],
+          "expected": 1024
+        }
+      ],
+      "description": "Compute `base` to the power `exp` using RECURSION (no loops, no **).\n\n**Examples:**\n- `power(2, 5) → 32`\n\n_Implement the function `power` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "recursion",
+      "visibleTestCount": 3,
+      "sortOrder": 79
+    },
+    {
+      "slug": "a12-recursive-sum",
+      "title": "Recursive sum",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "rsum",
+      "starterCode": "def rsum(nums):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            [
+              -1,
+              -2,
+              -3
+            ]
+          ],
+          "expected": -6
+        },
+        {
+          "args": [
+            [
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          ],
+          "expected": 150
+        }
+      ],
+      "description": "Sum a list using recursion (no `sum()`, no loops).\n\n**Examples:**\n- `rsum([1,2,3,4]) → 10`\n\n_Implement the function `rsum` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 44,
+      "topic": "recursion",
+      "visibleTestCount": 3,
+      "sortOrder": 80
+    },
+    {
+      "slug": "a12-roman-to-int",
+      "title": "Roman to integer",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "roman_to_int",
+      "starterCode": "def roman_to_int(s):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "IX"
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            "MCMXCIV"
+          ],
+          "expected": 1994
+        },
+        {
+          "args": [
+            "III"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "LVIII"
+          ],
+          "expected": 58
+        },
+        {
+          "args": [
+            "MMXXVI"
+          ],
+          "expected": 2026
+        }
+      ],
+      "description": "Convert a Roman numeral string to an integer. Letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. A smaller numeral before a larger one is SUBTRACTED (IV = 4, IX = 9).\n\n**Examples:**\n- `roman_to_int(\"IX\") → 9`\n- `roman_to_int(\"MCMXCIV\") → 1994`\n\n_Implement the function `roman_to_int` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 81
+    },
+    {
+      "slug": "a12-find-dups",
+      "title": "Find duplicates",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "duplicates",
+      "starterCode": "def duplicates(nums):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              2,
+              4,
+              3
+            ]
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "expected": [
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              1,
+              2,
+              3,
+              1,
+              4
+            ]
+          ],
+          "expected": [
+            1,
+            3
+          ]
+        }
+      ],
+      "description": "Return a SORTED list of unique values that appear more than once in `nums`.\n\n**Examples:**\n- `duplicates([1,2,3,2,4,3]) → [2, 3]`\n\n_Implement the function `duplicates` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 44,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 82
+    },
+    {
+      "slug": "a12-transpose",
+      "title": "Transpose a matrix",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "transpose",
+      "starterCode": "def transpose(m):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2,
+                3,
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "description": "Given a rectangular matrix as a list of lists (R rows × C cols), return the transposed C × R matrix.\n\n**Examples:**\n- `transpose([[1,2,3],[4,5,6]]) → [[1,4],[2,5],[3,6]]`\n\n_Implement the function `transpose` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "matrices",
+      "visibleTestCount": 3,
+      "sortOrder": 83
+    },
+    {
+      "slug": "a12-two-sum",
+      "title": "Two sum",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "two_sum",
+      "starterCode": "def two_sum(nums, target):\n    return [0, 0]\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          "expected": [
+            0,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              2,
+              4
+            ],
+            6
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              3,
+              3
+            ],
+            6
+          ],
+          "expected": [
+            0,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              4,
+              9,
+              7
+            ],
+            8
+          ],
+          "expected": [
+            0,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              -1,
+              0,
+              1
+            ],
+            0
+          ],
+          "expected": [
+            0,
+            2
+          ]
+        }
+      ],
+      "description": "Return the indices `[i, j]` (i < j) of the two numbers in `nums` that add up to `target`. Exactly one such pair exists.\n\n**Examples:**\n- `two_sum([2,7,11,15], 9) → [0, 1]`\n\n_Implement the function `two_sum` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 84
+    },
+    {
+      "slug": "a12-mode",
+      "title": "Most common",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "mode",
+      "starterCode": "def mode(items):\n    return items[0]\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              2,
+              3,
+              3,
+              3
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "a",
+              "c",
+              "b",
+              "a"
+            ]
+          ],
+          "expected": "a"
+        },
+        {
+          "args": [
+            [
+              7,
+              7,
+              7,
+              7
+            ]
+          ],
+          "expected": 7
+        }
+      ],
+      "description": "Return the most frequent item in `items`. If multiple items tie, return the one that appears FIRST.\n\n**Examples:**\n- `mode([1,2,2,3,3,3]) → 3`\n\n_Implement the function `mode` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 85
+    },
+    {
+      "slug": "a12-js-counter",
+      "title": "Count occurrences (JS)",
+      "language": "javascript",
+      "minAge": 12,
+      "functionName": "countOccurrences",
+      "starterCode": "function countOccurrences(items, target) {\n  return 0;\n}\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            1
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [],
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "a"
+            ],
+            "a"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              true,
+              false,
+              true
+            ],
+            true
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            4
+          ],
+          "expected": 0
+        }
+      ],
+      "description": "Return how many times `target` appears in `items`.\n\n**Examples:**\n- `countOccurrences([1,2,1,1], 1) → 3`\n\n_Implement the function `countOccurrences` in **JavaScript**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 44,
+      "topic": "objects",
+      "visibleTestCount": 3,
+      "sortOrder": 86
+    },
+    {
+      "slug": "a12-move-zeros",
+      "title": "Move zeros to the end",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "move_zeros",
+      "starterCode": "def move_zeros(nums):\n    return list(nums)\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              0,
+              3,
+              12
+            ]
+          ],
+          "expected": [
+            1,
+            3,
+            12,
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1,
+              0,
+              2,
+              0,
+              3,
+              0
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "description": "Return a list with the same items as `nums` but all zeros moved to the end. Non-zero items keep their relative order.\n\n**Examples:**\n- `move_zeros([0,1,0,3,12]) → [1,3,12,0,0]`\n\n_Implement the function `move_zeros` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "lists",
+      "visibleTestCount": 3,
+      "sortOrder": 87
+    },
+    {
+      "slug": "a12-rotate-90",
+      "title": "Rotate a matrix 90°",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "rotate90",
+      "starterCode": "def rotate90(m):\n    return m\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              7,
+              4,
+              1
+            ],
+            [
+              8,
+              5,
+              2
+            ],
+            [
+              9,
+              6,
+              3
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "description": "Rotate a square N×N matrix 90 degrees CLOCKWISE and return the result. The input is not modified.\n\n**Examples:**\n- `rotate90([[1,2],[3,4]]) → [[3,1],[4,2]]`\n\n_Implement the function `rotate90` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 108,
+      "topic": "matrices",
+      "visibleTestCount": 3,
+      "sortOrder": 88
+    },
+    {
+      "slug": "a12-balanced",
+      "title": "Balanced brackets",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "is_balanced",
+      "starterCode": "def is_balanced(s):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            "([])"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "(]"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "({[()]})"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "("
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "hello (world [yo])"
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `True` if every `(`, `[`, `{` in `s` is matched by the right closing bracket in the right order. Other characters are ignored.\n\n**Examples:**\n- `is_balanced(\"([])\") → True`\n- `is_balanced(\"(]\") → False`\n\n_Implement the function `is_balanced` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "stacks",
+      "visibleTestCount": 3,
+      "sortOrder": 89
+    },
+    {
+      "slug": "a12-rle",
+      "title": "Run-length encode",
+      "language": "python",
+      "minAge": 12,
+      "functionName": "rle",
+      "starterCode": "def rle(s):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "aaabbc"
+          ],
+          "expected": "a3b2c1"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "a"
+          ],
+          "expected": "a1"
+        },
+        {
+          "args": [
+            "abc"
+          ],
+          "expected": "a1b1c1"
+        },
+        {
+          "args": [
+            "xxxxxxx"
+          ],
+          "expected": "x7"
+        }
+      ],
+      "description": "Encode `s` as runs: \"aaabbc\" → \"a3b2c1\". Empty string returns \"\".\n\n**Examples:**\n- `rle(\"aaabbc\") → \"a3b2c1\"`\n\n_Implement the function `rle` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 76,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 90
+    },
+    {
+      "slug": "a15-coin-change",
+      "title": "Coin change (min coins)",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "min_coins",
+      "starterCode": "def min_coins(coins, amount):\n    return -1\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              5
+            ],
+            11
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            3
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              5
+            ],
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              2,
+              5,
+              10
+            ],
+            27
+          ],
+          "expected": 4
+        }
+      ],
+      "description": "Return the minimum number of coins from `coins` that add up to `amount`. Return -1 if impossible. Each coin can be used any number of times.\n\n**Examples:**\n- `min_coins([1,2,5], 11) → 3 (5+5+1)`\n\n_Implement the function `min_coins` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "dp",
+      "visibleTestCount": 3,
+      "sortOrder": 91
+    },
+    {
+      "slug": "a15-lcs",
+      "title": "Longest common subsequence length",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "lcs",
+      "starterCode": "def lcs(a, b):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "abcde",
+            "ace"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "abc",
+            "abc"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "abc",
+            "def"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "",
+            "abc"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "AGGTAB",
+            "GXTXAYB"
+          ],
+          "expected": 4
+        }
+      ],
+      "description": "Return the LENGTH of the longest common subsequence of strings `a` and `b`.\n\n**Examples:**\n- `lcs(\"abcde\", \"ace\") → 3`\n\n_Implement the function `lcs` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "dp",
+      "visibleTestCount": 3,
+      "sortOrder": 92
+    },
+    {
+      "slug": "a15-edit-distance",
+      "title": "Edit distance",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "edit_distance",
+      "starterCode": "def edit_distance(a, b):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "kitten",
+            "sitting"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "",
+            ""
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "",
+            "abc"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "abc",
+            ""
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "horse",
+            "ros"
+          ],
+          "expected": 3
+        }
+      ],
+      "description": "Return the minimum number of single-character insertions, deletions, or substitutions to turn `a` into `b` (Levenshtein distance).\n\n**Examples:**\n- `edit_distance(\"kitten\", \"sitting\") → 3`\n\n_Implement the function `edit_distance` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "dp",
+      "visibleTestCount": 3,
+      "sortOrder": 93
+    },
+    {
+      "slug": "a15-islands",
+      "title": "Number of islands",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "num_islands",
+      "starterCode": "def num_islands(grid):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          ],
+          "expected": 1
+        }
+      ],
+      "description": "Given a 2-D grid of 1s (land) and 0s (water), return the number of connected groups of land (4-connectivity).\n\n**Examples:**\n- `num_islands([[1,1,0],[0,1,0],[0,0,1]]) → 2`\n\n_Implement the function `num_islands` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "graphs",
+      "visibleTestCount": 3,
+      "sortOrder": 94
+    },
+    {
+      "slug": "a15-valid-ipv4",
+      "title": "Validate IPv4",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "is_ipv4",
+      "starterCode": "def is_ipv4(s):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            "192.168.0.1"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "256.0.0.0"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "1.2.3.4"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "01.1.1.1"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "1.1.1"
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            "0.0.0.0"
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            "255.255.255.255"
+          ],
+          "expected": true
+        }
+      ],
+      "description": "Return `True` if `s` is a valid dotted-quad IPv4 address. Each octet is a decimal integer 0–255 with no leading zeros (except \"0\" itself).\n\n**Examples:**\n- `is_ipv4(\"192.168.0.1\") → True`\n- `is_ipv4(\"256.0.0.0\") → False`\n\n_Implement the function `is_ipv4` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 85,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 95
+    },
+    {
+      "slug": "a15-group-anagrams",
+      "title": "Group anagrams",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "group_anagrams",
+      "starterCode": "def group_anagrams(words):\n    return []\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              "eat",
+              "tea",
+              "tan",
+              "ate",
+              "nat",
+              "bat"
+            ]
+          ],
+          "expected": [
+            [
+              "ate",
+              "eat",
+              "tea"
+            ],
+            [
+              "bat"
+            ],
+            [
+              "nat",
+              "tan"
+            ]
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              ""
+            ]
+          ],
+          "expected": [
+            [
+              ""
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              "a"
+            ]
+          ],
+          "expected": [
+            [
+              "a"
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              "abc",
+              "cba",
+              "xyz"
+            ]
+          ],
+          "expected": [
+            [
+              "abc",
+              "cba"
+            ],
+            [
+              "xyz"
+            ]
+          ]
+        }
+      ],
+      "description": "Group words that are anagrams together. Return a list of groups (each group sorted alphabetically; outer list sorted by first word).\n\n**Examples:**\n- `group_anagrams([\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]) → [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]`\n\n_Implement the function `group_anagrams` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 96
+    },
+    {
+      "slug": "a15-lis",
+      "title": "Longest increasing subsequence",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "lis",
+      "starterCode": "def lis(nums):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              10,
+              9,
+              2,
+              5,
+              3,
+              7,
+              101,
+              18
+            ]
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "expected": 5
+        }
+      ],
+      "description": "Return the LENGTH of the longest strictly increasing subsequence of `nums`.\n\n**Examples:**\n- `lis([10,9,2,5,3,7,101,18]) → 4 (one such: 2,3,7,18 or 2,5,7,101)`\n\n_Implement the function `lis` in **Python**. Return the right value — don't print._",
+      "difficulty": "HARD",
+      "maxScore": 120,
+      "topic": "dp",
+      "visibleTestCount": 3,
+      "sortOrder": 97
+    },
+    {
+      "slug": "a15-rle-decode",
+      "title": "Run-length decode",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "rle_decode",
+      "starterCode": "def rle_decode(s):\n    return \"\"\n",
+      "testCases": [
+        {
+          "args": [
+            "a3b2c1"
+          ],
+          "expected": "aaabbc"
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "x7"
+          ],
+          "expected": "xxxxxxx"
+        },
+        {
+          "args": [
+            "a1b1c1"
+          ],
+          "expected": "abc"
+        },
+        {
+          "args": [
+            "a10"
+          ],
+          "expected": "aaaaaaaaaa"
+        }
+      ],
+      "description": "Decode strings produced by the encode-format `a3b2c1` (a single character followed by its run length, which can be multiple digits). Return the expanded string.\n\n**Examples:**\n- `rle_decode(\"a3b2c1\") → \"aaabbc\"`\n\n_Implement the function `rle_decode` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 85,
+      "topic": "strings",
+      "visibleTestCount": 3,
+      "sortOrder": 98
+    },
+    {
+      "slug": "a15-hex-to-int",
+      "title": "Hex string to int",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "hex_to_int",
+      "starterCode": "def hex_to_int(s):\n    return 0\n",
+      "testCases": [
+        {
+          "args": [
+            "1A"
+          ],
+          "expected": 26
+        },
+        {
+          "args": [
+            "ff"
+          ],
+          "expected": 255
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "100"
+          ],
+          "expected": 256
+        },
+        {
+          "args": [
+            "deadbeef"
+          ],
+          "expected": 3735928559
+        }
+      ],
+      "description": "Parse a hexadecimal string (e.g. \"1A\", \"ff\", \"deadBEEF\") and return the integer value. No leading 0x/0X.\n\n**Examples:**\n- `hex_to_int(\"1A\") → 26`\n\n_Implement the function `hex_to_int` in **Python**. Return the right value — don't print._",
+      "difficulty": "EASY",
+      "maxScore": 50,
+      "topic": "numbers",
+      "visibleTestCount": 3,
+      "sortOrder": 99
+    },
+    {
+      "slug": "a15-sudoku-row",
+      "title": "Sudoku row validity",
+      "language": "python",
+      "minAge": 15,
+      "functionName": "valid_row",
+      "starterCode": "def valid_row(row):\n    return False\n",
+      "testCases": [
+        {
+          "args": [
+            [
+              5,
+              3,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              5,
+              5,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              1
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "description": "Given a list of 9 entries (each either a digit 1–9 or 0 for empty), return `True` if the non-zero digits are all distinct.\n\n**Examples:**\n- `valid_row([5,3,0,0,7,0,0,0,0]) → True`\n- `valid_row([5,5,0,0,7,0,0,0,0]) → False`\n\n_Implement the function `valid_row` in **Python**. Return the right value — don't print._",
+      "difficulty": "MEDIUM",
+      "maxScore": 85,
+      "topic": "arrays",
+      "visibleTestCount": 3,
+      "sortOrder": 100
+    }
+  ]
+}

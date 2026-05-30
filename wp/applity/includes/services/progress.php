@@ -222,6 +222,37 @@ function applity_get_step_progress( int $user_id, int $lesson_id ): array {
 	}, $steps );
 }
 
+/**
+ * Count this user's submissions for a challenge.
+ */
+function applity_count_challenge_submissions( int $user_id, int $challenge_id ): int {
+	global $wpdb;
+	$table = Applity_Activator::table( 'challenge_submission' );
+	return (int) $wpdb->get_var( $wpdb->prepare(
+		"SELECT COUNT(*) FROM {$table} WHERE user_id=%d AND challenge_id=%d",
+		$user_id,
+		$challenge_id
+	) );
+}
+
+/**
+ * Has this user already passed (and been awarded XP for) this challenge?
+ * We only award XP once per challenge.
+ */
+function applity_has_passed_challenge( int $user_id, int $challenge_id ): bool {
+	global $wpdb;
+	$table = Applity_Activator::table( 'challenge_submission' );
+	return (bool) $wpdb->get_var( $wpdb->prepare(
+		"SELECT 1 FROM {$table} WHERE user_id=%d AND challenge_id=%d AND passed=1 LIMIT 1",
+		$user_id,
+		$challenge_id
+	) );
+}
+
+/**
+ * Persist a single submission row. The caller decides whether the
+ * submission passed and how much XP to award — we just write it down.
+ */
 function applity_submit_challenge( int $user_id, int $challenge_id, string $code, int $score, bool $passed, $results ): array {
 	global $wpdb;
 	$table = Applity_Activator::table( 'challenge_submission' );
@@ -236,7 +267,7 @@ function applity_submit_challenge( int $user_id, int $challenge_id, string $code
 	] );
 	$id = (int) $wpdb->insert_id;
 
-	if ( $passed ) {
+	if ( $score > 0 ) {
 		$total_xp = (int) get_user_meta( $user_id, 'applity_xp', true ) + $score;
 		update_user_meta( $user_id, 'applity_xp', $total_xp );
 	}
@@ -246,9 +277,63 @@ function applity_submit_challenge( int $user_id, int $challenge_id, string $code
 		'id'           => (string) $row['id'],
 		'userId'       => (string) $row['user_id'],
 		'challengeId'  => (string) $row['challenge_id'],
+		'code'         => (string) $row['code'],
 		'score'        => (int) $row['score'],
 		'passed'       => (bool) $row['passed'],
 		'results'      => $row['results'] ? json_decode( $row['results'], true ) : null,
 		'submittedAt'  => mysql2date( 'c', $row['submitted_at'] ),
+	];
+}
+
+/**
+ * List a user's submissions for a challenge, newest first.
+ * Caller decides whether to include code (full list pages skip code to keep
+ * payload small; the single-submission endpoint includes it).
+ */
+function applity_list_challenge_submissions( int $user_id, int $challenge_id, bool $with_code = false ): array {
+	global $wpdb;
+	$table = Applity_Activator::table( 'challenge_submission' );
+	$rows  = $wpdb->get_results( $wpdb->prepare(
+		"SELECT * FROM {$table} WHERE user_id=%d AND challenge_id=%d ORDER BY submitted_at DESC",
+		$user_id,
+		$challenge_id
+	), ARRAY_A );
+	return array_map( function ( $r ) use ( $with_code ) {
+		$out = [
+			'id'          => (string) $r['id'],
+			'userId'      => (string) $r['user_id'],
+			'challengeId' => (string) $r['challenge_id'],
+			'score'       => (int) $r['score'],
+			'passed'      => (bool) $r['passed'],
+			'results'     => $r['results'] ? json_decode( $r['results'], true ) : null,
+			'submittedAt' => mysql2date( 'c', $r['submitted_at'] ),
+		];
+		if ( $with_code ) {
+			$out['code'] = (string) $r['code'];
+		}
+		return $out;
+	}, $rows );
+}
+
+function applity_get_challenge_submission( int $user_id, int $submission_id ): ?array {
+	global $wpdb;
+	$table = Applity_Activator::table( 'challenge_submission' );
+	$row   = $wpdb->get_row( $wpdb->prepare(
+		"SELECT * FROM {$table} WHERE id=%d AND user_id=%d",
+		$submission_id,
+		$user_id
+	), ARRAY_A );
+	if ( ! $row ) {
+		return null;
+	}
+	return [
+		'id'          => (string) $row['id'],
+		'userId'      => (string) $row['user_id'],
+		'challengeId' => (string) $row['challenge_id'],
+		'code'        => (string) $row['code'],
+		'score'       => (int) $row['score'],
+		'passed'      => (bool) $row['passed'],
+		'results'     => $row['results'] ? json_decode( $row['results'], true ) : null,
+		'submittedAt' => mysql2date( 'c', $row['submitted_at'] ),
 	];
 }

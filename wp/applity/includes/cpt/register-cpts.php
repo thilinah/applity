@@ -103,4 +103,16 @@ function applity_register_cpts(): void {
 	$register( 'applity_challenge', '_applity_test_cases', 'string' );
 	$register( 'applity_challenge', '_applity_max_score', 'integer' );
 	$register( 'applity_challenge', '_applity_description', 'string' );
+	// Standalone-challenge metadata. Challenges can either be attached to a
+	// module (legacy, via _applity_parent_id) or stand alone with their own
+	// language + minimum recommended age.
+	$register( 'applity_challenge', '_applity_language', 'string' );
+	$register( 'applity_challenge', '_applity_min_age', 'integer' );
+	// Function-style challenges: name of the function the student must
+	// implement, and how many of the test cases are visible to the user
+	// before submission (default = 3).
+	$register( 'applity_challenge', '_applity_function_name', 'string' );
+	$register( 'applity_challenge', '_applity_visible_test_count', 'integer' );
+	// Tags / topic — used for browsing.
+	$register( 'applity_challenge', '_applity_topic', 'string' );
 }

@@ -122,6 +122,36 @@ function applity_register_rest_routes(): void {
 		'permission_callback' => 'applity_require_login',
 	] );
 
+	// ─── CHALLENGES ──────────────────────────────────
+	// All challenge data (including test cases) is returned to the browser;
+	// grading happens entirely client-side. The server only records what the
+	// client reports plus the XP rule (full XP within 3 attempts, half after).
+	register_rest_route( $ns, '/challenges', [
+		'methods'             => 'GET',
+		'callback'            => 'applity_rest_list_challenges',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/challenges/(?P<id>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => applity_get_challenge( (int) $r['id'] ),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/challenges/(?P<id>\d+)/submit', [
+		'methods'             => 'POST',
+		'callback'            => 'applity_rest_submit_standalone_challenge',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/challenges/(?P<id>\d+)/submissions', [
+		'methods'             => 'GET',
+		'callback'            => 'applity_rest_list_submissions',
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/challenges/(?P<id>\d+)/submissions/(?P<sid>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => 'applity_rest_get_submission',
+		'permission_callback' => 'applity_require_login',
+	] );
+
 	// ─── GRADES ──────────────────────────────────────
 	register_rest_route( $ns, '/grades/course/(?P<courseId>\d+)', [
 		'methods'             => 'GET',
@@ -311,4 +341,99 @@ function applity_rest_accept_invitation( WP_REST_Request $r ): WP_REST_Response|
 		return $result;
 	}
 	return new WP_REST_Response( $result, 200 );
+}
+
+// ─── Challenges (standalone listing + submission flow) ─────────────────
+
+function applity_rest_list_challenges( WP_REST_Request $r ): WP_REST_Response {
+	$filters = [];
+	$lang = sanitize_text_field( (string) $r->get_param( 'language' ) );
+	if ( $lang ) {
+		$filters['language'] = $lang;
+	}
+	$min_age = $r->get_param( 'minAge' );
+	if ( $min_age !== null && $min_age !== '' ) {
+		$filters['minAge'] = (int) $min_age;
+	}
+	$user_age = $r->get_param( 'userAge' );
+	if ( $user_age !== null && $user_age !== '' ) {
+		$filters['userAge'] = (int) $user_age;
+	}
+	return new WP_REST_Response( applity_list_challenges( $filters ), 200 );
+}
+
+/**
+ * Record a submission for a standalone challenge. The browser runs the user's
+ * code against every test case (we ship them all upfront) and POSTs back:
+ *   { code, passed: bool, results: [...] }
+ *
+ * Server computes XP per the rule:
+ *   - Full maxScore on the first PASSED submission if attempts ≤ 3.
+ *   - Half maxScore (floor) on the first PASSED submission if attempts ≥ 4.
+ *   - 0 once XP has already been awarded for this challenge.
+ *
+ * Failed submissions still record (so attempts count up) but award no XP.
+ */
+function applity_rest_submit_standalone_challenge( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$challenge_id = (int) $r['id'];
+	$code         = (string) $r->get_param( 'code' );
+	$passed       = (bool) $r->get_param( 'passed' );
+	$results      = $r->get_param( 'results' );
+
+	$ch = get_post( $challenge_id );
+	if ( ! $ch || $ch->post_type !== 'applity_challenge' ) {
+		return new WP_Error( 'applity_not_found', 'Challenge not found.', [ 'status' => 404 ] );
+	}
+	if ( strlen( $code ) > 50000 ) {
+		return new WP_Error( 'applity_too_large', 'Your code is too long to submit (50KB max).', [ 'status' => 413 ] );
+	}
+	$results_json = wp_json_encode( $results );
+	if ( $results_json !== false && strlen( $results_json ) > 20000 ) {
+		return new WP_Error( 'applity_too_large', 'Test results payload is too large.', [ 'status' => 413 ] );
+	}
+
+	$user_id   = applity_current_user_id();
+	$max_score = (int) ( get_post_meta( $challenge_id, '_applity_max_score', true ) ?: 100 );
+
+	$prior_attempts  = applity_count_challenge_submissions( $user_id, $challenge_id );
+	$already_awarded = applity_has_passed_challenge( $user_id, $challenge_id );
+	$attempt_number  = $prior_attempts + 1;     // this submission's number
+
+	$xp_awarded = 0;
+	if ( $passed && ! $already_awarded ) {
+		$xp_awarded = $attempt_number <= 3 ? $max_score : (int) floor( $max_score / 2 );
+	}
+
+	$submission = applity_submit_challenge( $user_id, $challenge_id, $code, $xp_awarded, $passed, $results );
+
+	return new WP_REST_Response( [
+		'submission'    => $submission,
+		'xpAwarded'     => $xp_awarded,
+		'totalXp'       => (int) get_user_meta( $user_id, 'applity_xp', true ),
+		'attemptNumber' => $attempt_number,
+		// Tells the UI which tier the XP came from so it can say
+		// "Solved in 2 attempts — full XP!" vs "Half XP this time".
+		'fullXpEarned'  => $xp_awarded > 0 && $attempt_number <= 3,
+		'halfXpEarned'  => $xp_awarded > 0 && $attempt_number > 3,
+		'alreadyPassed' => $already_awarded,
+	], 201 );
+}
+
+function applity_rest_list_submissions( WP_REST_Request $r ): WP_REST_Response {
+	$challenge_id = (int) $r['id'];
+	$user_id = applity_current_user_id();
+	return new WP_REST_Response(
+		applity_list_challenge_submissions( $user_id, $challenge_id, false ),
+		200
+	);
+}
+
+function applity_rest_get_submission( WP_REST_Request $r ): WP_REST_Response|WP_Error {
+	$submission_id = (int) $r['sid'];
+	$user_id = applity_current_user_id();
+	$row = applity_get_challenge_submission( $user_id, $submission_id );
+	if ( ! $row ) {
+		return new WP_Error( 'applity_not_found', 'Submission not found.', [ 'status' => 404 ] );
+	}
+	return new WP_REST_Response( $row, 200 );
 }

@@ -102,19 +102,102 @@ function applity_serialize_step( WP_Post $step ): array {
 	];
 }
 
-function applity_serialize_challenge( WP_Post $ch ): array {
+/**
+ * Serialize a challenge. ALL test cases are returned — the client decides
+ * which are "visible" for pre-submission testing (the first
+ * _applity_visible_test_count, default 3) and which are hidden in the UI.
+ * Grading happens entirely in the browser; the server just records what the
+ * client reports plus the XP rule.
+ */
+function applity_serialize_challenge( WP_Post $ch, bool $include_hidden = true ): array {
 	$test_cases_raw = get_post_meta( $ch->ID, '_applity_test_cases', true );
 	$test_cases     = $test_cases_raw ? json_decode( $test_cases_raw, true ) : [];
+	$test_cases     = is_array( $test_cases ) ? $test_cases : [];
+
+	$visible_count  = (int) ( get_post_meta( $ch->ID, '_applity_visible_test_count', true ) ?: 3 );
+	if ( $visible_count < 0 ) {
+		$visible_count = 0;
+	}
+
 	return [
-		'id'          => (string) $ch->ID,
-		'title'       => $ch->post_title,
-		'description' => get_post_meta( $ch->ID, '_applity_description', true ) ?: $ch->post_content,
-		'difficulty'  => get_post_meta( $ch->ID, '_applity_difficulty', true ) ?: 'EASY',
-		'starterCode' => get_post_meta( $ch->ID, '_applity_starter_code', true ) ?: '',
-		'testCases'   => is_array( $test_cases ) ? $test_cases : [],
-		'maxScore'    => (int) ( get_post_meta( $ch->ID, '_applity_max_score', true ) ?: 100 ),
-		'sortOrder'   => (int) get_post_meta( $ch->ID, '_applity_sort_order', true ),
+		'id'                 => (string) $ch->ID,
+		'title'              => $ch->post_title,
+		'slug'               => get_post_meta( $ch->ID, '_applity_slug', true ) ?: $ch->post_name,
+		'description'        => get_post_meta( $ch->ID, '_applity_description', true ) ?: $ch->post_content,
+		'difficulty'         => get_post_meta( $ch->ID, '_applity_difficulty', true ) ?: 'EASY',
+		'starterCode'        => get_post_meta( $ch->ID, '_applity_starter_code', true ) ?: '',
+		'testCases'          => $test_cases,
+		'visibleTestCount'   => $visible_count,
+		'totalTestCount'     => count( $test_cases ),
+		'maxScore'           => (int) ( get_post_meta( $ch->ID, '_applity_max_score', true ) ?: 100 ),
+		'sortOrder'          => (int) get_post_meta( $ch->ID, '_applity_sort_order', true ),
+		'language'           => get_post_meta( $ch->ID, '_applity_language', true ) ?: 'python',
+		'minAge'             => (int) get_post_meta( $ch->ID, '_applity_min_age', true ),
+		'functionName'       => get_post_meta( $ch->ID, '_applity_function_name', true ) ?: '',
+		'topic'              => get_post_meta( $ch->ID, '_applity_topic', true ) ?: '',
 	];
+}
+
+/**
+ * List all standalone challenges (challenges with no module parent) plus
+ * any module-attached challenges. Optionally filter by language and/or
+ * maximum age (returns challenges where minAge <= $user_age).
+ *
+ * Hidden test cases are stripped — this output is safe for /challenges
+ * listings and the challenge picker.
+ */
+function applity_list_challenges( array $filters = [] ): array {
+	$q = new WP_Query( [
+		'post_type'      => 'applity_challenge',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => 'meta_value_num',
+		'meta_key'       => '_applity_sort_order',
+		'order'          => 'ASC',
+		'no_found_rows'  => true,
+	] );
+
+	$language = isset( $filters['language'] ) ? (string) $filters['language'] : '';
+	$user_age = isset( $filters['userAge'] ) ? (int) $filters['userAge'] : 0;
+	$min_age  = isset( $filters['minAge'] ) ? (int) $filters['minAge'] : -1;
+
+	$out = [];
+	foreach ( $q->posts as $ch ) {
+		$ch_lang = get_post_meta( $ch->ID, '_applity_language', true ) ?: 'python';
+		if ( ! applity_is_language_enabled( $ch_lang ) ) {
+			continue;
+		}
+		if ( $language && $ch_lang !== $language ) {
+			continue;
+		}
+		$ch_min_age = (int) get_post_meta( $ch->ID, '_applity_min_age', true );
+		if ( $user_age > 0 && $ch_min_age > 0 && $ch_min_age > $user_age ) {
+			continue;
+		}
+		if ( $min_age >= 0 && $ch_min_age !== $min_age ) {
+			continue;
+		}
+		// Only surface function-style challenges in the picker. Legacy
+		// module-attached challenges (no _applity_function_name) still
+		// exist but the new UI is built around the function-stub flow.
+		if ( ! get_post_meta( $ch->ID, '_applity_function_name', true ) ) {
+			continue;
+		}
+		$out[] = applity_serialize_challenge( $ch, true );
+	}
+	return $out;
+}
+
+function applity_get_challenge( int $challenge_id ): array|WP_Error {
+	$ch = get_post( $challenge_id );
+	if ( ! $ch || $ch->post_type !== 'applity_challenge' ) {
+		return new WP_Error( 'applity_not_found', 'Challenge not found.', [ 'status' => 404 ] );
+	}
+	$language = get_post_meta( $ch->ID, '_applity_language', true ) ?: 'python';
+	if ( ! applity_is_language_enabled( $language ) ) {
+		return new WP_Error( 'applity_not_found', 'Challenge not found.', [ 'status' => 404 ] );
+	}
+	return applity_serialize_challenge( $ch, true );
 }
 
 /**
