@@ -6,7 +6,7 @@ import { useAuthStore } from '../store/authStore';
 import { RobotMascot } from '../components/Kids/KidArt';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,7 @@ export default function LoginPage() {
     setLoading(true);
     setError('');
     try {
-      const { data } = await authApi.login({ email, password });
+      const { data } = await authApi.login({ identifier, password });
       // The page-load nonce is bound to the logged-out user; swap it for one
       // bound to the just-set auth cookie before any other REST call fires.
       // Without this, /courses comes back 401 until a hard reload regenerates
@@ -27,7 +27,7 @@ export default function LoginPage() {
       setAuth(data.user, data.token);
       navigate('/curriculum');
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Login failed');
+      setError(err.response?.data?.message || err.response?.data?.error || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -42,9 +42,13 @@ export default function LoginPage() {
         {error && <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm">{error}</div>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Username or email</label>
             <input
-              type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
+              type="text"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              required
+              autoComplete="username"
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none"
             />
           </div>

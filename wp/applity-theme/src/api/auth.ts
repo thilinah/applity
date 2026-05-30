@@ -18,9 +18,9 @@ export interface AuthResponse {
 }
 
 export const authApi = {
-  signup: (data: { email: string; password: string; name: string; role: string }) =>
+  signup: (data: { username: string; email?: string; password: string; name: string; role?: string }) =>
     api.post<AuthResponse>('/auth/signup', data),
-  login: (data: { email: string; password: string }) =>
+  login: (data: { identifier: string; password: string }) =>
     api.post<AuthResponse>('/auth/login', data),
   me: () => api.get<User>('/auth/me'),
   forgotPassword: (data: { email: string }) =>

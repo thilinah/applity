@@ -17,42 +17,52 @@ require_once APPLITY_PLUGIN_DIR . 'includes/services/helpers.php';
  *
  * @throws WP_Error
  */
-function applity_signup( string $email, string $password, string $name, string $role ): array|WP_Error {
-	if ( email_exists( $email ) ) {
-		return new WP_Error( 'applity_email_exists', 'Email already registered.', [ 'status' => 409 ] );
+function applity_signup( string $username, string $email, string $password, string $name, string $role ): array|WP_Error {
+	// Normalize: lowercase, letters/digits/underscores only — friendly with
+	// WP.com Atomic's stricter username rules and avoids weird characters.
+	$user_login = strtolower( preg_replace( '/[^a-z0-9_]/i', '', $username ) );
+	if ( strlen( $user_login ) < 3 ) {
+		return new WP_Error( 'applity_validation', 'Username must be at least 3 characters (letters, digits or underscores).', [ 'status' => 400 ] );
 	}
+	if ( username_exists( $user_login ) ) {
+		return new WP_Error( 'applity_username_exists', 'That username is taken — try another.', [ 'status' => 409 ] );
+	}
+
+	$has_email = $email !== '';
+	if ( $has_email ) {
+		if ( ! is_email( $email ) ) {
+			return new WP_Error( 'applity_validation', 'Enter a valid email address (or tick "I don\'t have an email").', [ 'status' => 400 ] );
+		}
+		if ( email_exists( $email ) ) {
+			return new WP_Error( 'applity_email_exists', 'Email already registered.', [ 'status' => 409 ] );
+		}
+	}
+
+	// WP requires user_email — when the kid doesn't have one, use a synthetic
+	// address in the reserved `.local` TLD so it's clearly internal and
+	// won't accidentally route to anything real. We mark `applity_no_email`
+	// on the account so the forgot-password flow can skip these users later.
+	$user_email = $has_email ? $email : ( $user_login . '@no-email.applity.local' );
 
 	$wp_role = $role === 'TEACHER' ? 'applity_teacher' : 'applity_student';
 
-	// Build a stable, WP.com-friendly user_login: keep only [a-z0-9_], cap to 40
-	// chars, and append a short random suffix so two students with the same
-	// "local part" of their email get distinct logins. (WordPress.com is strict
-	// about username characters and uniqueness — generating these defensively
-	// avoids the cryptic "empty_data" error returned upstream.)
-	$base       = preg_replace( '/[^a-z0-9_]/', '', strtolower( strstr( $email, '@', true ) ?: 'user' ) );
-	$base       = $base !== '' ? substr( $base, 0, 32 ) : 'user';
-	$user_login = $base . '_' . wp_generate_password( 6, false, false );
-	// Guarantee uniqueness in case the random suffix collides.
-	while ( username_exists( $user_login ) ) {
-		$user_login = $base . '_' . wp_generate_password( 6, false, false );
-	}
-
 	$user_id = wp_insert_user( [
 		'user_login'   => $user_login,
-		'user_email'   => $email,
+		'user_email'   => $user_email,
 		'user_pass'    => $password,
 		'display_name' => $name,
 		'first_name'   => $name,
 		'role'         => $wp_role,
 	] );
 	if ( is_wp_error( $user_id ) ) {
-		// Surface the underlying message but normalize the HTTP status so the
-		// SPA can show something useful.
 		return new WP_Error(
 			'applity_signup_failed',
 			$user_id->get_error_message() ?: 'Could not create account.',
 			[ 'status' => 400 ]
 		);
+	}
+	if ( ! $has_email ) {
+		update_user_meta( $user_id, 'applity_no_email', 1 );
 	}
 
 	update_user_meta( $user_id, 'applity_xp', 0 );
@@ -75,12 +85,16 @@ function applity_signup( string $email, string $password, string $name, string $
 }
 
 /**
- * Log in by email + password, updating the streak counter as a side effect.
+ * Log in by username OR email + password. Username is preferred (matches the
+ * primary signup field); falls back to email for users that have one.
  */
-function applity_login( string $email, string $password ): array|WP_Error {
-	$user = get_user_by( 'email', $email );
+function applity_login( string $identifier, string $password ): array|WP_Error {
+	$user = get_user_by( 'login', $identifier );
+	if ( ! $user && is_email( $identifier ) ) {
+		$user = get_user_by( 'email', $identifier );
+	}
 	if ( ! $user || ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
-		return new WP_Error( 'applity_invalid_credentials', 'Invalid email or password.', [ 'status' => 401 ] );
+		return new WP_Error( 'applity_invalid_credentials', 'Invalid username or password.', [ 'status' => 401 ] );
 	}
 
 	applity_update_streak( $user->ID );
@@ -142,7 +156,8 @@ add_filter( 'retrieve_password_title', function () {
 add_filter( 'retrieve_password_message', function ( $message, $key, $user_login ) {
 	$reset_url = home_url( '/reset-password?key=' . rawurlencode( $key ) . '&login=' . rawurlencode( $user_login ) );
 	$body  = "Hi there,\n\n";
-	$body .= "Someone asked to reset the password on your Applity account ({$user_login}).\n\n";
+	$body .= "Someone asked to reset the password on your Applity account.\n\n";
+	$body .= "👤 Your username is: {$user_login}\n\n";
 	$body .= "If that was you, click the link below to set a new password:\n";
 	$body .= $reset_url . "\n\n";
 	$body .= "The link will expire in a day. If you didn't ask for this, you can safely ignore the email — your password won't change.\n\n";

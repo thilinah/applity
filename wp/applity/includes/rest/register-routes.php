@@ -166,17 +166,18 @@ function applity_register_rest_routes(): void {
 // ─── CONTROLLER FUNCTIONS ───────────────────────────────────────
 
 function applity_rest_signup( WP_REST_Request $r ): WP_REST_Response|WP_Error {
-	$email    = sanitize_email( (string) $r->get_param( 'email' ) );
+	$username = sanitize_text_field( (string) $r->get_param( 'username' ) );
+	$email    = sanitize_email( (string) $r->get_param( 'email' ) );  // may be empty
 	$password = (string) $r->get_param( 'password' );
 	$name     = sanitize_text_field( (string) $r->get_param( 'name' ) );
 	// Public signup is student-only; teacher/admin accounts are provisioned via wp-admin.
 	$role     = 'STUDENT';
 
-	if ( ! is_email( $email ) || strlen( $password ) < 6 || strlen( $name ) < 1 ) {
-		return new WP_Error( 'applity_validation', 'Invalid signup payload.', [ 'status' => 400 ] );
+	if ( strlen( $username ) < 3 || strlen( $password ) < 6 || strlen( $name ) < 1 ) {
+		return new WP_Error( 'applity_validation', 'Username, name and password are required.', [ 'status' => 400 ] );
 	}
 
-	$result = applity_signup( $email, $password, $name, $role );
+	$result = applity_signup( $username, $email, $password, $name, $role );
 	if ( is_wp_error( $result ) ) {
 		return $result;
 	}
@@ -184,12 +185,14 @@ function applity_rest_signup( WP_REST_Request $r ): WP_REST_Response|WP_Error {
 }
 
 function applity_rest_login( WP_REST_Request $r ): WP_REST_Response|WP_Error {
-	$email    = sanitize_email( (string) $r->get_param( 'email' ) );
-	$password = (string) $r->get_param( 'password' );
-	if ( ! is_email( $email ) || $password === '' ) {
-		return new WP_Error( 'applity_validation', 'Invalid login payload.', [ 'status' => 400 ] );
+	// Accept `identifier` (the new field) and fall back to legacy `email` field
+	// so any old client builds keep working through deploy.
+	$identifier = sanitize_text_field( (string) ( $r->get_param( 'identifier' ) ?: $r->get_param( 'email' ) ) );
+	$password   = (string) $r->get_param( 'password' );
+	if ( $identifier === '' || $password === '' ) {
+		return new WP_Error( 'applity_validation', 'Username/email and password are required.', [ 'status' => 400 ] );
 	}
-	$result = applity_login( $email, $password );
+	$result = applity_login( $identifier, $password );
 	if ( is_wp_error( $result ) ) {
 		return $result;
 	}
