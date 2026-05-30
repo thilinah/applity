@@ -79,6 +79,7 @@ function applity_register_cpts(): void {
 	}
 
 	$register( 'applity_module', '_applity_description', 'string' );
+	$register( 'applity_module', '_applity_quick_reference', 'string' );
 
 	$register( 'applity_course', '_applity_language', 'string' );
 	$register( 'applity_course', '_applity_lock_lessons', 'boolean' );

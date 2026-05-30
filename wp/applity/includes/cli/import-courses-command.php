@@ -90,10 +90,11 @@ class Applity_Import_Courses_CLI {
 				'post_title'   => (string) ( $module['title'] ?? '' ),
 				'post_content' => '',
 			], [
-				'_applity_slug'        => $module_slug,
-				'_applity_parent_id'   => $course_id,
-				'_applity_sort_order'  => (int) ( $module['sortOrder'] ?? $m_idx + 1 ),
-				'_applity_description' => (string) ( $module['description'] ?? '' ),
+				'_applity_slug'            => $module_slug,
+				'_applity_parent_id'       => $course_id,
+				'_applity_sort_order'      => (int) ( $module['sortOrder'] ?? $m_idx + 1 ),
+				'_applity_description'     => (string) ( $module['description'] ?? '' ),
+				'_applity_quick_reference' => (string) ( $module['quickReference'] ?? '' ),
 			] );
 			$seen_modules[] = $module_id;
 			$stats['modules']++;

@@ -22,7 +22,12 @@ export interface Lesson {
   coachTip?: string;
   sortOrder: number;
   steps?: LessonStep[];
-  module?: { id?: string; course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' } };
+  module?: {
+    id?: string;
+    /** Full module teaching reference — opens in a dialog from the lesson page. */
+    quickReference?: string;
+    course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' };
+  };
 }
 
 export interface Challenge {
@@ -40,6 +45,8 @@ export interface Module {
   title: string;
   slug: string;
   description?: string;
+  /** Full teaching reference for the module — opens in a dialog when set. */
+  quickReference?: string;
   sortOrder: number;
   lessons: Lesson[];
   challenges: Challenge[];

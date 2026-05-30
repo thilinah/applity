@@ -196,9 +196,12 @@ body {
 }
 .kid-sparkle { animation: kidSparkle 2.6s ease-in-out infinite; transform-origin: center; }
 
-/* "For kids" sticker badge — appears on the home hero and the navbar. */
+/* "For kids" sticker badge — appears on the home hero and the navbar.
+ * Display is intentionally NOT set here so callers can pair it with
+ * Tailwind responsive utilities (e.g. `hidden md:inline-flex`) without
+ * the user-CSS overriding the utility's `display: none`. */
 .kids-sticker {
-  display: inline-flex; align-items: center; gap: 4px;
+  align-items: center; gap: 4px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-weight: 700; font-size: 0.7rem; letter-spacing: 0.05em;
   padding: 3px 10px; border-radius: 999px;
@@ -347,6 +350,33 @@ body {
 }
 .content-tab:hover  { transform: translateY(-1px); filter: brightness(1.05); }
 .content-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 #312e81; }
+
+/* Amber "Read me" sibling button — same pill shape, warm colour to set it
+   apart from the indigo "Show course content" tab. Opens the full-screen
+   reading dialog. */
+.content-tab.tab-amber {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: #b45309;
+  box-shadow: 0 4px 0 #92400e, 0 6px 12px -3px rgba(245, 158, 11, 0.45);
+}
+.content-tab.tab-amber:active { box-shadow: 0 1px 0 #92400e; }
+
+/* Emerald "Quick Reference" pill — set apart from both indigo & amber. */
+.content-tab.tab-emerald {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-color: #047857;
+  box-shadow: 0 4px 0 #065f46, 0 6px 12px -3px rgba(16, 185, 129, 0.45);
+}
+.content-tab.tab-emerald:active { box-shadow: 0 1px 0 #065f46; }
+
+/* Emerald small chip — for icon-only Quick Reference in the panel header. */
+.btn-chip.flash-emerald {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-color: #047857;
+  box-shadow: 0 3px 0 #065f46, 0 4px 8px -2px rgba(16, 185, 129, 0.45);
+}
+.btn-chip.flash-emerald:hover  { box-shadow: 0 4px 0 #065f46, 0 6px 10px -2px rgba(16, 185, 129, 0.6); }
+.btn-chip.flash-emerald:active { box-shadow: 0 1px 0 #065f46; }
 
 /* Big circular green close button for the full-screen content dialog. */
 .btn-close-green {

@@ -50,7 +50,7 @@ export default function HomePage() {
         <div className="relative max-w-5xl mx-auto px-6 pt-12 pb-8 text-center">
           {/* Small playful sticker above the wordmark — sets the audience expectation up front. */}
           <div className="mb-3 flex justify-center">
-            <span className="kids-sticker">
+            <span className="kids-sticker inline-flex">
               <span aria-hidden>🧑‍🚀</span> BUILT FOR FUTURE ENGINEERS
             </span>
           </div>

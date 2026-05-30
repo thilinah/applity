@@ -8,6 +8,34 @@ import CodeRunner from '../components/Editor/CodeRunner';
 import { useAuthStore } from '../store/authStore';
 import { RobotPal } from '../components/Kids/KidArt';
 
+// ─── Per-step code persistence ──────────────────────────────────────
+// Save the editor contents per step in localStorage so a kid who tabs away
+// (or back to a previous step) doesn't lose their work-in-progress.
+const STEP_CODE_PREFIX = 'applity:step-code:';
+const stepKey = (stepId: string) => `${STEP_CODE_PREFIX}${stepId}`;
+
+// Hard cap on per-step code we'll persist. Real solutions are under a few KB
+// — anything bigger is junk or paste-abuse and would burn the browser's
+// ~5–10 MB localStorage quota across many steps.
+const MAX_STEP_CODE_BYTES = 50_000;
+
+function loadStepCode(stepId: string): string | null {
+  try {
+    return localStorage.getItem(stepKey(stepId));
+  } catch {
+    return null;
+  }
+}
+function saveStepCode(stepId: string, code: string): void {
+  // Skip persistence above the cap — the in-memory editor still works fine.
+  if (code.length > MAX_STEP_CODE_BYTES) return;
+  try {
+    localStorage.setItem(stepKey(stepId), code);
+  } catch {
+    // Disabled (private mode), quota exceeded, etc. — fall through silently.
+  }
+}
+
 /**
  * KoalaBot-style speech bubble that types the lesson's coachTip out one
  * character at a time. The koala does a small "talking" wobble while typing.
@@ -94,16 +122,31 @@ export default function LessonPage() {
   // Course-content panel can be collapsed (slides away to the left, revealing
   // a small re-open tab) or expanded into a near-full-screen reading dialog.
   // Both states are local to the lesson view — no persistence.
-  const [contentCollapsed, setContentCollapsed] = useState(false);
+  //
+  // Default: collapsed on small screens (< Tailwind `lg` breakpoint, 1024px)
+  // so a phone user sees the task + editor first; tap "Show" / "⛶" to read
+  // the course material. Desktop opens with the panel visible as before.
+  const [contentCollapsed, setContentCollapsed] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth < 1024;
+  });
   const [contentExpanded, setContentExpanded] = useState(false);
+  // Same shape as `contentExpanded` but for the module's Quick Reference,
+  // surfaced on the lesson page so kids don't have to navigate back to the
+  // module to read the cheat sheet.
+  const [qrOpen, setQrOpen] = useState(false);
 
-  // ESC closes the full-screen content dialog.
+  // ESC closes whichever dialog is open (course content OR quick reference).
   useEffect(() => {
-    if (!contentExpanded) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setContentExpanded(false); };
+    if (!contentExpanded && !qrOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (qrOpen) setQrOpen(false);
+      else if (contentExpanded) setContentExpanded(false);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [contentExpanded]);
+  }, [contentExpanded, qrOpen]);
 
   // After a WRONG answer, KoalaBot's bubble shows the nudge for long enough
   // to read it, then quietly reverts to the lesson's coachTip. The dwell time
@@ -151,6 +194,8 @@ export default function LessonPage() {
 
   const handleStepRun = async (code: string, output: string) => {
     if (!currentStep) return;
+    // Persist what they ran so we can restore it next time they open this step.
+    saveStepCode(currentStep.id, code);
     const expected = currentStep.expectedOutput.trim();
     const actual = output.trim();
 
@@ -266,6 +311,17 @@ export default function LessonPage() {
             <div className="relative bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 pt-12">
               {/* Flashy header buttons */}
               <div className="absolute top-3 right-3 flex gap-2 z-10">
+                {lesson.module?.quickReference && (
+                  <button
+                    type="button"
+                    onClick={() => setQrOpen(true)}
+                    className="btn-chip flash-emerald"
+                    title="Open the module Quick Reference"
+                    aria-label="Open module Quick Reference"
+                  >
+                    📖
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setContentExpanded(true)}
@@ -292,15 +348,33 @@ export default function LessonPage() {
           </aside>
         )}
         {contentCollapsed && (
-          <div className="w-full lg:w-auto lg:flex-shrink-0">
+          <div className="w-full lg:w-auto lg:flex-shrink-0 flex items-center flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setContentCollapsed(false)}
               className="content-tab"
               title="Show course content"
             >
-              📖 <span className="hidden sm:inline">Show course content</span>
+              📂 <span className="hidden sm:inline">Show course content</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setContentExpanded(true)}
+              className="content-tab tab-amber"
+              title="Open course content in full screen"
+            >
+              📖 Read me
+            </button>
+            {lesson.module?.quickReference && (
+              <button
+                type="button"
+                onClick={() => setQrOpen(true)}
+                className="content-tab tab-emerald"
+                title="Open the module Quick Reference"
+              >
+                📖 Quick Reference
+              </button>
+            )}
           </div>
         )}
 
@@ -308,11 +382,25 @@ export default function LessonPage() {
         <main className="w-full lg:flex-1 min-w-0">
           {hasSteps && currentStep ? (
             <div>
-              {/* ─── Flashy task box at the very top ───
+              {/* RobotPal speech bubble sits at the very top — kid sees the
+                  friendly summary / nudge / cheer FIRST, then reads the
+                  formal task. The `key` bumps so the typewriter restarts
+                  even when the same message text repeats. */}
+              {(lesson.coachTip || stepResult) && (
+                <div className="mt-4">
+                  <CoachBubble
+                    key={bubbleVersion}
+                    tip={coachMessage(stepResult, lesson.coachTip)}
+                    mood={stepResult ? (stepResult.passed ? 'right' : 'wrong') : 'idle'}
+                  />
+                </div>
+              )}
+
+              {/* ─── Flashy task box below the bubble ───
                   Pulsing amber ring + animated rainbow top-stripe + a
-                  tilted "YOUR TASK" badge make it the first thing the kid
-                  sees. The badge flips to "DONE" once the step is solved. */}
-              <div className="relative mb-4 mt-4">
+                  tilted "YOUR TASK" badge. Badge flips to "DONE" once the
+                  step is solved. */}
+              <div className="relative mb-4">
                 <span
                   className={`task-badge absolute -top-3 left-4 z-10 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold tracking-wider border-2 shadow-md ${
                     completedSteps.has(currentStep.id)
@@ -344,38 +432,28 @@ export default function LessonPage() {
                 </div>
               </div>
 
-              {/* KoalaBot coach — sits below the task. By default speaks the
-                  lesson's coachTip; on a wrong Run it nudges, on a correct
-                  Run it cheers. The `key` bumps so the typewriter restarts
-                  even when the same message text repeats. */}
-              {(lesson.coachTip || stepResult) && (
-                <CoachBubble
-                  key={bubbleVersion}
-                  tip={coachMessage(stepResult, lesson.coachTip)}
-                  mood={stepResult ? (stepResult.passed ? 'right' : 'wrong') : 'idle'}
-                />
-              )}
-
-              {/* Next step button — appears under the speech bubble so the
-                  kid sees the cheer + the way forward together. Keeps
-                  flashing (pulsing indigo glow + slight breath) until they
-                  click it, so the way forward is impossible to miss. */}
-              {stepResult?.passed && currentStepIndex < steps.length - 1 && (
-                <div className="mb-4">
-                  <button
-                    onClick={nextStep}
-                    className="next-step-flash bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold"
-                  >
-                    Next Step &rarr;
-                  </button>
-                </div>
-              )}
-
               <CodeRunner
                 key={currentStep.id}
                 language={courseLang}
-                initialCode={currentStep.starterCode || '# Write your code here\n'}
+                // Restore the kid's saved work-in-progress for this step if
+                // we have one; otherwise fall back to the step's starter.
+                initialCode={
+                  loadStepCode(currentStep.id)
+                  ?? currentStep.starterCode
+                  ?? '# Write your code here\n'
+                }
                 onRun={handleStepRun}
+                onChange={(code) => saveStepCode(currentStep.id, code)}
+                extraButtons={
+                  stepResult?.passed && currentStepIndex < steps.length - 1 ? (
+                    <button
+                      onClick={nextStep}
+                      className="next-step-flash bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-semibold"
+                    >
+                      Next Step &rarr;
+                    </button>
+                  ) : null
+                }
               />
             </div>
           ) : (
@@ -486,6 +564,38 @@ export default function LessonPage() {
             <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">{lesson.title}</h2>
             <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ─── Module Quick Reference dialog ───
+          Same shell as the course-content dialog above; just pulls from
+          the parent module's quickReference field. */}
+      {qrOpen && lesson.module?.quickReference && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setQrOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Module quick reference"
+        >
+          <div
+            className="relative bg-white dark:bg-gray-900 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl border-4 border-emerald-400 dark:border-emerald-600"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrOpen(false)}
+              className="btn-close-green sticky top-0 float-right -mr-2 -mt-2 sm:-mr-4 sm:-mt-4 z-10"
+              title="Close (Esc)"
+              aria-label="Close quick reference"
+            >
+              ✕
+            </button>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">📖 Quick Reference</h2>
+            <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.module.quickReference}</ReactMarkdown>
             </div>
           </div>
         </div>

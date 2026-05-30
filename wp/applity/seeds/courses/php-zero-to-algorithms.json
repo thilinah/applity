@@ -1,7 +1,7 @@
 {
   "slug": "php-zero-to-algorithms",
   "title": "PHP Programming Basics",
-  "description": "A complete first-programming course in PHP 8.0 for ages 11-14, no experience needed. Build from echo and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "description": "A complete first-programming course in PHP 8.0, no experience needed. Build from echo and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "php",
   "lockLessons": false,
   "isPublished": true,

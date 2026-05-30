@@ -259,6 +259,17 @@ function applity_rest_submit_challenge( WP_REST_Request $r ): WP_REST_Response|W
 	if ( $challenge_id <= 0 ) {
 		return new WP_Error( 'applity_validation', 'Invalid challenge.', [ 'status' => 400 ] );
 	}
+	// Hard cap on what we'll write to the DB. Real student solutions are
+	// kilobytes at most; anything bigger is junk or abuse. The challenge
+	// table uses LONGTEXT (≈4GB) so without this cap a single user could
+	// fill the disk.
+	if ( strlen( $code ) > 50000 ) {
+		return new WP_Error( 'applity_too_large', 'Your code is too long to submit (50KB max).', [ 'status' => 413 ] );
+	}
+	$results_json = wp_json_encode( $results );
+	if ( $results_json !== false && strlen( $results_json ) > 20000 ) {
+		return new WP_Error( 'applity_too_large', 'Test results payload is too large.', [ 'status' => 413 ] );
+	}
 	$submission = applity_submit_challenge( applity_current_user_id(), $challenge_id, $code, $score, $passed, $results );
 
 	// Recalculate grades by walking up challenge → module → course.

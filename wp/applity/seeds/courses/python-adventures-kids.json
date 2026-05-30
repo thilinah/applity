@@ -1,7 +1,7 @@
 {
   "slug": "python-adventures-kids",
   "title": "Python Programming Basics",
-  "description": "A complete first-programming course for ages 11-14, no experience needed. Start from output and variables and build, lesson by lesson, all the way to functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "description": "A complete first-programming course, no experience needed. Start from output and variables and build, lesson by lesson, all the way to functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "python",
   "lockLessons": false,
   "isPublished": true,

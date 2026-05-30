@@ -9,10 +9,15 @@ export type RunnerLanguage = 'python' | 'php' | 'javascript' | 'rust';
 interface CodeRunnerProps {
   initialCode?: string;
   onRun?: (code: string, output: string) => void;
+  /** Fires every time the editor contents change — used by the lesson page
+   *  to persist per-step code so it survives navigating between steps. */
+  onChange?: (code: string) => void;
   /** Language of the content this runner is attached to. */
   language?: RunnerLanguage;
   /** Show a language selector (used on the free Playground). */
   allowLanguageSwitch?: boolean;
+  /** Extra controls rendered after the Run / Reset buttons (e.g. Next Step). */
+  extraButtons?: React.ReactNode;
 }
 
 // Pinned runtimes, loaded from CDN on first use (like the original Pyodide loader).
@@ -53,6 +58,8 @@ function ensureWebLocks() {
 }
 
 export default function CodeRunner({
+  extraButtons,
+  onChange,
   initialCode = '',
   onRun,
   language = 'python',
@@ -211,7 +218,10 @@ export default function CodeRunner({
           </select>
         </div>
       )}
-      <CodeEditor value={code} onChange={setCode} />
+      <CodeEditor
+        value={code}
+        onChange={(c) => { setCode(c); onChange?.(c); }}
+      />
       <div className="flex gap-2">
         <button
           onClick={runCode}
@@ -238,6 +248,7 @@ export default function CodeRunner({
         >
           Reset
         </button>
+        {extraButtons}
         {!ready && (
           <span className="text-xs text-gray-500 self-center">{LANG_LABELS[lang]} engine will load on first run</span>
         )}

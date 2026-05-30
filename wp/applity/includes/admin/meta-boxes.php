@@ -36,6 +36,7 @@ function applity_meta_box_fields(): array {
 			[ '_applity_parent_id', 'Parent course', 'parent', [ 'post_type' => 'applity_course' ] ],
 			[ '_applity_sort_order', 'Sort order', 'number' ],
 			[ '_applity_description', 'Short description (shown on the course page tile)', 'textarea' ],
+			[ '_applity_quick_reference', 'Quick Reference (full teaching doc — markdown; opens in a dialog from the module page when set)', 'code' ],
 		],
 		'applity_lesson' => [
 			[ '_applity_slug', 'Slug', 'text' ],

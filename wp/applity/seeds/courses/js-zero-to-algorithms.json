@@ -1,7 +1,7 @@
 {
   "slug": "js-zero-to-algorithms",
   "title": "JavaScript Programming Basics",
-  "description": "A complete first-programming course in modern JavaScript for ages 11-14, no experience needed. Build from console.log and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "description": "A complete first-programming course in modern JavaScript, no experience needed. Build from console.log and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "javascript",
   "lockLessons": false,
   "isPublished": true,

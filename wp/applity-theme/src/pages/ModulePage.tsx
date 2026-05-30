@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { courseApi, type Course, type Module } from '../api/courses';
 import { progressApi } from '../api/progress';
 import { useAuthStore } from '../store/authStore';
@@ -21,6 +23,15 @@ export default function ModulePage() {
   const [course, setCourse] = useState<Course | null>(null);
   const [lessonStatus, setLessonStatus] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  const [qrOpen, setQrOpen] = useState(false);
+
+  // ESC closes the Quick Reference dialog.
+  useEffect(() => {
+    if (!qrOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setQrOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [qrOpen]);
 
   useEffect(() => {
     if (!courseId) return;
@@ -98,6 +109,18 @@ export default function ModulePage() {
             {mod.description && (
               <p className="text-gray-700 dark:text-gray-300 mt-2">{mod.description}</p>
             )}
+            {/* Quick Reference button — only when content exists. Opens the
+                same kind of full-screen reading dialog as the lesson content. */}
+            {mod.quickReference && (
+              <button
+                type="button"
+                onClick={() => setQrOpen(true)}
+                className="content-tab tab-amber mt-3"
+                title="Open the full module teaching reference"
+              >
+                📖 Quick Reference
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -162,6 +185,40 @@ export default function ModulePage() {
             })}
           </div>
         </>
+      )}
+
+      {/* ─── Quick Reference dialog ───
+          Same look as the course-content dialog on the lesson page:
+          dark blurred backdrop, big rounded card with a thick emerald border,
+          sticky green close button. ESC / backdrop / button all dismiss. */}
+      {qrOpen && mod.quickReference && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setQrOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick reference"
+        >
+          <div
+            className="relative bg-white dark:bg-gray-900 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl border-4 border-emerald-400 dark:border-emerald-600"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setQrOpen(false)}
+              className="btn-close-green sticky top-0 float-right -mr-2 -mt-2 sm:-mr-4 sm:-mt-4 z-10"
+              title="Close (Esc)"
+              aria-label="Close quick reference"
+            >
+              ✕
+            </button>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">📖 Quick Reference</h2>
+            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">{mod.title}</h1>
+            <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{mod.quickReference}</ReactMarkdown>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
