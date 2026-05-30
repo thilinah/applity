@@ -8,6 +8,15 @@ import CodeRunner from '../components/Editor/CodeRunner';
 import { useAuthStore } from '../store/authStore';
 import { RobotPal } from '../components/Kids/KidArt';
 
+// Language icons shown next to the lesson title — kept in sync with the emojis
+// used on the curriculum course cards (CurriculumPage LANG_THEME).
+const LANG_ICON: Record<string, string> = {
+  python: '🐍',
+  javascript: '⚡',
+  php: '🐘',
+  rust: '🦀',
+};
+
 // ─── Per-step code persistence ──────────────────────────────────────
 // Save the editor contents per step in localStorage so a kid who tabs away
 // (or back to a previous step) doesn't lose their work-in-progress.
@@ -130,23 +139,20 @@ export default function LessonPage() {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < 1024;
   });
+  // A single reading dialog. It shows the lesson's course content and — when
+  // the module has one — the Quick Reference inline below it, so one button
+  // and one dialog cover both.
   const [contentExpanded, setContentExpanded] = useState(false);
-  // Same shape as `contentExpanded` but for the module's Quick Reference,
-  // surfaced on the lesson page so kids don't have to navigate back to the
-  // module to read the cheat sheet.
-  const [qrOpen, setQrOpen] = useState(false);
 
-  // ESC closes whichever dialog is open (course content OR quick reference).
+  // ESC closes the reading dialog.
   useEffect(() => {
-    if (!contentExpanded && !qrOpen) return;
+    if (!contentExpanded) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (qrOpen) setQrOpen(false);
-      else if (contentExpanded) setContentExpanded(false);
+      if (e.key === 'Escape') setContentExpanded(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [contentExpanded, qrOpen]);
+  }, [contentExpanded]);
 
   // After a WRONG answer, KoalaBot's bubble shows the nudge for long enough
   // to read it, then quietly reverts to the lesson's coachTip. The dwell time
@@ -287,7 +293,12 @@ export default function LessonPage() {
         >
           &larr; Back to module
         </Link>
-        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mt-2">{lesson.title}</h1>
+        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mt-2 flex items-center gap-2.5">
+          <span className="flex-shrink-0" aria-label={`${courseLang} lesson`} title={courseLang}>
+            {LANG_ICON[courseLang] ?? '💻'}
+          </span>
+          <span>{lesson.title}</span>
+        </h1>
         {hasSteps && (
           <div className="mt-3 max-w-md">
             <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -311,22 +322,13 @@ export default function LessonPage() {
             <div className="relative bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 pt-12">
               {/* Flashy header buttons */}
               <div className="absolute top-3 right-3 flex gap-2 z-10">
-                {lesson.module?.quickReference && (
-                  <button
-                    type="button"
-                    onClick={() => setQrOpen(true)}
-                    className="btn-chip flash-emerald"
-                    title="Open the module Quick Reference"
-                    aria-label="Open module Quick Reference"
-                  >
-                    📖
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => setContentExpanded(true)}
                   className="btn-chip flash-amber"
-                  title="Open course content in full screen"
+                  title={lesson.module?.quickReference
+                    ? 'Open course content & quick reference in full screen'
+                    : 'Open course content in full screen'}
                   aria-label="Open course content in full screen"
                 >
                   ⛶
@@ -344,37 +346,43 @@ export default function LessonPage() {
               <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-lg prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
               </div>
+              {/* Module Quick Reference, inlined below the course content so the
+                  cheat sheet is always visible without opening the dialog. */}
+              {lesson.module?.quickReference && (
+                <div className="mt-6 pt-5 border-t border-gray-200 dark:border-gray-700">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">
+                    📖 Quick Reference
+                  </h3>
+                  <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-lg prose-h2:text-base prose-h2:mt-4 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.module.quickReference}</ReactMarkdown>
+                  </div>
+                </div>
+              )}
             </div>
           </aside>
         )}
         {contentCollapsed && (
-          <div className="w-full lg:w-auto lg:flex-shrink-0 flex items-center flex-wrap gap-2">
+          // On desktop (lg+) this becomes a compact vertical strip of icon-only
+          // buttons; below lg it stays a horizontal row with text labels.
+          <div className="w-full lg:w-auto lg:flex-shrink-0 flex items-center flex-wrap gap-2 lg:flex-col lg:items-stretch">
             <button
               type="button"
               onClick={() => setContentCollapsed(false)}
               className="content-tab"
               title="Show course content"
             >
-              📂 <span className="hidden sm:inline">Show course content</span>
+              📂<span className="hidden sm:inline lg:hidden"> Show course content</span>
             </button>
             <button
               type="button"
               onClick={() => setContentExpanded(true)}
               className="content-tab tab-amber"
-              title="Open course content in full screen"
+              title={lesson.module?.quickReference
+                ? 'Open course content & quick reference'
+                : 'Open course content in full screen'}
             >
-              📖 Read me
+              📖<span className="lg:hidden"> Read me</span>
             </button>
-            {lesson.module?.quickReference && (
-              <button
-                type="button"
-                onClick={() => setQrOpen(true)}
-                className="content-tab tab-emerald"
-                title="Open the module Quick Reference"
-              >
-                📖 Quick Reference
-              </button>
-            )}
           </div>
         )}
 
@@ -565,41 +573,20 @@ export default function LessonPage() {
             <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
             </div>
+            {lesson.module?.quickReference && (
+              <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3">
+                  📖 Quick Reference
+                </h3>
+                <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-lg prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.module.quickReference}</ReactMarkdown>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
 
-      {/* ─── Module Quick Reference dialog ───
-          Same shell as the course-content dialog above; just pulls from
-          the parent module's quickReference field. */}
-      {qrOpen && lesson.module?.quickReference && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setQrOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Module quick reference"
-        >
-          <div
-            className="relative bg-white dark:bg-gray-900 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl border-4 border-emerald-400 dark:border-emerald-600"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setQrOpen(false)}
-              className="btn-close-green sticky top-0 float-right -mr-2 -mt-2 sm:-mr-4 sm:-mt-4 z-10"
-              title="Close (Esc)"
-              aria-label="Close quick reference"
-            >
-              ✕
-            </button>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">📖 Quick Reference</h2>
-            <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.module.quickReference}</ReactMarkdown>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

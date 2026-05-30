@@ -3,6 +3,7 @@
   "title": "Python Programming Basics",
   "description": "A complete first-programming course, no experience needed. Start from output and variables and build, lesson by lesson, all the way to functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "python",
+  "difficulty": "BEGINNER",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 0,
@@ -1103,58 +1104,41 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Name Tag",
-          "description": "# Challenge: Name Tag\n\nWrite a function `make_label(name, age)` that returns a label string in the form `\"<name> is <age>\"`.\n\nUse an f-string to build the result.\n\n```\nmake_label(\"Sam\", 9)  ->  \"Sam is 9\"\n```",
+          "slug": "greeting",
+          "title": "Greeting",
+          "description": "# Greeting\n\nReturn the string `Hello, NAME!` for the given `name`.\n\n**Examples:**\n- `greeting(\"World\")` → `\"Hello, World!\"`\n- `greeting(\"Ada\")` → `\"Hello, Ada!\"`\n- `greeting(\"Sam\")` → `\"Hello, Sam!\"`\n\n_Implement the function `greeting` in **Python**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "def make_label(name, age):\n    # Return a label like \"Sam is 9\"\n    pass\n",
+          "starterCode": "def greeting(name):\n    return \"\"\n",
           "testCases": [
             {
               "args": [
-                "Sam",
-                9
+                "World"
               ],
-              "expected": "Sam is 9",
-              "label": "Sam, 9"
+              "expected": "Hello, World!",
+              "label": "example 1"
             },
             {
               "args": [
-                "Ada",
-                10
+                "Ada"
               ],
-              "expected": "Ada is 10",
-              "label": "Ada, 10"
+              "expected": "Hello, Ada!",
+              "label": "example 2"
             },
             {
               "args": [
-                "Mia",
-                7
+                "Sam"
               ],
-              "expected": "Mia is 7",
-              "label": "Mia, 7"
-            },
-            {
-              "args": [
-                "Leo",
-                12
-              ],
-              "expected": "Leo is 12",
-              "label": "hidden"
-            },
-            {
-              "args": [
-                "Zoe",
-                8
-              ],
-              "expected": "Zoe is 8",
-              "label": "hidden"
+              "expected": "Hello, Sam!",
+              "label": "example 3"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "greeting",
           "visibleTestCount": 3,
-          "functionName": "make_label",
           "topic": "strings",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🌱 Your very first steps as a coder. Talk to the computer with print, put values into boxes called variables, and bend words to your will."
@@ -1887,53 +1871,52 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Even or Odd",
-          "description": "# Challenge: Even or Odd\n\nWrite a function `is_even(n)` that returns `True` when `n` is even and `False` when it is odd.\n\nThe modulo operator `%` gives the remainder of a division.\n\n```\nis_even(4)  ->  True\nis_even(7)  ->  False\n```",
+          "slug": "larger",
+          "title": "The Larger One",
+          "description": "# The Larger One\n\nReturn the larger of two numbers `a` and `b` (if equal, return either).\n\n**Examples:**\n- `larger(3, 7)` → `7`\n- `larger(10, 2)` → `10`\n- `larger(5, 5)` → `5`\n\n_Implement the function `larger` in **Python**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "def is_even(n):\n    # Return True if n is even, otherwise False\n    pass\n",
+          "starterCode": "def larger(a, b):\n    return 0\n",
           "testCases": [
             {
               "args": [
-                4
-              ],
-              "expected": true,
-              "label": "4 is even"
-            },
-            {
-              "args": [
+                3,
                 7
               ],
-              "expected": false,
-              "label": "7 is odd"
+              "expected": 7,
+              "label": "example 1"
             },
             {
               "args": [
-                0
+                10,
+                2
               ],
-              "expected": true,
-              "label": "0 is even"
+              "expected": 10,
+              "label": "example 2"
             },
             {
               "args": [
-                -2
+                5,
+                5
               ],
-              "expected": true,
-              "label": "hidden"
+              "expected": 5,
+              "label": "example 3"
             },
             {
               "args": [
-                13
+                -1,
+                -4
               ],
-              "expected": false,
-              "label": "hidden"
+              "expected": -1,
+              "label": "example 4"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "larger",
           "visibleTestCount": 3,
-          "functionName": "is_even",
           "topic": "conditionals",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🛤️ Teach your code to choose. Yes/no questions, two roads, and the magic of if / else that turns one program into many."
@@ -2641,53 +2624,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
+          "slug": "sum-to",
           "title": "Sum to N",
-          "description": "# Challenge: Sum to N\n\nWrite a function `sum_to(n)` that returns the sum of all whole numbers from `1` up to and including `n`.\n\nUse a loop and an accumulator variable.\n\n```\nsum_to(5)  ->  15   (1 + 2 + 3 + 4 + 5)\n```",
+          "description": "# Sum to N\n\nReturn the sum `1 + 2 + ... + n`. If `n` is 0 or less, return 0.\n\n**Examples:**\n- `sumTo(5)` → `15`\n- `sumTo(1)` → `1`\n- `sumTo(10)` → `55`\n\n_Implement the function `sumTo` in **Python**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "def sum_to(n):\n    # Return 1 + 2 + ... + n\n    total = 0\n    # your loop here\n    return total\n",
+          "starterCode": "def sumTo(n):\n    return 0\n",
           "testCases": [
             {
               "args": [
                 5
               ],
               "expected": 15,
-              "label": "1..5"
+              "label": "example 1"
             },
             {
               "args": [
                 1
               ],
               "expected": 1,
-              "label": "just 1"
+              "label": "example 2"
             },
             {
               "args": [
                 10
               ],
               "expected": 55,
-              "label": "1..10"
+              "label": "example 3"
             },
             {
               "args": [
-                3
+                0
               ],
-              "expected": 6,
-              "label": "hidden"
+              "expected": 0,
+              "label": "example 4"
             },
             {
               "args": [
                 100
               ],
               "expected": 5050,
-              "label": "hidden"
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "sumTo",
           "visibleTestCount": 3,
-          "functionName": "sum_to",
           "topic": "loops",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🔁 Stop copy-pasting forever. Loops let you do the same job 5 or 50,000 times without typing it twice."
@@ -3426,53 +3411,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Digit Sum",
-          "description": "# Challenge: Digit Sum\n\nWrite a function `digit_sum(n)` that returns the sum of the digits of a non-negative whole number `n`.\n\nHint: you can turn a number into text with `str(n)` and turn a digit back with `int(d)`.\n\n```\ndigit_sum(123)  ->  6   (1 + 2 + 3)\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def digit_sum(n):\n    # Return the sum of the digits of n\n    pass\n",
+          "slug": "is-even",
+          "title": "Even or Odd",
+          "description": "# Even or Odd\n\nReturn `true` if `n` is even, `false` if it is odd.\n\n**Examples:**\n- `isEven(4)` → `true`\n- `isEven(7)` → `false`\n- `isEven(0)` → `true`\n\n_Implement the function `isEven` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def isEven(n):\n    return False\n",
           "testCases": [
             {
               "args": [
-                123
+                4
               ],
-              "expected": 6,
-              "label": "1+2+3"
+              "expected": true,
+              "label": "example 1"
             },
             {
               "args": [
-                49
+                7
               ],
-              "expected": 13,
-              "label": "4+9"
+              "expected": false,
+              "label": "example 2"
             },
             {
               "args": [
                 0
               ],
-              "expected": 0,
-              "label": "zero"
+              "expected": true,
+              "label": "example 3"
             },
             {
               "args": [
-                1000
+                -2
               ],
-              "expected": 1,
-              "label": "hidden"
+              "expected": true,
+              "label": "example 4"
             },
             {
               "args": [
-                99999
+                99
               ],
-              "expected": 45,
-              "label": "hidden"
+              "expected": false,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "isEven",
           "visibleTestCount": 3,
-          "functionName": "digit_sum",
-          "topic": "types",
-          "sortOrder": 1
+          "topic": "operators",
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🏷️ What's really inside your variables? Numbers, words, true/false — plus how to safely turn one type into another."
@@ -4184,53 +4171,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
+          "slug": "grade",
           "title": "Letter Grade",
-          "description": "# Challenge: Letter Grade\n\nWrite a function `letter_grade(score)` that returns a letter for a test score:\n\n- `90` or above -> `\"A\"`\n- `80`-`89` -> `\"B\"`\n- `70`-`79` -> `\"C\"`\n- `60`-`69` -> `\"D\"`\n- below `60` -> `\"F\"`\n\nUse `if` / `elif` / `else`.\n\n```\nletter_grade(85)  ->  \"B\"\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def letter_grade(score):\n    # Return 'A', 'B', 'C', 'D' or 'F'\n    pass\n",
+          "description": "# Letter Grade\n\nReturn the letter grade for a `score`: 90+ → `A`, 80+ → `B`, 70+ → `C`, 60+ → `D`, else `F`.\n\n**Examples:**\n- `grade(95)` → `\"A\"`\n- `grade(83)` → `\"B\"`\n- `grade(71)` → `\"C\"`\n\n_Implement the function `grade` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def grade(score):\n    return \"\"\n",
           "testCases": [
             {
               "args": [
                 95
               ],
               "expected": "A",
-              "label": "95 -> A"
+              "label": "example 1"
             },
             {
               "args": [
-                85
+                83
               ],
               "expected": "B",
-              "label": "85 -> B"
+              "label": "example 2"
             },
             {
               "args": [
-                72
+                71
               ],
               "expected": "C",
-              "label": "72 -> C"
+              "label": "example 3"
             },
             {
               "args": [
                 60
               ],
               "expected": "D",
-              "label": "hidden"
+              "label": "example 4"
             },
             {
               "args": [
                 40
               ],
               "expected": "F",
-              "label": "hidden"
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "grade",
           "visibleTestCount": 3,
-          "functionName": "letter_grade",
           "topic": "conditionals",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🪜 More than two roads. Stack else-if ladders, nest decisions inside decisions, and combine questions with and / or / not."
@@ -5248,58 +5237,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Greatest Common Divisor",
-          "description": "# Challenge: Greatest Common Divisor\n\nWrite a function `gcd(a, b)` that returns the largest number that divides **both** `a` and `b`.\n\nUse a `while` loop with Euclid's method: repeatedly replace `(a, b)` with `(b, a % b)` until `b` is `0`. The answer is then `a`.\n\n```\ngcd(12, 8)  ->  4\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def gcd(a, b):\n    # Return the greatest common divisor of a and b\n    pass\n",
+          "slug": "count-vowels",
+          "title": "Count the Vowels",
+          "description": "# Count the Vowels\n\nReturn how many vowels (`a e i o u`, any case) are in the string `s`.\n\n**Examples:**\n- `countVowels(\"hello\")` → `2`\n- `countVowels(\"RHYTHM\")` → `0`\n- `countVowels(\"AEIOU\")` → `5`\n\n_Implement the function `countVowels` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def countVowels(s):\n    return 0\n",
           "testCases": [
             {
               "args": [
-                12,
-                8
+                "hello"
               ],
-              "expected": 4,
-              "label": "12 & 8"
+              "expected": 2,
+              "label": "example 1"
             },
             {
               "args": [
-                54,
-                24
+                "RHYTHM"
               ],
-              "expected": 6,
-              "label": "54 & 24"
+              "expected": 0,
+              "label": "example 2"
             },
             {
               "args": [
-                7,
-                13
+                "AEIOU"
               ],
-              "expected": 1,
-              "label": "coprime"
+              "expected": 5,
+              "label": "example 3"
             },
             {
               "args": [
-                100,
-                10
+                "programming"
               ],
-              "expected": 10,
-              "label": "hidden"
+              "expected": 3,
+              "label": "example 4"
             },
             {
               "args": [
-                17,
-                17
+                ""
               ],
-              "expected": 17,
-              "label": "hidden"
+              "expected": 0,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "countVowels",
           "visibleTestCount": 3,
-          "functionName": "gcd",
           "topic": "loops",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns."
@@ -5995,63 +5981,60 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Max of Three",
-          "description": "# Challenge: Max of Three\n\nWrite a function `max_of_three(a, b, c)` that returns the largest of its three arguments.\n\nDo it with your own `if` statements — don't use the built-in `max()`.\n\n```\nmax_of_three(4, 9, 7)  ->  9\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def max_of_three(a, b, c):\n    # Return the largest of a, b, c (don't use max())\n    pass\n",
+          "slug": "power",
+          "title": "Power",
+          "description": "# Power\n\nReturn `base` raised to the power `exp` (with `exp` a non-negative whole number). Do it with a loop — don't use the built-in power operator.\n\n**Examples:**\n- `power(2, 3)` → `8`\n- `power(5, 0)` → `1`\n- `power(3, 2)` → `9`\n\n_Implement the function `power` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def power(base, exp):\n    return 0\n",
           "testCases": [
             {
               "args": [
-                4,
-                9,
-                7
-              ],
-              "expected": 9,
-              "label": "middle biggest"
-            },
-            {
-              "args": [
-                20,
-                5,
-                8
-              ],
-              "expected": 20,
-              "label": "first biggest"
-            },
-            {
-              "args": [
-                1,
-                1,
-                1
-              ],
-              "expected": 1,
-              "label": "all equal"
-            },
-            {
-              "args": [
-                -5,
-                -2,
-                -9
-              ],
-              "expected": -2,
-              "label": "hidden"
-            },
-            {
-              "args": [
-                10,
-                10,
+                2,
                 3
               ],
+              "expected": 8,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                0
+              ],
+              "expected": 1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                3,
+                2
+              ],
+              "expected": 9,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                10,
+                1
+              ],
               "expected": 10,
-              "label": "hidden"
+              "label": "example 4"
+            },
+            {
+              "args": [
+                2,
+                10
+              ],
+              "expected": 1024,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "power",
           "visibleTestCount": 3,
-          "functionName": "max_of_three",
           "topic": "functions",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🧰 Build your own commands. Functions bundle work into a name you can reuse — your first taste of real coding power."
@@ -7062,53 +7045,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Count the Vowels",
-          "description": "# Challenge: Count the Vowels\n\nWrite a function `count_vowels(s)` that returns how many vowels (`a`, `e`, `i`, `o`, `u`) are in the string `s`.\n\nCount both upper and lower case letters.\n\n```\ncount_vowels(\"hello\")  ->  2\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def count_vowels(s):\n    # Count the vowels (a, e, i, o, u) in s\n    pass\n",
+          "slug": "reverse-string",
+          "title": "Reverse a String",
+          "description": "# Reverse a String\n\nReturn the string `s` reversed.\n\n**Examples:**\n- `reverseString(\"hello\")` → `\"olleh\"`\n- `reverseString(\"abc\")` → `\"cba\"`\n- `reverseString(\"\")` → `\"\"`\n\n_Implement the function `reverseString` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def reverseString(s):\n    return \"\"\n",
           "testCases": [
             {
               "args": [
                 "hello"
               ],
-              "expected": 2,
-              "label": "e, o"
+              "expected": "olleh",
+              "label": "example 1"
             },
             {
               "args": [
-                "sky"
+                "abc"
               ],
-              "expected": 0,
-              "label": "no vowels"
-            },
-            {
-              "args": [
-                "aeiou"
-              ],
-              "expected": 5,
-              "label": "all vowels"
-            },
-            {
-              "args": [
-                "Programming"
-              ],
-              "expected": 3,
-              "label": "hidden (mixed case)"
+              "expected": "cba",
+              "label": "example 2"
             },
             {
               "args": [
                 ""
               ],
-              "expected": 0,
-              "label": "hidden (empty)"
+              "expected": "",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "racecar"
+              ],
+              "expected": "racecar",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                "a"
+              ],
+              "expected": "a",
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "reverseString",
           "visibleTestCount": 3,
-          "functionName": "count_vowels",
           "topic": "strings",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🧵 Words are sequences. Slice them, search them, transform them — string superpowers for handling real-world text."
@@ -8107,12 +8092,26 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Word Counts",
-          "description": "# Challenge: Word Counts\n\nWrite a function `word_counts(words)` that takes a list of words and returns a dictionary mapping each word to the number of times it appears.\n\n```\nword_counts([\"a\", \"b\", \"a\"])  ->  {\"a\": 2, \"b\": 1}\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def word_counts(words):\n    # Return a dict mapping each word to how many times it appears\n    pass\n",
+          "slug": "unique-count",
+          "title": "Count Unique",
+          "description": "# Count Unique\n\nReturn how many **distinct** values are in the list `items`.\n\n**Examples:**\n- `uniqueCount([1, 2, 2, 3, 3, 3])` → `3`\n- `uniqueCount([\"a\", \"b\", \"a\"])` → `2`\n- `uniqueCount([])` → `0`\n\n_Implement the function `uniqueCount` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def uniqueCount(items):\n    return 0\n",
           "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": 3,
+              "label": "example 1"
+            },
             {
               "args": [
                 [
@@ -8121,66 +8120,45 @@
                   "a"
                 ]
               ],
-              "expected": {
-                "a": 2,
-                "b": 1
-              },
-              "label": "a twice"
-            },
-            {
-              "args": [
-                [
-                  "x"
-                ]
-              ],
-              "expected": {
-                "x": 1
-              },
-              "label": "single word"
-            },
-            {
-              "args": [
-                [
-                  "go",
-                  "go",
-                  "go",
-                  "stop"
-                ]
-              ],
-              "expected": {
-                "go": 3,
-                "stop": 1
-              },
-              "label": "counts"
+              "expected": 2,
+              "label": "example 2"
             },
             {
               "args": [
                 []
               ],
-              "expected": {},
-              "label": "hidden (empty)"
+              "expected": 0,
+              "label": "example 3"
             },
             {
               "args": [
                 [
-                  "red",
-                  "blue",
-                  "red",
-                  "blue"
+                  5
                 ]
               ],
-              "expected": {
-                "red": 2,
-                "blue": 2
-              },
-              "label": "hidden"
+              "expected": 1,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  7,
+                  7,
+                  7,
+                  8
+                ]
+              ],
+              "expected": 2,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "uniqueCount",
           "visibleTestCount": 3,
-          "functionName": "word_counts",
           "topic": "collections",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "📋 One variable, many things. Lists, tuples, dictionaries, sets — the boxes that hold everything else in computing."
@@ -8867,53 +8845,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Factorial (recursion)",
-          "description": "# Challenge: Factorial\n\nWrite a function `factorial(n)` that returns `n!` = `1 * 2 * ... * n`, using **recursion** (the function calls itself).\n\nRemember the base case: `factorial(0)` is `1`.\n\n```\nfactorial(5)  ->  120\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def factorial(n):\n    # Return n! using recursion\n    pass\n",
+          "slug": "factorial",
+          "title": "Factorial",
+          "description": "# Factorial\n\nReturn `n!` (n factorial) using **recursion**. `factorial(0)` is 1.\n\n**Examples:**\n- `factorial(5)` → `120`\n- `factorial(0)` → `1`\n- `factorial(1)` → `1`\n\n_Implement the function `factorial` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def factorial(n):\n    return 0\n",
           "testCases": [
+            {
+              "args": [
+                5
+              ],
+              "expected": 120,
+              "label": "example 1"
+            },
             {
               "args": [
                 0
               ],
               "expected": 1,
-              "label": "base case"
+              "label": "example 2"
             },
             {
               "args": [
                 1
               ],
               "expected": 1,
-              "label": "1!"
-            },
-            {
-              "args": [
-                5
-              ],
-              "expected": 120,
-              "label": "5!"
+              "label": "example 3"
             },
             {
               "args": [
                 6
               ],
               "expected": 720,
-              "label": "hidden"
+              "label": "example 4"
             },
             {
               "args": [
-                10
+                3
               ],
-              "expected": 3628800,
-              "label": "hidden"
+              "expected": 6,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "visibleTestCount": 3,
+          "language": "python",
           "functionName": "factorial",
+          "visibleTestCount": 3,
           "topic": "recursion",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🔍 Be a code detective. Trace bugs line by line, then meet recursion — functions that call themselves like Russian dolls."
@@ -9892,75 +9872,78 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Linear Search",
-          "description": "# Challenge: Linear Search\n\nWrite a function `linear_search(values, target)` that returns the **index** of the first time `target` appears in the list `values`, or `-1` if it is not there.\n\n```\nlinear_search([3, 7, 1, 9], 9)  ->  3\nlinear_search([3, 7, 1, 9], 4)  ->  -1\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "def linear_search(values, target):\n    # Return the index of target in values, or -1 if not found\n    pass\n",
+          "slug": "binary-search",
+          "title": "Binary Search",
+          "description": "# Binary Search\n\nGiven a **sorted** list `arr` and a `target`, return the **index** of the target using binary search, or `-1` if it is not present.\n\n**Examples:**\n- `binarySearch([1, 3, 5, 7, 9], 5)` → `2`\n- `binarySearch([1, 3, 5, 7, 9], 6)` → `-1`\n- `binarySearch([2, 4, 6], 2)` → `0`\n\n_Implement the function `binarySearch` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def binarySearch(arr, target):\n    return -1\n",
           "testCases": [
             {
               "args": [
                 [
-                  3,
-                  7,
                   1,
+                  3,
+                  5,
+                  7,
                   9
                 ],
-                9
+                5
               ],
-              "expected": 3,
-              "label": "found at end"
+              "expected": 2,
+              "label": "example 1"
             },
             {
               "args": [
                 [
-                  3,
-                  7,
                   1,
+                  3,
+                  5,
+                  7,
                   9
                 ],
-                7
-              ],
-              "expected": 1,
-              "label": "found early"
-            },
-            {
-              "args": [
-                [
-                  3,
-                  7,
-                  1,
-                  9
-                ],
-                4
+                6
               ],
               "expected": -1,
-              "label": "not found"
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  2,
+                  4,
+                  6
+                ],
+                2
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  1
+                ],
+                1
+              ],
+              "expected": 0,
+              "label": "example 4"
             },
             {
               "args": [
                 [],
-                5
+                3
               ],
               "expected": -1,
-              "label": "hidden (empty)"
-            },
-            {
-              "args": [
-                [
-                  5
-                ],
-                5
-              ],
-              "expected": 0,
-              "label": "hidden (first)"
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "binarySearch",
           "visibleTestCount": 3,
-          "functionName": "linear_search",
           "topic": "searching",
-          "sortOrder": 1
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🏆 The classic algorithms every coder learns. Recipes for finding things and putting them in order, plus how fast each one is."
@@ -10625,53 +10608,55 @@
       ],
       "challenges": [
         {
-          "slug": "challenge-1",
-          "title": "Balanced Parentheses",
-          "description": "# Challenge: Balanced Parentheses\n\nWrite a function `is_balanced(s)` that returns `True` if every opening `(` in the string `s` has a matching closing `)` in the right order, and `False` otherwise.\n\nUse a **stack**: push on `(`, pop on `)`. The string contains only `(` and `)` characters.\n\n```\nis_balanced(\"(())\")  ->  True\nis_balanced(\"(()\")   ->  False\n```",
-          "difficulty": "HARD",
-          "starterCode": "def is_balanced(s):\n    # Return True if the parentheses in s are balanced\n    pass\n",
+          "slug": "balanced-brackets",
+          "title": "Balanced Brackets",
+          "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced (`()`, `[]`, `{}`). Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def isBalanced(s):\n    return False\n",
           "testCases": [
             {
               "args": [
-                "()"
+                "()[]{}"
               ],
               "expected": true,
-              "label": "simple pair"
+              "label": "example 1"
             },
             {
               "args": [
-                "(())"
+                "([{}])"
               ],
               "expected": true,
-              "label": "nested"
+              "label": "example 2"
             },
             {
               "args": [
-                "(()"
+                "(]"
               ],
               "expected": false,
-              "label": "missing close"
+              "label": "example 3"
             },
             {
               "args": [
-                ")("
+                "(("
               ],
               "expected": false,
-              "label": "hidden (wrong order)"
+              "label": "example 4"
             },
             {
               "args": [
-                "((()))"
+                ""
               ],
               "expected": true,
-              "label": "hidden (deep)"
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
+          "language": "python",
+          "functionName": "isBalanced",
           "visibleTestCount": 3,
-          "functionName": "is_balanced",
-          "topic": "data-structures",
-          "sortOrder": 1
+          "topic": "stacks",
+          "sortOrder": 1,
+          "minAge": 7
         }
       ],
       "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."

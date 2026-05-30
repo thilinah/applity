@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
-import { themeAsset } from '../../api/client';
-import { SunnyIcon, MoonyIcon } from '../Kids/KidArt';
+import { SunnyIcon, MoonyIcon, RobotPal } from '../Kids/KidArt';
 import XpBadge from '../XpBadge';
+import RobotAvatar from '../Avatar/RobotAvatar';
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
@@ -33,6 +33,22 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', onClick);
   }, [menuOpen]);
 
+  // ── Logo eye-roll ──
+  // Reuse RobotPal's existing 'wrong' mood (the .pupil-roll animation) as a
+  // playful hover effect on the brand mark. Bumping `rollKey` remounts the SVG
+  // so the roll re-triggers on every hover; we drop back to 'idle' once the two
+  // rolls (~2.8s) finish.
+  const [rollKey, setRollKey] = useState(0);
+  const [rolling, setRolling] = useState(false);
+  const rollTimer = useRef<number | null>(null);
+  const triggerEyeRoll = () => {
+    setRollKey((k) => k + 1);
+    setRolling(true);
+    if (rollTimer.current) window.clearTimeout(rollTimer.current);
+    rollTimer.current = window.setTimeout(() => setRolling(false), 2800);
+  };
+  useEffect(() => () => { if (rollTimer.current) window.clearTimeout(rollTimer.current); }, []);
+
   const linkClass =
     'text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400';
   const mobileLinkClass =
@@ -41,15 +57,16 @@ export default function Navbar() {
   return (
     <nav className="bg-white dark:bg-gray-800 border-b-4 border-amber-300/70 dark:border-amber-500/40 px-4 sm:px-6 py-3">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-        <Link to="/" aria-label="Applity home" className="flex items-center gap-3 flex-shrink-0">
-          <img
-            src={themeAsset('applity-logo.svg')}
-            alt="Applity"
-            className="h-9 w-auto"
-            /* Native dimensions help the browser reserve space before the SVG loads. */
-            width={592}
-            height={260}
-          />
+        <Link
+          to="/"
+          aria-label="Applity home"
+          className="flex items-center gap-3 flex-shrink-0"
+          onMouseEnter={triggerEyeRoll}
+          onFocus={triggerEyeRoll}
+        >
+          {/* Brand mark is RobotPal (the lesson-coach robot). Hovering or
+              focusing the logo re-triggers its built-in eye-roll. */}
+          <RobotPal key={rollKey} mood={rolling ? 'wrong' : 'idle'} className="h-10 w-auto" />
           {/* Sticker is decorative — hidden on phones to save space. */}
           <span className="kids-sticker hidden md:inline-flex" aria-hidden>$ ./code</span>
         </Link>
@@ -60,7 +77,15 @@ export default function Navbar() {
             <>
               <Link to="/curriculum" className={linkClass}>Courses</Link>
               <Link to="/challenges" className={linkClass}>Challenges</Link>
-              <Link to="/profile" className={linkClass}>Profile</Link>
+              <Link to="/profile" className={`${linkClass} flex items-center gap-2`}>
+                <RobotAvatar
+                  username={user.username ?? user.name}
+                  size={28}
+                  title={`${user.name}'s robot`}
+                  className="rounded-lg ring-1 ring-black/5"
+                />
+                Profile
+              </Link>
               <XpBadge xp={user.xp ?? 0} />
               <button onClick={handleLogout} className="text-gray-500 hover:text-red-500 text-sm">
                 Logout

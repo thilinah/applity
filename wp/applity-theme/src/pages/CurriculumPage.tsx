@@ -13,6 +13,13 @@ const LANG_THEME: Record<string, { emoji: string; accent: string; border: string
 };
 const themeFor = (lang?: string) => LANG_THEME[lang ?? 'python'] ?? LANG_THEME.python;
 
+// Skill-level badge styling. Keyed by the API's uppercase difficulty value.
+const DIFFICULTY_BADGE: Record<string, { label: string; emoji: string; className: string }> = {
+  BEGINNER:     { label: 'Beginner',     emoji: '🌱', className: 'bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200' },
+  INTERMEDIATE: { label: 'Intermediate', emoji: '⚡', className: 'bg-amber-100 dark:bg-amber-900/60 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200' },
+  ADVANCED:     { label: 'Advanced',     emoji: '🔥', className: 'bg-rose-100 dark:bg-rose-900/60 border border-rose-300 dark:border-rose-700 text-rose-800 dark:text-rose-200' },
+};
+
 export default function CurriculumPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
@@ -52,6 +59,14 @@ export default function CurriculumPage() {
                   <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">{course.title}</h2>
                   <p className="text-sm text-gray-700 dark:text-gray-300 mt-2 line-clamp-3">{course.description}</p>
                   <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                    {course.difficulty && DIFFICULTY_BADGE[course.difficulty] ? (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 ${DIFFICULTY_BADGE[course.difficulty].className}`}
+                        title={`Recommended skill level: ${DIFFICULTY_BADGE[course.difficulty].label}`}
+                      >
+                        {DIFFICULTY_BADGE[course.difficulty].emoji} {DIFFICULTY_BADGE[course.difficulty].label}
+                      </span>
+                    ) : null}
                     {course.minAge && course.minAge > 0 ? (
                       <span
                         className="rounded-full bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-200"

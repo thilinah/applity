@@ -3,6 +3,7 @@
   "title": "PHP Programming Basics",
   "description": "A complete first-programming course in PHP 8.0, no experience needed. Build from echo and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
   "language": "php",
+  "difficulty": "BEGINNER",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 1,
@@ -1094,19 +1095,41 @@
       ],
       "challenges": [
         {
-          "slug": "cinema-tickets",
-          "title": "Cinema Tickets",
-          "description": "# Challenge: Cinema Tickets\n\nA cinema charges 8 per adult ticket and 5 per child ticket. A family buys 2 adult tickets and 3 child tickets. Using `$adults`, `$children` and the `.` operator, echo the adult cost, the child cost, and the total. Output must be exactly:\n```\nAdults: 16\nChildren: 15\nTotal: 31\n```",
+          "slug": "greeting",
+          "title": "Greeting",
+          "description": "# Greeting\n\nReturn the string `Hello, NAME!` for the given `name`.\n\n**Examples:**\n- `greeting(\"World\")` → `\"Hello, World!\"`\n- `greeting(\"Ada\")` → `\"Hello, Ada!\"`\n- `greeting(\"Sam\")` → `\"Hello, Sam!\"`\n\n_Implement the function `greeting` in **PHP**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "$adults = 2 * 8;\n$children = 3 * 5;\n// echo the three lines\n",
+          "starterCode": "function greeting($name) {\n  return \"\";\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Adults: 16\nChildren: 15\nTotal: 31"
+              "args": [
+                "World"
+              ],
+              "expected": "Hello, World!",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "Ada"
+              ],
+              "expected": "Hello, Ada!",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "Sam"
+              ],
+              "expected": "Hello, Sam!",
+              "label": "example 3"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "greeting",
+          "visibleTestCount": 3,
+          "topic": "strings",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🌱 Your very first steps as a coder. Talk to the computer with print, put values into boxes called variables, and bend words to your will."
@@ -1798,19 +1821,52 @@
       ],
       "challenges": [
         {
-          "slug": "grade-bands",
-          "title": "Grade Bands",
-          "description": "# Challenge: Grade Bands\n\nTurn a test score into a letter grade with `if / elseif / else`. Set `$score = 82;` and apply: >=90 A, >=80 B, >=70 C, >=60 D, else F. Output must be exactly:\n```\nGrade: B\n```",
+          "slug": "larger",
+          "title": "The Larger One",
+          "description": "# The Larger One\n\nReturn the larger of two numbers `a` and `b` (if equal, return either).\n\n**Examples:**\n- `larger(3, 7)` → `7`\n- `larger(10, 2)` → `10`\n- `larger(5, 5)` → `5`\n\n_Implement the function `larger` in **PHP**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "$score = 82;\n// echo the correct \"Grade: X\" line\n",
+          "starterCode": "function larger($a, $b) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Grade: B"
+              "args": [
+                3,
+                7
+              ],
+              "expected": 7,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                10,
+                2
+              ],
+              "expected": 10,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": 5,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                -1,
+                -4
+              ],
+              "expected": -1,
+              "label": "example 4"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "larger",
+          "visibleTestCount": 3,
+          "topic": "conditionals",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🛤️ Teach your code to choose. Yes/no questions, two roads, and the magic of if / else that turns one program into many."
@@ -2486,19 +2542,55 @@
       ],
       "challenges": [
         {
-          "slug": "star-triangle",
-          "title": "Star Triangle",
-          "description": "# Challenge: Star Triangle\n\nUse a loop and `str_repeat(\"*\", $i)` to echo a left-aligned triangle of 5 rows. Output must be exactly:\n```\n*\n**\n***\n****\n*****\n```",
+          "slug": "sum-to",
+          "title": "Sum to N",
+          "description": "# Sum to N\n\nReturn the sum `1 + 2 + ... + n`. If `n` is 0 or less, return 0.\n\n**Examples:**\n- `sumTo(5)` → `15`\n- `sumTo(1)` → `1`\n- `sumTo(10)` → `55`\n\n_Implement the function `sumTo` in **PHP**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "// loop 1..5 and echo str_repeat(\"*\", $i) each time\n",
+          "starterCode": "function sumTo($n) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "*\n**\n***\n****\n*****"
+              "args": [
+                5
+              ],
+              "expected": 15,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": 1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": 55,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                100
+              ],
+              "expected": 5050,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "sumTo",
+          "visibleTestCount": 3,
+          "topic": "loops",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🔁 Stop copy-pasting forever. Loops let you do the same job 5 or 50,000 times without typing it twice."
@@ -3206,19 +3298,55 @@
       ],
       "challenges": [
         {
-          "slug": "celsius-to-fahrenheit",
-          "title": "Celsius to Fahrenheit",
-          "description": "# Challenge: Celsius to Fahrenheit\n\nConvert 25 Celsius to Fahrenheit with `F = C * 9 / 5 + 32`. Set `$c = 25;` and echo the result. Output must be exactly:\n```\n77\n```\n(In PHP this is `77`, since the result is a whole number.)",
+          "slug": "is-even",
+          "title": "Even or Odd",
+          "description": "# Even or Odd\n\nReturn `true` if `n` is even, `false` if it is odd.\n\n**Examples:**\n- `isEven(4)` → `true`\n- `isEven(7)` → `false`\n- `isEven(0)` → `true`\n\n_Implement the function `isEven` in **PHP**. Return the right value — don't print it._",
           "difficulty": "EASY",
-          "starterCode": "$c = 25;\n// compute and echo F\n",
+          "starterCode": "function isEven($n) {\n  return false;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "77"
+              "args": [
+                4
+              ],
+              "expected": true,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": false,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": true,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                -2
+              ],
+              "expected": true,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                99
+              ],
+              "expected": false,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "isEven",
+          "visibleTestCount": 3,
+          "topic": "operators",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🏷️ What's really inside your variables? Numbers, words, true/false — plus how to safely turn one type into another."
@@ -3921,19 +4049,55 @@
       ],
       "challenges": [
         {
-          "slug": "leap-year",
-          "title": "Leap Year",
-          "description": "# Challenge: Leap Year\n\nA year is a leap year if divisible by 4, except century years which must also be divisible by 400. Set `$year = 2024;` and show `true`/`false` with `var_export()` using the rule: divisible by 4 AND (not divisible by 100 OR divisible by 400). Output must be exactly:\n```\ntrue\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "$year = 2024;\n// var_export the leap-year test\n",
+          "slug": "grade",
+          "title": "Letter Grade",
+          "description": "# Letter Grade\n\nReturn the letter grade for a `score`: 90+ → `A`, 80+ → `B`, 70+ → `C`, 60+ → `D`, else `F`.\n\n**Examples:**\n- `grade(95)` → `\"A\"`\n- `grade(83)` → `\"B\"`\n- `grade(71)` → `\"C\"`\n\n_Implement the function `grade` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function grade($score) {\n  return \"\";\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "true"
+              "args": [
+                95
+              ],
+              "expected": "A",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                83
+              ],
+              "expected": "B",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                71
+              ],
+              "expected": "C",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": "D",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                40
+              ],
+              "expected": "F",
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "grade",
+          "visibleTestCount": 3,
+          "topic": "conditionals",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🪜 More than two roads. Stack else-if ladders, nest decisions inside decisions, and combine questions with and / or / not."
@@ -4943,19 +5107,55 @@
       ],
       "challenges": [
         {
-          "slug": "number-triangle",
-          "title": "Number Triangle",
-          "description": "# Challenge: Number Triangle\n\nUse nested loops to echo a triangle where row `$i` contains the numbers 1..`$i` separated by spaces, for `$i` from 1 to 5. Build each row, then `trim()` the trailing space. Output must be exactly:\n```\n1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "for ($i = 1; $i <= 5; $i++) {\n    $row = \"\";\n    \n}\n",
+          "slug": "count-vowels",
+          "title": "Count the Vowels",
+          "description": "# Count the Vowels\n\nReturn how many vowels (`a e i o u`, any case) are in the string `s`.\n\n**Examples:**\n- `countVowels(\"hello\")` → `2`\n- `countVowels(\"RHYTHM\")` → `0`\n- `countVowels(\"AEIOU\")` → `5`\n\n_Implement the function `countVowels` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function countVowels($s) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5"
+              "args": [
+                "hello"
+              ],
+              "expected": 2,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "RHYTHM"
+              ],
+              "expected": 0,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "AEIOU"
+              ],
+              "expected": 5,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "programming"
+              ],
+              "expected": 3,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": 0,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "countVowels",
+          "visibleTestCount": 3,
+          "topic": "loops",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns."
@@ -5651,19 +5851,60 @@
       ],
       "challenges": [
         {
-          "slug": "max-of-three-fn",
-          "title": "Max of Three",
-          "description": "# Challenge: Max of Three\n\nWrite `max_of_three($a, $b, $c)` that returns the largest (without `max()`). Echo `max_of_three(4, 9, 7)` and `max_of_three(20, 5, 8)`. Output must be exactly:\n```\n9\n20\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "function max_of_three($a, $b, $c) {\n    \n}\necho max_of_three(4, 9, 7), \"\\n\";\necho max_of_three(20, 5, 8), \"\\n\";\n",
+          "slug": "power",
+          "title": "Power",
+          "description": "# Power\n\nReturn `base` raised to the power `exp` (with `exp` a non-negative whole number). Do it with a loop — don't use the built-in power operator.\n\n**Examples:**\n- `power(2, 3)` → `8`\n- `power(5, 0)` → `1`\n- `power(3, 2)` → `9`\n\n_Implement the function `power` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function power($base, $exp) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "9\n20"
+              "args": [
+                2,
+                3
+              ],
+              "expected": 8,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                0
+              ],
+              "expected": 1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                3,
+                2
+              ],
+              "expected": 9,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                10,
+                1
+              ],
+              "expected": 10,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                2,
+                10
+              ],
+              "expected": 1024,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "power",
+          "visibleTestCount": 3,
+          "topic": "functions",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🧰 Build your own commands. Functions bundle work into a name you can reuse — your first taste of real coding power."
@@ -6669,19 +6910,55 @@
       ],
       "challenges": [
         {
-          "slug": "palindrome-check",
-          "title": "Palindrome Check",
-          "description": "# Challenge: Palindrome Check\n\nA palindrome reads the same forwards and backwards. Set `$word = \"racecar\";` and show whether it equals its reverse (`strrev`) with `var_export()`. Output must be exactly:\n```\ntrue\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "$word = \"racecar\";\n// var_export whether it equals its reverse\n",
+          "slug": "reverse-string",
+          "title": "Reverse a String",
+          "description": "# Reverse a String\n\nReturn the string `s` reversed.\n\n**Examples:**\n- `reverseString(\"hello\")` → `\"olleh\"`\n- `reverseString(\"abc\")` → `\"cba\"`\n- `reverseString(\"\")` → `\"\"`\n\n_Implement the function `reverseString` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function reverseString($s) {\n  return \"\";\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "true"
+              "args": [
+                "hello"
+              ],
+              "expected": "olleh",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "abc"
+              ],
+              "expected": "cba",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": "",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "racecar"
+              ],
+              "expected": "racecar",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                "a"
+              ],
+              "expected": "a",
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "reverseString",
+          "visibleTestCount": 3,
+          "topic": "strings",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🧵 Words are sequences. Slice them, search them, transform them — string superpowers for handling real-world text."
@@ -7666,19 +7943,73 @@
       ],
       "challenges": [
         {
-          "slug": "top-scorer",
-          "title": "Top Scorer",
-          "description": "# Challenge: Top Scorer\n\nGiven `$data = [[\"Sam\", 82], [\"Ana\", 95], [\"Lee\", 88]];`, find and echo the name of the highest scorer. Output must be exactly:\n```\nAna\n```",
-          "difficulty": "MEDIUM",
-          "starterCode": "$data = [[\"Sam\", 82], [\"Ana\", 95], [\"Lee\", 88]];\n// track the best name and score as you loop, then echo the name\n",
+          "slug": "unique-count",
+          "title": "Count Unique",
+          "description": "# Count Unique\n\nReturn how many **distinct** values are in the list `items`.\n\n**Examples:**\n- `uniqueCount([1, 2, 2, 3, 3, 3])` → `3`\n- `uniqueCount([\"a\", \"b\", \"a\"])` → `2`\n- `uniqueCount([])` → `0`\n\n_Implement the function `uniqueCount` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function uniqueCount($items) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "Ana"
+              "args": [
+                [
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": 3,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": 2,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "expected": 1,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  7,
+                  7,
+                  7,
+                  8
+                ]
+              ],
+              "expected": 2,
+              "label": "example 5"
             }
           ],
           "maxScore": 100,
-          "sortOrder": 1
+          "language": "php",
+          "functionName": "uniqueCount",
+          "visibleTestCount": 3,
+          "topic": "collections",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "📋 One variable, many things. Arrays, associative arrays, and unique-value tricks — the boxes that hold everything else in computing."
@@ -8362,19 +8693,55 @@
       ],
       "challenges": [
         {
-          "slug": "recursive-power",
-          "title": "Recursive Power",
-          "description": "# Challenge: Recursive Power\n\nWrite a recursive `power($base, $exp)` that computes `$base` to the `$exp` **without** using `**`. The base case is `$exp == 0` (returns 1). Echo `power(2, 10)`. Output must be exactly:\n```\n1024\n```",
-          "difficulty": "HARD",
-          "starterCode": "function power($base, $exp) {\n    \n}\necho power(2, 10), \"\\n\";\n",
+          "slug": "factorial",
+          "title": "Factorial",
+          "description": "# Factorial\n\nReturn `n!` (n factorial) using **recursion**. `factorial(0)` is 1.\n\n**Examples:**\n- `factorial(5)` → `120`\n- `factorial(0)` → `1`\n- `factorial(1)` → `1`\n\n_Implement the function `factorial` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function factorial($n) {\n  return 0;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "1024"
+              "args": [
+                5
+              ],
+              "expected": 120,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": 1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": 1,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                6
+              ],
+              "expected": 720,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                3
+              ],
+              "expected": 6,
+              "label": "example 5"
             }
           ],
-          "maxScore": 150,
-          "sortOrder": 1
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "factorial",
+          "visibleTestCount": 3,
+          "topic": "recursion",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🔍 Be a code detective. Trace bugs line by line, then meet recursion — functions that call themselves like Russian dolls."
@@ -9348,19 +9715,78 @@
       ],
       "challenges": [
         {
-          "slug": "sort-then-search",
-          "title": "Sort then Search",
-          "description": "# Challenge: Sort then Search\n\nGiven `$data = [38, 27, 43, 3, 9, 82, 10];`: sort it (bubble sort or any sort you wrote) and echo it joined by `, `, then use binary search on the sorted array to find `43` and echo its index. Output must be exactly:\n```\n3, 9, 10, 27, 38, 43, 82\n5\n```",
-          "difficulty": "HARD",
-          "starterCode": "// define bubble_sort and binary_search\n$data = [38, 27, 43, 3, 9, 82, 10];\n// 1) sort and echo  2) binary search for 43 and echo the index\n",
+          "slug": "binary-search",
+          "title": "Binary Search",
+          "description": "# Binary Search\n\nGiven a **sorted** list `arr` and a `target`, return the **index** of the target using binary search, or `-1` if it is not present.\n\n**Examples:**\n- `binarySearch([1, 3, 5, 7, 9], 5)` → `2`\n- `binarySearch([1, 3, 5, 7, 9], 6)` → `-1`\n- `binarySearch([2, 4, 6], 2)` → `0`\n\n_Implement the function `binarySearch` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function binarySearch($arr, $target) {\n  return -1;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "3, 9, 10, 27, 38, 43, 82\n5"
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                5
+              ],
+              "expected": 2,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                6
+              ],
+              "expected": -1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  2,
+                  4,
+                  6
+                ],
+                2
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  1
+                ],
+                1
+              ],
+              "expected": 0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [],
+                3
+              ],
+              "expected": -1,
+              "label": "example 5"
             }
           ],
-          "maxScore": 200,
-          "sortOrder": 1
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "binarySearch",
+          "visibleTestCount": 3,
+          "topic": "searching",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🏆 The classic algorithms every coder learns. Recipes for finding things and putting them in order, plus how fast each one is."
@@ -10025,19 +10451,55 @@
       ],
       "challenges": [
         {
-          "slug": "word-frequency-report",
-          "title": "Word Frequency Report",
-          "description": "# Capstone: Word Frequency Report\n\nGiven `$words = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"];`, count how often each word appears. Echo `word: count` for each word in alphabetical order (`ksort`), then echo the most common word. Output must be exactly:\n```\napple: 3\nbanana: 2\ncherry: 1\nMost common: apple\n```",
-          "difficulty": "HARD",
-          "starterCode": "$words = [\"apple\", \"banana\", \"apple\", \"cherry\", \"banana\", \"apple\"];\n// 1) build a counts array  2) echo \"word: count\" sorted by key  3) echo the most common\n",
+          "slug": "balanced-brackets",
+          "title": "Balanced Brackets",
+          "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced (`()`, `[]`, `{}`). Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function isBalanced($s) {\n  return false;\n}\n",
           "testCases": [
             {
-              "input": "",
-              "expectedOutput": "apple: 3\nbanana: 2\ncherry: 1\nMost common: apple"
+              "args": [
+                "()[]{}"
+              ],
+              "expected": true,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "([{}])"
+              ],
+              "expected": true,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "(]"
+              ],
+              "expected": false,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "(("
+              ],
+              "expected": false,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": true,
+              "label": "example 5"
             }
           ],
-          "maxScore": 250,
-          "sortOrder": 1
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "isBalanced",
+          "visibleTestCount": 3,
+          "topic": "stacks",
+          "sortOrder": 1,
+          "minAge": 10
         }
       ],
       "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."

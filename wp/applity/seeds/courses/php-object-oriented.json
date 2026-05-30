@@ -3,6 +3,7 @@
   "title": "PHP: Object-Oriented Programming",
   "description": "Learn the four pillars of OOP in PHP — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Modern PHP 8+ features: constructor promotion, typed properties, readonly, real private/protected/public. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
   "language": "php",
+  "difficulty": "INTERMEDIATE",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 32,
@@ -285,7 +286,79 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "rectangle-class",
+          "title": "Rectangle",
+          "description": "# Rectangle\n\nModel a rectangle (a class is a great way to do this). Return `[area, perimeter]` for width `w` and height `h`.\n\n**Examples:**\n- `rectangle(3, 4)` → `[12, 14]`\n- `rectangle(5, 5)` → `[25, 20]`\n- `rectangle(2, 10)` → `[20, 24]`\n\n_Implement the function `rectangle` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function rectangle($w, $h) {\n  // Return [area, perimeter].\n  return [0, 0];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": [
+                12,
+                14
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": [
+                25,
+                20
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                2,
+                10
+              ],
+              "expected": [
+                20,
+                24
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1,
+                1
+              ],
+              "expected": [
+                1,
+                4
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                6,
+                3
+              ],
+              "expected": [
+                18,
+                18
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "rectangle",
+          "visibleTestCount": 3,
+          "topic": "classes",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 📦 Classes & Objects — Quick Reference\n\nA complete tour of PHP classes, the building block of every object-oriented program. Use this page as your cheat sheet whenever you forget how something works.\n\n---\n\n## 🧱 What is a class?\n\nA **class** is a *blueprint* that describes a kind of thing. An **object** (or *instance*) is a real thing made from that blueprint. A cookie cutter is a class; the actual cookies are objects.\n\n```php\nclass Dog {}             // an empty blueprint — does nothing yet\n\n$rex = new Dog();        // create an OBJECT from the blueprint\n$bella = new Dog();      // another object, independent of $rex\n```\n\nTwo important checks:\n\n```php\necho get_class($rex);          // 'Dog'\nvar_dump($rex === $bella);     // false — separate objects\nvar_dump($rex instanceof Dog); // true\n```\n\n---\n\n## 🛠️ Defining a class — the basic shape\n\n```php\nclass Dog {\n    public string $name;             // typed property\n    public int $age;\n\n    public function __construct(string $name, int $age) {  // constructor\n        $this->name = $name;\n        $this->age = $age;\n    }\n\n    public function bark(): void {   // an instance method\n        echo $this->name . \" says: Woof!\";\n    }\n}\n```\n\nKey parts:\n\n- `class Dog {` — declares the class. **PascalCase** is the convention for class names (`Dog`, `BankAccount`, not `dog` or `bank_account`).\n- `__construct(…)` — the **constructor**, called automatically when you do `new Dog(…)`.\n- `$this->name = $name` — stores the value on the object so other methods can use it.\n- `public function bark()` — a method. Methods (and properties) carry a **visibility**: `public`, `private`, or `protected`.\n\n---\n\n## 🪄 `__construct` — the constructor\n\n`__construct` is the **constructor**. PHP calls it for you the moment you create an object with `new`. Its job is to set up the object's starting **state** (its properties).\n\n```php\nclass Dog {\n    public function __construct(\n        public string $name,    // constructor property promotion (PHP 8+)\n        public int $age,\n    ) {}\n}\n\n$rex = new Dog(\"Rex\", 4);\necho $rex->name, \" \", $rex->age;   // Rex 4\n```\n\nThat `public string $name` inside the constructor signature is **property promotion** — PHP declares *and* assigns the property in one step, saving boilerplate. The longhand (declare property, then `$this->name = $name`) works identically.\n\nYou **don't call `__construct` yourself** — `new Dog(\"Rex\", 4)` does it automatically. If you don't write one, PHP uses a default constructor that takes no arguments.\n\n---\n\n## 🧠 What is `$this`?\n\nInside a method, `$this` refers to **the object the method was called on**. So **`$this` is \"this specific object I'm working on.\"** Every method uses it to know *which* dog is barking, *which* account is depositing, etc.\n\n```php\nclass Dog {\n    public function __construct(public string $name) {}  // sets $this->name\n    public function bark(): void {\n        echo $this->name;        // $this is the dog that called ->bark()\n    }\n}\n\n(new Dog(\"Rex\"))->bark();        // prints Rex\n```\n\nUnlike Python's `self`, you never declare `$this` — PHP provides it automatically inside every non-static method. Note the arrow `->` (not `.`) to reach a property or method.\n\n---\n\n## 🏷️ Properties — what an object KNOWS\n\nProperties (PHP's word for attributes/fields) are variables stored on an object. Declare them in the class body, ideally with a type and visibility:\n\n```php\nclass Dog {\n    public string $name;\n    public function __construct(string $name) {\n        $this->name = $name;\n    }\n}\n```\n\nYou read and write them with `->`:\n\n```php\n$rex = new Dog(\"Rex\");\necho $rex->name;          // read\n$rex->name = \"Rexy\";      // write\n```\n\nUnlike Python and JavaScript, PHP will **warn** if you write to a property you never declared (in modern PHP, dynamic properties are deprecated). Declare every property you intend to use.\n\n---\n\n## 🏛️ Static properties & constants (shared across all instances)\n\nA **static property** belongs to the class itself, not any one object. All instances share it. Reach it with `::` (the scope-resolution operator), not `->`.\n\n```php\nclass Dog {\n    public static string $species = \"Canis familiaris\";  // static property\n    const LEGS = 4;                                       // class constant\n\n    public function __construct(public string $name) {}\n}\n\necho Dog::$species;   // via the class — note the $ after ::\necho Dog::LEGS;       // a constant — no $\n```\n\nUse `const` for values that never change, and `static` for shared mutable state (like a counter). Reach them from inside the class with `self::$species` / `self::LEGS`.\n\n---\n\n## 🎬 Methods — what an object can DO\n\nA **method** is a function defined inside a class. Inside the body you read/modify the object's properties via `$this`.\n\n```php\nclass Dog {\n    public int $treats = 0;\n    public function __construct(public string $name) {}\n\n    public function giveTreat(): void {\n        $this->treats += 1;          // changes the object's state\n    }\n    public function isHappy(): bool {\n        return $this->treats > 0;    // returns a value\n    }\n}\n```\n\nMethods can take arguments:\n\n```php\nclass Dog {\n    public function __construct(public string $name) {}\n    public function fetch(string $toy): void {\n        echo $this->name . \" runs after the \" . $toy;\n    }\n}\n\n(new Dog(\"Rex\"))->fetch(\"ball\");\n```\n\n---\n\n## ⚙️ Static methods — `static`\n\nA **static method** belongs to the class but doesn't use `$this` (no instance needed). It's basically a regular function organised inside the class. Call it with `::`.\n\n```php\nclass MathUtil {\n    public static function square(int $x): int {\n        return $x * $x;\n    }\n}\n\necho MathUtil::square(5);   // 25 — no `new` needed\n```\n\nUse static methods for helper functions logically tied to the class but not to any specific object.\n\n---\n\n## 🏛️ Static factory methods (alternative constructors)\n\nA **static method that returns a new instance** acts as an *alternative constructor* — PHP's version of Python's `@classmethod`.\n\n```php\nclass Dog {\n    public function __construct(\n        public string $name,\n        public int $age,\n    ) {}\n\n    public static function puppy(string $name): static {\n        return new static($name, 0);   // convenient way to make a puppy\n    }\n}\n\n$p = Dog::puppy(\"Bella\");\necho $p->name, \" \", $p->age;           // Bella 0\n```\n\n`new static(...)` builds an instance of *the class the method was called on* (respecting inheritance), while `new self(...)` always builds the class that defined the method. The common use is named builders: `Dog::puppy(...)`, `Date::fromString(...)`, `BankAccount::empty()`.\n\n---\n\n## 🖨️ `__toString` — make printing pretty\n\nBy default, trying to print an object throws an `Error`. Define `__toString()` to give it a friendly string:\n\n```php\nclass Dog {\n    public function __construct(\n        public string $name,\n        public int $age,\n    ) {}\n\n    public function __toString(): string {\n        return \"{$this->name} (age {$this->age})\";\n    }\n}\n\necho new Dog(\"Rex\", 4);     // Rex (age 4)\n```\n\nAny time the object lands in a string context (`echo`, `print`, `\"...$obj...\"`, concatenation), PHP calls `__toString()`.\n\n---\n\n## 🪤 Common pitfalls\n\n- **Using `.` instead of `->`**: properties and methods are reached with `->` (`$rex->name`); `.` is the string-concatenation operator in PHP.\n- **Mixing `::` and `->`**: static members use `::` (`Dog::$species`), instance members use `->` (`$rex->name`).\n- **Calling `__construct` yourself**: do `new Dog(…)`, never `$x->__construct(…)`.\n- **Undeclared properties**: assigning to a property you never declared is deprecated in modern PHP — declare every property.\n- **Forgetting `$` on a static property** after `::` — it's `Dog::$species`, but a constant is `Dog::LEGS` (no `$`).\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | Syntax |\n|---|---|\n| Define a class | `class Dog { … }` |\n| Constructor | `public function __construct(…) { … }` |\n| Instance property | `public string $name;` then `$this->name = …` |\n| Promoted property | `__construct(public string $name)` |\n| Static property | `public static $species;` → `Dog::$species` |\n| Class constant | `const LEGS = 4;` → `Dog::LEGS` |\n| Instance method | `public function bark() { … }` |\n| Static method | `public static function square(…) { … }` |\n| Create object | `$rex = new Dog(\"Rex\", 4);` |\n| Read property | `$rex->name` |\n| Check type | `$rex instanceof Dog` |\n| Pretty print | define `__toString()` |"
     },
     {
@@ -565,7 +638,99 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "bank-account",
+          "title": "Bank Account",
+          "description": "# Bank Account\n\nModel a bank account starting at 0. Apply each operation `[\"deposit\", n]` or `[\"withdraw\", n]` in order. A withdrawal that would overdraw is **ignored**. Return the final balance.\n\n**Examples:**\n- `accountBalance([[\"deposit\", 100], [\"withdraw\", 30]])` → `70`\n- `accountBalance([[\"deposit\", 50], [\"withdraw\", 80]])` → `50`\n- `accountBalance([[\"deposit\", 20], [\"deposit\", 5]])` → `25`\n\n_Implement the function `accountBalance` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function accountBalance($ops) {\n  // Apply deposits/withdrawals; ignore overdrawing withdrawals.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    100
+                  ],
+                  [
+                    "withdraw",
+                    30
+                  ]
+                ]
+              ],
+              "expected": 70,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    50
+                  ],
+                  [
+                    "withdraw",
+                    80
+                  ]
+                ]
+              ],
+              "expected": 50,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    20
+                  ],
+                  [
+                    "deposit",
+                    5
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "withdraw",
+                    10
+                  ],
+                  [
+                    "deposit",
+                    40
+                  ],
+                  [
+                    "withdraw",
+                    15
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "accountBalance",
+          "visibleTestCount": 3,
+          "topic": "methods",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 🎬 Attributes & Methods — Quick Reference\n\nEverything you can do with an object's **data** and **actions**.\n\n---\n\n## 🏷️ Instance properties — per-object data\n\nDeclared in the class body (with a type and visibility), set in the constructor. Each object has its own:\n\n```php\nclass Dog {\n    public function __construct(\n        public string $name,\n        public int $age,\n    ) {}\n}\n\n$rex = new Dog(\"Rex\", 4);\n$bella = new Dog(\"Bella\", 2);\necho $rex->name, \" \", $bella->name;   // Rex Bella — totally independent\n```\n\nReading and writing uses `->`:\n\n```php\n$rex->age = 5;            // update\necho $rex->age;           // read\nunset($rex->age);         // remove (rare)\n```\n\nProperties can carry a default value:\n\n```php\nclass Dog {\n    public int $legs = 4;     // every Dog starts with legs = 4\n}\n```\n\n---\n\n## 🏛️ Static properties & constants — shared across instances\n\nReached through the **class** with `::`, not `->`:\n\n```php\nclass Dog {\n    public static string $species = \"Canis familiaris\";\n    const LEGS = 4;\n    public function __construct(public string $name) {}\n}\n\necho Dog::$species;   // accessed via class (note the $)\necho Dog::LEGS;       // a constant (no $)\n```\n\nUseful for constants, shared defaults, or a class-wide counter:\n\n```php\nclass Dog {\n    public static int $count = 0;\n    public function __construct(public string $name) {\n        self::$count += 1;       // 'self::' refers to this class\n    }\n}\n\nnew Dog(\"Rex\"); new Dog(\"Bella\"); new Dog(\"Milo\");\necho Dog::$count;     // 3\n```\n\nUse `const` for values that never change, `static` for shared mutable state.\n\n---\n\n## 🎬 Instance methods — operate on `$this`\n\n```php\nclass BankAccount {\n    private int $balance = 0;\n\n    public function deposit(int $amount): void {\n        $this->balance += $amount;\n    }\n    public function withdraw(int $amount): bool {\n        if ($amount > $this->balance) {\n            return false;            // methods can return anything\n        }\n        $this->balance -= $amount;\n        return true;\n    }\n}\n```\n\nThe method *belongs to the instance*. Calling `$acct->deposit(50)` sets `$this` to `$acct` automatically.\n\n---\n\n## ⚙️ Static methods — utility functions in the class\n\nA static method **doesn't use `$this`**. It's a normal function nested inside the class because it's logically related. Call it with `::`.\n\n```php\nclass MathUtil {\n    public static function isEven(int $n): bool {\n        return $n % 2 === 0;\n    }\n}\n\necho MathUtil::isEven(8) ? 'yes' : 'no';   // yes — no `new` needed\n```\n\nUse cases:\n\n- Pure helpers tied to a class but not to any one object.\n- Validation rules (`Email::isValid($text)`).\n- Conversions (`Distance::kmToMiles($km)`).\n\n---\n\n## 🏛️ Static factory methods — alternative constructors\n\nA **static method returning a new instance** gives you extra ways to build an object — PHP's answer to Python's `@classmethod`.\n\n```php\nclass MyDate {\n    public function __construct(\n        public int $year,\n        public int $month,\n        public int $day,\n    ) {}\n\n    public static function today(): static {\n        return new static((int)date('Y'), (int)date('n'), (int)date('j'));\n    }\n\n    public static function fromString(string $s): static {\n        [$y, $m, $d] = array_map('intval', explode('-', $s));\n        return new static($y, $m, $d);\n    }\n}\n\necho MyDate::today()->year;\necho MyDate::fromString(\"2026-05-30\")->month;\n```\n\nYou can have **many** factory methods — handy when there's more than one natural way to build the object.\n\n---\n\n## ✏️ Methods that mutate vs methods that return\n\nTwo flavours:\n\n```php\nclass Counter {\n    private int $value = 0;\n\n    public function increment(): void {   // MUTATES — no return\n        $this->value += 1;\n    }\n    public function doubled(): int {       // PURE — returns a new value\n        return $this->value * 2;\n    }\n}\n```\n\nStyle tip: avoid a method that **both** mutates state AND returns something meaningful. It's confusing.\n\n---\n\n## 🪞 `__toString` — pretty printing\n\nPHP calls `__toString()` whenever the object is used in a string context:\n\n```php\nclass Dog {\n    public function __construct(\n        public string $name,\n        public int $age,\n    ) {}\n\n    public function __toString(): string {\n        return \"{$this->name} (age {$this->age})\";\n    }\n}\n\n$rex = new Dog(\"Rex\", 4);\necho $rex;               // \"Rex (age 4)\"\necho \"Meet \" . $rex;     // \"Meet Rex (age 4)\"\n```\n\n---\n\n## ⚖️ Other magic methods worth knowing\n\nPHP's equivalent of Python's \"dunder\" methods are **magic methods** (always prefixed with `__`):\n\n| Magic method | Purpose | Triggered by |\n|---|---|---|\n| `__toString()` | string form | `echo`, concatenation |\n| `__get($name)` | read a missing/private property | `$obj->whatever` |\n| `__set($name, $value)` | write a missing/private property | `$obj->whatever = …` |\n| `__call($name, $args)` | handle a missing method call | `$obj->whatever(…)` |\n| `__invoke(…)` | make the object callable | `$obj(…)` |\n| `getIterator()` (via `IteratorAggregate`) | make the object iterable | `foreach ($obj as …)` |\n\n```php\nclass Playlist implements Countable {\n    private array $songs = [];\n\n    public function add(string $song): void {\n        $this->songs[] = $song;\n    }\n    public function count(): int {      // enables count($playlist)\n        return count($this->songs);\n    }\n}\n\n$p = new Playlist();\n$p->add(\"A\"); $p->add(\"B\"); $p->add(\"C\");\necho count($p);     // 3\n```\n\n⚠️ Unlike Python, PHP has **no operator overloading** — you can't define a custom `==` or `+`. Magic methods and interfaces (`Countable`, `ArrayAccess`, `Iterator`) cover the common needs instead.\n\n---\n\n## 🧠 Common gotchas\n\n- **Static method called on an instance**: `$obj::isEven(8)` works but is misleading — call it on the **class**: `MathUtil::isEven(8)`.\n- **Forgetting to return** from a method that's supposed to give a value — PHP returns `null`.\n- **`self` vs `static`**: `self::` is fixed to the defining class; `static::` follows late static binding (the actual called class). For factories, prefer `new static`.\n- **`__get`/`__set` overhead**: handy but slower and easy to misuse — prefer explicit getters/setters for clarity.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Per-object data | instance property (set in constructor) |\n| Shared constant | `const NAME = …` → `Class::NAME` |\n| Shared counter | `static` property → `self::$count` |\n| Action that uses object's data | instance method |\n| Helper tied to the class | `static` method |\n| Alternative constructor | `static function from…(): static` |\n| Pretty print | `__toString()` |\n| Count with `count()` | implement `Countable` |\n| Iterate with `foreach` | implement `IteratorAggregate`/`Iterator` |"
     },
     {
@@ -845,7 +1010,105 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "clamp-values",
+          "title": "Clamp Values",
+          "description": "# Clamp Values\n\nEncapsulation often means a setter that keeps a value in range. Return a new list where each value in `values` is clamped to the range `[low, high]`.\n\n**Examples:**\n- `clamp([5, -3, 12, 7], 0, 10)` → `[5, 0, 10, 7]`\n- `clamp([1, 2, 3], 0, 10)` → `[1, 2, 3]`\n- `clamp([100, -100], 0, 50)` → `[50, 0]`\n\n_Implement the function `clamp` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function clamp($values, $low, $high) {\n  // Clamp each value into [low, high].\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  -3,
+                  12,
+                  7
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                5,
+                0,
+                10,
+                7
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                1,
+                2,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  100,
+                  -100
+                ],
+                0,
+                50
+              ],
+              "expected": [
+                50,
+                0
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ],
+                5,
+                5
+              ],
+              "expected": [
+                5
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  8,
+                  8,
+                  8
+                ],
+                0,
+                7
+              ],
+              "expected": [
+                7,
+                7,
+                7
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "clamp",
+          "visibleTestCount": 3,
+          "topic": "encapsulation",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 🚗 Encapsulation — Quick Reference\n\nHow to hide an object's internal state and expose a clean, safe interface.\n\n---\n\n## 💡 The idea\n\nWhen you drive a car, you touch the steering wheel and pedals — you don't reach into the engine. **Encapsulation** is that: keep the inner workings hidden, expose a friendly API.\n\nWhy? So calling code can't accidentally break the object (`$account->balance = -9999`).\n\n---\n\n## 🔓 Public properties — no protection\n\nA `public` property can be read and written by anyone:\n\n```php\nclass BankAccount {\n    public int $balance = 0;\n}\n\n$acct = new BankAccount();\n$acct->balance = -9999;      // 😱 no validation, no protection\n```\n\nThat works but lets anyone bypass your rules. Encapsulation is what stops that.\n\n---\n\n## 🔒 `private` and `protected` — real enforcement\n\nUnlike Python's honour-system underscores, PHP **enforces** visibility:\n\n- `public` — reachable from anywhere.\n- `protected` — reachable from the class **and its subclasses**.\n- `private` — reachable **only inside the declaring class**.\n\n```php\nclass BankAccount {\n    private int $balance = 0;         // locked down\n\n    public function deposit(int $amount): void {\n        if ($amount < 0) return;\n        $this->balance += $amount;\n    }\n    public function getBalance(): int {\n        return $this->balance;\n    }\n}\n\n$acct = new BankAccount();\n$acct->deposit(50);\necho $acct->getBalance();   // 50\necho $acct->balance;        // 💥 Error: Cannot access private property\n```\n\nMake properties `private` (or `protected`) by default and expose only what callers truly need.\n\n---\n\n## 🪟 Getters and setters — controlled access\n\nThe classic pattern: a `private` property plus public methods to read and write it, with validation in the setter.\n\n```php\nclass BankAccount {\n    private int $balance = 0;\n\n    public function getBalance(): int {\n        return $this->balance;\n    }\n    public function setBalance(int $value): void {\n        if ($value < 0) {\n            throw new InvalidArgumentException(\"Balance can't be negative\");\n        }\n        $this->balance = $value;\n    }\n}\n\n$acct = new BankAccount();\n$acct->setBalance(50);      // OK — validated\n$acct->setBalance(-10);     // 💥 InvalidArgumentException\n```\n\nThis is the bread-and-butter of PHP encapsulation — Python uses `@property`, JavaScript uses `get`/`set`, PHP uses explicit getter/setter **methods**.\n\n---\n\n## 🪄 `__get` / `__set` — magic accessors\n\nPHP can intercept reads and writes to **inaccessible** properties via the magic methods `__get` and `__set`. This lets a method *look* like a property:\n\n```php\nclass Temperature {\n    private float $celsius = 0;\n\n    public function __get(string $name): mixed {\n        if ($name === 'fahrenheit') {\n            return $this->celsius * 9 / 5 + 32;   // computed on read\n        }\n        throw new Error(\"No property $name\");\n    }\n    public function __set(string $name, mixed $value): void {\n        if ($name === 'celsius') {\n            if ($value < -273.15) throw new Error(\"Below absolute zero!\");\n            $this->celsius = $value;\n        }\n    }\n}\n\n$t = new Temperature();\n$t->celsius = 100;          // routes through __set (validated)\necho $t->fahrenheit;        // 212 — computed by __get\n```\n\nPowerful, but slower and easy to overuse. For most classes, plain getter/setter methods are clearer.\n\n> 💡 **Modern PHP (8.4+) note:** *property hooks* let you attach `get`/`set` logic directly to a declared property — closer to Python's `@property`. Plain getter/setter methods remain the most widely compatible approach.\n\n---\n\n## 🪧 Read-only values — `readonly` properties\n\nPHP 8.1+ lets a property be written **once** (typically in the constructor) and never again:\n\n```php\nclass Circle {\n    public function __construct(\n        public readonly float $radius,\n    ) {}\n\n    public function area(): float {     // computed value — a method\n        return 3.14159 * $this->radius ** 2;\n    }\n}\n\n$c = new Circle(5);\necho $c->area();          // 78.54...\n$c->radius = 100;         // 💥 Error: Cannot modify readonly property\n```\n\nUse `readonly` for values that should be fixed for the object's whole life, and a **method** for computed values like `area()` (where setting wouldn't make sense).\n\n---\n\n## 🧮 Computed values — recompute on each call\n\nA method recomputes every time, so its result can depend on other properties:\n\n```php\nclass Person {\n    public function __construct(\n        public string $first,\n        public string $last,\n    ) {}\n\n    public function fullName(): string {\n        return \"{$this->first} {$this->last}\";\n    }\n}\n\n$p = new Person(\"Sam\", \"Lee\");\necho $p->fullName();       // \"Sam Lee\"\n$p->last = \"Park\";\necho $p->fullName();       // \"Sam Park\" — recomputed\n```\n\n---\n\n## 🌡️ A classic example — Temperature\n\nStore celsius privately; expose Celsius (validated) and a computed Fahrenheit:\n\n```php\nclass Temperature {\n    private float $celsius;\n\n    public function __construct(float $c) {\n        $this->setCelsius($c);\n    }\n\n    public function getCelsius(): float {\n        return $this->celsius;\n    }\n    public function setCelsius(float $v): void {\n        if ($v < -273.15) throw new Error(\"Below absolute zero!\");\n        $this->celsius = $v;\n    }\n\n    public function getFahrenheit(): float {\n        return $this->celsius * 9 / 5 + 32;\n    }\n    public function setFahrenheit(float $f): void {\n        $this->setCelsius(($f - 32) * 5 / 9);   // reuse the validated setter\n    }\n}\n\n$t = new Temperature(0);\n$t->setFahrenheit(212);\necho $t->getCelsius();     // 100\n$t->setCelsius(-500);      // 💥 Error\n```\n\nONE source of truth (`$celsius`), TWO views (Celsius + Fahrenheit), validation centralised in one setter.\n\n---\n\n## 🪤 Common gotchas\n\n- **Confusing `private` and `protected`**: a subclass can't see the parent's `private` members — use `protected` when subclasses need access.\n- **Public property \"just for now\"**: it's hard to lock down later without breaking callers. Start `private`.\n- **Overusing `__get`/`__set`**: they hide what properties exist and slow things down. Prefer explicit getters/setters.\n- **`readonly` ≠ private**: a `readonly public` property is still readable everywhere — it just can't be *changed* after construction.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Reachable from anywhere | `public` |\n| Class + subclasses only | `protected` |\n| This class only | `private` |\n| Set once, then fixed | `readonly` property |\n| Controlled read | getter method (`getBalance()`) |\n| Controlled write / validation | setter method (`setBalance($v)`) |\n| Computed value | a method (`fullName()`, `area()`) |\n| Property-like magic | `__get` / `__set` (sparingly) |"
     },
     {
@@ -1125,7 +1388,107 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "employee-salaries",
+          "title": "Employee Salaries",
+          "description": "# Employee Salaries\n\nA `Manager` is an `Employee` whose pay is their base **plus a 50% bonus** (use integer division: base + base/2). Each entry is `[\"base\", n]` or `[\"manager\", n]`. Return the list of pays.\n\n**Examples:**\n- `salaries([[\"base\", 1000], [\"manager\", 1000]])` → `[1000, 1500]`\n- `salaries([[\"manager\", 200]])` → `[300]`\n- `salaries([[\"base\", 50], [\"base\", 60]])` → `[50, 60]`\n\n_Implement the function `salaries` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function salaries($emps) {\n  // Manager pay = base + intdiv(base, 2); others = base.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    1000
+                  ],
+                  [
+                    "manager",
+                    1000
+                  ]
+                ]
+              ],
+              "expected": [
+                1000,
+                1500
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    200
+                  ]
+                ]
+              ],
+              "expected": [
+                300
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    50
+                  ],
+                  [
+                    "base",
+                    60
+                  ]
+                ]
+              ],
+              "expected": [
+                50,
+                60
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    1000
+                  ],
+                  [
+                    "base",
+                    800
+                  ],
+                  [
+                    "manager",
+                    400
+                  ]
+                ]
+              ],
+              "expected": [
+                1500,
+                800,
+                600
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "salaries",
+          "visibleTestCount": 3,
+          "topic": "inheritance",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 🧬 Inheritance — Quick Reference\n\nBuild new classes on top of existing ones so you don't repeat yourself.\n\n---\n\n## 💡 The idea\n\nA child class **inherits** all the (non-private) properties and methods of its parent class for free. You only write what's new or different. Real examples:\n\n- 🐕 Animal → Dog, Cat\n- 🚗 Vehicle → Car → ElectricCar\n- 🎮 Character → Player, NPC, Boss\n- 📱 Widget → Button, TextField, Slider\n\n---\n\n## 🪧 Defining a child class\n\nUse `extends`:\n\n```php\nclass Animal {\n    public function eat(): void {\n        echo \"munch munch\";\n    }\n}\n\nclass Dog extends Animal {}   // Dog inherits from Animal\n\n$rex = new Dog();\n$rex->eat();                  // works — inherited from Animal!\n```\n\n`Dog` got `eat` for free because it `extends Animal`.\n\n---\n\n## ➕ Adding methods\n\nA child class can add brand-new methods the parent doesn't have:\n\n```php\nclass Animal {\n    public function eat(): void { echo \"munch munch\"; }\n}\n\nclass Dog extends Animal {\n    public function bark(): void { echo \"Woof!\"; }\n}\n\nclass Cat extends Animal {\n    public function purr(): void { echo \"Prrr\"; }\n}\n\n(new Dog())->bark();    // works\n(new Cat())->purr();    // works\n(new Dog())->purr();    // 💥 Error — Dog doesn't have purr\n```\n\n---\n\n## 🎭 Overriding methods\n\nA child can **replace** a parent method with its own version:\n\n```php\nclass Animal {\n    public function speak(): string { return \"some animal sound\"; }\n}\n\nclass Dog extends Animal {\n    public function speak(): string { return \"Woof!\"; }   // overrides\n}\n\nclass Cat extends Animal {\n    public function speak(): string { return \"Meow!\"; }\n}\n\nforeach ([new Animal(), new Dog(), new Cat()] as $a) {\n    echo $a->speak(), \"\\n\";       // prints each version\n}\n```\n\nPHP picks the **most specific** version: if a Dog has `speak`, that's used; otherwise it falls back to Animal's.\n\n---\n\n## 🪜 `parent::` — call the parent's version\n\nSometimes you want to *extend* the parent's behaviour rather than replace it. Call `parent::method()` to invoke the parent's version, then add your bit:\n\n```php\nclass Animal {\n    public function __construct(public string $name) {}\n    public function describe(): string {\n        return \"I am {$this->name}\";\n    }\n}\n\nclass Dog extends Animal {\n    public function __construct(string $name, public string $breed) {\n        parent::__construct($name);   // let Animal set name\n    }\n    public function describe(): string {\n        return parent::describe() . \" (a {$this->breed})\";\n    }\n}\n\necho (new Dog(\"Rex\", \"Labrador\"))->describe();\n// I am Rex (a Labrador)\n```\n\n`parent::` is most commonly used inside `__construct` and overridden methods. (PHP's equivalent of Python's `super()`.)\n\n---\n\n## 🪜 Multi-level inheritance\n\nA chain works exactly like you'd expect:\n\n```php\nclass Vehicle {\n    public function __construct(public int $wheels) {}\n}\n\nclass Car extends Vehicle {\n    public function __construct(public string $fuel) {\n        parent::__construct(4);\n    }\n}\n\nclass ElectricCar extends Car {\n    public function __construct(public int $batteryKwh) {\n        parent::__construct(\"electric\");\n    }\n}\n\n$tesla = new ElectricCar(75);\necho $tesla->wheels, \" \", $tesla->fuel, \" \", $tesla->batteryKwh;\n// 4 electric 75\n```\n\nEach `parent::__construct(...)` walks up one level — and each level adds a little.\n\n---\n\n## 🔍 `instanceof`\n\nAsk whether an object belongs to a class:\n\n```php\nclass Animal {}\nclass Dog extends Animal {}\n\n$rex = new Dog();\nvar_dump($rex instanceof Dog);      // true\nvar_dump($rex instanceof Animal);   // true (Dog IS an Animal)\n```\n\nPrefer `instanceof` over `get_class($rex) === 'Dog'` — `instanceof` understands the whole inheritance chain (and interfaces), the raw class check doesn't.\n\n---\n\n## 🧬 No multiple inheritance — interfaces & traits\n\nUnlike Python, a PHP class can `extends` **only one** parent. PHP gives you two other tools:\n\n**Interfaces** define a *contract* (method names, no bodies). A class can `implements` many:\n\n```php\ninterface Swimmer { public function swim(): void; }\ninterface Runner  { public function run(): void; }\n\nclass Triathlete implements Swimmer, Runner {\n    public function swim(): void { echo \"splash\"; }\n    public function run(): void  { echo \"zoom\"; }\n}\n```\n\n**Traits** let you *share method bodies* across unrelated classes — \"horizontal\" reuse:\n\n```php\ntrait Swims { public function swim(): void { echo \"splash\"; } }\ntrait Runs  { public function run(): void  { echo \"zoom\"; } }\n\nclass Triathlete {\n    use Swims, Runs;       // mixes both sets of methods in\n}\n\n$t = new Triathlete();\n$t->swim();\n$t->run();\n```\n\nRule of thumb: use **interfaces** for \"must provide these methods\", **traits** for \"share this implementation\", and reach for **composition** (next module) when in doubt.\n\n---\n\n## 🪞 Abstract base classes — \"you MUST override this\"\n\nAn `abstract class` can't be instantiated directly, and an `abstract` method has no body — subclasses are **forced** to implement it:\n\n```php\nabstract class Shape {\n    abstract public function area(): float;\n}\n\nclass Square extends Shape {\n    public function __construct(public float $side) {}\n    public function area(): float {\n        return $this->side * $this->side;\n    }\n}\n\necho (new Square(4))->area();   // 16\nnew Shape();                    // 💥 Error: Cannot instantiate abstract class\n```\n\nThis is *enforced* — PHP refuses to make a `Shape` directly, and refuses any subclass that hasn't implemented `area()`.\n\n---\n\n## 🪤 Common gotchas\n\n- **Forgetting `parent::__construct()`** in the child — the parent's setup never runs, so its properties stay uninitialised.\n- **`private` isn't inherited-visible**: a subclass can't see the parent's `private` members. Use `protected` when subclasses need access.\n- **Overriding with an incompatible signature** — PHP enforces signature compatibility for inherited methods; mismatches raise errors.\n- **Inheriting \"just because\"** — if it's not really an *is-a* relationship, use composition (HAS-A) or a trait instead.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Child class | `class Dog extends Animal {}` |\n| Call parent's constructor | `parent::__construct(…)` |\n| Call parent's method | `parent::method(…)` |\n| Override parent's method | redefine it on the child |\n| Check is-a | `$rex instanceof Animal` |\n| A contract (no bodies) | `interface` + `implements` |\n| Share method bodies | `trait` + `use` |\n| Force subclasses to implement | `abstract class` + `abstract function` |"
     },
     {
@@ -1405,7 +1768,85 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "animal-sounds",
+          "title": "Animal Sounds",
+          "description": "# Animal Sounds\n\nSame call, different behaviour. For each animal name, return its sound: dog→`Woof`, cat→`Meow`, cow→`Moo`, duck→`Quack`. Anything else→`...`. Return the list of sounds.\n\n**Examples:**\n- `makeSounds([\"dog\", \"cat\", \"cow\"])` → `[\"Woof\", \"Meow\", \"Moo\"]`\n- `makeSounds([\"duck\", \"dog\"])` → `[\"Quack\", \"Woof\"]`\n- `makeSounds([\"fox\"])` → `[\"...\"]`\n\n_Implement the function `makeSounds` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function makeSounds($animals) {\n  // Map each animal to its sound.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "dog",
+                  "cat",
+                  "cow"
+                ]
+              ],
+              "expected": [
+                "Woof",
+                "Meow",
+                "Moo"
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "duck",
+                  "dog"
+                ]
+              ],
+              "expected": [
+                "Quack",
+                "Woof"
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "fox"
+                ]
+              ],
+              "expected": [
+                "..."
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "cow",
+                  "cow",
+                  "duck"
+                ]
+              ],
+              "expected": [
+                "Moo",
+                "Moo",
+                "Quack"
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "makeSounds",
+          "visibleTestCount": 3,
+          "topic": "polymorphism",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 🎭 Polymorphism — Quick Reference\n\n\"Many forms\" — the same method call doing different things depending on the object.\n\n---\n\n## 💡 The idea\n\nYou have a list of mixed shapes. You loop through and call `->area()` on each one. PHP figures out *which class's* `area` to run for each object. You don't write any `if ($x instanceof …)` — that's polymorphism.\n\n```php\nforeach ($shapes as $shape) {\n    echo $shape->area();     // works for Circle, Square, Triangle, …\n}\n```\n\n---\n\n## 🪞 Polymorphism via inheritance\n\nDefine a common method on a parent, override it on each child:\n\n```php\nclass Animal {\n    public function speak(): string { return \"some sound\"; }\n}\n\nclass Dog extends Animal {\n    public function speak(): string { return \"Woof!\"; }\n}\n\nclass Cat extends Animal {\n    public function speak(): string { return \"Meow!\"; }\n}\n\nforeach ([new Dog(), new Cat(), new Animal()] as $a) {\n    echo $a->speak(), \"\\n\";\n}\n// Woof!\n// Meow!\n// some sound\n```\n\nThe looping code didn't change when you added Cat. **Add a new animal — no other code is touched.** That's the magic.\n\n---\n\n## 🤝 Polymorphism via interfaces (the PHP-idiomatic way)\n\nBecause PHP is more strongly typed than Python, the cleanest polymorphism uses an **interface** as the shared contract:\n\n```php\ninterface Speaker {\n    public function speak(): string;\n}\n\nclass Dog implements Speaker {\n    public function speak(): string { return \"Woof!\"; }\n}\n\nclass Robot implements Speaker {\n    public function speak(): string { return \"Beep boop\"; }\n}\n\nfunction announce(Speaker $s): void {   // accepts ANY Speaker\n    echo $s->speak(), \"\\n\";\n}\n\nannounce(new Dog());\nannounce(new Robot());\n```\n\n`Dog` and `Robot` share no parent class, yet both satisfy `Speaker`. Type-hinting the *interface* lets one function work with every implementer — polymorphism without an inheritance tree.\n\n---\n\n## 🦆 Duck typing — and why PHP leans on interfaces instead\n\n> \"If it walks like a duck and quacks like a duck, treat it like a duck.\"\n\nPHP *can* duck-type — call a method and hope it exists — but its type system makes interfaces the preferred contract. When you do need a runtime check:\n\n```php\nclass Rock {}\nclass Duck {\n    public function quack(): string { return \"Quack!\"; }\n}\n\n// Option A — check the method exists\nforeach ([new Duck(), new Rock()] as $x) {\n    if (method_exists($x, 'quack')) {\n        echo $x->quack();\n    } else {\n        echo \"can't quack\";\n    }\n}\n\n// Option B — try and recover\nforeach ([new Duck(), new Rock()] as $x) {\n    try {\n        echo $x->quack();\n    } catch (\\Error $e) {\n        echo \"not a quacker\";\n    }\n}\n```\n\n`method_exists($obj, 'name')` and `is_callable([$obj, 'name'])` are the usual checks.\n\n---\n\n## 🪞 A real example — media player\n\nEvery media kind has its own `play()`. The playlist just loops:\n\n```php\ninterface Playable {\n    public function play(): void;\n}\n\nclass Song implements Playable {\n    public function __construct(public string $name) {}\n    public function play(): void { echo \"🎵 {$this->name}\\n\"; }\n}\n\nclass Video implements Playable {\n    public function __construct(public string $name) {}\n    public function play(): void { echo \"📺 {$this->name}\\n\"; }\n}\n\nclass Podcast implements Playable {\n    public function __construct(public string $name) {}\n    public function play(): void { echo \"🎙️ {$this->name}\\n\"; }\n}\n\n$playlist = [new Song(\"Espresso\"), new Video(\"Cat clip\"), new Podcast(\"Tech Talk\")];\nforeach ($playlist as $item) {\n    $item->play();\n}\n```\n\nAdd a new media type? Implement `Playable`. The playlist loop never changes. This is the **Open/Closed Principle** at work — code is *open to extension, closed to modification*.\n\n---\n\n## ➕ No operator overloading — use methods or interfaces\n\nUnlike Python, PHP has **no operator overloading** — you can't define a custom `+` or `==` on your class. Write explicit methods for value objects:\n\n```php\nclass Money {\n    public function __construct(public int $amount) {}\n\n    public function add(Money $other): Money {       // instead of +\n        return new Money($this->amount + $other->amount);\n    }\n    public function equals(Money $other): bool {      // instead of ==\n        return $this->amount === $other->amount;\n    }\n    public function __toString(): string {\n        return \"Money({$this->amount})\";\n    }\n}\n\n$a = new Money(50); $b = new Money(30);\necho $a->add($b);                       // Money(80)\nvar_dump($a->equals(new Money(50)));    // true\n```\n\nFor special behaviours PHP *does* support, use the matching interface instead of an operator:\n\n| Want… | PHP way |\n|---|---|\n| `count($obj)` | implement `Countable` |\n| `$obj[$key]` access | implement `ArrayAccess` |\n| `foreach ($obj as …)` | implement `Iterator` / `IteratorAggregate` |\n| string form | `__toString()` |\n| `$obj(…)` callable | `__invoke()` |\n| add / compare value objects | explicit `->add()`, `->equals()` methods |\n\n---\n\n## 🛑 Abstract methods — force a polymorphic contract\n\nWhen you want a parent to *insist* every child implement `speak`:\n\n```php\nabstract class Animal {\n    abstract public function speak(): string;\n}\n\nclass Dog extends Animal {\n    public function speak(): string { return \"Woof\"; }\n}\n\necho (new Dog())->speak();   // Woof\nnew Animal();                // 💥 Error: Cannot instantiate abstract class\n```\n\nAn interface does the same across unrelated classes; an abstract class does it within an inheritance branch (and can also share some concrete code).\n\n---\n\n## 🪤 Common gotchas\n\n- **Inconsistent return types**: if one `speak` returns a string and another `echo`s directly, callers can't rely on polymorphism. Pick one shape (return types help enforce this).\n- **Interface vs abstract class**: interface = pure contract, implement many; abstract class = shared base, extend one. Don't force everything into inheritance.\n- **Expecting operator overloading** — `$a + $b` won't call a custom method. Use `->add()`.\n- **`instanceof` everywhere defeats polymorphism** — trust the interface/method.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Same method, different behaviour | override in each child |\n| Shared contract across unrelated classes | `interface` + `implements` |\n| Accept \"anything that can X\" | type-hint the interface |\n| Safely call a maybe-missing method | `method_exists()` or `try / catch \\Error` |\n| Add / compare value objects | explicit `->add()` / `->equals()` |\n| `count()`, `[]`, `foreach` support | `Countable` / `ArrayAccess` / `Iterator` |\n| Force every subclass to implement | `abstract` method or `interface` |"
     },
     {
@@ -1685,7 +2126,99 @@
           ]
         }
       ],
-      "challenges": [],
+      "challenges": [
+        {
+          "slug": "computer-price",
+          "title": "Computer Price",
+          "description": "# Computer Price\n\nA computer **has** parts. Each part is `[\"name\", price]`. Return the total price of all parts.\n\n**Examples:**\n- `computerPrice([[\"cpu\", 200], [\"gpu\", 500]])` → `700`\n- `computerPrice([[\"ram\", 80], [\"ram\", 80], [\"ssd\", 120]])` → `280`\n- `computerPrice([])` → `0`\n\n_Implement the function `computerPrice` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function computerPrice($parts) {\n  // Total the part prices.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    200
+                  ],
+                  [
+                    "gpu",
+                    500
+                  ]
+                ]
+              ],
+              "expected": 700,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ssd",
+                    120
+                  ]
+                ]
+              ],
+              "expected": 280,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "case",
+                    60
+                  ]
+                ]
+              ],
+              "expected": 60,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    150
+                  ],
+                  [
+                    "gpu",
+                    0
+                  ],
+                  [
+                    "psu",
+                    90
+                  ]
+                ]
+              ],
+              "expected": 240,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "computerPrice",
+          "visibleTestCount": 3,
+          "topic": "composition",
+          "sortOrder": 1,
+          "minAge": 12
+        }
+      ],
       "quickReference": "# 🧩 Composition — Quick Reference\n\n\"Has-a\" relationships — building complex things from smaller things.\n\n---\n\n## 💡 The idea\n\nInheritance is **is-a**: a Dog IS-AN Animal. **Composition** is **has-a**: a Car HAS-AN Engine, a Computer HAS-A CPU + RAM + Disk, a School HAS Classrooms.\n\nYou build a bigger object by *storing other objects inside it as properties*. No inheritance, no complicated class hierarchy.\n\n---\n\n## 🪧 The simplest example\n\n```php\nclass Engine {\n    public function __construct(public int $horsepower) {}\n}\n\nclass Car {\n    public function __construct(\n        public string $name,\n        public Engine $engine,        // composition!\n    ) {}\n}\n\n$mini = new Car(\"Mini\", new Engine(150));\necho $mini->engine->horsepower;       // 150\n```\n\nThe Car HAS an Engine. It doesn't `extends Engine` (a Car is not a kind of Engine). The Engine is just *stored* as a property — and the type hint `Engine $engine` documents exactly what it holds.\n\n---\n\n## ⚖️ Composition vs inheritance — which to use?\n\n| Question | Use |\n|---|---|\n| Is X a *kind of* Y? | inheritance |\n| Does X *contain* a Y? | composition |\n| Could X swap its Y for a different one later? | composition |\n| Do you only need a few methods from Y? | composition |\n\nThere's a famous coding rule: **\"prefer composition over inheritance\"**. Inheritance is rigid (a class `extends` exactly one parent, fixed at definition); composition is flexible (just swap the inner object).\n\n---\n\n## 🔄 The \"swap the engine\" benefit\n\nComposition lets you replace a part without rebuilding the whole:\n\n```php\nclass Engine {\n    public function __construct(\n        public int $hp,\n        public string $kind = \"petrol\",\n    ) {}\n}\n\nclass Car {\n    public function __construct(\n        public string $name,\n        public Engine $engine,\n    ) {}\n}\n\n$myCar = new Car(\"Mini\", new Engine(150, \"petrol\"));\n$myCar->engine = new Engine(250, \"electric\");   // 🔋 instant upgrade\necho $myCar->engine->kind, \" \", $myCar->engine->hp;\n```\n\nTry doing that with inheritance — you can't change a parent class at runtime.\n\n---\n\n## 🏗️ Composing complex objects\n\nA real example — a computer is built from parts:\n\n```php\nclass CPU  { public function __construct(public float $ghz) {} }\nclass RAM  { public function __construct(public int $gb) {} }\nclass Disk { public function __construct(public int $gb) {} }\n\nclass Computer {\n    public function __construct(\n        public CPU $cpu,\n        public RAM $ram,\n        public Disk $disk,\n    ) {}\n\n    public function describe(): string {\n        return \"{$this->cpu->ghz}GHz / {$this->ram->gb}GB / {$this->disk->gb}GB\";\n    }\n}\n\necho (new Computer(new CPU(3.2), new RAM(16), new Disk(512)))->describe();\n// 3.2GHz / 16GB / 512GB\n```\n\nEach part is its own little class. The big class just holds them and uses them.\n\n---\n\n## 🏫 Composition all the way down\n\n```php\nclass Student {\n    public function __construct(\n        public string $name,\n        public int $grade,\n    ) {}\n}\n\nclass Classroom {\n    public array $students = [];\n    public function __construct(public string $room) {}\n\n    public function add(Student $student): void {\n        $this->students[] = $student;\n    }\n}\n\nclass School {\n    public array $classrooms = [];\n    public function __construct(public string $name) {}\n\n    public function add(Classroom $classroom): void {\n        $this->classrooms[] = $classroom;\n    }\n    public function totalStudents(): int {\n        return array_sum(array_map(\n            fn(Classroom $c) => count($c->students),\n            $this->classrooms,\n        ));\n    }\n}\n```\n\n`School` → `Classroom` → `Student`. Three small classes, each does one thing. The big behaviour (count every student across the school) lives in the level that needs it.\n\n---\n\n## 🧺 Composition vs aggregation\n\nTwo flavours:\n\n- **Composition** — the parts can't exist without the whole. Killing the Car kills its Engine.\n- **Aggregation** — the parts are independent. A School \"has\" Students, but Students exist outside the School too.\n\nIn PHP both look the same in code — it's a *design distinction*. Mostly people just say \"composition.\"\n\n---\n\n## 💉 Dependency injection — pass dependencies in\n\nInstead of a class creating its own dependencies, pass them in. That's **dependency injection**, and it's a sibling of composition. It's the backbone of every major PHP framework (Laravel, Symfony) and their *service containers*.\n\n```php\n// ❌ harder to test — the Car can ONLY ever have this exact engine\nclass Car {\n    public Engine $engine;\n    public function __construct() {\n        $this->engine = new Engine(150);   // creates its own\n    }\n}\n\n// ✅ flexible — caller decides which engine\nclass Car {\n    public function __construct(\n        public Engine $engine,             // accepts what's passed in\n    ) {}\n}\n```\n\nThe second version is easier to test (pass a fake engine!) and easier to extend (any engine works).\n\n---\n\n## 🪞 Composition + polymorphism = real power\n\nType-hint an **interface** for the part, and you can drop in any implementation:\n\n```php\ninterface Engine {\n    public function start(): string;\n}\n\nclass GasEngine implements Engine {\n    public function start(): string { return \"vroom\"; }\n}\nclass ElectricEngine implements Engine {\n    public function start(): string { return \"hum\"; }\n}\n\nclass Car {\n    public function __construct(private Engine $engine) {}\n    public function go(): void {\n        echo $this->engine->start(), \"\\n\";\n    }\n}\n\n(new Car(new GasEngine()))->go();       // vroom\n(new Car(new ElectricEngine()))->go();  // hum\n```\n\nThe Car doesn't know which kind of engine it has — and doesn't need to. Both implement `Engine`, so the Car just calls `start()`. Polymorphism is the *interface*, composition is the *structure*.\n\n---\n\n## 🪤 Common gotchas\n\n- **Over-engineering** — don't break trivial classes into 5 pieces just because you can.\n- **Tight coupling** — if the bigger object pokes deep into its inner objects (`$car->engine->cylinders->firstOne->size`), that's a smell. Add a method on Engine to keep the API clean.\n- **Concrete type hints everywhere** — hinting a concrete `GasEngine` instead of an `Engine` interface throws away the flexibility composition gives you.\n- **Hidden composition** — passing arrays around and digging into them is composition in disguise but messier. If you find yourself doing it, make a real class.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | What |\n|---|---|\n| Composition | object HAS another object as a property |\n| Aggregation | composition where the part has independent life |\n| Dependency injection | pass dependencies in, don't construct them inside |\n| When to use vs inheritance | when \"has-a\" fits and you want flexibility |\n| When to combine with polymorphism | type-hint an interface for the inner part |\n| Famous rule | \"Prefer composition over inheritance\" |"
     }
   ]

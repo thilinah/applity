@@ -87,6 +87,8 @@ function applity_register_cpts(): void {
 	$register( 'applity_course', '_applity_is_published', 'boolean' );
 	$register( 'applity_course', '_applity_min_age', 'integer' );
 	$register( 'applity_course', '_applity_description', 'string' );
+	// Recommended skill level: BEGINNER | INTERMEDIATE | ADVANCED.
+	$register( 'applity_course', '_applity_difficulty', 'string' );
 
 	$register( 'applity_lesson', '_applity_starter_code', 'string' );
 	$register( 'applity_lesson', '_applity_coach_tip', 'string' );

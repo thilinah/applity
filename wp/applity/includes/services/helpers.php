@@ -42,6 +42,7 @@ function applity_user_payload( int $user_id ): ?array {
 	return [
 		'id'             => (string) $user->ID,
 		'email'          => $user->user_email,
+		'username'       => $user->user_login,
 		'name'           => $user->display_name,
 		'role'           => applity_role_for_user( $user->ID ),
 		'xp'             => (int) get_user_meta( $user->ID, 'applity_xp', true ),

@@ -93,6 +93,8 @@ export interface Course {
   lockLessons?: boolean;
   /** Minimum recommended age in years. 0 (or absent) means "not specified". */
   minAge?: number;
+  /** Recommended skill level. null/absent means "not specified". */
+  difficulty?: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | null;
   modules: Module[];
 }
 

@@ -3,6 +3,7 @@
   "title": "Python: Sorting Algorithms",
   "description": "Learn how computers put things in order. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
   "language": "python",
+  "difficulty": "ADVANCED",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 10,
@@ -264,7 +265,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "why-sort",
+          "title": "Sort Descending",
+          "description": "# Sort Descending\n\nReturn `nums` sorted from **largest to smallest**. (You may use your language's built-in sort here.)\n\n**Examples:**\n- `sortDescending([5, 2, 9, 1, 5, 6])` → `[9, 6, 5, 5, 2, 1]`\n- `sortDescending([3, 3, 3])` → `[3, 3, 3]`\n- `sortDescending([42])` → `[42]`\n\n_Implement the function `sortDescending` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def sortDescending(nums):\n    # Return nums sorted from largest to smallest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                9,
+                6,
+                5,
+                5,
+                2,
+                1
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                10,
+                4,
+                0,
+                -1,
+                -3
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "sortDescending",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "bubble-sort",
@@ -543,7 +654,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "bubble-sort",
+          "title": "Bubble Sort",
+          "description": "# Bubble Sort\n\nImplement **bubble sort**: return `nums` sorted from smallest to largest by repeatedly swapping adjacent out-of-order items.\n\n**Examples:**\n- `bubbleSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `bubbleSort([3, 3, 3])` → `[3, 3, 3]`\n- `bubbleSort([42])` → `[42]`\n\n_Implement the function `bubbleSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def bubbleSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "bubbleSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "selection-sort",
@@ -802,7 +1023,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "selection-sort",
+          "title": "Selection Sort",
+          "description": "# Selection Sort\n\nImplement **selection sort**: repeatedly find the smallest remaining item and place it next. Return the sorted list.\n\n**Examples:**\n- `selectionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `selectionSort([3, 3, 3])` → `[3, 3, 3]`\n- `selectionSort([42])` → `[42]`\n\n_Implement the function `selectionSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def selectionSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "selectionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "insertion-sort",
@@ -1061,7 +1392,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "insertion-sort",
+          "title": "Insertion Sort",
+          "description": "# Insertion Sort\n\nImplement **insertion sort**: build the sorted list one item at a time, inserting each into place. Return the sorted list.\n\n**Examples:**\n- `insertionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `insertionSort([3, 3, 3])` → `[3, 3, 3]`\n- `insertionSort([42])` → `[42]`\n\n_Implement the function `insertionSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def insertionSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "insertionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "merge-sort",
@@ -1340,7 +1781,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "merge-sort",
+          "title": "Merge Sort",
+          "description": "# Merge Sort\n\nImplement **merge sort**: split, sort each half, and merge. Return the sorted list.\n\n**Examples:**\n- `mergeSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `mergeSort([3, 3, 3])` → `[3, 3, 3]`\n- `mergeSort([42])` → `[42]`\n\n_Implement the function `mergeSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def mergeSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "mergeSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "quick-sort",
@@ -1599,7 +2150,117 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "quick-sort",
+          "title": "Quick Sort",
+          "description": "# Quick Sort\n\nImplement **quick sort**: pick a pivot, partition, and recurse. Return the sorted list.\n\n**Examples:**\n- `quickSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `quickSort([3, 3, 3])` → `[3, 3, 3]`\n- `quickSort([42])` → `[42]`\n\n_Implement the function `quickSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def quickSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "quickSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     }
   ],
   "minAge": 11

@@ -3,6 +3,8 @@ import api from './client';
 export interface User {
   id: string;
   email: string;
+  /** WordPress user_login — the stable handle the robot avatar is seeded from. */
+  username?: string;
   name: string;
   role: 'STUDENT' | 'TEACHER' | 'ADMIN';
   xp?: number;

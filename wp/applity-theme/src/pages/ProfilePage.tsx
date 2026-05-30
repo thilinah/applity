@@ -1,5 +1,6 @@
 import { useAuthStore } from '../store/authStore';
 import ProgressBar from '../components/Progress/ProgressBar';
+import RobotAvatar from '../components/Avatar/RobotAvatar';
 
 export default function ProfilePage() {
   const { user } = useAuthStore();
@@ -10,9 +11,12 @@ export default function ProfilePage() {
     <div className="max-w-4xl mx-auto px-6 py-8">
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 mb-6">
         <div className="flex items-center gap-6">
-          <div className="w-20 h-20 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center text-3xl font-bold text-indigo-600">
-            {user.name.charAt(0).toUpperCase()}
-          </div>
+          <RobotAvatar
+            username={user.username ?? user.name}
+            size={80}
+            title={`${user.name}'s robot`}
+            className="rounded-2xl shadow-sm ring-1 ring-black/5"
+          />
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{user.name}</h1>
             <p className="text-gray-600 dark:text-gray-400">{user.email}</p>

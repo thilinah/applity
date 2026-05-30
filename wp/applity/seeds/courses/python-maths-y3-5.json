@@ -3,6 +3,7 @@
   "title": "Python: Maths Through Code (Y3–5)",
   "description": "Learn Year 3–5 maths by writing tiny Python programs. Place value, times tables, fractions, decimals, money, shapes and angles, perimeter and area, time arithmetic, data and chance — every topic backed by code you type yourself. Aligned with the Australian Curriculum (v9).",
   "language": "python",
+  "difficulty": "BEGINNER",
   "lockLessons": false,
   "isPublished": false,
   "sortOrder": 13,
@@ -164,7 +165,59 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "tens-digit",
+          "title": "The Tens Digit",
+          "description": "# The Tens Digit\n\nReturn the **tens digit** of a whole number `n` (for 347 that is 4).\n\n**Examples:**\n- `tensDigit(347)` → `4`\n- `tensDigit(5)` → `0`\n- `tensDigit(80)` → `8`\n\n_Implement the function `tensDigit` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def tensDigit(n):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                347
+              ],
+              "expected": 4,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": 0,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                80
+              ],
+              "expected": 8,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1234
+              ],
+              "expected": 3,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": 6,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "tensDigit",
+          "visibleTestCount": 3,
+          "topic": "place value",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     },
     {
       "slug": "operations-times-tables",
@@ -323,7 +376,124 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "times-table",
+          "title": "Times Table",
+          "description": "# Times Table\n\nReturn the times table of `n` from 1 to 12 as a list: `[n*1, n*2, ..., n*12]`.\n\n**Examples:**\n- `timesTable(3)` → `[3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]`\n- `timesTable(5)` → `[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]`\n- `timesTable(10)` → `[10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]`\n\n_Implement the function `timesTable` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def timesTable(n):\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                3
+              ],
+              "expected": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30,
+                33,
+                36
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": [
+                5,
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100,
+                110,
+                120
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70,
+                77,
+                84
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "timesTable",
+          "visibleTestCount": 3,
+          "topic": "multiplication",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     },
     {
       "slug": "fractions-decimals-money",
@@ -482,7 +652,73 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "bill-total",
+          "title": "Shopping Total",
+          "description": "# Shopping Total\n\nAdd up a list of prices and return the total **rounded to 2 decimal places**.\n\n**Examples:**\n- `billTotal([1.5, 2.25, 0.5])` → `4.25`\n- `billTotal([10.0, 5.5])` → `15.5`\n- `billTotal([0.99, 0.01])` → `1.0`\n\n_Implement the function `billTotal` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def billTotal(prices):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1.5,
+                  2.25,
+                  0.5
+                ]
+              ],
+              "expected": 4.25,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  10.0,
+                  5.5
+                ]
+              ],
+              "expected": 15.5,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  0.99,
+                  0.01
+                ]
+              ],
+              "expected": 1.0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  3.33,
+                  3.33,
+                  3.34
+                ]
+              ],
+              "expected": 10.0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "billTotal",
+          "visibleTestCount": 3,
+          "topic": "money",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     },
     {
       "slug": "shapes-patterns-angles",
@@ -641,7 +877,64 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "rect-perimeter",
+          "title": "Rectangle Perimeter",
+          "description": "# Rectangle Perimeter\n\nReturn the perimeter of a rectangle with width `w` and height `h` (the distance all the way around).\n\n**Examples:**\n- `rectanglePerimeter(3, 4)` → `14`\n- `rectanglePerimeter(5, 5)` → `20`\n- `rectanglePerimeter(10, 2)` → `24`\n\n_Implement the function `rectanglePerimeter` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def rectanglePerimeter(w, h):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": 14,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": 20,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                10,
+                2
+              ],
+              "expected": 24,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1,
+                1
+              ],
+              "expected": 4,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                6,
+                9
+              ],
+              "expected": 30,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "rectanglePerimeter",
+          "visibleTestCount": 3,
+          "topic": "shapes",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     },
     {
       "slug": "measurement-time",
@@ -800,7 +1093,74 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "minutes-to-hm",
+          "title": "Hours and Minutes",
+          "description": "# Hours and Minutes\n\nConvert a total number of `minutes` into `[hours, minutes]`. For example 135 minutes is `[2, 15]`.\n\n**Examples:**\n- `minutesToHM(135)` → `[2, 15]`\n- `minutesToHM(60)` → `[1, 0]`\n- `minutesToHM(45)` → `[0, 45]`\n\n_Implement the function `minutesToHM` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def minutesToHM(total):\n    return [0, 0]\n",
+          "testCases": [
+            {
+              "args": [
+                135
+              ],
+              "expected": [
+                2,
+                15
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                45
+              ],
+              "expected": [
+                0,
+                45
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                125
+              ],
+              "expected": [
+                2,
+                5
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": [
+                0,
+                0
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "minutesToHM",
+          "visibleTestCount": 3,
+          "topic": "time",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     },
     {
       "slug": "data-and-chance",
@@ -959,7 +1319,78 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "average",
+          "title": "Find the Average",
+          "description": "# Find the Average\n\nReturn the **average (mean)** of a list of numbers, rounded to 2 decimal places.\n\n**Examples:**\n- `average([2, 4, 6])` → `4.0`\n- `average([1, 2, 3, 4])` → `2.5`\n- `average([10, 20, 30, 40])` → `25.0`\n\n_Implement the function `average` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def average(nums):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  2,
+                  4,
+                  6
+                ]
+              ],
+              "expected": 4.0,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "expected": 2.5,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40
+                ]
+              ],
+              "expected": 25.0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "expected": 5.0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  7,
+                  8
+                ]
+              ],
+              "expected": 7.5,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "average",
+          "visibleTestCount": 3,
+          "topic": "data",
+          "sortOrder": 1,
+          "minAge": 8
+        }
+      ]
     }
   ],
   "minAge": 8

@@ -1,286 +1,459 @@
 {
   "slug": "js-common-functions",
   "title": "JavaScript: Common Functions",
-  "description": "A practical tour of the JavaScript methods and functions you actually use every day — for strings, arrays, objects, numbers, sets, and the essential array methods. Learn each one through a tiny task, then write it yourself.",
+  "description": "A practical tour of the JavaScript methods you use every day — for strings, arrays, objects, numbers, sets, and the essential array methods. Every step is a hands-on task: read the goal, write the code, run it.",
   "language": "javascript",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 15,
   "minAge": 14,
+  "difficulty": "BEGINNER",
   "modules": [
     {
       "slug": "strings",
       "title": "Module 1: Strings",
-      "description": "Text is everywhere — names, messages, URLs, JSON. These are the string tools you reach for daily.",
+      "description": "Text is everywhere — names, messages, URLs. Master the everyday string tools.",
       "sortOrder": 1,
-      "quickReference": "# 🔤 Strings — Quick Reference\n\n```javascript\ns.length               // number of characters\n`${name} is ${age}`    // template literal\n\"ab\" + \"cd\"            // concatenate\n\"ab\".repeat(3)         // -> \"ababab\"\ns[0], s.at(-1)         // first / last char\ns.slice(2, 5)          // substring (start, end-exclusive)\n\ns.toLowerCase() / s.toUpperCase()\ns.trim()               // trim whitespace\ns.replaceAll(\"a\",\"b\")  // swap all\ns.includes(\"x\")        // contains? -> bool\ns.indexOf(\"x\")         // first index, or -1\n\ns.split(\",\")           // \"a,b\" -> [\"a\",\"b\"]\n[\"a\",\"b\"].join(\",\")    // -> \"a,b\"\ns.startsWith(\"http\"), s.endsWith(\".pdf\")\n```",
-      "challenges": [],
+      "quickReference": "# 🔤 Strings — Quick Reference\n\n```javascript\ns.length, `${a}${b}`, \"a\" + \"b\", \"ab\".repeat(3)\ns[0], s.at(-1), s.slice(1, 4)\ns.toLowerCase(), s.toUpperCase(), s.trim()\ns.replaceAll(a, b), s.includes(x), s.indexOf(x)\ns.split(\",\"), arr.join(\"-\")\ns.startsWith(p), s.endsWith(q)\n```",
+      "challenges": [
+        {
+          "slug": "acronym",
+          "title": "Make an Acronym",
+          "description": "# Make an Acronym\n\nReturn the **acronym** of a phrase: the uppercase first letter of each word, joined together.\n\n**Examples:**\n- `acronym(\"hyper text markup language\")` → `\"HTML\"`\n- `acronym(\"portable document format\")` → `\"PDF\"`\n- `acronym(\"self contained underwater breathing apparatus\")` → `\"SCUBA\"`\n\n_Implement the function `acronym` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function acronym(s) {\n  // Return the uppercase first letter of each word, joined.\n  return \"\";\n}\n",
+          "testCases": [
+            {
+              "args": [
+                "hyper text markup language"
+              ],
+              "expected": "HTML",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "portable document format"
+              ],
+              "expected": "PDF",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "self contained underwater breathing apparatus"
+              ],
+              "expected": "SCUBA",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "a b c d"
+              ],
+              "expected": "ABCD",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                "solo"
+              ],
+              "expected": "S",
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "acronym",
+          "visibleTestCount": 3,
+          "topic": "strings",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "building-strings",
-          "title": "Building and inspecting strings",
-          "content": "# Strings\n\nA string is a sequence of characters. You build them, measure them, and pull pieces out by position.",
+          "title": "Building and measuring strings",
+          "content": "# Strings\n\nBuild strings, measure them, pull pieces out by position.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "Template literals (backticks) let you embed any `${expression}` directly in text.",
+          "coachTip": "`.length` is a property (no parentheses); `s.at(-1)` is the last character.",
           "steps": [
             {
-              "title": ".length: how long is it?",
-              "instructions": "Read `s.length` to count characters, spaces included. Note: it is a property, not a method — no `()`.",
-              "starterCode": "const name = \"Ada Lovelace\";\nconsole.log(name.length);\n",
+              "title": "Length",
+              "instructions": "Print the number of characters in `name`.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "const name = \"Ada Lovelace\";\n// Write your code here\n",
               "expectedOutput": "12",
-              "hint": "No parentheses: it is .length, not .length().",
-              "codeCheck": null,
+              "hint": "name.length",
+              "codeCheck": {
+                "include": [
+                  ".length"
+                ],
+                "message": "Make sure your code actually uses `length` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: .length: how long is it?",
-              "instructions": "Read `s.length` to count characters, spaces included. Note: it is a property, not a method — no `()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "12",
-              "hint": "No parentheses: it is .length, not .length().",
-              "codeCheck": null,
+              "title": "Template literal",
+              "instructions": "Use a template literal to print `sam scored 42 points`.\n\n**Expected output:**\n```\nsam scored 42 points\n```",
+              "starterCode": "const user = \"sam\";\nconst score = 42;\n// Write your code here\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": "`${user} scored ${score} points`",
+              "codeCheck": {
+                "include": [
+                  "`"
+                ],
+                "message": "Make sure your code actually uses ``` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Template literals: embed values",
-              "instructions": "Use backticks and `${...}` to drop expressions straight into a string.",
-              "starterCode": "const user = \"sam\";\nconst score = 42;\nconsole.log(`${user} scored ${score} points`);\n",
-              "expectedOutput": "sam scored 42 points",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Concatenate",
+              "instructions": "Join `first` and `last` with a space and print it.\n\n**Expected output:**\n```\nGrace Hopper\n```",
+              "starterCode": "const first = \"Grace\";\nconst last = \"Hopper\";\n// Write your code here\n",
+              "expectedOutput": "Grace Hopper",
+              "hint": "first + \" \" + last",
+              "codeCheck": {
+                "include": [
+                  "+"
+                ],
+                "message": "Make sure your code actually uses `+` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Template literals: embed values",
-              "instructions": "Use backticks and `${...}` to drop expressions straight into a string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "sam scored 42 points",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Repeat",
+              "instructions": "Print `\"ab\"` repeated 5 times.\n\n**Expected output:**\n```\nababababab\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "ababababab",
+              "hint": "\"ab\".repeat(5)",
+              "codeCheck": {
+                "include": [
+                  ".repeat("
+                ],
+                "message": "Make sure your code actually uses `repeat` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Concatenate and repeat",
-              "instructions": "`+` joins strings; `.repeat(n)` repeats one.",
-              "starterCode": "console.log(\"ha\".repeat(3));\nconsole.log(\"foo\" + \"bar\");\n",
-              "expectedOutput": "hahaha\nfoobar",
-              "hint": null,
-              "codeCheck": null,
+              "title": "First character",
+              "instructions": "Print the first character of `word`.\n\n**Expected output:**\n```\nJ\n```",
+              "starterCode": "const word = \"JavaScript\";\n// Write your code here\n",
+              "expectedOutput": "J",
+              "hint": "word[0]",
+              "codeCheck": {
+                "include": [
+                  "word["
+                ],
+                "message": "Make sure your code actually uses `word[` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Concatenate and repeat",
-              "instructions": "`+` joins strings; `.repeat(n)` repeats one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "hahaha\nfoobar",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Last character",
+              "instructions": "Print the last character of `word` using `.at(-1)`.\n\n**Expected output:**\n```\nt\n```",
+              "starterCode": "const word = \"JavaScript\";\n// Write your code here\n",
+              "expectedOutput": "t",
+              "hint": "word.at(-1)",
+              "codeCheck": {
+                "include": [
+                  ".at(-1)"
+                ],
+                "message": "Make sure your code actually uses `at(-1)` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Indexing with [] and .at()",
-              "instructions": "`s[0]` is the first character; `s.at(-1)` reads from the end.",
-              "starterCode": "const word = \"JavaScript\";\nconsole.log(word[0]);\nconsole.log(word.at(-1));\n",
-              "expectedOutput": "J\nt",
-              "hint": ".at(-1) is the clean way to get the last character.",
-              "codeCheck": null,
+              "title": "Slice a substring",
+              "instructions": "Print characters 0 up to (not including) 4 of `code`.\n\n**Expected output:**\n```\n2026\n```",
+              "starterCode": "const code = \"2026-05-31\";\n// Write your code here\n",
+              "expectedOutput": "2026",
+              "hint": "code.slice(0, 4)",
+              "codeCheck": {
+                "include": [
+                  ".slice("
+                ],
+                "message": "Make sure your code actually uses `slice` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Indexing with [] and .at()",
-              "instructions": "`s[0]` is the first character; `s.at(-1)` reads from the end.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "J\nt",
-              "hint": ".at(-1) is the clean way to get the last character.",
-              "codeCheck": null,
+              "title": "Number to string",
+              "instructions": "Print `\"Level \" + String(n)`.\n\n**Expected output:**\n```\nLevel 7\n```",
+              "starterCode": "const n = 7;\n// Write your code here\n",
+              "expectedOutput": "Level 7",
+              "hint": "String(n) converts the number to text.",
+              "codeCheck": {
+                "include": [
+                  "String("
+                ],
+                "message": "Make sure your code actually uses `String` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "searching-strings",
-          "title": "Searching and transforming",
-          "content": "# Cleaning and searching text\n\nReal-world text is messy. These methods all return a **new** string — strings are immutable in JS.",
+          "slug": "transforming-strings",
+          "title": "Transforming strings",
+          "content": "# Cleaning and changing text\n\nThese methods return a **new** string — strings are immutable.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "String methods never change the original — they return a new string.",
+          "coachTip": "Methods never mutate; they return a new string.",
           "steps": [
             {
-              "title": "toLowerCase() and toUpperCase()",
-              "instructions": "Normalise case before comparing user input.",
-              "starterCode": "console.log(\"HELLO\".toLowerCase());\nconsole.log(\"hello\".toUpperCase());\n",
-              "expectedOutput": "hello\nHELLO",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Lowercase",
+              "instructions": "Print `text` in all lowercase.\n\n**Expected output:**\n```\nhello world\n```",
+              "starterCode": "const text = \"HELLO World\";\n// Write your code here\n",
+              "expectedOutput": "hello world",
+              "hint": "text.toLowerCase()",
+              "codeCheck": {
+                "include": [
+                  ".toLowerCase("
+                ],
+                "message": "Make sure your code actually uses `toLowerCase` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: toLowerCase() and toUpperCase()",
-              "instructions": "Normalise case before comparing user input.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "hello\nHELLO",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Uppercase",
+              "instructions": "Print `text` in all uppercase.\n\n**Expected output:**\n```\nHELLO WORLD\n```",
+              "starterCode": "const text = \"hello world\";\n// Write your code here\n",
+              "expectedOutput": "HELLO WORLD",
+              "hint": "text.toUpperCase()",
+              "codeCheck": {
+                "include": [
+                  ".toUpperCase("
+                ],
+                "message": "Make sure your code actually uses `toUpperCase` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "trim(): remove surrounding whitespace",
-              "instructions": "Essential for cleaning up form input.",
-              "starterCode": "const raw = \"   alice@example.com  \";\nconsole.log(raw.trim());\n",
-              "expectedOutput": "alice@example.com",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Trim",
+              "instructions": "Print `raw` with surrounding whitespace removed.\n\n**Expected output:**\n```\nhello@example.com\n```",
+              "starterCode": "const raw = \"   hello@example.com  \";\n// Write your code here\n",
+              "expectedOutput": "hello@example.com",
+              "hint": "raw.trim()",
+              "codeCheck": {
+                "include": [
+                  ".trim("
+                ],
+                "message": "Make sure your code actually uses `trim` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: trim(): remove surrounding whitespace",
-              "instructions": "Essential for cleaning up form input.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "alice@example.com",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Replace all",
+              "instructions": "Replace every `/` in `path` with `.` and print it.\n\n**Expected output:**\n```\na.b.c.d\n```",
+              "starterCode": "const path = \"a/b/c/d\";\n// Write your code here\n",
+              "expectedOutput": "a.b.c.d",
+              "hint": "path.replaceAll(\"/\", \".\")",
+              "codeCheck": {
+                "include": [
+                  ".replaceAll("
+                ],
+                "message": "Make sure your code actually uses `replaceAll` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "replaceAll(): swap every match",
-              "instructions": "`replaceAll(old, new)` returns a copy with all occurrences swapped.",
-              "starterCode": "const path = \"a/b/c\";\nconsole.log(path.replaceAll(\"/\", \".\"));\n",
-              "expectedOutput": "a.b.c",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Contains?",
+              "instructions": "Print whether `sentence` includes `\"cat\"`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const sentence = \"the cat sat\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "sentence.includes(\"cat\")",
+              "codeCheck": {
+                "include": [
+                  ".includes("
+                ],
+                "message": "Make sure your code actually uses `includes` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: replaceAll(): swap every match",
-              "instructions": "`replaceAll(old, new)` returns a copy with all occurrences swapped.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "a.b.c",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Index of",
+              "instructions": "Print the index where `\"sat\"` starts in `sentence`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "const sentence = \"the cat sat\";\n// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "sentence.indexOf(\"sat\")",
+              "codeCheck": {
+                "include": [
+                  ".indexOf("
+                ],
+                "message": "Make sure your code actually uses `indexOf` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "includes() and indexOf()",
-              "instructions": "`includes` gives a boolean; `indexOf` gives the position (or -1).",
-              "starterCode": "const msg = \"error: disk full\";\nconsole.log(msg.includes(\"error\"));\nconsole.log(msg.indexOf(\"disk\"));\n",
-              "expectedOutput": "true\n7",
-              "hint": "Use includes for yes/no, indexOf when you need the position.",
-              "codeCheck": null,
+              "title": "Last index of",
+              "instructions": "Print the last index of `\"a\"` in `word`.\n\n**Expected output:**\n```\n5\n```",
+              "starterCode": "const word = \"banana\";\n// Write your code here\n",
+              "expectedOutput": "5",
+              "hint": "word.lastIndexOf(\"a\")",
+              "codeCheck": {
+                "include": [
+                  ".lastIndexOf("
+                ],
+                "message": "Make sure your code actually uses `lastIndexOf` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: includes() and indexOf()",
-              "instructions": "`includes` gives a boolean; `indexOf` gives the position (or -1).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\n7",
-              "hint": "Use includes for yes/no, indexOf when you need the position.",
-              "codeCheck": null,
+              "title": "Remove with replaceAll",
+              "instructions": "Remove every space from `phone` and print it.\n\n**Expected output:**\n```\n07123456\n```",
+              "starterCode": "const phone = \"07 123 456\";\n// Write your code here\n",
+              "expectedOutput": "07123456",
+              "hint": "replaceAll(\" \", \"\")",
+              "codeCheck": {
+                "include": [
+                  ".replaceAll("
+                ],
+                "message": "Make sure your code actually uses `replaceAll` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "split-join",
-          "title": "Splitting and joining",
-          "content": "# Between strings and arrays\n\n`split` turns text into an array; `join` turns an array back into text. With `slice`, that covers most parsing and formatting.",
+          "slug": "splitting-strings",
+          "title": "Splitting, joining and formatting",
+          "content": "# From strings to arrays\n\n`split` breaks text apart; `join` puts an array back together.",
           "starterCode": null,
           "sortOrder": 3,
           "coachTip": "`arr.join(\"x\")` is the inverse of `text.split(\"x\")`.",
           "steps": [
             {
-              "title": "split(): text into an array",
-              "instructions": "`split(sep)` breaks a string into an array of pieces.",
-              "starterCode": "const csv = \"red,green,blue\";\nconsole.log(JSON.stringify(csv.split(\",\")));\n",
+              "title": "Split on comma",
+              "instructions": "Split `csv` on commas and print `JSON.stringify` of the array.\n\n**Expected output:**\n```\n[\"red\",\"green\",\"blue\"]\n```",
+              "starterCode": "const csv = \"red,green,blue\";\n// Write your code here\n",
               "expectedOutput": "[\"red\",\"green\",\"blue\"]",
-              "hint": "We JSON.stringify the array so it prints clearly as [\"red\",\"green\",\"blue\"].",
-              "codeCheck": null,
+              "hint": "csv.split(\",\")",
+              "codeCheck": {
+                "include": [
+                  ".split("
+                ],
+                "message": "Make sure your code actually uses `split` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: split(): text into an array",
-              "instructions": "`split(sep)` breaks a string into an array of pieces.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"red\",\"green\",\"blue\"]",
-              "hint": "We JSON.stringify the array so it prints clearly as [\"red\",\"green\",\"blue\"].",
-              "codeCheck": null,
+              "title": "Split on space",
+              "instructions": "Split `sentence` on spaces and print `JSON.stringify` of the array.\n\n**Expected output:**\n```\n[\"learn\",\"js\",\"fast\"]\n```",
+              "starterCode": "const sentence = \"learn js fast\";\n// Write your code here\n",
+              "expectedOutput": "[\"learn\",\"js\",\"fast\"]",
+              "hint": "sentence.split(\" \")",
+              "codeCheck": {
+                "include": [
+                  ".split("
+                ],
+                "message": "Make sure your code actually uses `split` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "join(): array into text",
-              "instructions": "Call `join` on the array, passing the separator.",
-              "starterCode": "const words = [\"learn\", \"js\", \"fast\"];\nconsole.log(words.join(\"-\"));\n",
+              "title": "Join an array",
+              "instructions": "Join `words` with `-` and print the result.\n\n**Expected output:**\n```\nlearn-js-fast\n```",
+              "starterCode": "const words = [\"learn\", \"js\", \"fast\"];\n// Write your code here\n",
               "expectedOutput": "learn-js-fast",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "words.join(\"-\")",
+              "codeCheck": {
+                "include": [
+                  ".join("
+                ],
+                "message": "Make sure your code actually uses `join` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: join(): array into text",
-              "instructions": "Call `join` on the array, passing the separator.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "learn-js-fast",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Starts with?",
+              "instructions": "Print whether `url` starts with `\"https\"`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const url = \"https://example.com\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "url.startsWith(\"https\")",
+              "codeCheck": {
+                "include": [
+                  ".startsWith("
+                ],
+                "message": "Make sure your code actually uses `startsWith` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "slice(): substring by range",
-              "instructions": "`s.slice(start, end)` returns characters from start up to (not including) end.",
-              "starterCode": "const s = \"2026-05-31\";\nconsole.log(s.slice(0, 4));\nconsole.log(s.slice(5, 7));\n",
-              "expectedOutput": "2026\n05",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Ends with?",
+              "instructions": "Print whether `filename` ends with `\".pdf\"`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const filename = \"report.pdf\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "filename.endsWith(\".pdf\")",
+              "codeCheck": {
+                "include": [
+                  ".endsWith("
+                ],
+                "message": "Make sure your code actually uses `endsWith` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: slice(): substring by range",
-              "instructions": "`s.slice(start, end)` returns characters from start up to (not including) end.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "2026\n05",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Slice from the end",
+              "instructions": "Print the last 3 characters of `code` using `slice(-3)`.\n\n**Expected output:**\n```\n026\n```",
+              "starterCode": "const code = \"INV-2026\";\n// Write your code here\n",
+              "expectedOutput": "026",
+              "hint": "code.slice(-3)",
+              "codeCheck": {
+                "include": [
+                  ".slice(-3)"
+                ],
+                "message": "Make sure your code actually uses `slice(-3)` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "startsWith() and endsWith()",
-              "instructions": "Quick prefix/suffix checks returning a boolean.",
-              "starterCode": "const f = \"report.pdf\";\nconsole.log(f.endsWith(\".pdf\"));\nconsole.log(f.startsWith(\"report\"));\n",
-              "expectedOutput": "true\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Reverse a string",
+              "instructions": "Reverse `word` by spreading to an array, reversing, and joining; print it.\n\n**Expected output:**\n```\ndesserts\n```",
+              "starterCode": "const word = \"stressed\";\n// Write your code here\n",
+              "expectedOutput": "desserts",
+              "hint": "[...word].reverse().join(\"\")",
+              "codeCheck": {
+                "include": [
+                  ".reverse("
+                ],
+                "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: startsWith() and endsWith()",
-              "instructions": "Quick prefix/suffix checks returning a boolean.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Format to 2 decimals",
+              "instructions": "Print `price` to exactly 2 decimals with `toFixed(2)`.\n\n**Expected output:**\n```\n3.50\n```",
+              "starterCode": "const price = 3.5;\n// Write your code here\n",
+              "expectedOutput": "3.50",
+              "hint": "price.toFixed(2) -> \"3.50\"",
+              "codeCheck": {
+                "include": [
+                  ".toFixed("
+                ],
+                "message": "Make sure your code actually uses `toFixed` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -293,94 +466,222 @@
       "title": "Module 2: Arrays",
       "description": "The array is JavaScript's workhorse collection — ordered, indexable, growable.",
       "sortOrder": 2,
-      "quickReference": "# 📋 Arrays — Quick Reference\n\n```javascript\narr.length             // how many items\narr[0], arr.at(-1)     // first / last\narr.slice(1, 3)        // copy a sub-range\n\narr.push(x)            // add to end (mutates)\narr.splice(i, 0, x)    // insert at i\narr.splice(i, 1)       // remove 1 at i\narr.pop()              // remove & return last\n\n[...arr].sort((a,b)=>a-b)   // sorted copy (numeric)\narr.reverse()              // reverse in place\narr.includes(x)            // contains? -> bool\narr.indexOf(x)             // first position, or -1\n\nfor (const v of arr) { ... }\narr.forEach((v, i) => { ... })\n[...a, ...b]               // concatenate via spread\n```",
-      "challenges": [],
+      "quickReference": "# 📋 Arrays — Quick Reference\n\n```javascript\narr.length, arr[0], arr.at(-1), arr.slice(1, 3)\narr.push(x), arr.unshift(x), arr.pop(), arr.shift()\narr.splice(i, 0, x), arr.splice(i, 1)\n[...arr].sort((a,b)=>a-b), arr.reverse()\narr.includes(x), arr.indexOf(x), [...a, ...b]\n```",
+      "challenges": [
+        {
+          "slug": "keep-the-evens",
+          "title": "Keep the Evens",
+          "description": "# Keep the Evens\n\nReturn a new list containing only the **even** numbers from `nums`, in their original order.\n\n**Examples:**\n- `evens([1, 2, 3, 4, 5, 6])` → `[2, 4, 6]`\n- `evens([1, 3, 5])` → `[]`\n- `evens([-2, 0, 2, 4])` → `[-2, 0, 2, 4]`\n\n_Implement the function `evens` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function evens(nums) {\n  // Return only the even numbers.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                2,
+                4,
+                6
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  3,
+                  5
+                ]
+              ],
+              "expected": [],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  -2,
+                  0,
+                  2,
+                  4
+                ]
+              ],
+              "expected": [
+                -2,
+                0,
+                2,
+                4
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  10,
+                  11,
+                  12
+                ]
+              ],
+              "expected": [
+                10,
+                12
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  8
+                ]
+              ],
+              "expected": [
+                8
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "evens",
+          "visibleTestCount": 3,
+          "topic": "lists",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "creating-arrays",
           "title": "Creating and accessing",
-          "content": "# Arrays\n\nAn ordered, mutable list. You access items by index and grow them as you go.",
+          "content": "# Arrays\n\nAn ordered, mutable list accessed by index. Use `JSON.stringify` to print arrays cleanly.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "Indexes start at 0; `arr.at(-1)` is always the last item.",
+          "coachTip": "Indexes start at 0; `arr.at(-1)` is the last item.",
           "steps": [
             {
-              "title": ".length and indexing",
-              "instructions": "`arr.length` counts items; `arr[i]` reads one.",
-              "starterCode": "const colors = [\"red\", \"green\", \"blue\"];\nconsole.log(colors.length);\nconsole.log(colors[1]);\n",
-              "expectedOutput": "3\ngreen",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Count items",
+              "instructions": "Print how many items are in `colors`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "colors.length",
+              "codeCheck": {
+                "include": [
+                  ".length"
+                ],
+                "message": "Make sure your code actually uses `length` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: .length and indexing",
-              "instructions": "`arr.length` counts items; `arr[i]` reads one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "3\ngreen",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Read by index",
+              "instructions": "Print the second item (index 1) of `colors`.\n\n**Expected output:**\n```\ngreen\n```",
+              "starterCode": "const colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "green",
+              "hint": "colors[1]",
+              "codeCheck": {
+                "include": [
+                  "colors["
+                ],
+                "message": "Make sure your code actually uses `colors[` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "push(): add to the end",
-              "instructions": "`push` mutates the array, growing it by one.",
-              "starterCode": "const nums = [1, 2, 3];\nnums.push(4);\nconsole.log(JSON.stringify(nums));\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": "JSON.stringify prints the array as [1,2,3,4].",
-              "codeCheck": null,
+              "title": "Last item",
+              "instructions": "Print the last item of `queue` with `.at(-1)`.\n\n**Expected output:**\n```\nthird\n```",
+              "starterCode": "const queue = [\"first\", \"second\", \"third\"];\n// Write your code here\n",
+              "expectedOutput": "third",
+              "hint": "queue.at(-1)",
+              "codeCheck": {
+                "include": [
+                  ".at(-1)"
+                ],
+                "message": "Make sure your code actually uses `at(-1)` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: push(): add to the end",
-              "instructions": "`push` mutates the array, growing it by one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": "JSON.stringify prints the array as [1,2,3,4].",
-              "codeCheck": null,
+              "title": "Slice",
+              "instructions": "Print `JSON.stringify(letters.slice(1, 3))`.\n\n**Expected output:**\n```\n[\"b\",\"c\"]\n```",
+              "starterCode": "const letters = [\"a\", \"b\", \"c\", \"d\", \"e\"];\n// Write your code here\n",
+              "expectedOutput": "[\"b\",\"c\"]",
+              "hint": "letters.slice(1, 3)",
+              "codeCheck": {
+                "include": [
+                  ".slice("
+                ],
+                "message": "Make sure your code actually uses `slice` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "slice(): copy a sub-range",
-              "instructions": "`arr.slice(start, end)` returns a new array; the original is untouched.",
-              "starterCode": "const letters = [\"a\", \"b\", \"c\", \"d\", \"e\"];\nconsole.log(JSON.stringify(letters.slice(1, 3)));\n",
-              "expectedOutput": "[\"b\",\"c\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Push",
+              "instructions": "Push `4` to `nums`, then print `JSON.stringify(nums)`.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "nums.push(4)",
+              "codeCheck": {
+                "include": [
+                  ".push("
+                ],
+                "message": "Make sure your code actually uses `push` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: slice(): copy a sub-range",
-              "instructions": "`arr.slice(start, end)` returns a new array; the original is untouched.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"b\",\"c\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Includes",
+              "instructions": "Print whether `colors` includes `\"green\"`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "colors.includes(\"green\")",
+              "codeCheck": {
+                "include": [
+                  ".includes("
+                ],
+                "message": "Make sure your code actually uses `includes` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "at(-1): the last item",
-              "instructions": "`arr.at(-1)` is the last element, `arr.at(-2)` the second-to-last.",
-              "starterCode": "const queue = [\"first\", \"second\", \"third\"];\nconsole.log(queue.at(-1));\n",
-              "expectedOutput": "third",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Index of",
+              "instructions": "Print the index of `\"b\"` in `votes`.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "const votes = [\"a\", \"b\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "votes.indexOf(\"b\")",
+              "codeCheck": {
+                "include": [
+                  ".indexOf("
+                ],
+                "message": "Make sure your code actually uses `indexOf` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: at(-1): the last item",
-              "instructions": "`arr.at(-1)` is the last element, `arr.at(-2)` the second-to-last.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "third",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Combine with spread",
+              "instructions": "Print `JSON.stringify([...a, ...b])`.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "const a = [1, 2];\nconst b = [3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "[...a, ...b]",
+              "codeCheck": {
+                "include": [
+                  "...a"
+                ],
+                "message": "Make sure your code actually uses `a` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -389,88 +690,128 @@
         {
           "slug": "modifying-arrays",
           "title": "Modifying arrays",
-          "content": "# Changing an array\n\nArrays are mutable. `splice` is the swiss-army knife for inserting and removing at a position.",
+          "content": "# Changing an array\n\n`splice` inserts and removes at a position; other methods work on the ends.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "`splice(index, deleteCount, ...items)` both removes and inserts.",
+          "coachTip": "`unshift`/`shift` work the front; `push`/`pop` work the back.",
           "steps": [
             {
-              "title": "splice(): insert at a position",
-              "instructions": "`splice(i, 0, value)` inserts without deleting anything.",
-              "starterCode": "const plan = [\"wake\", \"work\", \"sleep\"];\nplan.splice(1, 0, \"coffee\");\nconsole.log(JSON.stringify(plan));\n",
+              "title": "Insert with splice",
+              "instructions": "Insert `\"coffee\"` at index 1 of `plan`, then print `JSON.stringify(plan)`.\n\n**Expected output:**\n```\n[\"wake\",\"coffee\",\"work\",\"sleep\"]\n```",
+              "starterCode": "const plan = [\"wake\", \"work\", \"sleep\"];\n// Write your code here\n",
               "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "plan.splice(1, 0, \"coffee\")",
+              "codeCheck": {
+                "include": [
+                  ".splice("
+                ],
+                "message": "Make sure your code actually uses `splice` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: splice(): insert at a position",
-              "instructions": "`splice(i, 0, value)` inserts without deleting anything.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Remove with splice",
+              "instructions": "Remove 1 item at index 1 of `nums`, then print `JSON.stringify(nums)`.\n\n**Expected output:**\n```\n[10,30]\n```",
+              "starterCode": "const nums = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "[10,30]",
+              "hint": "nums.splice(1, 1)",
+              "codeCheck": {
+                "include": [
+                  ".splice("
+                ],
+                "message": "Make sure your code actually uses `splice` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "splice() and pop() to remove",
-              "instructions": "`splice(i, 1)` deletes by index; `pop()` removes and returns the last item.",
-              "starterCode": "const nums = [10, 20, 30];\nnums.splice(1, 1);\nconst last = nums.pop();\nconsole.log(JSON.stringify(nums));\nconsole.log(last);\n",
-              "expectedOutput": "[10]\n30",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Pop the last",
+              "instructions": "Pop the last item off `stack` and print it.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const stack = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "stack.pop()",
+              "codeCheck": {
+                "include": [
+                  ".pop("
+                ],
+                "message": "Make sure your code actually uses `pop` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: splice() and pop() to remove",
-              "instructions": "`splice(i, 1)` deletes by index; `pop()` removes and returns the last item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[10]\n30",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Add to the front",
+              "instructions": "Unshift `0` onto `nums`, then print `JSON.stringify(nums)`.\n\n**Expected output:**\n```\n[0,1,2,3]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[0,1,2,3]",
+              "hint": "nums.unshift(0)",
+              "codeCheck": {
+                "include": [
+                  ".unshift("
+                ],
+                "message": "Make sure your code actually uses `unshift` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "sort(): order a copy",
-              "instructions": "JS sorts as text by default, so pass a compare function for numbers. `[...arr]` makes a copy first.",
-              "starterCode": "const data = [3, 1, 2];\nconsole.log(JSON.stringify([...data].sort((a, b) => a - b)));\nconsole.log(JSON.stringify(data));\n",
-              "expectedOutput": "[1,2,3]\n[3,1,2]",
-              "hint": "(a, b) => a - b sorts ascending numerically; without it, 10 sorts before 2.",
-              "codeCheck": null,
+              "title": "Remove from the front",
+              "instructions": "Shift the first item off `nums` and print it.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "nums.shift()",
+              "codeCheck": {
+                "include": [
+                  ".shift("
+                ],
+                "message": "Make sure your code actually uses `shift` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: sort(): order a copy",
-              "instructions": "JS sorts as text by default, so pass a compare function for numbers. `[...arr]` makes a copy first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[1,2,3]\n[3,1,2]",
-              "hint": "(a, b) => a - b sorts ascending numerically; without it, 10 sorts before 2.",
-              "codeCheck": null,
+              "title": "Sort numerically",
+              "instructions": "Print a sorted copy of `data` (ascending) using `[...data].sort((a,b)=>a-b)`.\n\n**Expected output:**\n```\n[2,3,10]\n```",
+              "starterCode": "const data = [3, 10, 2];\n// Write your code here\n",
+              "expectedOutput": "[2,3,10]",
+              "hint": "Default sort is alphabetical; pass (a,b)=>a-b.",
+              "codeCheck": {
+                "include": [
+                  ".sort("
+                ],
+                "message": "Make sure your code actually uses `sort` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "reverse(): flip the order",
-              "instructions": "`reverse()` mutates the array to run back-to-front.",
-              "starterCode": "const steps = [1, 2, 3];\nsteps.reverse();\nconsole.log(JSON.stringify(steps));\n",
+              "title": "Reverse",
+              "instructions": "Reverse `steps` and print `JSON.stringify(steps)`.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+              "starterCode": "const steps = [1, 2, 3];\n// Write your code here\n",
               "expectedOutput": "[3,2,1]",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "steps.reverse()",
+              "codeCheck": {
+                "include": [
+                  ".reverse("
+                ],
+                "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: reverse(): flip the order",
-              "instructions": "`reverse()` mutates the array to run back-to-front.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[3,2,1]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sort strings",
+              "instructions": "Print a sorted copy of `words` using `[...words].sort()`.\n\n**Expected output:**\n```\n[\"apple\",\"fig\",\"pear\"]\n```",
+              "starterCode": "const words = [\"pear\", \"apple\", \"fig\"];\n// Write your code here\n",
+              "expectedOutput": "[\"apple\",\"fig\",\"pear\"]",
+              "hint": "[...words].sort()",
+              "codeCheck": {
+                "include": [
+                  ".sort("
+                ],
+                "message": "Make sure your code actually uses `sort` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -479,88 +820,128 @@
         {
           "slug": "iterating-arrays",
           "title": "Iterating arrays",
-          "content": "# Looping over arrays\n\n`for...of` and `forEach` walk the items; spread (`...`) combines arrays cleanly.",
+          "content": "# Looping over arrays\n\n`for...of`, `forEach`, and the functional methods walk the items.",
           "starterCode": null,
           "sortOrder": 3,
-          "coachTip": "`for...of` gives values directly — no index bookkeeping.",
+          "coachTip": "`map`/`filter`/`reduce` return new values without changing the original.",
           "steps": [
             {
-              "title": "for...of and includes()",
-              "instructions": "Loop values directly; `includes` tests membership.",
-              "starterCode": "for (const c of [\"a\", \"b\", \"c\"]) {\n  console.log(c);\n}\nconsole.log([\"a\", \"b\", \"c\"].includes(\"b\"));\n",
-              "expectedOutput": "a\nb\nc\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Loop and print",
+              "instructions": "Loop `for...of` over `items` and print each one.\n\n**Expected output:**\n```\na\nb\nc\n```",
+              "starterCode": "const items = [\"a\", \"b\", \"c\"];\n// Write your code here\n",
+              "expectedOutput": "a\nb\nc",
+              "hint": "for (const c of items)",
+              "codeCheck": {
+                "include": [
+                  "of "
+                ],
+                "message": "Make sure your code actually uses `of` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: for...of and includes()",
-              "instructions": "Loop values directly; `includes` tests membership.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "a\nb\nc\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "forEach with index",
+              "instructions": "Use `forEach((name, i) => ...)` to print `i name`.\n\n**Expected output:**\n```\n0 Mo\n1 Jo\n```",
+              "starterCode": "const people = [\"Mo\", \"Jo\"];\n// Write your code here\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": "The second arg is the index.",
+              "codeCheck": {
+                "include": [
+                  ".forEach("
+                ],
+                "message": "Make sure your code actually uses `forEach` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "forEach() with an index",
-              "instructions": "`forEach((value, index) => ...)` gives you both.",
-              "starterCode": "[\"Mo\", \"Jo\"].forEach((name, i) => {\n  console.log(i, name);\n});\n",
-              "expectedOutput": "0 Mo\n1 Jo",
-              "hint": "The second callback argument is the index.",
-              "codeCheck": null,
+              "title": "Map",
+              "instructions": "Print `JSON.stringify(nums.map(n => n * n))`.\n\n**Expected output:**\n```\n[1,4,9,16]\n```",
+              "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,4,9,16]",
+              "hint": "nums.map(n => n * n)",
+              "codeCheck": {
+                "include": [
+                  ".map("
+                ],
+                "message": "Make sure your code actually uses `map` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: forEach() with an index",
-              "instructions": "`forEach((value, index) => ...)` gives you both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "0 Mo\n1 Jo",
-              "hint": "The second callback argument is the index.",
-              "codeCheck": null,
+              "title": "Filter",
+              "instructions": "Print only the even numbers in `nums` as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+              "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "[2,4,6]",
+              "hint": "nums.filter(n => n % 2 === 0)",
+              "codeCheck": {
+                "include": [
+                  ".filter("
+                ],
+                "message": "Make sure your code actually uses `filter` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "indexOf(): find a position",
-              "instructions": "`indexOf(value)` returns the first matching index, or -1.",
-              "starterCode": "const votes = [\"a\", \"b\", \"a\", \"a\"];\nconsole.log(votes.indexOf(\"b\"));\n",
-              "expectedOutput": "1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Reduce to a sum",
+              "instructions": "Print the sum of `nums` using `reduce`.\n\n**Expected output:**\n```\n20\n```",
+              "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "20",
+              "hint": "reduce((s, n) => s + n, 0)",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: indexOf(): find a position",
-              "instructions": "`indexOf(value)` returns the first matching index, or -1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Find",
+              "instructions": "Print the first number in `nums` greater than 5 using `find`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "const nums = [2, 4, 8, 1];\n// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "nums.find(n => n > 5)",
+              "codeCheck": {
+                "include": [
+                  ".find("
+                ],
+                "message": "Make sure your code actually uses `find` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Spread: combine arrays",
-              "instructions": "`[...a, ...b]` builds a new array from two.",
-              "starterCode": "const a = [1, 2];\nconst b = [3, 4];\nconsole.log(JSON.stringify([...a, ...b]));\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Some",
+              "instructions": "Print whether any number in `nums` is greater than 100.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const nums = [4, 9, 150, 7];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "nums.some(n => n > 100)",
+              "codeCheck": {
+                "include": [
+                  ".some("
+                ],
+                "message": "Make sure your code actually uses `some` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Spread: combine arrays",
-              "instructions": "`[...a, ...b]` builds a new array from two.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Join",
+              "instructions": "Print `words` joined by spaces.\n\n**Expected output:**\n```\njs is fun\n```",
+              "starterCode": "const words = [\"js\", \"is\", \"fun\"];\n// Write your code here\n",
+              "expectedOutput": "js is fun",
+              "hint": "words.join(\" \")",
+              "codeCheck": {
+                "include": [
+                  ".join("
+                ],
+                "message": "Make sure your code actually uses `join` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -571,96 +952,222 @@
     {
       "slug": "objects",
       "title": "Module 3: Objects",
-      "description": "Objects map keys to values — the JS way to model anything with named fields: a user, a config, a tally.",
+      "description": "Objects map keys to values — the JS way to model named fields.",
       "sortOrder": 3,
-      "quickReference": "# 🗂️ Objects — Quick Reference\n\n```javascript\nconst o = { name: \"Ada\", age: 36 };\no.name, o[\"age\"]       // read by key\no.age ?? \"default\"     // fallback if null/undefined\n\"name\" in o            // key exists? -> bool\n\no.city = \"London\";     // add or overwrite\nconst m = { ...a, b: 2 };   // merge via spread\ndelete o.age;          // remove a key\n\nObject.keys(o)         // [\"name\", \"age\"]\nObject.values(o)       // [\"Ada\", 36]\nObject.entries(o)      // [[\"name\",\"Ada\"], ...]\nfor (const [k, v] of Object.entries(o)) { ... }\n```",
-      "challenges": [],
+      "quickReference": "# 🗂️ Objects — Quick Reference\n\n```javascript\no.key, o[\"key\"], o.key ?? def, \"key\" in o\no.k = v, { ...a, b }, delete o.k\nObject.keys(o), Object.values(o), Object.entries(o)\nObject.fromEntries(pairs)\nfor (const [k, v] of Object.entries(o)) { ... }\n```",
+      "challenges": [
+        {
+          "slug": "tally-the-words",
+          "title": "Tally the Words",
+          "description": "# Tally the Words\n\nCount how many times each word appears in `words`. Return a map of word → count.\n\n**Examples:**\n- `tally([\"a\", \"b\", \"a\"])` → `{\"a\": 2, \"b\": 1}`\n- `tally([\"x\"])` → `{\"x\": 1}`\n- `tally([\"red\", \"blue\", \"red\", \"red\"])` → `{\"red\": 3, \"blue\": 1}`\n\n_Implement the function `tally` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function tally(words) {\n  // Return { word: count }.\n  return {};\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": {
+                "a": 2,
+                "b": 1
+              },
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "expected": {
+                "x": 1
+              },
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "red",
+                  "blue",
+                  "red",
+                  "red"
+                ]
+              ],
+              "expected": {
+                "red": 3,
+                "blue": 1
+              },
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "one",
+                  "two",
+                  "two"
+                ]
+              ],
+              "expected": {
+                "one": 1,
+                "two": 2
+              },
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  "go",
+                  "go",
+                  "stop",
+                  "go"
+                ]
+              ],
+              "expected": {
+                "go": 3,
+                "stop": 1
+              },
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "tally",
+          "visibleTestCount": 3,
+          "topic": "dictionaries",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "creating-objects",
           "title": "Creating and accessing",
-          "content": "# Objects\n\nA collection of key → value pairs. You look up values by key instead of by position.",
+          "content": "# Objects\n\nKey → value pairs. Use `JSON.stringify` to print objects cleanly.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "Use `??` to supply a fallback when a key might be missing.",
+          "coachTip": "Use `??` to supply a fallback for a missing key.",
           "steps": [
             {
-              "title": "Create and read by key",
-              "instructions": "Build with `{ key: value }`. Read with `.key` or `[\"key\"]`.",
-              "starterCode": "const user = { name: \"Ada\", age: 36 };\nconsole.log(user.name);\nconsole.log(user[\"age\"]);\n",
-              "expectedOutput": "Ada\n36",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Dot access",
+              "instructions": "Print `user.name`.\n\n**Expected output:**\n```\nAda\n```",
+              "starterCode": "const user = { name: \"Ada\", age: 36 };\n// Write your code here\n",
+              "expectedOutput": "Ada",
+              "hint": "user.name",
+              "codeCheck": {
+                "include": [
+                  "user.name"
+                ],
+                "message": "Make sure your code actually uses `user.name` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Create and read by key",
-              "instructions": "Build with `{ key: value }`. Read with `.key` or `[\"key\"]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "Ada\n36",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Bracket access",
+              "instructions": "Print `user[\"age\"]`.\n\n**Expected output:**\n```\n36\n```",
+              "starterCode": "const user = { name: \"Ada\", age: 36 };\n// Write your code here\n",
+              "expectedOutput": "36",
+              "hint": "user[\"age\"]",
+              "codeCheck": {
+                "include": [
+                  "user["
+                ],
+                "message": "Make sure your code actually uses `user[` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "?? : fallback for missing keys",
-              "instructions": "The nullish operator `??` returns the right side when the left is null/undefined.",
-              "starterCode": "const user = { name: \"Ada\" };\nconsole.log(user.age ?? \"unknown\");\n",
+              "title": "Fallback with ??",
+              "instructions": "Print `user.age ?? \"unknown\"`.\n\n**Expected output:**\n```\nunknown\n```",
+              "starterCode": "const user = { name: \"Ada\" };\n// Write your code here\n",
               "expectedOutput": "unknown",
-              "hint": "Reading a missing key gives undefined; ?? swaps in your default.",
-              "codeCheck": null,
+              "hint": "?? supplies a default for null/undefined.",
+              "codeCheck": {
+                "include": [
+                  "??"
+                ],
+                "message": "Make sure your code actually uses `??` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: ?? : fallback for missing keys",
-              "instructions": "The nullish operator `??` returns the right side when the left is null/undefined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "unknown",
-              "hint": "Reading a missing key gives undefined; ?? swaps in your default.",
-              "codeCheck": null,
+              "title": "Key exists?",
+              "instructions": "Print whether `\"debug\"` is a key in `config`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const config = { debug: true };\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "\"debug\" in config",
+              "codeCheck": {
+                "include": [
+                  " in "
+                ],
+                "message": "Make sure your code actually uses `in` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "in: does the key exist?",
-              "instructions": "`\"key\" in obj` checks for a key and returns a boolean.",
-              "starterCode": "const config = { debug: true };\nconsole.log(\"debug\" in config);\nconsole.log(\"verbose\" in config);\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Number of keys",
+              "instructions": "Print how many keys `prices` has using `Object.keys`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "const prices = { tea: 2, coffee: 3 };\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "Object.keys(prices).length",
+              "codeCheck": {
+                "include": [
+                  "Object.keys("
+                ],
+                "message": "Make sure your code actually uses `Object.keys` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: in: does the key exist?",
-              "instructions": "`\"key\" in obj` checks for a key and returns a boolean.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "All keys",
+              "instructions": "Print `JSON.stringify(Object.keys(inv))`.\n\n**Expected output:**\n```\n[\"apple\",\"pear\"]\n```",
+              "starterCode": "const inv = { apple: 3, pear: 5 };\n// Write your code here\n",
+              "expectedOutput": "[\"apple\",\"pear\"]",
+              "hint": "Object.keys(inv)",
+              "codeCheck": {
+                "include": [
+                  "Object.keys("
+                ],
+                "message": "Make sure your code actually uses `Object.keys` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Object.keys() and nested access",
-              "instructions": "`Object.keys(o).length` counts keys; chain access reaches into nested objects.",
-              "starterCode": "const data = { a: { b: 9 } };\nconsole.log(Object.keys(data).length);\nconsole.log(data.a.b);\n",
-              "expectedOutput": "1\n9",
-              "hint": null,
-              "codeCheck": null,
+              "title": "All values",
+              "instructions": "Print `JSON.stringify(Object.values(inv))`.\n\n**Expected output:**\n```\n[3,5]\n```",
+              "starterCode": "const inv = { apple: 3, pear: 5 };\n// Write your code here\n",
+              "expectedOutput": "[3,5]",
+              "hint": "Object.values(inv)",
+              "codeCheck": {
+                "include": [
+                  "Object.values("
+                ],
+                "message": "Make sure your code actually uses `Object.values` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Object.keys() and nested access",
-              "instructions": "`Object.keys(o).length` counts keys; chain access reaches into nested objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "1\n9",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Nested access",
+              "instructions": "Print `data.a.b`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "const data = { a: { b: 9 } };\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "data.a.b",
+              "codeCheck": {
+                "include": [
+                  "data.a.b"
+                ],
+                "message": "Make sure your code actually uses `data.a.b` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -672,85 +1179,125 @@
           "content": "# Updating an object\n\nAssign to add or overwrite; spread to merge; `delete` to remove.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "Assigning a new key adds it; assigning an existing key overwrites it.",
+          "coachTip": "A new key inserts; an existing key overwrites.",
           "steps": [
             {
-              "title": "Add or overwrite a key",
-              "instructions": "Assign to a key to set it.",
-              "starterCode": "const scores = { sam: 1 };\nscores.jo = 5;\nscores.sam = 2;\nconsole.log(JSON.stringify(scores));\n",
-              "expectedOutput": "{\"sam\":2,\"jo\":5}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Add a key",
+              "instructions": "Set `scores.jo = 5`, then print `JSON.stringify(scores)`.\n\n**Expected output:**\n```\n{\"sam\":1,\"jo\":5}\n```",
+              "starterCode": "const scores = { sam: 1 };\n// Write your code here\n",
+              "expectedOutput": "{\"sam\":1,\"jo\":5}",
+              "hint": "scores.jo = 5",
+              "codeCheck": {
+                "include": [
+                  "scores.jo"
+                ],
+                "message": "Make sure your code actually uses `scores.jo` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Add or overwrite a key",
-              "instructions": "Assign to a key to set it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"sam\":2,\"jo\":5}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Overwrite a key",
+              "instructions": "Set `scores.sam = 2`, then print `JSON.stringify(scores)`.\n\n**Expected output:**\n```\n{\"sam\":2}\n```",
+              "starterCode": "const scores = { sam: 1 };\n// Write your code here\n",
+              "expectedOutput": "{\"sam\":2}",
+              "hint": "scores.sam = 2",
+              "codeCheck": {
+                "include": [
+                  "scores.sam"
+                ],
+                "message": "Make sure your code actually uses `scores.sam` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Spread to merge objects",
-              "instructions": "`{ ...base, ...extra }` merges; later keys win on a clash.",
-              "starterCode": "const base = { a: 1 };\nconst merged = { ...base, b: 2, a: 9 };\nconsole.log(JSON.stringify(merged));\n",
-              "expectedOutput": "{\"a\":9,\"b\":2}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Merge with spread",
+              "instructions": "Print `JSON.stringify({ ...base, b: 2 })`.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "const base = { a: 1 };\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "{ ...base, b: 2 }",
+              "codeCheck": {
+                "include": [
+                  "...base"
+                ],
+                "message": "Make sure your code actually uses `base` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Spread to merge objects",
-              "instructions": "`{ ...base, ...extra }` merges; later keys win on a clash.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"a\":9,\"b\":2}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Delete a key",
+              "instructions": "Delete `d.y`, then print `JSON.stringify(d)`.\n\n**Expected output:**\n```\n{\"x\":1}\n```",
+              "starterCode": "const d = { x: 1, y: 2 };\n// Write your code here\n",
+              "expectedOutput": "{\"x\":1}",
+              "hint": "delete d.y",
+              "codeCheck": {
+                "include": [
+                  "delete "
+                ],
+                "message": "Make sure your code actually uses `delete` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "delete: remove a key",
-              "instructions": "`delete obj.key` removes a property in place.",
-              "starterCode": "const d = { x: 1, y: 2 };\ndelete d.y;\nconsole.log(JSON.stringify(d));\n",
-              "expectedOutput": "{\"x\":1}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Object.assign",
+              "instructions": "Use `Object.assign(base, { b: 2 })`, then print `JSON.stringify(base)`.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "const base = { a: 1 };\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "Object.assign(base, { b: 2 })",
+              "codeCheck": {
+                "include": [
+                  "Object.assign("
+                ],
+                "message": "Make sure your code actually uses `Object.assign` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: delete: remove a key",
-              "instructions": "`delete obj.key` removes a property in place.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"x\":1}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Dynamic key",
+              "instructions": "Set `obj[key]` to `99`, then print `JSON.stringify(obj)`.\n\n**Expected output:**\n```\n{\"score\":99}\n```",
+              "starterCode": "const obj = {};\nconst key = \"score\";\n// Write your code here\n",
+              "expectedOutput": "{\"score\":99}",
+              "hint": "obj[key] uses the variable as the key.",
+              "codeCheck": {
+                "include": [
+                  "obj[key]"
+                ],
+                "message": "Make sure your code actually uses `obj[key]` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Build a tally with ||",
-              "instructions": "Default a missing count to 0, then increment — the classic counter pattern.",
-              "starterCode": "const counts = {};\ncounts[\"a\"] = (counts[\"a\"] || 0) + 1;\ncounts[\"a\"] = (counts[\"a\"] || 0) + 1;\nconsole.log(JSON.stringify(counts));\n",
+              "title": "Tally with ||",
+              "instructions": "Increment `counts[\"a\"]` twice using `(counts[\"a\"] || 0) + 1`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":2}\n```",
+              "starterCode": "const counts = {};\n// Write your code here\n",
               "expectedOutput": "{\"a\":2}",
-              "hint": "(counts[\"a\"] || 0) is 0 the first time, so the count starts cleanly.",
-              "codeCheck": null,
+              "hint": "(counts[\"a\"] || 0) + 1",
+              "codeCheck": {
+                "include": [
+                  "|| 0"
+                ],
+                "message": "Make sure your code actually uses `|| 0` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Build a tally with ||",
-              "instructions": "Default a missing count to 0, then increment — the classic counter pattern.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"a\":2}",
-              "hint": "(counts[\"a\"] || 0) is 0 the first time, so the count starts cleanly.",
-              "codeCheck": null,
+              "title": "Count entries",
+              "instructions": "Print how many key-value pairs `o` has using `Object.entries`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const o = { a: 1, b: 2, c: 3 };\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "Object.entries(o).length",
+              "codeCheck": {
+                "include": [
+                  "Object.entries("
+                ],
+                "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -759,88 +1306,128 @@
         {
           "slug": "iterating-objects",
           "title": "Iterating objects",
-          "content": "# Looping over an object\n\n`Object.keys`, `.values`, and `.entries` turn an object into something you can loop.",
+          "content": "# Looping over an object\n\n`Object.keys/values/entries` turn an object into something you can loop.",
           "starterCode": null,
           "sortOrder": 3,
-          "coachTip": "`Object.entries(o)` yields `[key, value]` pairs you can destructure.",
+          "coachTip": "`Object.entries(o)` yields `[key, value]` pairs.",
           "steps": [
             {
-              "title": "Object.keys() and Object.values()",
-              "instructions": "Get arrays of the keys or the values.",
-              "starterCode": "const inv = { apple: 3, pear: 5 };\nconsole.log(JSON.stringify(Object.keys(inv)));\nconsole.log(JSON.stringify(Object.values(inv)));\n",
-              "expectedOutput": "[\"apple\",\"pear\"]\n[3,5]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Loop keys",
+              "instructions": "Loop `for (const k in prices)` and print each key.\n\n**Expected output:**\n```\ntea\ncoffee\n```",
+              "starterCode": "const prices = { tea: 2, coffee: 3 };\n// Write your code here\n",
+              "expectedOutput": "tea\ncoffee",
+              "hint": "for (const k in prices)",
+              "codeCheck": {
+                "include": [
+                  " in "
+                ],
+                "message": "Make sure your code actually uses `in` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Object.keys() and Object.values()",
-              "instructions": "Get arrays of the keys or the values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"apple\",\"pear\"]\n[3,5]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Loop entries",
+              "instructions": "Loop `Object.entries(prices)` and print `name cost`.\n\n**Expected output:**\n```\ntea 2\ncoffee 3\n```",
+              "starterCode": "const prices = { tea: 2, coffee: 3 };\n// Write your code here\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": "for (const [name, cost] of Object.entries(prices))",
+              "codeCheck": {
+                "include": [
+                  "Object.entries("
+                ],
+                "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Object.entries(): key and value",
-              "instructions": "Loop `for (const [k, v] of Object.entries(o))` to get both.",
-              "starterCode": "const prices = { tea: 2, coffee: 3 };\nfor (const [name, cost] of Object.entries(prices)) {\n  console.log(name, cost);\n}\n",
-              "expectedOutput": "tea 2\ncoffee 3",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sum values",
+              "instructions": "Print the total of `cart`'s values using `Object.values` and `reduce`.\n\n**Expected output:**\n```\n35\n```",
+              "starterCode": "const cart = { a: 10, b: 25 };\n// Write your code here\n",
+              "expectedOutput": "35",
+              "hint": "Object.values(cart).reduce(...)",
+              "codeCheck": {
+                "include": [
+                  "Object.values("
+                ],
+                "message": "Make sure your code actually uses `Object.values` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Object.entries(): key and value",
-              "instructions": "Loop `for (const [k, v] of Object.entries(o))` to get both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "tea 2\ncoffee 3",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Keys to mapped list",
+              "instructions": "Print `JSON.stringify(Object.keys(inv).map(k => k.toUpperCase()))`.\n\n**Expected output:**\n```\n[\"APPLE\",\"PEAR\"]\n```",
+              "starterCode": "const inv = { apple: 3, pear: 5 };\n// Write your code here\n",
+              "expectedOutput": "[\"APPLE\",\"PEAR\"]",
+              "hint": "Object.keys(inv).map(...)",
+              "codeCheck": {
+                "include": [
+                  "Object.keys("
+                ],
+                "message": "Make sure your code actually uses `Object.keys` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Summing the values",
-              "instructions": "Total the values with `reduce`.",
-              "starterCode": "const cart = { a: 10, b: 25 };\nconsole.log(Object.values(cart).reduce((s, v) => s + v, 0));\n",
-              "expectedOutput": "35",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Build an object",
+              "instructions": "Loop `[1,2,3]` and set `squares[n] = n*n`, then print `JSON.stringify(squares)`.\n\n**Expected output:**\n```\n{\"1\":1,\"2\":4,\"3\":9}\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
+              "hint": "squares[n] = n * n",
+              "codeCheck": {
+                "include": [
+                  "squares["
+                ],
+                "message": "Make sure your code actually uses `squares[` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Summing the values",
-              "instructions": "Total the values with `reduce`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "35",
-              "hint": null,
-              "codeCheck": null,
+              "title": "From entries",
+              "instructions": "Build an object from `pairs` with `Object.fromEntries` and print it as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "const pairs = [[\"a\", 1], [\"b\", 2]];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "Object.fromEntries(pairs)",
+              "codeCheck": {
+                "include": [
+                  "Object.fromEntries("
+                ],
+                "message": "Make sure your code actually uses `Object.fromEntries` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Build an object in a loop",
-              "instructions": "Assign computed keys to grow an object.",
-              "starterCode": "const squares = {};\nfor (const n of [1, 2, 3]) {\n  squares[n] = n * n;\n}\nconsole.log(JSON.stringify(squares));\n",
-              "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Max value",
+              "instructions": "Print the largest value in `scores` using `Math.max(...Object.values(scores))`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "const scores = { a: 4, b: 9, c: 1 };\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "Math.max(...Object.values(scores))",
+              "codeCheck": {
+                "include": [
+                  "Object.values("
+                ],
+                "message": "Make sure your code actually uses `Object.values` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Build an object in a loop",
-              "instructions": "Assign computed keys to grow an object.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Entries to JSON",
+              "instructions": "Print `JSON.stringify(Object.entries(o))`.\n\n**Expected output:**\n```\n[[\"x\",1],[\"y\",2]]\n```",
+              "starterCode": "const o = { x: 1, y: 2 };\n// Write your code here\n",
+              "expectedOutput": "[[\"x\",1],[\"y\",2]]",
+              "hint": "Object.entries(o)",
+              "codeCheck": {
+                "include": [
+                  "Object.entries("
+                ],
+                "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -851,276 +1438,448 @@
     {
       "slug": "numbers",
       "title": "Module 4: Numbers and Math",
-      "description": "Arithmetic operators and the global `Math` object — everything for calculations.",
+      "description": "Arithmetic operators and the global `Math` object.",
       "sortOrder": 4,
-      "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```javascript\n7 + 3, 7 - 3, 7 * 3, 8 / 2   // arithmetic\nMath.floor(17 / 5)           // floor division -> 3\n17 % 5                       // remainder -> 2\n2 ** 10                      // power -> 1024\n\nNumber(\"42\"), parseFloat(\"3.1\")\n(3.14159).toFixed(2)         // -> \"3.14\"\nMath.abs(-8)                 // -> 8\nMath.min(...xs), Math.max(...xs)\nxs.reduce((s, n) => s + n, 0)   // sum\nMath.pow(2, 8), Math.sqrt(144)\nMath.PI, Math.hypot(3, 4)    // 5\n```",
-      "challenges": [],
+      "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```javascript\n+ - * /  Math.floor(a/b)  %  **\nNumber(x), parseInt(x), parseFloat(x), (x).toFixed(2)\nMath.abs, Math.round, Math.ceil, Math.floor, Math.trunc\nMath.min(...xs), Math.max(...xs), Math.sqrt, Math.pow, Math.PI\n```",
+      "challenges": [
+        {
+          "slug": "digit-sum",
+          "title": "Digit Sum",
+          "description": "# Digit Sum\n\nReturn the sum of the digits of a non-negative number `n`.\n\n**Examples:**\n- `digitSum(123)` → `6`\n- `digitSum(49)` → `13`\n- `digitSum(1000)` → `1`\n\n_Implement the function `digitSum` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function digitSum(n) {\n  // Add up the digits of n.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                123
+              ],
+              "expected": 6,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                49
+              ],
+              "expected": 13,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                1000
+              ],
+              "expected": 1,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": 7,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                99999
+              ],
+              "expected": 45,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "digitSum",
+          "visibleTestCount": 3,
+          "topic": "numbers",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "arithmetic",
-          "title": "Arithmetic and conversion",
-          "content": "# Numbers\n\nJavaScript has a single number type. These operators and converters cover everyday maths.",
+          "title": "Arithmetic operators",
+          "content": "# Numbers\n\nThe everyday operators. There is no integer-division operator — use `Math.floor`.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "There is no integer division operator — use `Math.floor(a / b)`.",
+          "coachTip": "Write the calculation as code; don't print the answer directly.",
           "steps": [
             {
-              "title": "The core operators",
-              "instructions": "Add, subtract, multiply, divide.",
-              "starterCode": "console.log(7 + 3);\nconsole.log(7 - 3);\nconsole.log(7 * 3);\nconsole.log(8 / 2);\n",
-              "expectedOutput": "10\n4\n21\n4",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Add",
+              "instructions": "Print `45 + 27`.\n\n**Expected output:**\n```\n72\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "72",
+              "hint": "console.log(45 + 27)",
+              "codeCheck": {
+                "include": [
+                  "+"
+                ],
+                "message": "Make sure your code actually uses `+` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: The core operators",
-              "instructions": "Add, subtract, multiply, divide.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "10\n4\n21\n4",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Subtract",
+              "instructions": "Print `100 - 37`.\n\n**Expected output:**\n```\n63\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "63",
+              "hint": "console.log(100 - 37)",
+              "codeCheck": {
+                "include": [
+                  "-"
+                ],
+                "message": "Make sure your code actually uses `-` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Math.floor() and %: whole groups and remainder",
-              "instructions": "`Math.floor(a / b)` is integer division; `%` gives the remainder.",
-              "starterCode": "console.log(Math.floor(17 / 5));\nconsole.log(17 % 5);\n",
-              "expectedOutput": "3\n2",
-              "hint": "Math.floor(17/5) is 3 whole groups; 17 % 5 is 2 left over.",
-              "codeCheck": null,
+              "title": "Multiply",
+              "instructions": "Print `12 * 8`.\n\n**Expected output:**\n```\n96\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "96",
+              "hint": "console.log(12 * 8)",
+              "codeCheck": {
+                "include": [
+                  "*"
+                ],
+                "message": "Make sure your code actually uses `*` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Math.floor() and %: whole groups and remainder",
-              "instructions": "`Math.floor(a / b)` is integer division; `%` gives the remainder.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "3\n2",
-              "hint": "Math.floor(17/5) is 3 whole groups; 17 % 5 is 2 left over.",
-              "codeCheck": null,
+              "title": "Divide",
+              "instructions": "Print `9 / 4`.\n\n**Expected output:**\n```\n2.25\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2.25",
+              "hint": "console.log(9 / 4)",
+              "codeCheck": {
+                "include": [
+                  " / "
+                ],
+                "message": "Make sure your code actually uses `/` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "** : powers",
-              "instructions": "`a ** b` raises a to the power b.",
-              "starterCode": "console.log(2 ** 10);\nconsole.log(9 ** 0.5);\n",
-              "expectedOutput": "1024\n3",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Floor divide",
+              "instructions": "Print `Math.floor(17 / 5)`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "Math.floor(17 / 5)",
+              "codeCheck": {
+                "include": [
+                  "Math.floor("
+                ],
+                "message": "Make sure your code actually uses `Math.floor` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: ** : powers",
-              "instructions": "`a ** b` raises a to the power b.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "1024\n3",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Remainder",
+              "instructions": "Print `17 % 5`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "% is the remainder.",
+              "codeCheck": {
+                "include": [
+                  "%"
+                ],
+                "message": "Make sure your code actually uses `%` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Number(), parseFloat(), toFixed()",
-              "instructions": "Convert text to numbers, and round to fixed decimals (returns a string).",
-              "starterCode": "console.log(Number(\"42\"));\nconsole.log(parseFloat(\"3.14\"));\nconsole.log((3.14159).toFixed(2));\n",
-              "expectedOutput": "42\n3.14\n3.14",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Power",
+              "instructions": "Print `2 ** 10`.\n\n**Expected output:**\n```\n1024\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "1024",
+              "hint": "** raises to a power.",
+              "codeCheck": {
+                "include": [
+                  "**"
+                ],
+                "message": "Make sure your code actually uses `**` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Number(), parseFloat(), toFixed()",
-              "instructions": "Convert text to numbers, and round to fixed decimals (returns a string).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "42\n3.14\n3.14",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Order of operations",
+              "instructions": "Print `(2 + 3) * 4` using parentheses.\n\n**Expected output:**\n```\n20\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "20",
+              "hint": "Parentheses force the + first.",
+              "codeCheck": {
+                "include": [
+                  "(2 + 3)"
+                ],
+                "message": "Make sure your code actually uses `(2 + 3)` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "math-methods",
-          "title": "The Math object",
-          "content": "# Math\n\nThe global `Math` object holds the number-crunching helpers — no import needed.",
+          "slug": "converting-numbers",
+          "title": "Converting and rounding",
+          "content": "# Converting numbers\n\nParse text into numbers and round results.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "Use the spread `...` to pass an array to `Math.min` / `Math.max`.",
+          "coachTip": "`(x).toFixed(n)` returns a string with n decimals.",
           "steps": [
             {
-              "title": "Math.abs(): distance from zero",
-              "instructions": "`Math.abs` strips the sign.",
-              "starterCode": "console.log(Math.abs(-8));\nconsole.log(Math.abs(8));\n",
-              "expectedOutput": "8\n8",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Text to number",
+              "instructions": "Use `Number(\"42\")` and print it doubled.\n\n**Expected output:**\n```\n84\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "84",
+              "hint": "Number(\"42\") is 42.",
+              "codeCheck": {
+                "include": [
+                  "Number("
+                ],
+                "message": "Make sure your code actually uses `Number` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Math.abs(): distance from zero",
-              "instructions": "`Math.abs` strips the sign.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "8\n8",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Parse int",
+              "instructions": "Print `parseInt(\"42px\")` — it reads the leading number.\n\n**Expected output:**\n```\n42\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "42",
+              "hint": "parseInt stops at the first non-digit.",
+              "codeCheck": {
+                "include": [
+                  "parseInt("
+                ],
+                "message": "Make sure your code actually uses `parseInt` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Math.min() and Math.max()",
-              "instructions": "Pass values, or spread an array with `...`.",
-              "starterCode": "const temps = [14, 9, 21, 17];\nconsole.log(Math.min(...temps));\nconsole.log(Math.max(...temps));\n",
-              "expectedOutput": "9\n21",
-              "hint": "Math.min(temps) (without ...) returns NaN — it needs separate arguments.",
-              "codeCheck": null,
+              "title": "Parse float",
+              "instructions": "Print `parseFloat(\"3.14\")`.\n\n**Expected output:**\n```\n3.14\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3.14",
+              "hint": "parseFloat(\"3.14\")",
+              "codeCheck": {
+                "include": [
+                  "parseFloat("
+                ],
+                "message": "Make sure your code actually uses `parseFloat` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Math.min() and Math.max()",
-              "instructions": "Pass values, or spread an array with `...`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "9\n21",
-              "hint": "Math.min(temps) (without ...) returns NaN — it needs separate arguments.",
-              "codeCheck": null,
+              "title": "Round",
+              "instructions": "Print `Math.round(3.7)`.\n\n**Expected output:**\n```\n4\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "4",
+              "hint": "Math.round(3.7) -> 4",
+              "codeCheck": {
+                "include": [
+                  "Math.round("
+                ],
+                "message": "Make sure your code actually uses `Math.round` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Math.round(), Math.ceil(), Math.floor()",
-              "instructions": "Round to nearest, always up, or always down.",
-              "starterCode": "console.log(Math.round(4.5));\nconsole.log(Math.ceil(4.1));\nconsole.log(Math.floor(4.7));\n",
-              "expectedOutput": "5\n5\n4",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Fixed decimals",
+              "instructions": "Print `(3.14159).toFixed(2)`.\n\n**Expected output:**\n```\n3.14\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3.14",
+              "hint": "(3.14159).toFixed(2)",
+              "codeCheck": {
+                "include": [
+                  ".toFixed("
+                ],
+                "message": "Make sure your code actually uses `toFixed` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Math.round(), Math.ceil(), Math.floor()",
-              "instructions": "Round to nearest, always up, or always down.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "5\n5\n4",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Absolute value",
+              "instructions": "Print `Math.abs(-8)`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "Math.abs(-8) -> 8",
+              "codeCheck": {
+                "include": [
+                  "Math.abs("
+                ],
+                "message": "Make sure your code actually uses `Math.abs` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Math.sqrt() and Math.pow()",
-              "instructions": "Square roots and powers.",
-              "starterCode": "console.log(Math.sqrt(144));\nconsole.log(Math.pow(2, 8));\n",
-              "expectedOutput": "12\n256",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Truncate",
+              "instructions": "Print `Math.trunc(5.9)` — chop the decimals.\n\n**Expected output:**\n```\n5\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "5",
+              "hint": "Math.trunc(5.9) -> 5",
+              "codeCheck": {
+                "include": [
+                  "Math.trunc("
+                ],
+                "message": "Make sure your code actually uses `Math.trunc` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Math.sqrt() and Math.pow()",
-              "instructions": "Square roots and powers.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "12\n256",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Number to string",
+              "instructions": "Print `\"Score: \" + String(score)`.\n\n**Expected output:**\n```\nScore: 99\n```",
+              "starterCode": "const score = 99;\n// Write your code here\n",
+              "expectedOutput": "Score: 99",
+              "hint": "String(score)",
+              "codeCheck": {
+                "include": [
+                  "String("
+                ],
+                "message": "Make sure your code actually uses `String` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "numbers-toolkit",
-          "title": "Number patterns",
-          "content": "# Common number jobs\n\nTotalling a list, using constants, and combining values come up constantly.",
+          "slug": "math-object",
+          "title": "The Math object",
+          "content": "# Math\n\nThe global `Math` object holds the number-crunching helpers.",
           "starterCode": null,
           "sortOrder": 3,
-          "coachTip": "There is no built-in sum — `reduce` is the idiomatic way to total an array.",
+          "coachTip": "Spread an array into `Math.min` / `Math.max` with `...`.",
           "steps": [
             {
-              "title": "Sum a list with reduce()",
-              "instructions": "`reduce((acc, n) => acc + n, 0)` adds up every number.",
-              "starterCode": "console.log([10, 20, 30].reduce((s, n) => s + n, 0));\nconsole.log([1, 2, 3, 4].reduce((s, n) => s + n, 0));\n",
-              "expectedOutput": "60\n10",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Smallest",
+              "instructions": "Print the smallest value in `temps` using `Math.min(...temps)`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "const temps = [14, 9, 21, 17];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "Math.min(...temps)",
+              "codeCheck": {
+                "include": [
+                  "Math.min("
+                ],
+                "message": "Make sure your code actually uses `Math.min` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Sum a list with reduce()",
-              "instructions": "`reduce((acc, n) => acc + n, 0)` adds up every number.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "60\n10",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Largest",
+              "instructions": "Print the largest value in `temps` using `Math.max(...temps)`.\n\n**Expected output:**\n```\n21\n```",
+              "starterCode": "const temps = [14, 9, 21, 17];\n// Write your code here\n",
+              "expectedOutput": "21",
+              "hint": "Math.max(...temps)",
+              "codeCheck": {
+                "include": [
+                  "Math.max("
+                ],
+                "message": "Make sure your code actually uses `Math.max` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Math.PI: circle area",
-              "instructions": "Use `Math.PI` for accurate geometry.",
-              "starterCode": "const r = 2;\nconsole.log((Math.PI * r ** 2).toFixed(2));\n",
-              "expectedOutput": "12.57",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Total",
+              "instructions": "Print the sum of `nums` using `reduce`.\n\n**Expected output:**\n```\n60\n```",
+              "starterCode": "const nums = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "60",
+              "hint": "reduce((s, n) => s + n, 0)",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Math.PI: circle area",
-              "instructions": "Use `Math.PI` for accurate geometry.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "12.57",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Square root",
+              "instructions": "Print `Math.sqrt(144)`.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "12",
+              "hint": "Math.sqrt(144)",
+              "codeCheck": {
+                "include": [
+                  "Math.sqrt("
+                ],
+                "message": "Make sure your code actually uses `Math.sqrt` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Math.hypot(): distance",
-              "instructions": "`Math.hypot(a, b)` is the straight-line length — sqrt(a² + b²).",
-              "starterCode": "console.log(Math.hypot(3, 4));\n",
-              "expectedOutput": "5",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Power",
+              "instructions": "Print `Math.pow(2, 8)`.\n\n**Expected output:**\n```\n256\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "256",
+              "hint": "Math.pow(2, 8)",
+              "codeCheck": {
+                "include": [
+                  "Math.pow("
+                ],
+                "message": "Make sure your code actually uses `Math.pow` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Math.hypot(): distance",
-              "instructions": "`Math.hypot(a, b)` is the straight-line length — sqrt(a² + b²).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "title": "Round up",
+              "instructions": "Print `Math.ceil(4.1)`.\n\n**Expected output:**\n```\n5\n```",
+              "starterCode": "// Write your code here\n",
               "expectedOutput": "5",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "Math.ceil always rounds up.",
+              "codeCheck": {
+                "include": [
+                  "Math.ceil("
+                ],
+                "message": "Make sure your code actually uses `Math.ceil` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Number.isInteger() and Math.trunc()",
-              "instructions": "Test for whole numbers and chop off the fractional part.",
-              "starterCode": "console.log(Number.isInteger(5));\nconsole.log(Number.isInteger(5.2));\nconsole.log(Math.trunc(5.9));\n",
-              "expectedOutput": "true\nfalse\n5",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Round down",
+              "instructions": "Print `Math.floor(4.7)`.\n\n**Expected output:**\n```\n4\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "4",
+              "hint": "Math.floor always rounds down.",
+              "codeCheck": {
+                "include": [
+                  "Math.floor("
+                ],
+                "message": "Make sure your code actually uses `Math.floor` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Number.isInteger() and Math.trunc()",
-              "instructions": "Test for whole numbers and chop off the fractional part.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\nfalse\n5",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Circle area",
+              "instructions": "Print the area of a circle with radius `r`, to 2 decimals, using `Math.PI`.\n\n**Expected output:**\n```\n12.57\n```",
+              "starterCode": "const r = 2;\n// Write your code here\n",
+              "expectedOutput": "12.57",
+              "hint": "Math.PI * r ** 2",
+              "codeCheck": {
+                "include": [
+                  "Math.PI"
+                ],
+                "message": "Make sure your code actually uses `Math.PI` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -1131,96 +1890,239 @@
     {
       "slug": "sets-and-destructuring",
       "title": "Module 5: Sets and destructuring",
-      "description": "Sets for uniqueness and fast membership, and destructuring for pulling values out of arrays and objects.",
+      "description": "Sets for uniqueness and fast membership; destructuring for pulling values out cleanly.",
       "sortOrder": 5,
-      "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```javascript\nconst s = new Set([1, 2, 2]);  // -> {1, 2}\ns.add(3); s.delete(2);\ns.has(1)               // membership -> bool\ns.size                 // unique count\n[...new Set(arr)]      // dedup an array\n\n// set ops via spread / filter\n[...new Set([...a, ...b])]          // union\n[...a].filter(x => b.has(x))        // intersection\n[...a].filter(x => !b.has(x))       // difference\n\nconst [x, y] = [10, 20];            // array destructuring\nconst { name } = user;             // object destructuring\n[a, b] = [b, a];                   // swap\n```",
-      "challenges": [],
+      "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```javascript\nnew Set(arr), s.add(x), s.has(x), s.size, s.delete(x)\n[...new Set(arr)]                          // dedup\n[...new Set([...a, ...b])]                 // union\n[...a].filter(x => b.has(x))               // intersection\nconst [x, y] = arr, const { name } = obj\n[a, b] = [b, a], function f(){ return [1, 2]; }\n```",
+      "challenges": [
+        {
+          "slug": "common-values",
+          "title": "Common Values",
+          "description": "# Common Values\n\nReturn the **sorted** list of values that appear in **both** lists `a` and `b` (no duplicates).\n\n**Examples:**\n- `common([1, 2, 3], [2, 3, 4])` → `[2, 3]`\n- `common([1, 2, 3], [4, 5, 6])` → `[]`\n- `common([5, 5, 6], [6, 6, 7])` → `[6]`\n\n_Implement the function `common` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function common(a, b) {\n  // Return the sorted values found in both arrays.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "expected": [
+                2,
+                3
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  5,
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  6,
+                  7
+                ]
+              ],
+              "expected": [
+                6
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "expected": [
+                2,
+                4
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  10
+                ],
+                [
+                  10
+                ]
+              ],
+              "expected": [
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "common",
+          "visibleTestCount": 3,
+          "topic": "sets",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "sets-basics",
-          "title": "Sets: unique collections",
-          "content": "# Sets\n\nA `Set` holds **unique** values. Duplicates are dropped automatically and membership tests are fast.",
+          "title": "Sets: unique values",
+          "content": "# Sets\n\nA `Set` holds **unique** values; membership tests are fast.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "`[...new Set(arr)]` is the idiomatic one-liner to dedup an array.",
+          "coachTip": "`[...new Set(arr)]` dedups an array.",
           "steps": [
             {
-              "title": "Create a Set and add to it",
-              "instructions": "Build with `new Set()`, then `add`. Duplicates are ignored.",
-              "starterCode": "const s = new Set([1, 2]);\ns.add(3);\ns.add(2);\nconsole.log(JSON.stringify([...s]));\n",
-              "expectedOutput": "[1,2,3]",
-              "hint": "Spreading a Set with [...s] turns it back into an array to print.",
-              "codeCheck": null,
+              "title": "Dedup",
+              "instructions": "Print `JSON.stringify([...new Set(tags)])`.\n\n**Expected output:**\n```\n[\"a\",\"b\",\"c\"]\n```",
+              "starterCode": "const tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\n// Write your code here\n",
+              "expectedOutput": "[\"a\",\"b\",\"c\"]",
+              "hint": "[...new Set(tags)]",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Create a Set and add to it",
-              "instructions": "Build with `new Set()`, then `add`. Duplicates are ignored.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "title": "Add",
+              "instructions": "Add `3` to `s`, then print `JSON.stringify([...s])`.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+              "starterCode": "const s = new Set([1, 2]);\n// Write your code here\n",
               "expectedOutput": "[1,2,3]",
-              "hint": "Spreading a Set with [...s] turns it back into an array to print.",
-              "codeCheck": null,
+              "hint": "s.add(3)",
+              "codeCheck": {
+                "include": [
+                  ".add("
+                ],
+                "message": "Make sure your code actually uses `add` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Dedup an array",
-              "instructions": "Wrap an array in `new Set()` then spread it back out.",
-              "starterCode": "const tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\nconsole.log(JSON.stringify([...new Set(tags)]));\n",
-              "expectedOutput": "[\"a\",\"b\",\"c\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Has",
+              "instructions": "Print whether `allowed` has `\"admin\"`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const allowed = new Set([\"admin\", \"editor\"]);\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "allowed.has(\"admin\")",
+              "codeCheck": {
+                "include": [
+                  ".has("
+                ],
+                "message": "Make sure your code actually uses `has` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Dedup an array",
-              "instructions": "Wrap an array in `new Set()` then spread it back out.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"a\",\"b\",\"c\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Size",
+              "instructions": "Print the number of unique items in `s`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const s = new Set([1, 2, 2, 3]);\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "s.size",
+              "codeCheck": {
+                "include": [
+                  ".size"
+                ],
+                "message": "Make sure your code actually uses `size` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "has(): fast membership",
-              "instructions": "`has` is much faster than `includes` on a large array.",
-              "starterCode": "const allowed = new Set([\"admin\", \"editor\"]);\nconsole.log(allowed.has(\"admin\"));\nconsole.log(allowed.has(\"guest\"));\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Delete",
+              "instructions": "Delete `2` from `s`, then print `JSON.stringify([...s])`.\n\n**Expected output:**\n```\n[1,3]\n```",
+              "starterCode": "const s = new Set([1, 2, 3]);\n// Write your code here\n",
+              "expectedOutput": "[1,3]",
+              "hint": "s.delete(2)",
+              "codeCheck": {
+                "include": [
+                  ".delete("
+                ],
+                "message": "Make sure your code actually uses `delete` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: has(): fast membership",
-              "instructions": "`has` is much faster than `includes` on a large array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Count unique",
+              "instructions": "Print how many unique values are in `nums` using a Set.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const nums = [1, 2, 2, 3, 3, 3];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "new Set(nums).size",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "size and delete()",
-              "instructions": "`size` counts unique items; `delete` removes one.",
-              "starterCode": "const s = new Set([1, 2, 3]);\ns.delete(2);\nconsole.log(s.size);\nconsole.log(JSON.stringify([...s]));\n",
-              "expectedOutput": "2\n[1,3]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Union",
+              "instructions": "Print the union of `a` and `b` as a JSON array.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "const a = [1, 2, 3];\nconst b = [3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "[...new Set([...a, ...b])]",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: size and delete()",
-              "instructions": "`size` counts unique items; `delete` removes one.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "2\n[1,3]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Intersection",
+              "instructions": "Print items of `a` that the set `b` also has, as JSON.\n\n**Expected output:**\n```\n[2,3]\n```",
+              "starterCode": "const a = [1, 2, 3];\nconst b = new Set([2, 3, 4]);\n// Write your code here\n",
+              "expectedOutput": "[2,3]",
+              "hint": "a.filter(x => b.has(x))",
+              "codeCheck": {
+                "include": [
+                  ".has("
+                ],
+                "message": "Make sure your code actually uses `has` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -1228,89 +2130,129 @@
         },
         {
           "slug": "set-operations",
-          "title": "Set operations",
-          "content": "# Combining sets\n\nUnion, intersection, and difference are built from spread and `filter`.",
+          "title": "More set operations",
+          "content": "# Combining sets\n\nDifference, subset, and per-string uniqueness, built from spread and filter.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "Sets have no built-in union/intersection — compose them with spread and filter.",
+          "coachTip": "Convert arrays to Sets for fast `.has` lookups.",
           "steps": [
             {
-              "title": "Union: everything in either",
-              "instructions": "Merge both with spread, then dedup.",
-              "starterCode": "const a = new Set([1, 2, 3]);\nconst b = new Set([3, 4]);\nconsole.log(JSON.stringify([...new Set([...a, ...b])]));\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Difference",
+              "instructions": "Print items in `a` not in the set `b`, as JSON.\n\n**Expected output:**\n```\n[\"sam\",\"kim\"]\n```",
+              "starterCode": "const a = [\"sam\", \"jo\", \"kim\"];\nconst b = new Set([\"jo\"]);\n// Write your code here\n",
+              "expectedOutput": "[\"sam\",\"kim\"]",
+              "hint": "a.filter(x => !b.has(x))",
+              "codeCheck": {
+                "include": [
+                  "!"
+                ],
+                "message": "Make sure your code actually uses `!` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Union: everything in either",
-              "instructions": "Merge both with spread, then dedup.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[1,2,3,4]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Subset",
+              "instructions": "Print whether every item of `a` is in the set `b` using `every`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const a = [1, 2];\nconst b = new Set([1, 2, 3]);\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "a.every(x => b.has(x))",
+              "codeCheck": {
+                "include": [
+                  ".every("
+                ],
+                "message": "Make sure your code actually uses `every` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Intersection: in both",
-              "instructions": "Keep items of one set that the other also has.",
-              "starterCode": "const a = new Set([1, 2, 3]);\nconst b = new Set([2, 3, 4]);\nconsole.log(JSON.stringify([...a].filter(x => b.has(x))));\n",
-              "expectedOutput": "[2,3]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Unique characters",
+              "instructions": "Print the unique characters of `word` as a JSON array.\n\n**Expected output:**\n```\n[\"m\",\"i\",\"s\",\"p\"]\n```",
+              "starterCode": "const word = \"mississippi\";\n// Write your code here\n",
+              "expectedOutput": "[\"m\",\"i\",\"s\",\"p\"]",
+              "hint": "[...new Set(word)]",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Intersection: in both",
-              "instructions": "Keep items of one set that the other also has.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "title": "Common to both lists",
+              "instructions": "Print values present in both `x` and `y` (use a Set), as JSON.\n\n**Expected output:**\n```\n[2,3]\n```",
+              "starterCode": "const x = [1, 2, 3];\nconst y = [2, 3, 4];\n// Write your code here\n",
               "expectedOutput": "[2,3]",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "Build a Set of y, then filter x.",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Difference: in a but not b",
-              "instructions": "Keep items the other set does not have.",
-              "starterCode": "const all = new Set([\"sam\", \"jo\", \"kim\"]);\nconst paid = new Set([\"jo\"]);\nconsole.log(JSON.stringify([...all].filter(x => !paid.has(x))));\n",
-              "expectedOutput": "[\"sam\",\"kim\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Only in the first",
+              "instructions": "Print values in `x` but not in `y` (use a Set), as JSON.\n\n**Expected output:**\n```\n[1]\n```",
+              "starterCode": "const x = [1, 2, 3];\nconst y = [2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1]",
+              "hint": "x.filter(v => !ys.has(v))",
+              "codeCheck": {
+                "include": [
+                  "!"
+                ],
+                "message": "Make sure your code actually uses `!` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Difference: in a but not b",
-              "instructions": "Keep items the other set does not have.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"sam\",\"kim\"]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Add many",
+              "instructions": "Spread `extra` into a set built from `base`, then print the sorted size... print `[...s]` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "const base = [1, 2];\nconst extra = [2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "new Set([...base, ...extra])",
+              "codeCheck": {
+                "include": [
+                  "new Set("
+                ],
+                "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Subset check with every()",
-              "instructions": "`every` confirms all of one set is in another.",
-              "starterCode": "const a = new Set([1, 2]);\nconst b = new Set([1, 2, 3]);\nconsole.log([...a].every(x => b.has(x)));\n",
-              "expectedOutput": "true",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Set to array",
+              "instructions": "Print `JSON.stringify([...s])` for the set `s`.\n\n**Expected output:**\n```\n[5,6,7]\n```",
+              "starterCode": "const s = new Set([5, 6, 7]);\n// Write your code here\n",
+              "expectedOutput": "[5,6,7]",
+              "hint": "[...s] spreads a Set into an array.",
+              "codeCheck": {
+                "include": [
+                  "...s"
+                ],
+                "message": "Make sure your code actually uses `s` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Subset check with every()",
-              "instructions": "`every` confirms all of one set is in another.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "title": "Has a value?",
+              "instructions": "Print whether the set `ids` has `42`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const ids = new Set([7, 42, 99]);\n// Write your code here\n",
               "expectedOutput": "true",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "ids.has(42)",
+              "codeCheck": {
+                "include": [
+                  ".has("
+                ],
+                "message": "Make sure your code actually uses `has` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -1319,88 +2261,128 @@
         {
           "slug": "destructuring",
           "title": "Destructuring and multiple returns",
-          "content": "# Destructuring\n\nPull values straight out of arrays and objects into variables — and return several values at once.",
+          "content": "# Destructuring\n\nPull values out of arrays and objects, and return several at once.",
           "starterCode": null,
           "sortOrder": 3,
-          "coachTip": "A function can return an array, and the caller destructures it into named variables.",
+          "coachTip": "A function can return an array; the caller destructures it.",
           "steps": [
             {
               "title": "Array destructuring",
-              "instructions": "Assign several variables from an array in one line.",
-              "starterCode": "const [x, y] = [10, 20];\nconsole.log(x);\nconsole.log(y);\n",
+              "instructions": "Destructure `[10, 20]` into `x` and `y`, then print `x` then `y`.\n\n**Expected output:**\n```\n10\n20\n```",
+              "starterCode": "// Write your code here\n",
               "expectedOutput": "10\n20",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "const [x, y] = [10, 20]",
+              "codeCheck": {
+                "include": [
+                  "[x, y]"
+                ],
+                "message": "Make sure your code actually uses `[x, y]` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: Array destructuring",
-              "instructions": "Assign several variables from an array in one line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "10\n20",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Object destructuring",
+              "instructions": "Destructure `name` and `age` from `user`, then print each.\n\n**Expected output:**\n```\nAda\n36\n```",
+              "starterCode": "const user = { name: \"Ada\", age: 36 };\n// Write your code here\n",
+              "expectedOutput": "Ada\n36",
+              "hint": "const { name, age } = user",
+              "codeCheck": {
+                "include": [
+                  "{ name, age }"
+                ],
+                "message": "Make sure your code actually uses `{ name, age }` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Object destructuring",
-              "instructions": "Pull named properties out of an object.",
-              "starterCode": "const { name, age } = { name: \"Ada\", age: 36 };\nconsole.log(name);\nconsole.log(age);\n",
-              "expectedOutput": "Ada\n36",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Swap",
+              "instructions": "Swap `a` and `b` with `[a, b] = [b, a]`, then print `a, b`.\n\n**Expected output:**\n```\n2 1\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2 1",
+              "hint": "[a, b] = [b, a]",
+              "codeCheck": {
+                "include": [
+                  "[a, b] = [b, a]"
+                ],
+                "message": "Make sure your code actually uses `[a, b] = [b, a]` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Object destructuring",
-              "instructions": "Pull named properties out of an object.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "Ada\n36",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Default in destructuring",
+              "instructions": "Destructure `color` from `opts` with a default of `\"blue\"`, then print it.\n\n**Expected output:**\n```\nblue\n```",
+              "starterCode": "const opts = {};\n// Write your code here\n",
+              "expectedOutput": "blue",
+              "hint": "const { color = \"blue\" } = opts",
+              "codeCheck": {
+                "include": [
+                  "= \"blue\""
+                ],
+                "message": "Make sure your code actually uses `= \"blue\"` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "Swap two variables",
-              "instructions": "Destructuring swaps in one clean line — no temp variable.",
-              "starterCode": "let a = 1, b = 2;\n[a, b] = [b, a];\nconsole.log(a, b);\n",
-              "expectedOutput": "2 1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Rest in destructuring",
+              "instructions": "Destructure the first item as `head` and the rest as `tail`; print `JSON.stringify(tail)`.\n\n**Expected output:**\n```\n[2,3,4]\n```",
+              "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[2,3,4]",
+              "hint": "const [head, ...tail] = nums",
+              "codeCheck": {
+                "include": [
+                  "...tail"
+                ],
+                "message": "Make sure your code actually uses `tail` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: Swap two variables",
-              "instructions": "Destructuring swaps in one clean line — no temp variable.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "2 1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Return an array",
+              "instructions": "Define `minMax(xs)` returning `[Math.min(...xs), Math.max(...xs)]`; call on `data`, destructure, print `lo` then `hi`.\n\n**Expected output:**\n```\n1\n9\n```",
+              "starterCode": "const data = [4, 9, 1];\n// Write your code here\n",
+              "expectedOutput": "1\n9",
+              "hint": "return [Math.min(...xs), Math.max(...xs)]",
+              "codeCheck": {
+                "include": [
+                  "return [Math.min"
+                ],
+                "message": "Make sure your code actually uses `return [Math.min` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Return multiple values",
-              "instructions": "Return an array and destructure it at the call site.",
-              "starterCode": "function minMax(xs) {\n  return [Math.min(...xs), Math.max(...xs)];\n}\nconst [lo, hi] = minMax([4, 9, 1]);\nconsole.log(lo, hi);\n",
-              "expectedOutput": "1 9",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Destructure in params",
+              "instructions": "Define `area({ w, h })` returning `w * h`; call it on `box` and print the result.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "const box = { w: 4, h: 3 };\n// Write your code here\n",
+              "expectedOutput": "12",
+              "hint": "function area({ w, h }) { return w * h; }",
+              "codeCheck": {
+                "include": [
+                  "{ w, h }"
+                ],
+                "message": "Make sure your code actually uses `{ w, h }` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Return multiple values",
-              "instructions": "Return an array and destructure it at the call site.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "1 9",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Swap in an array",
+              "instructions": "Given `pair`, print it with its two items swapped, as JSON.\n\n**Expected output:**\n```\n[\"b\",\"a\"]\n```",
+              "starterCode": "const pair = [\"a\", \"b\"];\n// Write your code here\n",
+              "expectedOutput": "[\"b\",\"a\"]",
+              "hint": "[pair[1], pair[0]]",
+              "codeCheck": {
+                "include": [
+                  "pair["
+                ],
+                "message": "Make sure your code actually uses `pair[` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
@@ -1411,276 +2393,466 @@
     {
       "slug": "array-methods",
       "title": "Module 6: Essential array methods",
-      "description": "The functional toolkit — map, filter, reduce, and friends — that makes data transforms clean and readable.",
+      "description": "The functional toolkit — map, filter, reduce, and friends.",
       "sortOrder": 6,
-      "quickReference": "# 🛠️ Array Methods — Quick Reference\n\n```javascript\narr.map(x => x * 2)        // transform every item\narr.filter(x => x > 0)     // keep matching items\narr.find(x => x > 0)       // first match (or undefined)\narr.findIndex(x => x > 0)  // index of first match\n\narr.reduce((acc, x) => acc + x, 0)   // fold to one value\nMath.min(...arr), Math.max(...arr)\n[...arr].sort((a, b) => a - b)       // sorted copy\n\narr.some(fn)               // at least one match?\narr.every(fn)              // all match?\narr.includes(x)            // contains a value?\n```",
-      "challenges": [],
+      "quickReference": "# 🛠️ Array Methods — Quick Reference\n\n```javascript\narr.map(fn), arr.filter(fn), arr.find(fn), arr.findIndex(fn)\narr.some(fn), arr.every(fn), arr.includes(x)\narr.reduce((acc, x) => ..., init)\n[...arr].sort((a,b)=>a-b), arr.flat(), arr.flatMap(fn)\n```",
+      "challenges": [
+        {
+          "slug": "longest-word",
+          "title": "Longest Word",
+          "description": "# Longest Word\n\nReturn the **longest** word in the list. If several tie, return the first of them.\n\n**Examples:**\n- `longestWord([\"pear\", \"fig\", \"apple\"])` → `\"apple\"`\n- `longestWord([\"a\", \"bb\", \"ccc\"])` → `\"ccc\"`\n- `longestWord([\"one\", \"three\", \"to\"])` → `\"three\"`\n\n_Implement the function `longestWord` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function longestWord(words) {\n  // Return the longest word.\n  return \"\";\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "pear",
+                  "fig",
+                  "apple"
+                ]
+              ],
+              "expected": "apple",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "bb",
+                  "ccc"
+                ]
+              ],
+              "expected": "ccc",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "one",
+                  "three",
+                  "to"
+                ]
+              ],
+              "expected": "three",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "hello"
+                ]
+              ],
+              "expected": "hello",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  "cat",
+                  "dog",
+                  "bird"
+                ]
+              ],
+              "expected": "bird",
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "longestWord",
+          "visibleTestCount": 3,
+          "topic": "builtins",
+          "sortOrder": 1,
+          "minAge": 14
+        }
+      ],
       "lessons": [
         {
           "slug": "transform-select",
           "title": "Transform and select",
-          "content": "# map, filter, find\n\nThese return new arrays (or a single item) without touching the original — the heart of functional JS.",
+          "content": "# map, filter, find\n\nReturn new arrays (or one item) without touching the original.",
           "starterCode": null,
           "sortOrder": 1,
-          "coachTip": "`map` transforms every item; `filter` keeps a subset; `find` returns one.",
+          "coachTip": "`map` transforms; `filter` keeps a subset; `find` returns one.",
           "steps": [
             {
-              "title": "map(): transform every item",
-              "instructions": "`map(fn)` returns a new array with `fn` applied to each item.",
-              "starterCode": "const nums = [1, 2, 3];\nconsole.log(JSON.stringify(nums.map(n => n * n)));\n",
+              "title": "Map",
+              "instructions": "Print `JSON.stringify(nums.map(n => n * n))`.\n\n**Expected output:**\n```\n[1,4,9]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
               "expectedOutput": "[1,4,9]",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "nums.map(n => n * n)",
+              "codeCheck": {
+                "include": [
+                  ".map("
+                ],
+                "message": "Make sure your code actually uses `map` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: map(): transform every item",
-              "instructions": "`map(fn)` returns a new array with `fn` applied to each item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[1,4,9]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Map to strings",
+              "instructions": "Print `JSON.stringify(nums.map(String))`.\n\n**Expected output:**\n```\n[\"1\",\"2\",\"3\"]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[\"1\",\"2\",\"3\"]",
+              "hint": "nums.map(String)",
+              "codeCheck": {
+                "include": [
+                  ".map("
+                ],
+                "message": "Make sure your code actually uses `map` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "filter(): keep matching items",
-              "instructions": "`filter(fn)` keeps items where `fn` returns true.",
-              "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\nconsole.log(JSON.stringify(nums.filter(n => n % 2 === 0)));\n",
+              "title": "Filter",
+              "instructions": "Print the even numbers in `nums` as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+              "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
               "expectedOutput": "[2,4,6]",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "nums.filter(n => n % 2 === 0)",
+              "codeCheck": {
+                "include": [
+                  ".filter("
+                ],
+                "message": "Make sure your code actually uses `filter` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: filter(): keep matching items",
-              "instructions": "`filter(fn)` keeps items where `fn` returns true.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[2,4,6]",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Find",
+              "instructions": "Print the first user in `users` under 18 (as JSON) using `find`.\n\n**Expected output:**\n```\n{\"name\":\"b\",\"age\":17}\n```",
+              "starterCode": "const users = [{ name: \"a\", age: 30 }, { name: \"b\", age: 17 }];\n// Write your code here\n",
+              "expectedOutput": "{\"name\":\"b\",\"age\":17}",
+              "hint": "users.find(u => u.age < 18)",
+              "codeCheck": {
+                "include": [
+                  ".find("
+                ],
+                "message": "Make sure your code actually uses `find` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "find(): first matching item",
-              "instructions": "`find(fn)` returns the first item that matches, or undefined.",
-              "starterCode": "const users = [{ name: \"a\", age: 30 }, { name: \"b\", age: 17 }];\nconsole.log(JSON.stringify(users.find(u => u.age < 18)));\n",
-              "expectedOutput": "{\"name\":\"b\",\"age\":17}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Find index",
+              "instructions": "Print the index of the first number greater than 6 in `nums`.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "const nums = [5, 8, 2];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "nums.findIndex(n => n > 6)",
+              "codeCheck": {
+                "include": [
+                  ".findIndex("
+                ],
+                "message": "Make sure your code actually uses `findIndex` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: find(): first matching item",
-              "instructions": "`find(fn)` returns the first item that matches, or undefined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"name\":\"b\",\"age\":17}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Some",
+              "instructions": "Print whether any number in `nums` is greater than 5.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const nums = [1, 2, 8];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "nums.some(n => n > 5)",
+              "codeCheck": {
+                "include": [
+                  ".some("
+                ],
+                "message": "Make sure your code actually uses `some` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "findIndex(): position of first match",
-              "instructions": "`findIndex(fn)` returns the index, or -1.",
-              "starterCode": "console.log([5, 8, 2].findIndex(n => n > 6));\n",
-              "expectedOutput": "1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Every",
+              "instructions": "Print whether every number in `nums` is even.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const nums = [2, 4, 6];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "nums.every(n => n % 2 === 0)",
+              "codeCheck": {
+                "include": [
+                  ".every("
+                ],
+                "message": "Make sure your code actually uses `every` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: findIndex(): position of first match",
-              "instructions": "`findIndex(fn)` returns the index, or -1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "1",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Includes",
+              "instructions": "Print whether `nums` includes `2`.\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "nums.includes(2)",
+              "codeCheck": {
+                "include": [
+                  ".includes("
+                ],
+                "message": "Make sure your code actually uses `includes` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "aggregating",
-          "title": "Aggregating sequences",
-          "content": "# Reduce and sort\n\nFold a whole array to a single answer, or reorder a copy of it.",
+          "slug": "reduce-sort",
+          "title": "Reduce and sort",
+          "content": "# Fold and reorder\n\nReduce a whole array to one value, or sort a copy with a comparator.",
           "starterCode": null,
           "sortOrder": 2,
-          "coachTip": "`reduce` is the general tool behind sum, product, counts, and more.",
+          "coachTip": "`reduce` is the general tool behind sum, product, and counts.",
           "steps": [
             {
-              "title": "reduce(): fold to one value",
-              "instructions": "`reduce((acc, n) => ..., start)` combines items into a single result.",
-              "starterCode": "console.log([4, 8, 2, 6].reduce((s, n) => s + n, 0));\n",
+              "title": "Sum",
+              "instructions": "Print the sum of `nums` with `reduce`.\n\n**Expected output:**\n```\n20\n```",
+              "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
               "expectedOutput": "20",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "reduce((s, n) => s + n, 0)",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: reduce(): fold to one value",
-              "instructions": "`reduce((acc, n) => ..., start)` combines items into a single result.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "20",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Product",
+              "instructions": "Print the product of `nums` with `reduce`.\n\n**Expected output:**\n```\n24\n```",
+              "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "24",
+              "hint": "reduce((p, n) => p * n, 1)",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "Math.min / Math.max over an array",
-              "instructions": "Spread the array into `Math.min` / `Math.max`.",
-              "starterCode": "const xs = [4, 8, 2, 6];\nconsole.log(Math.min(...xs));\nconsole.log(Math.max(...xs));\n",
-              "expectedOutput": "2\n8",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sort ascending",
+              "instructions": "Print a numeric-sorted copy of `data` as JSON.\n\n**Expected output:**\n```\n[2,3,10]\n```",
+              "starterCode": "const data = [3, 10, 2];\n// Write your code here\n",
+              "expectedOutput": "[2,3,10]",
+              "hint": "[...data].sort((a, b) => a - b)",
+              "codeCheck": {
+                "include": [
+                  ".sort("
+                ],
+                "message": "Make sure your code actually uses `sort` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: Math.min / Math.max over an array",
-              "instructions": "Spread the array into `Math.min` / `Math.max`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "2\n8",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sort by length",
+              "instructions": "Print `words` sorted by length as JSON.\n\n**Expected output:**\n```\n[\"fig\",\"pear\",\"apple\"]\n```",
+              "starterCode": "const words = [\"pear\", \"fig\", \"apple\"];\n// Write your code here\n",
+              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+              "hint": "sort((a, b) => a.length - b.length)",
+              "codeCheck": {
+                "include": [
+                  ".length"
+                ],
+                "message": "Make sure your code actually uses `length` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "sort() with a key",
-              "instructions": "Pass a compare function — here, sort by string length.",
-              "starterCode": "const words = [\"pear\", \"apple\", \"fig\"];\nconsole.log(JSON.stringify([...words].sort((a, b) => a.length - b.length)));\n",
-              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
-              "hint": "a.length - b.length sorts shortest-first.",
-              "codeCheck": null,
+              "title": "Min",
+              "instructions": "Print the smallest of `nums` using `Math.min(...nums)`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "Math.min(...nums)",
+              "codeCheck": {
+                "include": [
+                  "Math.min("
+                ],
+                "message": "Make sure your code actually uses `Math.min` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: sort() with a key",
-              "instructions": "Pass a compare function — here, sort by string length.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
-              "hint": "a.length - b.length sorts shortest-first.",
-              "codeCheck": null,
+              "title": "Max",
+              "instructions": "Print the largest of `nums` using `Math.max(...nums)`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "Math.max(...nums)",
+              "codeCheck": {
+                "include": [
+                  "Math.max("
+                ],
+                "message": "Make sure your code actually uses `Math.max` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "join(): array to string",
-              "instructions": "Glue items into one string with a separator.",
-              "starterCode": "console.log([\"learn\", \"js\", \"fast\"].join(\"-\"));\n",
-              "expectedOutput": "learn-js-fast",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Reverse copy",
+              "instructions": "Print a reversed copy of `nums` as JSON (don't mutate it).\n\n**Expected output:**\n```\n[3,2,1]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": "[...nums].reverse()",
+              "codeCheck": {
+                "include": [
+                  ".reverse("
+                ],
+                "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: join(): array to string",
-              "instructions": "Glue items into one string with a separator.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "title": "Join",
+              "instructions": "Print `words` joined by `-`.\n\n**Expected output:**\n```\nlearn-js-fast\n```",
+              "starterCode": "const words = [\"learn\", \"js\", \"fast\"];\n// Write your code here\n",
               "expectedOutput": "learn-js-fast",
-              "hint": null,
-              "codeCheck": null,
+              "hint": "words.join(\"-\")",
+              "codeCheck": {
+                "include": [
+                  ".join("
+                ],
+                "message": "Make sure your code actually uses `join` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }
           ]
         },
         {
-          "slug": "test-build",
-          "title": "Test and build",
-          "content": "# some, every, and building up\n\n`some` and `every` answer yes/no over a whole array; `reduce` can build objects too.",
+          "slug": "advanced-methods",
+          "title": "Combining methods",
+          "content": "# Chaining and building\n\nFlatten nested arrays, chain transforms, and build objects with reduce.",
           "starterCode": null,
           "sortOrder": 3,
-          "coachTip": "`some` is true if any item matches; `every` needs all to match.",
+          "coachTip": "Methods chain: `arr.filter(...).map(...)` reads left to right.",
           "steps": [
             {
-              "title": "some(): does any match?",
-              "instructions": "`some(fn)` short-circuits to true on the first match.",
-              "starterCode": "console.log([false, false, true].some(Boolean));\nconsole.log([1, 2, 3].some(n => n > 5));\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Flatten",
+              "instructions": "Print `JSON.stringify(nested.flat())`.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "const nested = [[1, 2], [3, 4]];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "nested.flat()",
+              "codeCheck": {
+                "include": [
+                  ".flat("
+                ],
+                "message": "Make sure your code actually uses `flat` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 1
             },
             {
-              "title": "🎯 Your turn: some(): does any match?",
-              "instructions": "`some(fn)` short-circuits to true on the first match.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "flatMap",
+              "instructions": "Print `JSON.stringify(nums.flatMap(n => [n, n]))`.\n\n**Expected output:**\n```\n[1,1,2,2,3,3]\n```",
+              "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[1,1,2,2,3,3]",
+              "hint": "nums.flatMap(n => [n, n])",
+              "codeCheck": {
+                "include": [
+                  ".flatMap("
+                ],
+                "message": "Make sure your code actually uses `flatMap` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 2
             },
             {
-              "title": "every(): do all match?",
-              "instructions": "`every(fn)` is true only when every item matches.",
-              "starterCode": "console.log([true, true, false].every(Boolean));\nconsole.log([2, 4, 6].every(n => n % 2 === 0));\n",
-              "expectedOutput": "false\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Filter then map",
+              "instructions": "Print the squares of only the even numbers in `nums`, as JSON.\n\n**Expected output:**\n```\n[4,16,36]\n```",
+              "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "[4,16,36]",
+              "hint": "nums.filter(...).map(...)",
+              "codeCheck": {
+                "include": [
+                  ".filter("
+                ],
+                "message": "Make sure your code actually uses `filter` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 3
             },
             {
-              "title": "🎯 Your turn: every(): do all match?",
-              "instructions": "`every(fn)` is true only when every item matches.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "false\ntrue",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Build a count object",
+              "instructions": "Tally `votes` into an object with `reduce`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+              "starterCode": "const votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": "acc[v] = (acc[v] || 0) + 1",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 4
             },
             {
-              "title": "includes(): contains a value?",
-              "instructions": "`includes` checks for an exact value.",
-              "starterCode": "console.log([1, 2, 3].includes(2));\nconsole.log([\"a\", \"b\"].includes(\"z\"));\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sort objects by field",
+              "instructions": "Print `people` sorted by `age` ascending, as JSON.\n\n**Expected output:**\n```\n[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]\n```",
+              "starterCode": "const people = [{ n: \"a\", age: 30 }, { n: \"b\", age: 18 }];\n// Write your code here\n",
+              "expectedOutput": "[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]",
+              "hint": "sort((a, b) => a.age - b.age)",
+              "codeCheck": {
+                "include": [
+                  ".sort("
+                ],
+                "message": "Make sure your code actually uses `sort` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 5
             },
             {
-              "title": "🎯 Your turn: includes(): contains a value?",
-              "instructions": "`includes` checks for an exact value.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "true\nfalse",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Reduce to max",
+              "instructions": "Print the largest number in `nums` using `reduce`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "const nums = [4, 9, 1, 7];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "reduce((m, n) => Math.max(m, n))",
+              "codeCheck": {
+                "include": [
+                  ".reduce("
+                ],
+                "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 6
             },
             {
-              "title": "Build a count object with reduce()",
-              "instructions": "Tally occurrences into an object.",
-              "starterCode": "const votes = [\"a\", \"b\", \"a\", \"a\"];\nconst counts = votes.reduce((acc, v) => {\n  acc[v] = (acc[v] || 0) + 1;\n  return acc;\n}, {});\nconsole.log(JSON.stringify(counts));\n",
-              "expectedOutput": "{\"a\":3,\"b\":1}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Count matches",
+              "instructions": "Print how many numbers in `nums` are even using `filter` and `.length`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "nums.filter(...).length",
+              "codeCheck": {
+                "include": [
+                  ".filter("
+                ],
+                "message": "Make sure your code actually uses `filter` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 7
             },
             {
-              "title": "🎯 Your turn: Build a count object with reduce()",
-              "instructions": "Tally occurrences into an object.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
-              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
-              "expectedOutput": "{\"a\":3,\"b\":1}",
-              "hint": null,
-              "codeCheck": null,
+              "title": "Sum with zip-like map",
+              "instructions": "Given `a` and `b`, print position-wise sums as JSON using `map` with the index.\n\n**Expected output:**\n```\n[11,22,33]\n```",
+              "starterCode": "const a = [1, 2, 3];\nconst b = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "[11,22,33]",
+              "hint": "a.map((x, i) => x + b[i])",
+              "codeCheck": {
+                "include": [
+                  ".map("
+                ],
+                "message": "Make sure your code actually uses `map` — don't just print the answer."
+              },
               "xp": 2,
               "sortOrder": 8
             }

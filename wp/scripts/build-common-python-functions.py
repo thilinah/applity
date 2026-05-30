@@ -1,637 +1,684 @@
 #!/usr/bin/env python3
 """
 Generate seeds/courses/python-common-functions.json — the "Common Python Functions"
-course. Teaching steps carry complete, runnable starterCode; this script EXECUTES
-each snippet and uses its real stdout as expectedOutput (so the expected output can
-never drift from the code). After every teaching step it auto-generates a
-"🎯 Your turn:" clone (same expectedOutput, blanked starterCode), mirroring the
-python-object-oriented course.
+course. Every step is a standalone TASK (like the PHP/Python Basics courses):
+the learner gets a scaffold (`starterCode`) with a TODO comment and must write the
+code themselves. A hidden full solution is EXECUTED to compute `expectedOutput`, so
+the target can never drift from the code. A `codeCheck.include` requires the taught
+function/operator so the answer can't be hard-coded.
+
+Structure: 6 modules × 3 lessons × 8 task-steps = 144 tasks. No "Your turn" steps.
 
 Run:  python3 wp/scripts/build-common-python-functions.py
 """
 import json, subprocess, sys, os
 
-SUFFIX = ('\n\n**Your turn!** Write the code yourself this time. If you get stuck, '
-          'scroll back to the previous step for the worked example.')
-PROMPT = '# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n'
+LINE_COMMENT = '#'
 
 def run(code: str) -> str:
-    """Execute a snippet and return its stdout with the trailing newline stripped,
-    matching the repo's expectedOutput convention (internal newlines preserved)."""
     p = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
     if p.returncode != 0:
         raise SystemExit(f'Snippet failed:\n{code}\n--- stderr ---\n{p.stderr}')
     return p.stdout.rstrip('\n')
 
-def step(title, instructions, code, hint=None, xp=2):
-    return {'title': title, 'instructions': instructions, 'starterCode': code,
-            'hint': hint, '_xp': xp}
+def task(title, instructions, todo, answer, setup='', include=None, hint=None, xp=2, message=None):
+    """One task-step. `setup` lines are shown to the learner and run as part of the
+    solution; `answer` lines are the part the learner writes (hidden). `include`
+    tokens are required in the submitted code (validated against the solution)."""
+    # Generic prompt only — the task lives in `instructions`. Never echo the answer
+    # or the codeCheck token into the scaffold (it would give the answer away and
+    # let the check pass on the leftover comment). `todo` is kept for documentation.
+    scaffold = setup + f'{LINE_COMMENT} Write your code here\n'
+    solution = setup + answer
+    expected = run(solution)
+    code_check = None
+    if include:
+        toks = [include] if isinstance(include, str) else list(include)
+        for t in toks:
+            if t not in solution:
+                raise SystemExit(f'codeCheck token {t!r} not in solution of {title!r}')
+        disp = toks[0].strip().strip('.').rstrip('(')
+        code_check = {'include': toks, 'message': message or f'Make sure your code actually uses `{disp}` — don\'t just print the answer.'}
+    instr = instructions + f'\n\n**Expected output:**\n```\n{expected}\n```'
+    return {'title': title, 'instructions': instr, 'starterCode': scaffold,
+            'expectedOutput': expected, 'hint': hint, 'codeCheck': code_check, 'xp': xp}
 
 # ---------------------------------------------------------------------------
-# Curriculum. Each lesson: (slug, title, content_md, coachTip, [steps])
-# Each module: (slug, title, description, [lessons])
+# 6 modules × 3 lessons × 8 task-steps.
 # ---------------------------------------------------------------------------
-
 MODULES = [
- # ===================== MODULE 1: STRINGS =====================
+ # ========================= MODULE 1: STRINGS =========================
  ('strings', 'Module 1: Strings',
-  'Text is everywhere — names, messages, file paths, JSON. These are the string tools you reach for daily.',
+  'Text is everywhere — names, messages, file paths. Master the everyday string tools.',
+  '''# 🔤 Strings — Quick Reference
+
+```python
+len(s)                 # length
+f"{name} is {age}"     # f-string
+"a" + "b", "ab" * 3    # concat / repeat
+s[0], s[-1], s[1:4]    # index / slice
+s.lower() / s.upper() / s.title()
+s.strip(), s.replace(a, b), s.count(x)
+x in s, s.find(x)
+s.split(","), ",".join(parts)
+s.startswith(p), s.endswith(q)
+```''',
   [
-   ('building-strings', 'Building and inspecting strings',
-    '# Strings\n\nA string is a sequence of characters. You build them, measure them, and pull pieces out by position. Master these four and most text work becomes mechanical.',
-    'f-strings (`f"..."`) are the modern way to build text — embed any expression in `{}`.',
+   ('building-strings', 'Building and measuring strings',
+    '# Strings\n\nBuild strings, measure them, and pull pieces out by position.',
+    'Indexes start at 0; `s[-1]` is the last character.',
     [
-      step('len(): how long is it?',
-           'Call `len(s)` to count the characters in a string, including spaces.',
-           'name = "Ada Lovelace"\nprint(len(name))\n',
-           'len counts every character, spaces included.'),
-      step('f-strings: embed values',
-           'Prefix a string with `f` and drop any expression inside `{}`. It replaces clumsy concatenation.',
-           'user = "sam"\nscore = 42\nprint(f"{user} scored {score} points")\n'),
-      step('Concatenate and repeat: + and *',
-           '`+` glues strings together; `*` repeats one. Both return a new string.',
-           'print("ha" * 3)\nprint("foo" + "bar")\n'),
-      step('Indexing: grab one character',
-           'Strings are zero-indexed. `s[0]` is the first character; `s[-1]` is the last.',
-           'word = "Python"\nprint(word[0])\nprint(word[-1])\n',
-           'Negative indexes count from the end: -1 is the last character.'),
+     task('Length of a string', 'Print the number of characters in `name`.',
+          'Print the length of name', 'print(len(name))\n',
+          setup='name = "Ada Lovelace"\n', include='len', hint='len(name) counts every character, spaces included.'),
+     task('Build a sentence with an f-string', 'Use an f-string to print `sam scored 42 points` using the variables.',
+          'Print "<user> scored <score> points" with an f-string', 'print(f"{user} scored {score} points")\n',
+          setup='user = "sam"\nscore = 42\n', include='f"', hint='f"{user} scored {score} points"'),
+     task('Join strings with +', 'Concatenate `first` and `last` with a space between them.',
+          'Print first + " " + last', 'print(first + " " + last)\n',
+          setup='first = "Grace"\nlast = "Hopper"\n', include='+', hint='Use + to glue strings: first + " " + last.'),
+     task('Repeat a string with *', 'Print `"ab"` repeated 5 times.',
+          'Print "ab" repeated 5 times', 'print("ab" * 5)\n',
+          include='*', hint='"ab" * 5'),
+     task('First character', 'Print the first character of `word`.',
+          'Print word[0]', 'print(word[0])\n',
+          setup='word = "Python"\n', include='word[', hint='word[0] is the first character.'),
+     task('Last character', 'Print the last character of `word` using a negative index.',
+          'Print word[-1]', 'print(word[-1])\n',
+          setup='word = "Python"\n', include='[-1]', hint='word[-1] reads from the end.'),
+     task('Slice a substring', 'Print characters 0 up to (not including) 4 of `code` — the year.',
+          'Print code[0:4]', 'print(code[0:4])\n',
+          setup='code = "2026-05-31"\n', include='code[', hint='code[0:4] takes characters 0,1,2,3.'),
+     task('Number into a string', 'Use `str()` to turn `n` into text and concatenate it after `"Level "`.',
+          'Print "Level " + str(n)', 'print("Level " + str(n))\n',
+          setup='n = 7\n', include='str(', hint='You cannot add a number to a string — convert with str(n) first.'),
     ]),
-   ('searching-strings', 'Searching and transforming',
-    '# Cleaning and searching text\n\nReal-world text is messy: stray whitespace, inconsistent case, substrings to find or swap. These methods all return a **new** string — the original never changes.',
-    'String methods never mutate — `s.upper()` returns a new string, `s` is untouched.',
+   ('transforming-strings', 'Transforming strings',
+    '# Cleaning and changing text\n\nThese methods return a **new** string — the original is untouched.',
+    'String methods never mutate; they return a new value.',
     [
-      step('lower() and upper()',
-           'Normalise case before comparing user input. Returns a new string.',
-           'print("HELLO".lower())\nprint("hello".upper())\n'),
-      step('strip(): trim whitespace',
-           '`strip()` removes leading/trailing whitespace — essential for cleaning form input.',
-           'raw = "   alice@example.com  "\nprint(raw.strip())\n'),
-      step('replace(): swap substrings',
-           '`replace(old, new)` returns a copy with every occurrence swapped.',
-           'path = "a/b/c"\nprint(path.replace("/", "."))\n'),
-      step('in and find(): does it contain?',
-           '`in` gives a True/False; `find()` returns the index (or -1 if absent).',
-           'msg = "error: disk full"\nprint("error" in msg)\nprint(msg.find("disk"))\n',
-           'Use `in` for a yes/no, `find` when you need the position.'),
+     task('Lowercase', 'Print `text` in all lowercase.',
+          'Print text.lower()', 'print(text.lower())\n',
+          setup='text = "HELLO World"\n', include='.lower(', hint='text.lower()'),
+     task('Uppercase', 'Print `text` in all uppercase.',
+          'Print text.upper()', 'print(text.upper())\n',
+          setup='text = "hello world"\n', include='.upper(', hint='text.upper()'),
+     task('Title case', 'Print `text` with each word capitalised using `.title()`.',
+          'Print text.title()', 'print(text.title())\n',
+          setup='text = "ada lovelace"\n', include='.title(', hint='text.title() capitalises each word.'),
+     task('Trim whitespace', 'Print `raw` with surrounding spaces removed.',
+          'Print raw.strip()', 'print(raw.strip())\n',
+          setup='raw = "   hello@example.com  "\n', include='.strip(', hint='raw.strip()'),
+     task('Replace text', 'Replace every `/` in `path` with `.` and print it.',
+          'Print path.replace("/", ".")', 'print(path.replace("/", "."))\n',
+          setup='path = "a/b/c/d"\n', include='.replace(', hint='path.replace("/", ".")'),
+     task('Count occurrences', 'Print how many times `"a"` appears in `word`.',
+          'Print word.count("a")', 'print(word.count("a"))\n',
+          setup='word = "banana"\n', include='.count(', hint='word.count("a")'),
+     task('Does it contain?', 'Print whether `"cat"` is in `sentence` using `in`.',
+          'Print "cat" in sentence', 'print("cat" in sentence)\n',
+          setup='sentence = "the cat sat"\n', include=' in ', hint='"cat" in sentence gives True/False.'),
+     task('Find a position', 'Print the index where `"sat"` starts in `sentence`.',
+          'Print sentence.find("sat")', 'print(sentence.find("sat"))\n',
+          setup='sentence = "the cat sat"\n', include='.find(', hint='sentence.find("sat")'),
     ]),
-   ('split-join', 'Splitting and joining',
-    '# Between strings and lists\n\n`split` turns text into a list; `join` turns a list back into text. Together with slicing, they cover most parsing and formatting jobs.',
-    '`"x".join(items)` is the inverse of `text.split("x")`.',
+   ('splitting-strings', 'Splitting, joining and formatting',
+    '# From strings to lists and back\n\n`split` breaks text apart; `join` puts it together.',
+    '`sep.join(list)` is the inverse of `text.split(sep)`.',
     [
-      step('split(): text into a list',
-           '`split(sep)` breaks a string into a list of pieces. With no argument it splits on whitespace.',
-           'csv = "red,green,blue"\nprint(csv.split(","))\n'),
-      step('join(): list into text',
-           'Call `join` on the separator: `sep.join(list_of_strings)`.',
-           'words = ["learn", "python", "fast"]\nprint("-".join(words))\n',
-           'The separator goes before .join, the list goes inside.'),
-      step('Slicing: substrings by range',
-           '`s[start:stop]` returns characters from start up to (not including) stop.',
-           's = "2026-05-31"\nprint(s[0:4])\nprint(s[5:7])\n'),
-      step('startswith() and endswith()',
-           'Quick prefix/suffix checks that return a boolean.',
-           'f = "report.pdf"\nprint(f.endswith(".pdf"))\nprint(f.startswith("report"))\n'),
+     task('Split on a comma', 'Split `csv` on commas and print the resulting list.',
+          'Print csv.split(",")', 'print(csv.split(","))\n',
+          setup='csv = "red,green,blue"\n', include='.split(', hint='csv.split(",")'),
+     task('Split on spaces', 'Split `sentence` into words (no argument splits on whitespace) and print the list.',
+          'Print sentence.split()', 'print(sentence.split())\n',
+          setup='sentence = "learn python fast"\n', include='.split(', hint='sentence.split() with no argument.'),
+     task('Join a list', 'Join `words` with `-` between each and print the result.',
+          'Print "-".join(words)', 'print("-".join(words))\n',
+          setup='words = ["learn", "python", "fast"]\n', include='.join(', hint='"-".join(words)'),
+     task('Starts with?', 'Print whether `url` starts with `"https"`.',
+          'Print url.startswith("https")', 'print(url.startswith("https"))\n',
+          setup='url = "https://example.com"\n', include='.startswith(', hint='url.startswith("https")'),
+     task('Ends with?', 'Print whether `filename` ends with `".pdf"`.',
+          'Print filename.endswith(".pdf")', 'print(filename.endswith(".pdf"))\n',
+          setup='filename = "report.pdf"\n', include='.endswith(', hint='filename.endswith(".pdf")'),
+     task('Remove with replace', 'Remove every space from `phone` by replacing `" "` with `""`, then print it.',
+          'Print phone.replace(" ", "")', 'print(phone.replace(" ", ""))\n',
+          setup='phone = "07 123 456"\n', include='.replace(', hint='replace(" ", "") deletes the spaces.'),
+     task('Format to 2 decimals', 'Print `price` formatted to exactly 2 decimal places using an f-string.',
+          'Print f"{price:.2f}"', 'print(f"{price:.2f}")\n',
+          setup='price = 3.5\n', include=':.2f', hint='f"{price:.2f}" -> 3.50'),
+     task('Reverse a string', 'Print `word` reversed using a slice with step `-1`.',
+          'Print word[::-1]', 'print(word[::-1])\n',
+          setup='word = "stressed"\n', include='[::-1]', hint='word[::-1] walks the string backwards.'),
     ]),
   ]),
 
- # ===================== MODULE 2: LISTS =====================
+ # ========================= MODULE 2: LISTS =========================
  ('lists', 'Module 2: Lists',
-  'The list is Python\'s workhorse container — ordered, indexable, growable. If you only master one collection, make it this.',
+  'The list is Python\'s workhorse container — ordered, indexable, growable.',
+  '''# 📋 Lists — Quick Reference
+
+```python
+len(lst), lst[0], lst[-1], lst[1:3]
+lst.append(x), lst.insert(i, x)
+lst.remove(v), lst.pop(), lst.extend(xs)
+sorted(lst), lst.sort(), lst.reverse()
+x in lst, lst.count(x), lst.index(x)
+sum(lst), min(lst), max(lst)
+[expr for x in lst if cond]
+```''',
   [
    ('creating-lists', 'Creating and accessing',
-    '# Lists\n\nAn ordered, mutable sequence. You access items by index and add to them as you go.',
-    'Indexes start at 0; `lst[-1]` is always the last item.',
+    '# Lists\n\nAn ordered, mutable sequence accessed by index.',
+    'Indexes start at 0; `lst[-1]` is the last item.',
     [
-      step('len() and indexing',
-           'A list holds items in order. `len` counts them; `lst[i]` reads one.',
-           'colors = ["red", "green", "blue"]\nprint(len(colors))\nprint(colors[1])\n'),
-      step('append(): add to the end',
-           '`append` mutates the list in place, growing it by one.',
-           'nums = [1, 2, 3]\nnums.append(4)\nprint(nums)\n',
-           'append changes the list itself and returns None — don\'t assign its result.'),
-      step('Slicing a list',
-           '`lst[start:stop]` returns a new list with a sub-range.',
-           'letters = ["a", "b", "c", "d", "e"]\nprint(letters[1:3])\nprint(letters[:2])\n'),
-      step('Negative index: the last item',
-           '`lst[-1]` is the last element, `lst[-2]` the second-to-last.',
-           'queue = ["first", "second", "third"]\nprint(queue[-1])\n'),
+     task('Count the items', 'Print how many items are in `colors`.',
+          'Print len(colors)', 'print(len(colors))\n',
+          setup='colors = ["red", "green", "blue"]\n', include='len', hint='len(colors)'),
+     task('Read by index', 'Print the second item of `colors` (index 1).',
+          'Print colors[1]', 'print(colors[1])\n',
+          setup='colors = ["red", "green", "blue"]\n', include='colors[', hint='colors[1]'),
+     task('Last item', 'Print the last item of `queue` using a negative index.',
+          'Print queue[-1]', 'print(queue[-1])\n',
+          setup='queue = ["first", "second", "third"]\n', include='[-1]', hint='queue[-1]'),
+     task('Slice a range', 'Print items 1 up to (not including) 3 of `letters`.',
+          'Print letters[1:3]', 'print(letters[1:3])\n',
+          setup='letters = ["a", "b", "c", "d", "e"]\n', include='letters[', hint='letters[1:3]'),
+     task('Append to the end', 'Append `4` to `nums`, then print the list.',
+          'Append 4 to nums, then print nums', 'nums.append(4)\nprint(nums)\n',
+          setup='nums = [1, 2, 3]\n', include='.append(', hint='nums.append(4) changes the list in place.'),
+     task('Membership test', 'Print whether `"green"` is in `colors`.',
+          'Print "green" in colors', 'print("green" in colors)\n',
+          setup='colors = ["red", "green", "blue"]\n', include=' in ', hint='"green" in colors'),
+     task('Count a value', 'Print how many times `"a"` appears in `votes`.',
+          'Print votes.count("a")', 'print(votes.count("a"))\n',
+          setup='votes = ["a", "b", "a", "a"]\n', include='.count(', hint='votes.count("a")'),
+     task('Index of a value', 'Print the index of `"b"` in `votes`.',
+          'Print votes.index("b")', 'print(votes.index("b"))\n',
+          setup='votes = ["a", "b", "a", "a"]\n', include='.index(', hint='votes.index("b")'),
     ]),
    ('modifying-lists', 'Modifying lists',
-    '# Changing a list\n\nLists are mutable — you insert, remove, and reorder in place. Know the difference between methods that mutate and functions that return a copy.',
-    '`sort()` mutates in place and returns None; `sorted()` returns a new list.',
+    '# Changing a list\n\nLists are mutable — insert, remove, and reorder in place.',
+    '`sort()` mutates and returns None; `sorted()` returns a new list.',
     [
-      step('insert(): add at a position',
-           '`insert(index, value)` shifts everything after it to the right.',
-           'plan = ["wake", "work", "sleep"]\nplan.insert(1, "coffee")\nprint(plan)\n'),
-      step('remove() and pop()',
-           '`remove(value)` deletes by value; `pop(i)` deletes by index and returns it.',
-           'nums = [10, 20, 30]\nnums.remove(20)\nlast = nums.pop()\nprint(nums)\nprint(last)\n',
-           'remove takes a value, pop takes an index (or none = last).'),
-      step('sort() vs sorted()',
-           '`sort()` reorders in place; `sorted()` leaves the original and returns a new list.',
-           'data = [3, 1, 2]\nprint(sorted(data))\nprint(data)\ndata.sort()\nprint(data)\n'),
-      step('reverse(): flip the order',
-           '`reverse()` mutates the list to run back-to-front.',
-           'steps = [1, 2, 3]\nsteps.reverse()\nprint(steps)\n'),
+     task('Insert at a position', 'Insert `"coffee"` at index 1 of `plan`, then print it.',
+          'Insert "coffee" at index 1, then print plan', 'plan.insert(1, "coffee")\nprint(plan)\n',
+          setup='plan = ["wake", "work", "sleep"]\n', include='.insert(', hint='plan.insert(1, "coffee")'),
+     task('Remove by value', 'Remove `20` from `nums`, then print the list.',
+          'Remove 20 from nums, then print nums', 'nums.remove(20)\nprint(nums)\n',
+          setup='nums = [10, 20, 30]\n', include='.remove(', hint='nums.remove(20)'),
+     task('Pop the last item', 'Pop the last item off `stack` and print what was popped.',
+          'Print stack.pop()', 'print(stack.pop())\n',
+          setup='stack = [1, 2, 3]\n', include='.pop(', hint='stack.pop() removes and returns the last item.'),
+     task('Sort in place', 'Sort `data` in place, then print it.',
+          'Sort data, then print data', 'data.sort()\nprint(data)\n',
+          setup='data = [3, 1, 2]\n', include='.sort(', hint='data.sort() reorders the list itself.'),
+     task('Sorted copy', 'Print a sorted copy of `data` (leave `data` unchanged) using `sorted()`.',
+          'Print sorted(data)', 'print(sorted(data))\n',
+          setup='data = [3, 1, 2]\n', include='sorted(', hint='sorted(data) returns a new list.'),
+     task('Reverse in place', 'Reverse `steps` in place, then print it.',
+          'Reverse steps, then print steps', 'steps.reverse()\nprint(steps)\n',
+          setup='steps = [1, 2, 3]\n', include='.reverse(', hint='steps.reverse()'),
+     task('Extend with another list', 'Extend `a` with the items of `b`, then print `a`.',
+          'Extend a with b, then print a', 'a.extend(b)\nprint(a)\n',
+          setup='a = [1, 2]\nb = [3, 4]\n', include='.extend(', hint='a.extend(b) appends each item of b.'),
+     task('Sum a list', 'Print the total of `nums` with `sum()`.',
+          'Print sum(nums)', 'print(sum(nums))\n',
+          setup='nums = [10, 20, 30]\n', include='sum(', hint='sum(nums)'),
     ]),
    ('iterating-lists', 'Iterating and building',
-    '# Looping over lists\n\nIterating is where lists earn their keep. Comprehensions let you build a new list from an old one in a single readable line.',
+    '# Looping over lists\n\nComprehensions build a new list from an old one in one line.',
     'A list comprehension `[expr for x in xs]` replaces a build-up loop.',
     [
-      step('for loop and in',
-           'Loop directly over items — no index needed. `in` tests membership.',
-           'for c in ["a", "b", "c"]:\n    print(c)\nprint("b" in ["a", "b", "c"])\n'),
-      step('enumerate(): index + value',
-           '`enumerate` gives you the position and the item together.',
-           'for i, name in enumerate(["Mo", "Jo"]):\n    print(i, name)\n',
-           'enumerate yields (index, value) pairs you can unpack.'),
-      step('List comprehension',
-           'Build a new list in one line: `[expr for item in iterable]`.',
-           'squares = [n * n for n in range(1, 5)]\nprint(squares)\n'),
-      step('count() and index()',
-           '`count(v)` tallies occurrences; `index(v)` finds the first position.',
-           'votes = ["a", "b", "a", "a"]\nprint(votes.count("a"))\nprint(votes.index("b"))\n'),
+     task('Loop and print', 'Loop over `items` and print each one on its own line.',
+          'For each x in items: print(x)', 'for x in items:\n    print(x)\n',
+          setup='items = ["a", "b", "c"]\n', include='for ', hint='for x in items:'),
+     task('Enumerate', 'Loop with `enumerate` and print the index and value, e.g. `0 Mo`.',
+          'For i, name in enumerate(people): print(i, name)', 'for i, name in enumerate(people):\n    print(i, name)\n',
+          setup='people = ["Mo", "Jo"]\n', include='enumerate(', hint='enumerate gives (index, value).'),
+     task('List comprehension', 'Build a list of each number in `nums` squared, and print it.',
+          'Print [n * n for n in nums]', 'print([n * n for n in nums])\n',
+          setup='nums = [1, 2, 3, 4]\n', include='for ', hint='[n * n for n in nums]'),
+     task('Filter with a comprehension', 'Print a list of only the even numbers in `nums`.',
+          'Print [n for n in nums if n % 2 == 0]', 'print([n for n in nums if n % 2 == 0])\n',
+          setup='nums = [1, 2, 3, 4, 5, 6]\n', include='if ', hint='[n for n in nums if n % 2 == 0]'),
+     task('Largest item', 'Print the largest value in `nums` with `max()`.',
+          'Print max(nums)', 'print(max(nums))\n',
+          setup='nums = [4, 9, 1, 7]\n', include='max(', hint='max(nums)'),
+     task('Smallest item', 'Print the smallest value in `nums` with `min()`.',
+          'Print min(nums)', 'print(min(nums))\n',
+          setup='nums = [4, 9, 1, 7]\n', include='min(', hint='min(nums)'),
+     task('Sort descending', 'Print `nums` sorted from largest to smallest using `reverse=True`.',
+          'Print sorted(nums, reverse=True)', 'print(sorted(nums, reverse=True))\n',
+          setup='nums = [4, 9, 1, 7]\n', include='reverse=True', hint='sorted(nums, reverse=True)'),
+     task('Join a list of strings', 'Join `words` into one string separated by spaces and print it.',
+          'Print " ".join(words)', 'print(" ".join(words))\n',
+          setup='words = ["python", "is", "fun"]\n', include='.join(', hint='" ".join(words)'),
     ]),
   ]),
 
- # ===================== MODULE 3: DICTIONARIES =====================
+ # ========================= MODULE 3: DICTIONARIES =========================
  ('dicts', 'Module 3: Dictionaries',
-  'Key-value lookups in (effectively) constant time. Dicts model anything with named fields — a user, a config, a tally.',
+  'Key-value lookups. Dicts model anything with named fields — a user, a config, a tally.',
+  '''# 🗂️ Dictionaries — Quick Reference
+
+```python
+d[key], d.get(key, default), key in d
+d[k] = v, d.update(other), d.pop(k), del d[k]
+d.setdefault(k, 0)
+d.keys(), d.values(), d.items()
+sum(d.values()), {k: expr for ...}
+```''',
   [
    ('creating-dicts', 'Creating and accessing',
-    '# Dictionaries\n\nA mapping from keys to values. You look up values by key instead of by position.',
-    'Use `get(key, default)` to avoid a KeyError when a key might be missing.',
+    '# Dictionaries\n\nLook up values by key instead of by position.',
+    'Use `get(key, default)` to avoid a KeyError.',
     [
-      step('Create and index by key',
-           'Build with `{key: value}` and read with `d[key]`.',
-           'user = {"name": "Ada", "age": 36}\nprint(user["name"])\n'),
-      step('get(): safe lookup with default',
-           '`get(key, default)` returns the default instead of crashing when the key is absent.',
-           'user = {"name": "Ada"}\nprint(user.get("age", "unknown"))\n',
-           'Plain d[key] raises KeyError if missing; get() returns the default.'),
-      step('in: does the key exist?',
-           '`key in d` checks for a key (not a value) and returns a boolean.',
-           'config = {"debug": True}\nprint("debug" in config)\nprint("verbose" in config)\n'),
-      step('len() and nested access',
-           '`len` counts keys; chain `[]` to reach into nested dicts.',
-           'data = {"a": {"b": 9}}\nprint(len(data))\nprint(data["a"]["b"])\n'),
+     task('Read by key', 'Print the value of the `"name"` key in `user`.',
+          'Print user["name"]', 'print(user["name"])\n',
+          setup='user = {"name": "Ada", "age": 36}\n', include='user[', hint='user["name"]'),
+     task('Safe lookup with get', 'Print `user.get("age", "unknown")` — the default is used if the key is missing.',
+          'Print user.get("age", "unknown")', 'print(user.get("age", "unknown"))\n',
+          setup='user = {"name": "Ada"}\n', include='.get(', hint='get returns the default when the key is absent.'),
+     task('Key exists?', 'Print whether `"debug"` is a key in `config`.',
+          'Print "debug" in config', 'print("debug" in config)\n',
+          setup='config = {"debug": True}\n', include=' in ', hint='"debug" in config'),
+     task('Number of keys', 'Print how many keys are in `prices`.',
+          'Print len(prices)', 'print(len(prices))\n',
+          setup='prices = {"tea": 2, "coffee": 3}\n', include='len', hint='len(prices)'),
+     task('All keys', 'Print a list of the keys in `inv`.',
+          'Print list(inv.keys())', 'print(list(inv.keys()))\n',
+          setup='inv = {"apple": 3, "pear": 5}\n', include='.keys(', hint='list(inv.keys())'),
+     task('All values', 'Print a list of the values in `inv`.',
+          'Print list(inv.values())', 'print(list(inv.values()))\n',
+          setup='inv = {"apple": 3, "pear": 5}\n', include='.values(', hint='list(inv.values())'),
+     task('Nested access', 'Print the value at `data["a"]["b"]`.',
+          'Print data["a"]["b"]', 'print(data["a"]["b"])\n',
+          setup='data = {"a": {"b": 9}}\n', include='["b"]', hint='Chain the keys: data["a"]["b"].'),
+     task('Use a value in a calc', 'Print `item["price"]` multiplied by `item["qty"]`.',
+          'Print item["price"] * item["qty"]', 'print(item["price"] * item["qty"])\n',
+          setup='item = {"price": 4, "qty": 3}\n', include='item[', hint='item["price"] * item["qty"]'),
     ]),
    ('modifying-dicts', 'Modifying dictionaries',
-    '# Updating a dict\n\nDicts are mutable: assign to add or overwrite, and a handful of methods cover the rest.',
-    'Assigning to a new key adds it; assigning to an existing key overwrites it.',
+    '# Updating a dict\n\nAssign to add or overwrite; a few methods cover the rest.',
+    'Assigning a new key inserts it; an existing key overwrites it.',
     [
-      step('Add or overwrite a key',
-           'Assign to a key to set it. New key = insert; existing key = replace.',
-           'scores = {"sam": 1}\nscores["jo"] = 5\nscores["sam"] = 2\nprint(scores)\n'),
-      step('update(): merge another dict',
-           '`update` copies all key-values from another dict in, overwriting clashes.',
-           'base = {"a": 1}\nbase.update({"b": 2, "a": 9})\nprint(base)\n'),
-      step('pop() and del',
-           '`pop(key)` removes and returns a value; `del d[key]` just removes.',
-           'd = {"x": 1, "y": 2}\nval = d.pop("x")\ndel d["y"]\nprint(val)\nprint(d)\n'),
-      step('setdefault(): get-or-insert',
-           '`setdefault(key, default)` returns the value, inserting the default first if the key is new.',
-           'counts = {}\ncounts.setdefault("a", 0)\ncounts["a"] += 1\nprint(counts)\n',
-           'Great for building tallies without checking "if key in dict" first.'),
+     task('Add a key', 'Add the key `"jo"` with value `5` to `scores`, then print the dict.',
+          'Set scores["jo"] = 5, then print scores', 'scores["jo"] = 5\nprint(scores)\n',
+          setup='scores = {"sam": 1}\n', include='scores[', hint='scores["jo"] = 5'),
+     task('Overwrite a key', 'Change `scores["sam"]` to `2`, then print the dict.',
+          'Set scores["sam"] = 2, then print scores', 'scores["sam"] = 2\nprint(scores)\n',
+          setup='scores = {"sam": 1}\n', include='scores[', hint='scores["sam"] = 2'),
+     task('Merge with update', 'Merge `{"b": 2}` into `base` with `update`, then print it.',
+          'base.update({"b": 2}), then print base', 'base.update({"b": 2})\nprint(base)\n',
+          setup='base = {"a": 1}\n', include='.update(', hint='base.update({"b": 2})'),
+     task('Remove with pop', 'Pop the `"age"` key from `user` and print the popped value.',
+          'Print user.pop("age")', 'print(user.pop("age"))\n',
+          setup='user = {"name": "Ada", "age": 36}\n', include='.pop(', hint='user.pop("age") removes and returns the value.'),
+     task('Delete a key', 'Delete the `"y"` key from `d` with `del`, then print the dict.',
+          'del d["y"], then print d', 'del d["y"]\nprint(d)\n',
+          setup='d = {"x": 1, "y": 2}\n', include='del ', hint='del d["y"]'),
+     task('Get-or-insert', 'Use `setdefault("a", 0)` then add 1 to `counts["a"]`, and print the dict.',
+          'counts.setdefault("a", 0); counts["a"] += 1; print counts', 'counts.setdefault("a", 0)\ncounts["a"] += 1\nprint(counts)\n',
+          setup='counts = {}\n', include='.setdefault(', hint='setdefault inserts the default only if the key is new.'),
+     task('Build in a loop', 'Build a dict mapping each name in `names` to its length, and print it.',
+          'For each name: lengths[name] = len(name); then print lengths', 'lengths = {}\nfor name in names:\n    lengths[name] = len(name)\nprint(lengths)\n',
+          setup='names = ["Mo", "Ada"]\n', include='len(', hint='lengths[name] = len(name)'),
+     task('Dict comprehension', 'Build `{n: n*n for n in nums}` and print it.',
+          'Print {n: n * n for n in nums}', 'print({n: n * n for n in nums})\n',
+          setup='nums = [1, 2, 3]\n', include='for ', hint='{n: n * n for n in nums}'),
     ]),
    ('iterating-dicts', 'Iterating dictionaries',
-    '# Looping over a dict\n\nIterate keys, values, or both. A dict comprehension builds a mapping in one line.',
-    'Looping a dict directly gives keys; use `.items()` for key+value pairs.',
+    '# Looping over a dict\n\nIterate keys, values, or both.',
+    '`for k, v in d.items()` gives the key and value together.',
     [
-      step('keys() and values()',
-           '`keys()` and `values()` give views you can loop or list.',
-           'inv = {"apple": 3, "pear": 5}\nprint(list(inv.keys()))\nprint(list(inv.values()))\n'),
-      step('items(): key and value together',
-           'Loop `for k, v in d.items()` to get both at once.',
-           'prices = {"tea": 2, "coffee": 3}\nfor name, cost in prices.items():\n    print(name, cost)\n'),
-      step('Summing values',
-           'Pass `d.values()` to `sum` to total them.',
-           'cart = {"a": 10, "b": 25}\nprint(sum(cart.values()))\n'),
-      step('Dict comprehension',
-           'Build a dict in one line: `{k: expr for ...}`.',
-           'squares = {n: n * n for n in range(1, 4)}\nprint(squares)\n'),
+     task('Loop keys', 'Loop over `prices` and print each key on its own line.',
+          'For k in prices: print(k)', 'for k in prices:\n    print(k)\n',
+          setup='prices = {"tea": 2, "coffee": 3}\n', include='for ', hint='Looping a dict directly gives its keys.'),
+     task('Loop items', 'Loop `for name, cost in prices.items()` and print `name cost`.',
+          'For name, cost in prices.items(): print(name, cost)', 'for name, cost in prices.items():\n    print(name, cost)\n',
+          setup='prices = {"tea": 2, "coffee": 3}\n', include='.items(', hint='.items() yields (key, value) pairs.'),
+     task('Sum the values', 'Print the total of all values in `cart`.',
+          'Print sum(cart.values())', 'print(sum(cart.values()))\n',
+          setup='cart = {"a": 10, "b": 25}\n', include='.values(', hint='sum(cart.values())'),
+     task('Largest value', 'Print the maximum of `scores`\' values.',
+          'Print max(scores.values())', 'print(max(scores.values()))\n',
+          setup='scores = {"a": 4, "b": 9, "c": 1}\n', include='.values(', hint='max(scores.values())'),
+     task('Key with the largest value', 'Print the key with the highest value using `max(scores, key=scores.get)`.',
+          'Print max(scores, key=scores.get)', 'print(max(scores, key=scores.get))\n',
+          setup='scores = {"a": 4, "b": 9, "c": 1}\n', include='key=scores.get', hint='max(scores, key=scores.get)'),
+     task('Sorted items', 'Print `inv`\'s items sorted, as a list of pairs.',
+          'Print sorted(inv.items())', 'print(sorted(inv.items()))\n',
+          setup='inv = {"pear": 5, "apple": 3}\n', include='.items(', hint='sorted(inv.items())'),
+     task('Values to a list', 'Print the values of `inv` as a list.',
+          'Print list(inv.values())', 'print(list(inv.values()))\n',
+          setup='inv = {"apple": 3, "pear": 5}\n', include='.values(', hint='list(inv.values())'),
+     task('Tally with a dict', 'Count each letter in `letters` into a dict and print it.',
+          'Tally each letter into counts, then print counts', 'counts = {}\nfor c in letters:\n    counts[c] = counts.get(c, 0) + 1\nprint(counts)\n',
+          setup='letters = ["a", "b", "a", "a"]\n', include='.get(', hint='counts[c] = counts.get(c, 0) + 1'),
     ]),
   ]),
 
- # ===================== MODULE 4: NUMBERS & MATH =====================
+ # ========================= MODULE 4: NUMBERS & MATH =========================
  ('numbers', 'Module 4: Numbers and math',
-  'Arithmetic operators, the number-crunching built-ins, and the math module — everything for calculations.',
+  'Operators, the number-crunching built-ins, and the math module.',
+  '''# 🔢 Numbers & Math — Quick Reference
+
+```python
++ - * /  //  %  **
+int(x), float(x), round(x, 2), abs(x)
+min(xs), max(xs), sum(xs), pow(a, b), divmod(a, b)
+import math
+math.sqrt(x), math.floor(x), math.ceil(x), math.pi
+```''',
   [
-   ('arithmetic', 'Arithmetic and conversion',
-    '# Numbers\n\nPython has two everyday number types: `int` and `float`. The operators and converters here cover almost all day-to-day maths.',
-    '`/` always gives a float; `//` floor-divides and keeps the type.',
+   ('arithmetic', 'Arithmetic operators',
+    '# Numbers\n\nThe everyday operators. `/` gives a float; `//` floor-divides.',
+    'Type the calculation as code — don\'t print the answer directly.',
     [
-      step('The core operators',
-           'Add, subtract, multiply, divide. Note `/` always returns a float.',
-           'print(7 + 3)\nprint(7 - 3)\nprint(7 * 3)\nprint(8 / 2)\n'),
-      step('// and %: floor-divide and remainder',
-           '`//` drops the fractional part; `%` gives the remainder (great for "every Nth").',
-           'print(17 // 5)\nprint(17 % 5)\n',
-           '17 // 5 is 3 (whole groups), 17 % 5 is 2 (left over).'),
-      step('** : powers',
-           '`a ** b` raises a to the power b.',
-           'print(2 ** 10)\nprint(9 ** 0.5)\n'),
-      step('int(), float(), round()',
-           'Convert between types and round to a given number of decimals.',
-           'print(int("42"))\nprint(float("3.14"))\nprint(round(3.14159, 2))\n'),
+     task('Add', 'Print the result of `45 + 27`.',
+          'Print 45 + 27', 'print(45 + 27)\n', include='+', hint='print(45 + 27)'),
+     task('Subtract', 'Print the result of `100 - 37`.',
+          'Print 100 - 37', 'print(100 - 37)\n', include='-', hint='print(100 - 37)'),
+     task('Multiply', 'Print the result of `12 * 8`.',
+          'Print 12 * 8', 'print(12 * 8)\n', include='*', hint='print(12 * 8)'),
+     task('Divide', 'Print the result of `9 / 4` (a float).',
+          'Print 9 / 4', 'print(9 / 4)\n', include='/', hint='print(9 / 4)'),
+     task('Floor divide', 'Print `17 // 5` — whole groups only.',
+          'Print 17 // 5', 'print(17 // 5)\n', include='//', hint='// drops the fractional part.'),
+     task('Remainder', 'Print `17 % 5` — the remainder.',
+          'Print 17 % 5', 'print(17 % 5)\n', include='%', hint='% gives what is left over.'),
+     task('Power', 'Print `2 ** 10`.',
+          'Print 2 ** 10', 'print(2 ** 10)\n', include='**', hint='** raises to a power.'),
+     task('Order of operations', 'Print `(2 + 3) * 4` — use parentheses so the addition happens first.',
+          'Print (2 + 3) * 4', 'print((2 + 3) * 4)\n', include='(2 + 3)', hint='Parentheses force the + before the *.'),
     ]),
-   ('number-builtins', 'Built-in number functions',
-    '# Number built-ins\n\nThese come with Python — no import needed — and turn up constantly when working with collections of numbers.',
-    '`sum`, `min`, and `max` all take an iterable like a list.',
+   ('converting-numbers', 'Converting and rounding',
+    '# Converting numbers\n\nParse text into numbers and round results.',
+    '`round(x, n)` rounds to n decimal places.',
     [
-      step('abs(): distance from zero',
-           '`abs` strips the sign.',
-           'print(abs(-8))\nprint(abs(8))\n'),
-      step('min() and max()',
-           'Smallest and largest of several values or of a list.',
-           'temps = [14, 9, 21, 17]\nprint(min(temps))\nprint(max(temps))\n'),
-      step('sum(): total a list',
-           'Add up every number in an iterable.',
-           'print(sum([10, 20, 30]))\nprint(sum(range(1, 5)))\n'),
-      step('pow() and divmod()',
-           '`pow(a, b)` equals `a ** b`; `divmod(a, b)` returns `(quotient, remainder)`.',
-           'print(pow(2, 8))\nprint(divmod(17, 5))\n',
-           'divmod gives you // and % in one call, as a tuple.'),
+     task('Text to int', 'Use `int()` to convert `"42"` and print double it.',
+          'Print int("42") * 2', 'print(int("42") * 2)\n', include='int(', hint='int("42") is the number 42.'),
+     task('Text to float', 'Use `float()` to convert `"3.14"` and print it.',
+          'Print float("3.14")', 'print(float("3.14"))\n', include='float(', hint='float("3.14")'),
+     task('Round to whole', 'Print `round(3.7)`.',
+          'Print round(3.7)', 'print(round(3.7))\n', include='round(', hint='round(3.7) -> 4'),
+     task('Round to 2 decimals', 'Print `round(3.14159, 2)`.',
+          'Print round(3.14159, 2)', 'print(round(3.14159, 2))\n', include='round(', hint='round(3.14159, 2)'),
+     task('Absolute value', 'Print the absolute value of `-8`.',
+          'Print abs(-8)', 'print(abs(-8))\n', include='abs(', hint='abs(-8) -> 8'),
+     task('Number to string', 'Use `str()` so you can print `"Score: " + str(score)`.',
+          'Print "Score: " + str(score)', 'print("Score: " + str(score))\n',
+          setup='score = 99\n', include='str(', hint='Concatenation needs a string: str(score).'),
+     task('Truncate via int', 'Print `int(5.9)` — converting a float to int chops the decimals.',
+          'Print int(5.9)', 'print(int(5.9))\n', include='int(', hint='int(5.9) -> 5'),
+     task('Divide and remainder at once', 'Print `divmod(17, 5)` — the quotient and remainder as a pair.',
+          'Print divmod(17, 5)', 'print(divmod(17, 5))\n', include='divmod(', hint='divmod(17, 5) -> (3, 2)'),
     ]),
-   ('math-module', 'The math module',
-    '# import math\n\nFor anything beyond basic arithmetic — roots, rounding direction, constants — reach for the standard `math` module.',
-    'You must `import math` once before using `math.sqrt`, `math.pi`, etc.',
+   ('math-builtins', 'Built-ins and the math module',
+    '# Number tools\n\nThese summarise collections of numbers or unlock advanced maths.',
+    'You must `import math` before using `math.sqrt`, `math.pi`, etc.',
     [
-      step('math.sqrt(): square root',
-           'Import the module, then call `math.sqrt`.',
-           'import math\nprint(math.sqrt(144))\n',
-           'Remember the import math line at the top.'),
-      step('floor() and ceil()',
-           'Round down (`floor`) or always up (`ceil`).',
-           'import math\nprint(math.floor(4.7))\nprint(math.ceil(4.1))\n'),
-      step('math.pi and constants',
-           'Use `math.pi` for accurate geometry.',
-           'import math\nr = 2\nprint(round(math.pi * r ** 2, 2))\n'),
-      step('gcd() and factorial()',
-           'Handy number-theory helpers built right in.',
-           'import math\nprint(math.gcd(12, 18))\nprint(math.factorial(5))\n'),
+     task('Smallest', 'Print the smallest number in `nums`.',
+          'Print min(nums)', 'print(min(nums))\n',
+          setup='nums = [14, 9, 21, 17]\n', include='min(', hint='min(nums)'),
+     task('Largest', 'Print the largest number in `nums`.',
+          'Print max(nums)', 'print(max(nums))\n',
+          setup='nums = [14, 9, 21, 17]\n', include='max(', hint='max(nums)'),
+     task('Total', 'Print the sum of `nums`.',
+          'Print sum(nums)', 'print(sum(nums))\n',
+          setup='nums = [14, 9, 21, 17]\n', include='sum(', hint='sum(nums)'),
+     task('Power with pow', 'Print `pow(2, 8)`.',
+          'Print pow(2, 8)', 'print(pow(2, 8))\n', include='pow(', hint='pow(2, 8) is 2 ** 8.'),
+     task('Square root', 'Import math and print the square root of 144.',
+          'Print math.sqrt(144)', 'import math\nprint(math.sqrt(144))\n', include='math.sqrt', hint='Remember import math at the top.'),
+     task('Round down', 'Import math and print `math.floor(4.7)`.',
+          'Print math.floor(4.7)', 'import math\nprint(math.floor(4.7))\n', include='math.floor', hint='floor always rounds down.'),
+     task('Round up', 'Import math and print `math.ceil(4.1)`.',
+          'Print math.ceil(4.1)', 'import math\nprint(math.ceil(4.1))\n', include='math.ceil', hint='ceil always rounds up.'),
+     task('Circle area', 'Import math and print the area of a circle with radius `r`, rounded to 2 decimals.',
+          'Print round(math.pi * r ** 2, 2)', 'import math\nprint(round(math.pi * r ** 2, 2))\n',
+          setup='r = 2\n', include='math.pi', hint='area = math.pi * r ** 2'),
     ]),
   ]),
 
- # ===================== MODULE 5: SETS & TUPLES =====================
+ # ========================= MODULE 5: SETS & TUPLES =========================
  ('sets-and-tuples', 'Module 5: Sets and tuples',
-  'Two specialised collections: sets for uniqueness and fast membership, tuples for fixed, unchangeable records.',
+  'Sets for uniqueness and fast membership; tuples for fixed, unchangeable records.',
+  '''# 🎯 Sets & Tuples — Quick Reference
+
+```python
+set(list), s.add(x), x in s, s.discard(x)
+a | b, a & b, a - b, a ^ b, a <= b
+(1, 2), t[0], x, y = t, a, b = b, a
+def f(): return lo, hi
+```''',
   [
-   ('sets-basics', 'Sets: unique collections',
-    '# Sets\n\nAn unordered collection of **unique** items. Duplicates vanish automatically and membership tests are very fast.',
-    'A set drops duplicates instantly — `set(my_list)` is the idiomatic dedup.',
+   ('sets-basics', 'Sets: unique values',
+    '# Sets\n\nAn unordered collection of **unique** items. We print sorted because sets have no fixed order.',
+    '`set(my_list)` is the idiomatic way to drop duplicates.',
     [
-      step('Create a set and add to it',
-           'Build with `{...}` or `set()`, then `add` items. Duplicates are ignored.',
-           's = {1, 2}\ns.add(3)\ns.add(2)\nprint(sorted(s))\n',
-           'We sort before printing because sets have no fixed order.'),
-      step('Dedup a list',
-           'Wrap a list in `set()` to remove duplicates.',
-           'tags = ["a", "b", "a", "c", "b"]\nprint(sorted(set(tags)))\n'),
-      step('Fast membership with in',
-           '`in` on a set is much faster than on a list for big collections.',
-           'allowed = {"admin", "editor"}\nprint("admin" in allowed)\nprint("guest" in allowed)\n'),
-      step('len() and discard()',
-           '`len` counts unique items; `discard` removes one without erroring if absent.',
-           's = {1, 2, 3}\ns.discard(2)\ns.discard(99)\nprint(len(s))\nprint(sorted(s))\n'),
+     task('Dedup a list', 'Turn `tags` into a set to drop duplicates, then print it sorted.',
+          'Print sorted(set(tags))', 'print(sorted(set(tags)))\n',
+          setup='tags = ["a", "b", "a", "c", "b"]\n', include='set(', hint='sorted(set(tags))'),
+     task('Add to a set', 'Add `3` to `s`, then print it sorted.',
+          's.add(3), then print sorted(s)', 's.add(3)\nprint(sorted(s))\n',
+          setup='s = {1, 2}\n', include='.add(', hint='s.add(3)'),
+     task('Membership', 'Print whether `"admin"` is in the set `allowed`.',
+          'Print "admin" in allowed', 'print("admin" in allowed)\n',
+          setup='allowed = {"admin", "editor"}\n', include=' in ', hint='"admin" in allowed'),
+     task('Count unique', 'Print how many unique values are in `nums` using a set.',
+          'Print len(set(nums))', 'print(len(set(nums)))\n',
+          setup='nums = [1, 2, 2, 3, 3, 3]\n', include='set(', hint='len(set(nums))'),
+     task('Discard a value', 'Discard `2` from `s`, then print it sorted.',
+          's.discard(2), then print sorted(s)', 's.discard(2)\nprint(sorted(s))\n',
+          setup='s = {1, 2, 3}\n', include='.discard(', hint='discard removes without erroring if absent.'),
+     task('Union', 'Print the sorted union of sets `a` and `b` using `|`.',
+          'Print sorted(a | b)', 'print(sorted(a | b))\n',
+          setup='a = {1, 2, 3}\nb = {3, 4}\n', include='|', hint='a | b is everything in either set.'),
+     task('Intersection', 'Print the sorted intersection of `a` and `b` using `&`.',
+          'Print sorted(a & b)', 'print(sorted(a & b))\n',
+          setup='a = {1, 2, 3}\nb = {2, 3, 4}\n', include='&', hint='a & b is only the shared items.'),
+     task('Difference', 'Print the sorted difference `a - b`.',
+          'Print sorted(a - b)', 'print(sorted(a - b))\n',
+          setup='a = {1, 2, 3}\nb = {3}\n', include='-', hint='a - b is items in a but not b.'),
     ]),
-   ('set-operations', 'Set operations',
-    '# Comparing sets\n\nSets shine when you ask "what\'s shared, what\'s combined, what\'s different" between two collections.',
-    '`|` union, `&` intersection, `-` difference, `^` symmetric difference.',
+   ('set-operations', 'More set operations',
+    '# Comparing sets\n\nSets answer "shared, combined, different, contained" questions cleanly.',
+    '`^` is symmetric difference; `<=` tests subset.',
     [
-      step('Union: | ',
-           '`a | b` is everything in either set.',
-           'a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a | b))\n'),
-      step('Intersection: &',
-           '`a & b` is only the items in both.',
-           'a = {1, 2, 3}\nb = {2, 3, 4}\nprint(sorted(a & b))\n'),
-      step('Difference: -',
-           '`a - b` is items in a but not b.',
-           'all_users = {"sam", "jo", "kim"}\npaid = {"jo"}\nprint(sorted(all_users - paid))\n'),
-      step('Subset and symmetric difference',
-           '`<=` tests subset; `^` gives items in exactly one set.',
-           'a = {1, 2}\nb = {1, 2, 3}\nprint(a <= b)\nprint(sorted(a ^ b))\n'),
+     task('Symmetric difference', 'Print the sorted symmetric difference `a ^ b` (items in exactly one set).',
+          'Print sorted(a ^ b)', 'print(sorted(a ^ b))\n',
+          setup='a = {1, 2}\nb = {2, 3}\n', include='^', hint='a ^ b: in one set but not both.'),
+     task('Subset test', 'Print whether `a` is a subset of `b` using `<=`.',
+          'Print a <= b', 'print(a <= b)\n',
+          setup='a = {1, 2}\nb = {1, 2, 3}\n', include='<=', hint='a <= b is True if every item of a is in b.'),
+     task('Superset test', 'Print whether `b` is a superset of `a` using `>=`.',
+          'Print b >= a', 'print(b >= a)\n',
+          setup='a = {1, 2}\nb = {1, 2, 3}\n', include='>=', hint='b >= a'),
+     task('Disjoint?', 'Print whether `a` and `b` share nothing using `isdisjoint`.',
+          'Print a.isdisjoint(b)', 'print(a.isdisjoint(b))\n',
+          setup='a = {1, 2}\nb = {3, 4}\n', include='.isdisjoint(', hint='isdisjoint is True when there is no overlap.'),
+     task('Update with union', 'Update `a` in place with `b` using `|=`, then print it sorted.',
+          'a |= b, then print sorted(a)', 'a |= b\nprint(sorted(a))\n',
+          setup='a = {1, 2}\nb = {2, 3}\n', include='|=', hint='a |= b adds all of b into a.'),
+     task('Set from a string', 'Print the sorted set of unique characters in `word`.',
+          'Print sorted(set(word))', 'print(sorted(set(word)))\n',
+          setup='word = "mississippi"\n', include='set(', hint='set(word) gives unique letters.'),
+     task('Common to both lists', 'Print the sorted values present in both `x` and `y` using sets.',
+          'Print sorted(set(x) & set(y))', 'print(sorted(set(x) & set(y)))\n',
+          setup='x = [1, 2, 3]\ny = [2, 3, 4]\n', include='&', hint='set(x) & set(y)'),
+     task('Only in the first list', 'Print the sorted values in `x` but not in `y` using sets.',
+          'Print sorted(set(x) - set(y))', 'print(sorted(set(x) - set(y)))\n',
+          setup='x = [1, 2, 3]\ny = [2, 3, 4]\n', include='-', hint='set(x) - set(y)'),
     ]),
    ('tuples', 'Tuples: fixed records',
-    '# Tuples\n\nLike a list, but **immutable** — once created it can\'t change. Perfect for fixed records and for returning several values at once.',
-    'Tuples are immutable; they\'re ideal for grouping values that belong together.',
+    '# Tuples\n\nLike a list, but **immutable**. Great for fixed records and returning several values.',
+    'Tuples can be unpacked into several variables at once.',
     [
-      step('Create and index a tuple',
-           'Use parentheses (or just commas). Index like a list.',
-           'point = (3, 4)\nprint(point[0])\nprint(point[1])\n'),
-      step('Tuple unpacking',
-           'Assign several variables at once from a tuple.',
-           'x, y = (10, 20)\nprint(x)\nprint(y)\n',
-           'The number of variables must match the tuple length.'),
-      step('Swap with tuples',
-           'Unpacking lets you swap two variables in one clean line.',
-           'a, b = 1, 2\na, b = b, a\nprint(a, b)\n'),
-      step('Return multiple values',
-           'A function can return a tuple — callers unpack it.',
-           'def min_max(xs):\n    return min(xs), max(xs)\nlo, hi = min_max([4, 9, 1])\nprint(lo, hi)\n'),
+     task('Create and index', 'Print the first item (index 0) of the tuple `point`.',
+          'Print point[0]', 'print(point[0])\n',
+          setup='point = (3, 4)\n', include='point[', hint='point[0]'),
+     task('Last item', 'Print the last item of `rgb` using a negative index.',
+          'Print rgb[-1]', 'print(rgb[-1])\n',
+          setup='rgb = (255, 128, 0)\n', include='[-1]', hint='rgb[-1]'),
+     task('Unpack a tuple', 'Unpack `pair` into `x` and `y`, then print `x` then `y`.',
+          'x, y = pair; print(x); print(y)', 'x, y = pair\nprint(x)\nprint(y)\n',
+          setup='pair = (10, 20)\n', include='x, y =', hint='x, y = pair'),
+     task('Swap two variables', 'Swap `a` and `b` using tuple assignment, then print `a` and `b`.',
+          'a, b = b, a; then print a, b', 'a, b = b, a\nprint(a, b)\n',
+          setup='a = 1\nb = 2\n', include='a, b = b, a', hint='a, b = b, a'),
+     task('Length of a tuple', 'Print how many items are in `t`.',
+          'Print len(t)', 'print(len(t))\n',
+          setup='t = (1, 2, 3, 4)\n', include='len(', hint='len(t)'),
+     task('Return multiple values', 'Define `min_max(xs)` returning `min(xs), max(xs)`; call it on `data`, unpack, and print `lo` then `hi`.',
+          'Define min_max, unpack lo, hi, print each', 'def min_max(xs):\n    return min(xs), max(xs)\nlo, hi = min_max(data)\nprint(lo)\nprint(hi)\n',
+          setup='data = [4, 9, 1]\n', include='return min(xs), max(xs)', hint='return min(xs), max(xs)'),
+     task('Count in a tuple', 'Print how many times `1` appears in the tuple `bits`.',
+          'Print bits.count(1)', 'print(bits.count(1))\n',
+          setup='bits = (1, 0, 1, 1, 0)\n', include='.count(', hint='bits.count(1)'),
+     task('Loop tuple pairs', 'Loop over `pairs` (a list of tuples) and print each `name` and `age`.',
+          'For name, age in pairs: print(name, age)', 'for name, age in pairs:\n    print(name, age)\n',
+          setup='pairs = [("Mo", 30), ("Jo", 25)]\n', include='for ', hint='for name, age in pairs:'),
     ]),
   ]),
 
- # ===================== MODULE 6: BUILT-IN FUNCTIONS =====================
+ # ========================= MODULE 6: BUILT-IN FUNCTIONS =========================
  ('builtins', 'Module 6: Essential built-in functions',
-  'The always-available functions that make loops shorter and data transforms cleaner — the glue of idiomatic Python.',
+  'The always-available functions that make loops shorter and data transforms cleaner.',
+  '''# 🛠️ Built-ins — Quick Reference
+
+```python
+len(x), range(a, b), enumerate(xs), zip(a, b)
+sum, min, max, sorted(xs, key=...), reversed(xs)
+map(fn, xs), filter(fn, xs), any(xs), all(xs)
+```''',
   [
    ('looping-helpers', 'Looping helpers',
-    '# Built-ins for loops\n\n`range`, `enumerate`, and `zip` remove the manual index-bookkeeping that clutters loops in other languages.',
-    '`zip` pairs up two sequences position-by-position.',
+    '# Built-ins for loops\n\n`range`, `enumerate`, and `zip` remove manual index bookkeeping.',
+    '`zip` pairs two sequences position-by-position.',
     [
-      step('len(): size of anything',
-           '`len` works on strings, lists, dicts, sets, tuples — any sized collection.',
-           'print(len("hello"))\nprint(len([1, 2, 3]))\n'),
-      step('range(): a sequence of numbers',
-           '`range(start, stop)` counts up to (not including) stop.',
-           'for n in range(1, 4):\n    print(n)\n',
-           'range(1, 4) yields 1, 2, 3 — stop is excluded.'),
-      step('enumerate(): index + value',
-           'Loop with a running index without managing a counter yourself.',
-           'for i, c in enumerate(["x", "y"]):\n    print(i, c)\n'),
-      step('zip(): walk two lists together',
-           '`zip` pairs items by position; loop them in lockstep.',
-           'names = ["Mo", "Jo"]\nages = [30, 25]\nfor name, age in zip(names, ages):\n    print(name, age)\n'),
+     task('Range as a list', 'Print `list(range(1, 6))`.',
+          'Print list(range(1, 6))', 'print(list(range(1, 6)))\n', include='range(', hint='range(1, 6) is 1..5.'),
+     task('Sum a range', 'Print the sum of the numbers 1 to 10 using `range`.',
+          'Print sum(range(1, 11))', 'print(sum(range(1, 11)))\n', include='range(', hint='sum(range(1, 11))'),
+     task('Enumerate from 1', 'Loop `enumerate(items, start=1)` and print `index value`.',
+          'For i, x in enumerate(items, start=1): print(i, x)', 'for i, x in enumerate(items, start=1):\n    print(i, x)\n',
+          setup='items = ["a", "b", "c"]\n', include='start=1', hint='enumerate(items, start=1)'),
+     task('Zip two lists', 'Loop `zip(names, ages)` and print each `name age`.',
+          'For name, age in zip(names, ages): print(name, age)', 'for name, age in zip(names, ages):\n    print(name, age)\n',
+          setup='names = ["Mo", "Jo"]\nages = [30, 25]\n', include='zip(', hint='zip pairs the lists by position.'),
+     task('Zip into a dict', 'Build a dict from `keys` and `vals` with `dict(zip(...))` and print it.',
+          'Print dict(zip(keys, vals))', 'print(dict(zip(keys, vals)))\n',
+          setup='keys = ["a", "b"]\nvals = [1, 2]\n', include='zip(', hint='dict(zip(keys, vals))'),
+     task('Reversed list', 'Print `list(reversed(nums))`.',
+          'Print list(reversed(nums))', 'print(list(reversed(nums)))\n',
+          setup='nums = [1, 2, 3]\n', include='reversed(', hint='reversed gives a backwards iterator.'),
+     task('Sorted by key', 'Print `words` sorted by length using `key=len`.',
+          'Print sorted(words, key=len)', 'print(sorted(words, key=len))\n',
+          setup='words = ["pear", "fig", "apple"]\n', include='key=len', hint='sorted(words, key=len)'),
+     task('Length again', 'Print the length of the range `range(0, 100, 5)`.',
+          'Print len(range(0, 100, 5))', 'print(len(range(0, 100, 5)))\n', include='len(', hint='len works on a range too.'),
     ]),
-   ('aggregating', 'Aggregating sequences',
-    '# Summarising data\n\nReduce a whole collection to a single answer, or reorder it, with one call.',
-    '`sorted(xs, key=...)` sorts by a computed value without changing the items.',
+   ('map-filter', 'Transforming with map and filter',
+    '# map and filter\n\nApply a function to every item, or keep only matching items.',
+    'Wrap `map`/`filter` in `list()` to see the result.',
     [
-      step('sum(), min(), max()',
-           'Three one-call summaries over an iterable.',
-           'nums = [4, 8, 2, 6]\nprint(sum(nums))\nprint(min(nums))\nprint(max(nums))\n'),
-      step('sorted(): ordered copy',
-           '`sorted` returns a new ordered list; the original is untouched.',
-           'words = ["pear", "apple", "fig"]\nprint(sorted(words))\n'),
-      step('sorted() with a key',
-           'Pass `key=` to sort by a derived value — here, by length.',
-           'words = ["pear", "apple", "fig"]\nprint(sorted(words, key=len))\n',
-           'key takes a function applied to each item before comparing.'),
-      step('reversed(): iterate backwards',
-           '`reversed` gives a backwards iterator — wrap in list() to materialise.',
-           'print(list(reversed([1, 2, 3])))\n'),
+     task('Map to strings', 'Use `map(str, nums)` and print the result as a list.',
+          'Print list(map(str, nums))', 'print(list(map(str, nums)))\n',
+          setup='nums = [1, 2, 3]\n', include='map(', hint='list(map(str, nums))'),
+     task('Map with a lambda', 'Print each number in `nums` doubled using `map` and a lambda.',
+          'Print list(map(lambda n: n * 2, nums))', 'print(list(map(lambda n: n * 2, nums)))\n',
+          setup='nums = [1, 2, 3]\n', include='map(', hint='map(lambda n: n * 2, nums)'),
+     task('Filter evens', 'Print only the even numbers in `nums` using `filter`.',
+          'Print list(filter(lambda n: n % 2 == 0, nums))', 'print(list(filter(lambda n: n % 2 == 0, nums)))\n',
+          setup='nums = [1, 2, 3, 4, 5, 6]\n', include='filter(', hint='filter keeps items where the function is True.'),
+     task('Filter truthy', 'Print only the non-empty strings in `parts` using `filter(None, ...)`.',
+          'Print list(filter(None, parts))', 'print(list(filter(None, parts)))\n',
+          setup='parts = ["a", "", "b", "", "c"]\n', include='filter(None', hint='filter(None, parts) drops falsy items.'),
+     task('Sum of mapped values', 'Print the sum of each number in `nums` squared, using `map`.',
+          'Print sum(map(lambda n: n * n, nums))', 'print(sum(map(lambda n: n * n, nums)))\n',
+          setup='nums = [1, 2, 3, 4]\n', include='map(', hint='sum(map(lambda n: n * n, nums))'),
+     task('Sorted with key=str', 'Print `nums` sorted as if they were strings, using `key=str`.',
+          'Print sorted(nums, key=str)', 'print(sorted(nums, key=str))\n',
+          setup='nums = [10, 2, 33, 4]\n', include='key=str', hint='key=str sorts lexicographically.'),
+     task('Max by key', 'Print the longest word in `words` using `max(words, key=len)`.',
+          'Print max(words, key=len)', 'print(max(words, key=len))\n',
+          setup='words = ["pear", "fig", "apple"]\n', include='key=len', hint='max(words, key=len)'),
+     task('Min by key', 'Print the shortest word in `words` using `min(words, key=len)`.',
+          'Print min(words, key=len)', 'print(min(words, key=len))\n',
+          setup='words = ["pear", "fig", "apple"]\n', include='key=len', hint='min(words, key=len)'),
     ]),
-   ('transform-test', 'Transform and test',
-    '# Functional helpers\n\n`map` and `filter` transform and select; `any` and `all` answer yes/no questions over a whole collection.',
+   ('testing-values', 'Testing and combining',
+    '# any, all, and friends\n\nAnswer yes/no questions over a whole collection.',
     '`any` is True if at least one item is truthy; `all` needs every item truthy.',
     [
-      step('map(): transform every item',
-           '`map(fn, xs)` applies a function to each item. Wrap in list() to see it.',
-           'nums = [1, 2, 3]\nprint(list(map(str, nums)))\n'),
-      step('filter(): keep matching items',
-           '`filter(fn, xs)` keeps items where fn returns True.',
-           'nums = [1, 2, 3, 4, 5, 6]\nevens = filter(lambda n: n % 2 == 0, nums)\nprint(list(evens))\n',
-           'lambda n: n % 2 == 0 is a tiny inline function returning True for evens.'),
-      step('any(): is at least one true?',
-           '`any` short-circuits to True on the first truthy item.',
-           'flags = [False, False, True]\nprint(any(flags))\n'),
-      step('all(): are they all true?',
-           '`all` is True only when every item is truthy.',
-           'checks = [True, True, False]\nprint(all(checks))\nprint(all([True, True]))\n'),
+     task('any()', 'Print whether any value in `flags` is true.',
+          'Print any(flags)', 'print(any(flags))\n',
+          setup='flags = [False, False, True]\n', include='any(', hint='any(flags)'),
+     task('all()', 'Print whether all values in `checks` are true.',
+          'Print all(checks)', 'print(all(checks))\n',
+          setup='checks = [True, True, False]\n', include='all(', hint='all(checks)'),
+     task('any with a condition', 'Print whether any number in `nums` is greater than 100.',
+          'Print any(n > 100 for n in nums)', 'print(any(n > 100 for n in nums))\n',
+          setup='nums = [4, 9, 150, 7]\n', include='any(', hint='any(n > 100 for n in nums)'),
+     task('all with a condition', 'Print whether every number in `nums` is even.',
+          'Print all(n % 2 == 0 for n in nums)', 'print(all(n % 2 == 0 for n in nums))\n',
+          setup='nums = [2, 4, 6, 8]\n', include='all(', hint='all(n % 2 == 0 for n in nums)'),
+     task('Sum a comprehension', 'Print the sum of the squares of `nums` using a generator expression.',
+          'Print sum(n * n for n in nums)', 'print(sum(n * n for n in nums))\n',
+          setup='nums = [1, 2, 3, 4]\n', include='sum(', hint='sum(n * n for n in nums)'),
+     task('Count matches', 'Print how many numbers in `nums` are even, using `sum` over a condition.',
+          'Print sum(1 for n in nums if n % 2 == 0)', 'print(sum(1 for n in nums if n % 2 == 0))\n',
+          setup='nums = [1, 2, 3, 4, 5, 6]\n', include='if ', hint='sum(1 for n in nums if n % 2 == 0)'),
+     task('Sorted descending', 'Print `nums` sorted from high to low.',
+          'Print sorted(nums, reverse=True)', 'print(sorted(nums, reverse=True))\n',
+          setup='nums = [4, 9, 1, 7]\n', include='reverse=True', hint='sorted(nums, reverse=True)'),
+     task('Combine with zip and sum', 'Given `a` and `b`, print a list of their position-wise sums using `zip`.',
+          'Print [x + y for x, y in zip(a, b)]', 'print([x + y for x, y in zip(a, b)])\n',
+          setup='a = [1, 2, 3]\nb = [10, 20, 30]\n', include='zip(', hint='[x + y for x, y in zip(a, b)]'),
     ]),
   ]),
 ]
 
 # ---------------------------------------------------------------------------
-# Per-module quick-reference cheat sheets (optional `quickReference` field).
-# ---------------------------------------------------------------------------
-
-QUICKREF = {
- 'strings': '''# 🔤 Strings — Quick Reference
-
-Strings are immutable sequences of characters. Every method returns a **new** string.
-
-```python
-len(s)                 # number of characters
-f"{name} is {age}"     # f-string: embed expressions
-"ab" + "cd"            # concatenate -> "abcd"
-"ab" * 3               # repeat      -> "ababab"
-s[0], s[-1]            # first / last character
-s[2:5]                 # slice (start:stop, stop excluded)
-
-s.lower(), s.upper()   # change case
-s.strip()              # trim surrounding whitespace
-s.replace("a", "b")    # swap all occurrences
-"x" in s               # contains?  -> bool
-s.find("x")            # index of first "x", or -1
-
-s.split(",")           # "a,b" -> ["a", "b"]
-",".join(["a", "b"])   # ["a","b"] -> "a,b"
-s.startswith("http")   # prefix check -> bool
-s.endswith(".pdf")     # suffix check -> bool
-```
-''',
- 'lists': '''# 📋 Lists — Quick Reference
-
-Ordered, mutable sequences. The default container for "a bunch of things".
-
-```python
-len(lst)               # how many items
-lst[0], lst[-1]        # first / last
-lst[1:3]               # slice -> new list
-
-lst.append(x)          # add to end (in place)
-lst.insert(i, x)       # add at index i
-lst.remove(x)          # delete first matching value
-lst.pop()              # remove & return last (or pop(i))
-
-sorted(lst)            # new sorted list (original kept)
-lst.sort()             # sort in place
-lst.reverse()          # reverse in place
-lst.count(x)           # occurrences of x
-lst.index(x)           # first position of x
-
-for i, v in enumerate(lst):    # index + value
-    ...
-[expr for x in lst]            # list comprehension
-```
-''',
- 'dicts': '''# 🗂️ Dictionaries — Quick Reference
-
-Key → value mappings with fast lookup.
-
-```python
-d = {"name": "Ada", "age": 36}
-d["name"]              # read by key (KeyError if missing)
-d.get("age", 0)        # read with default if missing
-"name" in d            # key exists? -> bool
-len(d)                 # number of keys
-
-d["city"] = "London"   # add or overwrite
-d.update({"a": 1})     # merge another dict in
-d.pop("age")           # remove & return a value
-del d["name"]          # remove a key
-d.setdefault("k", 0)   # get-or-insert
-
-d.keys(), d.values()   # views of keys / values
-for k, v in d.items(): # loop key + value
-    ...
-sum(d.values())        # total numeric values
-{k: expr for ...}      # dict comprehension
-```
-''',
- 'numbers': '''# 🔢 Numbers & Math — Quick Reference
-
-```python
-7 + 3, 7 - 3, 7 * 3    # arithmetic
-8 / 2                  # true division -> 4.0 (always float)
-17 // 5                # floor division -> 3
-17 % 5                 # remainder      -> 2
-2 ** 10                # power          -> 1024
-
-int("42"), float("3.1")    # parse from text
-round(3.14159, 2)          # -> 3.14
-abs(-8)                    # -> 8
-min(xs), max(xs), sum(xs)  # over a list
-pow(2, 8)                  # same as 2 ** 8
-divmod(17, 5)              # -> (3, 2)  (// and % together)
-
-import math
-math.sqrt(144)             # 12.0
-math.floor(4.7), math.ceil(4.1)
-math.pi                    # 3.14159...
-math.gcd(12, 18), math.factorial(5)
-```
-''',
- 'sets-and-tuples': '''# 🎯 Sets & Tuples — Quick Reference
-
-**Sets** — unordered, unique items, fast membership.
-
-```python
-s = {1, 2, 3}
-s.add(4)               # add (duplicates ignored)
-s.discard(2)           # remove if present (no error)
-set([1, 1, 2])         # dedup a list -> {1, 2}
-x in s                 # fast membership test
-
-a | b   # union          a & b   # intersection
-a - b   # difference     a ^ b   # symmetric difference
-a <= b  # subset?
-```
-
-**Tuples** — ordered, **immutable** records.
-
-```python
-point = (3, 4)
-point[0]               # index like a list
-x, y = point           # unpacking
-a, b = b, a            # swap in one line
-
-def min_max(xs):       # return several values
-    return min(xs), max(xs)
-lo, hi = min_max(data)
-```
-''',
- 'builtins': '''# 🛠️ Essential Built-ins — Quick Reference
-
-Always available — no import needed.
-
-```python
-len(x)                 # size of any collection
-range(1, 5)            # 1, 2, 3, 4 (stop excluded)
-
-for i, v in enumerate(xs):     # index + value
-    ...
-for a, b in zip(xs, ys):       # walk two lists together
-    ...
-
-sum(xs), min(xs), max(xs)      # aggregate
-sorted(xs)                     # ordered copy
-sorted(xs, key=len)            # sort by a computed value
-list(reversed(xs))             # backwards
-
-list(map(fn, xs))              # transform each item
-list(filter(fn, xs))           # keep items where fn is True
-any(xs)                        # at least one truthy?
-all(xs)                        # every item truthy?
-```
-''',
-}
-
-# ---------------------------------------------------------------------------
-# Assemble the course, executing each snippet for its expectedOutput and
-# generating a "Your turn" clone after every teaching step.
-# ---------------------------------------------------------------------------
-
 def build():
     modules = []
-    for m_idx, (m_slug, m_title, m_desc, lessons) in enumerate(MODULES):
+    for m_idx, (m_slug, m_title, m_desc, quickref, lessons) in enumerate(MODULES):
         out_lessons = []
         for l_idx, (l_slug, l_title, l_content, coach, steps) in enumerate(lessons):
             out_steps = []
-            order = 0
-            for s in steps:
-                expected = run(s['starterCode'])
-                order += 1
-                out_steps.append({
-                    'title': s['title'],
-                    'instructions': s['instructions'],
-                    'starterCode': s['starterCode'],
-                    'expectedOutput': expected,
-                    'hint': s['hint'],
-                    'codeCheck': None,
-                    'xp': s['_xp'],
-                    'sortOrder': order,
-                })
-                order += 1
-                out_steps.append({
-                    'title': '🎯 Your turn: ' + s['title'],
-                    'instructions': s['instructions'] + SUFFIX,
-                    'starterCode': PROMPT,
-                    'expectedOutput': expected,
-                    'hint': s['hint'],
-                    'codeCheck': None,
-                    'xp': s['_xp'],
-                    'sortOrder': order,
-                })
-            out_lessons.append({
-                'slug': l_slug,
-                'title': l_title,
-                'content': l_content,
-                'starterCode': None,
-                'sortOrder': l_idx + 1,
-                'coachTip': coach,
-                'steps': out_steps,
-            })
-        modules.append({
-            'slug': m_slug,
-            'title': m_title,
-            'description': m_desc,
-            'sortOrder': m_idx + 1,
-            'quickReference': QUICKREF[m_slug],
-            'challenges': [],
-            'lessons': out_lessons,
-        })
-
-    course = {
+            for s_idx, s in enumerate(steps):
+                s = dict(s)
+                s['sortOrder'] = s_idx + 1
+                out_steps.append(s)
+            out_lessons.append({'slug': l_slug, 'title': l_title, 'content': l_content,
+                               'starterCode': None, 'sortOrder': l_idx + 1,
+                               'coachTip': coach, 'steps': out_steps})
+        modules.append({'slug': m_slug, 'title': m_title, 'description': m_desc,
+                       'sortOrder': m_idx + 1, 'quickReference': quickref,
+                       'challenges': [], 'lessons': out_lessons})
+    return {
         'slug': 'python-common-functions',
         'title': 'Python: Common Functions',
-        'description': ('A practical tour of the Python functions and methods you '
-                        'actually use every day — for strings, lists, dictionaries, '
-                        'numbers, sets, tuples, and the essential built-ins. Learn each '
-                        'one through a tiny task, then write it yourself.'),
-        'language': 'python',
-        'lockLessons': False,
-        'isPublished': True,
-        'sortOrder': 5,
-        'minAge': 14,
-        'modules': modules,
+        'description': ('A practical tour of the Python functions you use every day — for '
+                        'strings, lists, dictionaries, numbers, sets, tuples, and the '
+                        'essential built-ins. Every step is a hands-on task: read the goal, '
+                        'write the code, run it.'),
+        'language': 'python', 'lockLessons': False, 'isPublished': True,
+        'sortOrder': 5, 'minAge': 14, 'difficulty': 'BEGINNER', 'modules': modules,
     }
-    return course
 
 if __name__ == '__main__':
     course = build()
-    out = os.path.join(os.path.dirname(__file__), '..', 'applity', 'seeds',
-                       'courses', 'python-common-functions.json')
-    out = os.path.abspath(out)
+    out = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'applity',
+                          'seeds', 'courses', 'python-common-functions.json'))
     with open(out, 'w') as fh:
         json.dump(course, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
     n_steps = sum(len(l['steps']) for m in course['modules'] for l in m['lessons'])
-    n_yt = sum('Your turn' in s['title'] for m in course['modules']
-               for l in m['lessons'] for s in l['steps'])
+    n_check = sum(1 for m in course['modules'] for l in m['lessons'] for s in l['steps'] if s['codeCheck'])
     print(f'Wrote {out}')
     print(f"{len(course['modules'])} modules, "
           f"{sum(len(m['lessons']) for m in course['modules'])} lessons, "
-          f"{n_steps} steps ({n_yt} your-turn).")
+          f"{n_steps} task-steps ({n_check} with codeCheck).")

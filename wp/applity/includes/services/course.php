@@ -45,6 +45,8 @@ function applity_serialize_course( WP_Post $course, bool $with_children = true )
 		// Minimum recommended age in years. 0 / unset means "no minimum specified".
 		'minAge'       => (int) get_post_meta( $course->ID, '_applity_min_age', true ),
 		'sortOrder'    => (int) get_post_meta( $course->ID, '_applity_sort_order', true ),
+		// Recommended skill level: BEGINNER | INTERMEDIATE | ADVANCED (null if unset).
+		'difficulty'   => get_post_meta( $course->ID, '_applity_difficulty', true ) ?: null,
 	];
 	if ( $with_children ) {
 		$modules = array_map(

@@ -6,6 +6,7 @@ interface ApplityConfig {
   currentUser: null | {
     id: string;
     email: string;
+    username?: string;
     name: string;
     role: 'STUDENT' | 'TEACHER' | 'ADMIN';
     xp?: number;

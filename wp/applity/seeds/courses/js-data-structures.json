@@ -3,6 +3,7 @@
   "title": "JavaScript: Data Structures",
   "description": "Meet the classic data structures: arrays, stacks, queues, trees, binary search trees, and graphs. Each one is tied to something you already use every day — Spotify playlists, Ctrl+Z, lining up at the canteen, file folders, tournament brackets, Instagram followers. Build them from scratch in JavaScript.",
   "language": "javascript",
+  "difficulty": "INTERMEDIATE",
   "lockLessons": false,
   "isPublished": true,
   "sortOrder": 21,
@@ -165,7 +166,83 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "second-largest",
+          "title": "Second Largest",
+          "description": "# Second Largest\n\nReturn the **second largest distinct** value in `nums` (every test list has at least two different values).\n\n**Examples:**\n- `secondLargest([3, 1, 4, 1, 5])` → `4`\n- `secondLargest([10, 20])` → `10`\n- `secondLargest([1, 2, 3, 4])` → `3`\n\n_Implement the function `secondLargest` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function secondLargest(nums) {\n  // Return the 2nd largest distinct value, or null.\n  return null;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  3,
+                  1,
+                  4,
+                  1,
+                  5
+                ]
+              ],
+              "expected": 4,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  10,
+                  20
+                ]
+              ],
+              "expected": 10,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "expected": 3,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  9,
+                  8,
+                  7
+                ]
+              ],
+              "expected": 8,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  100,
+                  50,
+                  50,
+                  25
+                ]
+              ],
+              "expected": 50,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "secondLargest",
+          "visibleTestCount": 3,
+          "topic": "lists",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "stacks",
@@ -314,7 +391,59 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "balanced-brackets",
+          "title": "Balanced Brackets",
+          "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced. Handles `()`, `[]`, `{}`. Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function isBalanced(s) {\n  // Return true if brackets are balanced.\n  return false;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                "()[]{}"
+              ],
+              "expected": true,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "([{}])"
+              ],
+              "expected": true,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "(]"
+              ],
+              "expected": false,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "(("
+              ],
+              "expected": false,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                ""
+              ],
+              "expected": true,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "isBalanced",
+          "visibleTestCount": 3,
+          "topic": "stacks",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "queues",
@@ -463,7 +592,84 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "hot-potato",
+          "title": "Hot Potato",
+          "description": "# Hot Potato\n\nSimulate Hot Potato with a **queue**: pass the potato `k` times (move the front person to the back `k` times), then the front person is out. Repeat until one remains. Return the winner.\n\n**Examples:**\n- `hotPotato([\"a\", \"b\", \"c\", \"d\", \"e\"], 3)` → `\"a\"`\n- `hotPotato([\"x\", \"y\"], 1)` → `\"x\"`\n- `hotPotato([\"jo\"], 5)` → `\"jo\"`\n\n_Implement the function `hotPotato` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function hotPotato(names, k) {\n  // Return the last person remaining.\n  return \"\";\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e"
+                ],
+                3
+              ],
+              "expected": "a",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "x",
+                  "y"
+                ],
+                1
+              ],
+              "expected": "x",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "jo"
+                ],
+                5
+              ],
+              "expected": "jo",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                0
+              ],
+              "expected": "c",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  "p",
+                  "q",
+                  "r",
+                  "s"
+                ],
+                2
+              ],
+              "expected": "p",
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "hotPotato",
+          "visibleTestCount": 3,
+          "topic": "queues",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "trees",
@@ -622,7 +828,106 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "count-tree-nodes",
+          "title": "Count Tree Nodes",
+          "description": "# Count Tree Nodes\n\nA tree is an object `{ \"value\": v, \"children\": [ ...subtrees ] }`. Use **recursion** to return the total number of nodes.\n\n**Examples:**\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": [{\"value\": 4, \"children\": []}]}]})` → `4`\n- `countNodes({\"value\": 9, \"children\": []})` → `1`\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": []}, {\"value\": 4, \"children\": []}]})` → `4`\n\n_Implement the function `countNodes` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function countNodes(tree) {\n  // Return the total number of nodes (recursion!).\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                {
+                  "value": 1,
+                  "children": [
+                    {
+                      "value": 2,
+                      "children": []
+                    },
+                    {
+                      "value": 3,
+                      "children": [
+                        {
+                          "value": 4,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "expected": 4,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                {
+                  "value": 9,
+                  "children": []
+                }
+              ],
+              "expected": 1,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                {
+                  "value": 1,
+                  "children": [
+                    {
+                      "value": 2,
+                      "children": []
+                    },
+                    {
+                      "value": 3,
+                      "children": []
+                    },
+                    {
+                      "value": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ],
+              "expected": 4,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                {
+                  "value": 1,
+                  "children": [
+                    {
+                      "value": 2,
+                      "children": [
+                        {
+                          "value": 3,
+                          "children": [
+                            {
+                              "value": 4,
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "expected": 4,
+              "label": "example 4"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "countNodes",
+          "visibleTestCount": 3,
+          "topic": "trees",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "binary-trees",
@@ -771,7 +1076,85 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "bst-contains",
+          "title": "Search a BST",
+          "description": "# Search a BST\n\nAn in-order BST traversal yields a **sorted** list. Given that sorted list `values` and a `target`, use **binary search** to return `true` if the target is present, else `false`.\n\n**Examples:**\n- `bstContains([1, 3, 5, 7, 9], 7)` → `true`\n- `bstContains([1, 3, 5, 7, 9], 4)` → `false`\n- `bstContains([], 5)` → `false`\n\n_Implement the function `bstContains` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function bstContains(values, target) {\n  // Binary search; return true/false.\n  return false;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                7
+              ],
+              "expected": true,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                4
+              ],
+              "expected": false,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [],
+                5
+              ],
+              "expected": false,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  2
+                ],
+                2
+              ],
+              "expected": true,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                6
+              ],
+              "expected": true,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "bstContains",
+          "visibleTestCount": 3,
+          "topic": "binary-trees",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     },
     {
       "slug": "graphs",
@@ -920,7 +1303,86 @@
           ]
         }
       ],
-      "challenges": []
+      "challenges": [
+        {
+          "slug": "reachable-count",
+          "title": "Reachable Nodes",
+          "description": "# Reachable Nodes\n\nA graph is an object mapping each node to a list of neighbours. Use **BFS** from `start` and return how many nodes are reachable (including `start`).\n\n**Examples:**\n- `reachableCount({\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [], \"d\": []}, \"a\")` → `4`\n- `reachableCount({\"a\": [\"b\"], \"b\": [\"a\"]}, \"a\")` → `2`\n- `reachableCount({\"x\": []}, \"x\")` → `1`\n\n_Implement the function `reachableCount` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function reachableCount(adj, start) {\n  // BFS; return how many nodes are reachable.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                {
+                  "a": [
+                    "b",
+                    "c"
+                  ],
+                  "b": [
+                    "d"
+                  ],
+                  "c": [],
+                  "d": []
+                },
+                "a"
+              ],
+              "expected": 4,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                {
+                  "a": [
+                    "b"
+                  ],
+                  "b": [
+                    "a"
+                  ]
+                },
+                "a"
+              ],
+              "expected": 2,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                {
+                  "x": []
+                },
+                "x"
+              ],
+              "expected": 1,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                {
+                  "a": [
+                    "b"
+                  ],
+                  "b": [
+                    "c"
+                  ],
+                  "c": [
+                    "a"
+                  ],
+                  "d": []
+                },
+                "a"
+              ],
+              "expected": 3,
+              "label": "example 4"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "reachableCount",
+          "visibleTestCount": 3,
+          "topic": "graphs",
+          "sortOrder": 1,
+          "minAge": 11
+        }
+      ]
     }
   ]
 }

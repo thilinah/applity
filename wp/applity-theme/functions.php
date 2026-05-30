@@ -64,9 +64,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	$current_user = wp_get_current_user();
 	$user_payload = $current_user && $current_user->ID
 		? [
-			'id'     => (string) $current_user->ID,
-			'email'  => $current_user->user_email,
-			'name'   => $current_user->display_name,
+			'id'       => (string) $current_user->ID,
+			'email'    => $current_user->user_email,
+			'username' => $current_user->user_login,
+			'name'     => $current_user->display_name,
 			'role'   => applity_primary_role( $current_user ),
 			'xp'     => (int) get_user_meta( $current_user->ID, 'applity_xp', true ),
 			'streakDays' => (int) get_user_meta( $current_user->ID, 'applity_streak_days', true ),
