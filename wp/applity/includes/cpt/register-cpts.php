@@ -85,6 +85,7 @@ function applity_register_cpts(): void {
 	$register( 'applity_course', '_applity_lock_lessons', 'boolean' );
 	$register( 'applity_course', '_applity_cover_image', 'string' );
 	$register( 'applity_course', '_applity_is_published', 'boolean' );
+	$register( 'applity_course', '_applity_min_age', 'integer' );
 	$register( 'applity_course', '_applity_description', 'string' );
 
 	$register( 'applity_lesson', '_applity_starter_code', 'string' );

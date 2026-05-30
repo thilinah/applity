@@ -75,6 +75,7 @@ class Applity_Import_Courses_CLI {
 			'_applity_language'     => (string) ( $data['language'] ?? 'python' ),
 			'_applity_lock_lessons' => ! empty( $data['lockLessons'] ) ? 1 : 0,
 			'_applity_is_published' => ! empty( $data['isPublished'] ) ? 1 : 0,
+			'_applity_min_age'      => (int) ( $data['minAge'] ?? 0 ),
 			'_applity_sort_order'   => (int) ( $data['sortOrder'] ?? 0 ),
 		] );
 		$stats['courses']++;

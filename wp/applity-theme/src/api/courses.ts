@@ -61,6 +61,8 @@ export interface Course {
   coverImage: string | null;
   language?: 'python' | 'php' | 'javascript' | 'rust';
   lockLessons?: boolean;
+  /** Minimum recommended age in years. 0 (or absent) means "not specified". */
+  minAge?: number;
   modules: Module[];
 }
 

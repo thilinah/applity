@@ -52,6 +52,14 @@ export default function CurriculumPage() {
                   <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">{course.title}</h2>
                   <p className="text-sm text-gray-700 dark:text-gray-300 mt-2 line-clamp-3">{course.description}</p>
                   <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                    {course.minAge && course.minAge > 0 ? (
+                      <span
+                        className="rounded-full bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-700 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-200"
+                        title={`Recommended for ages ${course.minAge} and up`}
+                      >
+                        🎂 {course.minAge}+ yrs
+                      </span>
+                    ) : null}
                     <span className="rounded-full bg-white/70 dark:bg-gray-800/70 px-2.5 py-0.5 text-gray-700 dark:text-gray-300">
                       {moduleCount} module{moduleCount === 1 ? '' : 's'}
                     </span>

@@ -42,6 +42,8 @@ function applity_serialize_course( WP_Post $course, bool $with_children = true )
 		'language'     => $language,
 		'lockLessons'  => (bool) get_post_meta( $course->ID, '_applity_lock_lessons', true ),
 		'isPublished'  => (bool) get_post_meta( $course->ID, '_applity_is_published', true ),
+		// Minimum recommended age in years. 0 / unset means "no minimum specified".
+		'minAge'       => (int) get_post_meta( $course->ID, '_applity_min_age', true ),
 		'sortOrder'    => (int) get_post_meta( $course->ID, '_applity_sort_order', true ),
 	];
 	if ( $with_children ) {

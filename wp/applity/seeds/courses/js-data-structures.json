@@ -1,0 +1,926 @@
+{
+  "slug": "js-data-structures",
+  "title": "JavaScript: Data Structures",
+  "description": "Meet the classic data structures: arrays, stacks, queues, trees, binary search trees, and graphs. Each one is tied to something you already use every day — Spotify playlists, Ctrl+Z, lining up at the canteen, file folders, tournament brackets, Instagram followers. Build them from scratch in JavaScript.",
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 21,
+  "minAge": 11,
+  "modules": [
+    {
+      "slug": "lists",
+      "title": "Module 1: Arrays",
+      "description": "📋 The most-used container. Spotify playlist style — ordered, indexable, flexible. Fast at the back, slower at the front.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "why-data-structures",
+          "title": "Why data structures? Meet the array",
+          "content": "# 📦 Why data structures?\n\nEvery program ever written needs to **store and organise data**. But not all data is the same shape — a shopping list, a phone's photo album, a Snapchat friend network, and a Google Maps route are all \"data,\" but they need totally different containers.\n\nThat's what **data structures** are: different ways to store data, each great at one kind of job.\n\n| Real-world thing | Best data structure | We'll meet it in… |\n|---|---|---|\n| 🎵 Spotify playlist | Array | Module 1 (today!) |\n| ⏪ Browser Back button | Stack | Module 2 |\n| 🍦 Line at the ice-cream shop | Queue | Module 3 |\n| 📂 Computer folders & files | Tree | Module 4 |\n| 🏆 Tournament brackets | Binary tree | Module 5 |\n| 👥 Instagram follower network | Graph | Module 6 |\n\nThe simplest and most-used data structure is the **array** (Python calls it a *list*). Let's start there.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "An array is the simplest container in JavaScript 📋. Think shopping list, playlist, photo album — anything ordered. We'll meet 5 other structures across the course.",
+          "steps": [
+            {
+              "title": "Build a playlist",
+              "instructions": "Make an array of your favourite songs and print it as JSON so the brackets show up.",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print the playlist using JSON.stringify\n",
+              "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "First and last song",
+              "instructions": "Print the first song (index 0) and the last (`playlist[playlist.length - 1]`).",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print the first song\n// print the last song\n",
+              "expectedOutput": "Espresso\nAs It Was",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "How many songs?",
+              "instructions": "Use `.length` to print the length of the playlist.",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print playlist.length\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Add a song",
+              "instructions": "Use `.push()` to add `\"Anti-Hero\"` to the end. Print the new playlist as JSON.",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// push \"Anti-Hero\", then print with JSON.stringify\n",
+              "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\",\"Anti-Hero\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "working-with-lists",
+          "title": "Working with arrays",
+          "content": "# 🛠️ Arrays are flexible\n\nArrays give you a whole toolbox for managing ordered data:\n\n| Operation | What it does |\n|---|---|\n| `.push(x)` | add to the end |\n| `.unshift(x)` | add to the front |\n| `.splice(i, 1)` | remove 1 item at position `i` |\n| `.pop()` | remove and return the last item |\n| `.slice(a, b)` | a *slice* — gets items `a` through `b-1` |\n\nThink of a Spotify playlist again: pushing is \"add to bottom,\" unshifting is \"make this the next song,\" splicing is \"delete from playlist.\"\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Arrays shine for ordered data 🎯. push, unshift, splice, slice — your everyday toolkit.",
+          "steps": [
+            {
+              "title": "Insert at the top",
+              "instructions": "Use `.unshift(...)` to put `\"New Song\"` at position 0 (the new top track).",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\"];\n// unshift \"New Song\", then print with JSON.stringify\n",
+              "expectedOutput": "[\"New Song\",\"Espresso\",\"Cruel Summer\",\"Flowers\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Remove a song by name",
+              "instructions": "Find the index of `\"Flowers\"` with `.indexOf` then use `.splice(idx, 1)`. Print the result.",
+              "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// remove \"Flowers\", then print with JSON.stringify\n",
+              "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"As It Was\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Get a slice",
+              "instructions": "Print the middle three songs (indexes 1, 2, 3) using `.slice(1, 4)`.",
+              "starterCode": "const playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// print playlist.slice(1, 4) with JSON.stringify\n",
+              "expectedOutput": "[\"B\",\"C\",\"D\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Reverse the playlist",
+              "instructions": "Call `.reverse()` to flip the order in place, then print with JSON.stringify.",
+              "starterCode": "const playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// reverse it, then print with JSON.stringify\n",
+              "expectedOutput": "[\"E\",\"D\",\"C\",\"B\",\"A\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "when-lists-shine",
+          "title": "When arrays shine (and when they don't)",
+          "content": "# ⚖️ Fast at the back, slow at the front\n\nArrays in JavaScript (and in most languages) are stored in a continuous block of memory. That makes them:\n\n- ✅ **Instant** for adding to the END (`.push`) or reading by index (`myArr[100]`)\n- ❌ **Slow** for adding to the START (everything has to shift over)\n- ❌ **Slow** for searching by value (you have to scan)\n\nWhen you need fast front-add or fast lookup, you reach for **other structures** — which is exactly what the rest of this course is about!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Arrays are fast at the END but slow at the FRONT 🐢. That's exactly why other data structures exist — they make different jobs fast.",
+          "steps": [
+            {
+              "title": "Build a big array with push",
+              "instructions": "Build an array of 10 numbers using `.push` in a loop and print its length.",
+              "starterCode": "const nums = [];\nfor (let i = 0; i < 10; i++) {\n  nums.push(i);\n}\nconsole.log(nums.length);\n",
+              "expectedOutput": "10",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Inserting at the front is slower",
+              "instructions": "Build the same 10 numbers by `.unshift(i)` instead. Same result, much more work behind the scenes for big arrays!",
+              "starterCode": "const nums = [];\nfor (let i = 0; i < 10; i++) {\n  nums.unshift(i);\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[9,8,7,6,5,4,3,2,1,0]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Search with 'includes'",
+              "instructions": "Check whether a value is in the array with `.includes()`. Print true/false.",
+              "starterCode": "const nums = [3, 7, 9, 12, 5];\n// print whether 9 is in nums\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Highest score",
+              "instructions": "Use `Math.max(...scores)` (spread the array into Math.max) to print the highest score.",
+              "starterCode": "const scores = [82, 95, 67, 88, 91];\n// print the max\n",
+              "expectedOutput": "95",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "slug": "stacks",
+      "title": "Module 2: Stacks",
+      "description": "🥞 Last In, First Out. The structure behind Undo, the browser Back button, and the function call stack.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "stack-idea",
+          "title": "The stack idea (LIFO)",
+          "content": "# 🥞 Stacks — Last In, First Out\n\nImagine a stack of pancakes. You can only **add a pancake to the top**, and you can only **eat the top pancake**. You can't grab one from the middle without making a mess. 🥞\n\nThat's a **stack**. The nickname is **LIFO** — *Last In, First Out*. Whatever you pushed in last is the first thing to come out.\n\nYou use stacks every day without realising:\n\n- ⏪ **Ctrl+Z** in your editor — every action you do gets pushed on a stack; Undo pops the top one off.\n- 🌐 **Browser Back button** — every page you visit is pushed; Back pops you back one.\n- ⚙️ **Function calls in code** — every time a function calls another, the call gets pushed on the \"call stack.\"\n\nIn JavaScript we just use an array — `.push` is push, `.pop` is pop.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Stacks = pancakes 🥞. Last In, First Out. Used everywhere: Undo, browser Back, function calls. In JS, an array does the job.",
+          "steps": [
+            {
+              "title": "Push three pancakes",
+              "instructions": "Start with an empty array. Push `\"🥞\"`, `\"🥬\"`, `\"🧀\"`. Print the stack as JSON.",
+              "starterCode": "const stack = [];\nstack.push(\"🥞\");\nstack.push(\"🥬\");\nstack.push(\"🧀\");\nconsole.log(JSON.stringify(stack));\n",
+              "expectedOutput": "[\"🥞\",\"🥬\",\"🧀\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Peek the top",
+              "instructions": "The top is `stack[stack.length - 1]` — look but don't take.",
+              "starterCode": "const stack = [\"🥞\", \"🥬\", \"🧀\"];\n// print the top of the stack without removing it\n",
+              "expectedOutput": "🧀",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Pop the top",
+              "instructions": "Use `.pop()` to remove and return the top. Print what came off, then print the stack as JSON.",
+              "starterCode": "const stack = [\"🥞\", \"🥬\", \"🧀\"];\nconst top = stack.pop();\nconsole.log(top);\nconsole.log(JSON.stringify(stack));\n",
+              "expectedOutput": "🧀\n[\"🥞\",\"🥬\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Browser Back simulator",
+              "instructions": "Visit three pages by pushing. Then click Back twice (`.pop()` twice). Print which page you're on (the top).",
+              "starterCode": "const history = [];\nhistory.push(\"home\");\nhistory.push(\"about\");\nhistory.push(\"contact\");\nhistory.pop();        // back\nhistory.pop();        // back\nconsole.log(history[history.length - 1]);\n",
+              "expectedOutput": "home",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "building-stack-class",
+          "title": "Build a Stack class",
+          "content": "# 🏗️ Wrap it in a class\n\nUsing an array directly works, but real codebases wrap data structures in **classes** so the operations have proper names — `push`, `pop`, `peek`, `isEmpty`.\n\nThis way nobody using your Stack can accidentally do weird array things like `stack[5]` or `stack.unshift(x)` that break the LIFO rule.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Wrap the array in a class 🏗️ so the API is clean: push, pop, peek, isEmpty. No funny business with random indexes.",
+          "steps": [
+            {
+              "title": "Empty Stack class",
+              "instructions": "Make a class with an empty `items` array and a method `isEmpty()` that returns whether the stack is empty.",
+              "starterCode": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() {\n    return this.items.length === 0;\n  }\n}\n\nconst s = new Stack();\nconsole.log(s.isEmpty());\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Add push() and peek()",
+              "instructions": "Add methods to push a value to the top and peek at the top without removing.",
+              "starterCode": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() { return this.items.length === 0; }\n  push(x) { this.items.push(x); }\n  peek() { return this.items[this.items.length - 1]; }\n}\n\nconst s = new Stack();\ns.push(\"🥞\"); s.push(\"🧀\");\nconsole.log(s.peek());\n",
+              "expectedOutput": "🧀",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Add pop()",
+              "instructions": "Add a `pop()` method that removes and returns the top item.",
+              "starterCode": "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  peek() { return this.items[this.items.length - 1]; }\n  pop() { return this.items.pop(); }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst s = new Stack();\ns.push(1); s.push(2); s.push(3);\nconsole.log(s.pop());\nconsole.log(s.pop());\n",
+              "expectedOutput": "3\n2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Use it as an Undo stack",
+              "instructions": "Use the Stack to record edits, then \"undo\" twice.",
+              "starterCode": "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n}\n\nconst undo = new Stack();\nundo.push(\"typed 'hello'\");\nundo.push(\"typed ' world'\");\nundo.push(\"typed '!'\");\nconsole.log(\"Undo:\", undo.pop());\nconsole.log(\"Undo:\", undo.pop());\n",
+              "expectedOutput": "Undo: typed '!'\nUndo: typed ' world'",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "stacks-in-action",
+          "title": "Stacks in action",
+          "content": "# 🎬 Stacks in action\n\nTwo famous things stacks are perfect for:\n\n1. **Reverse a string** — push every letter, then pop them off (LIFO gives you the reverse).\n2. **Check matched brackets** like `((()))` vs `((())` — push every `(`, pop on every `)`. If you ever try to pop empty, or end with stuff left, it's unbalanced.\n\nThe bracket checker is the classic stack interview question. You're going to write it!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Famous stack tricks: reverse a string with push/pop 🔁 and check matching brackets 🧩. Once you see them you spot stacks everywhere.",
+          "steps": [
+            {
+              "title": "Reverse a string with a stack",
+              "instructions": "Push every letter, then pop them off and join into the reversed string.",
+              "starterCode": "const stack = [];\nfor (const ch of \"applity\") {\n  stack.push(ch);\n}\n\nlet reversed = \"\";\nwhile (stack.length > 0) {\n  reversed += stack.pop();\n}\nconsole.log(reversed);\n",
+              "expectedOutput": "ytilppa",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Are these brackets balanced?",
+              "instructions": "Push every `(`. On every `)`, pop one off. If you try to pop an empty stack or end with stuff left, unbalanced.",
+              "starterCode": "function balanced(s) {\n  const stack = [];\n  for (const ch of s) {\n    if (ch === \"(\") {\n      stack.push(ch);\n    } else if (ch === \")\") {\n      if (stack.length === 0) return false;\n      stack.pop();\n    }\n  }\n  return stack.length === 0;\n}\n\nconsole.log(balanced(\"((()))\"));\nconsole.log(balanced(\"(()))\"));\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Try the bracket checker on tricky inputs",
+              "instructions": "Test it on a few cases.",
+              "starterCode": "function balanced(s) {\n  const stack = [];\n  for (const ch of s) {\n    if (ch === \"(\") stack.push(ch);\n    else if (ch === \")\") {\n      if (stack.length === 0) return false;\n      stack.pop();\n    }\n  }\n  return stack.length === 0;\n}\n\nconsole.log(balanced(\"()()()\"));\nconsole.log(balanced(\")(\"));\nconsole.log(balanced(\"\"));\n",
+              "expectedOutput": "true\nfalse\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "slug": "queues",
+      "title": "Module 3: Queues",
+      "description": "🍦 First In, First Out. The structure behind printer queues, ticket systems, and matchmaking. Built from arrays with push/shift.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "queue-idea",
+          "title": "The queue idea (FIFO)",
+          "content": "# 🍦 Queues — First In, First Out\n\nA queue is exactly what it sounds like: a **line at the shop**. The person who got there FIRST is served FIRST. Nobody likes queue-jumpers!\n\nNickname: **FIFO** — *First In, First Out*. The opposite of a stack.\n\nReal-world examples:\n\n- 🍦 **Line at the canteen** — first in line gets served first.\n- 🖨️ **Print queue** — pages print in the order they were sent.\n- 🎮 **Online matchmaking** — first player who clicked \"Find Match\" gets matched first.\n- 🐦 **Notifications** — usually shown oldest-first (or newest, depending on the app!).\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Queues = line at the shop 🍦. First In, First Out. Used by printers, ticket systems, matchmaking — anywhere fairness matters.",
+          "steps": [
+            {
+              "title": "Join the line",
+              "instructions": "Use an array. `.push` adds to the back of the line.",
+              "starterCode": "const queue = [];\nqueue.push(\"Alex\");\nqueue.push(\"Sam\");\nqueue.push(\"Theo\");\nconsole.log(JSON.stringify(queue));\n",
+              "expectedOutput": "[\"Alex\",\"Sam\",\"Theo\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Who is next?",
+              "instructions": "The front of the line is `queue[0]`. Print it.",
+              "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\n// print the next person to be served\n",
+              "expectedOutput": "Alex",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Serve the front",
+              "instructions": "Use `.shift()` to remove and return the front person. Print them and the remaining queue.",
+              "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\nconst nextPerson = queue.shift();\nconsole.log(\"Now serving:\", nextPerson);\nconsole.log(\"Remaining:\", JSON.stringify(queue));\n",
+              "expectedOutput": "Now serving: Alex\nRemaining: [\"Sam\",\"Theo\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Why shift can be slow",
+              "instructions": "`shift()` works but is slow on big queues — JS has to shift everyone forward. For real big-data queues you'd use a proper linked-list queue. Below: still using shift, but be aware!",
+              "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\nqueue.push(\"Mia\");           // join back of line\nconst first = queue.shift(); // serve front\nconsole.log(first);\nconsole.log(JSON.stringify(queue));\n",
+              "expectedOutput": "Alex\n[\"Sam\",\"Theo\",\"Mia\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "building-queue-class",
+          "title": "Build a Queue class",
+          "content": "# 🏗️ Wrap it in a class\n\nSame idea as the Stack class: wrap the data + operations in a class with a clean API — `enqueue`, `dequeue`, `peek`, `isEmpty`.\n\nWe'll use a plain array inside so the code stays simple. (In real production you'd use a more efficient structure for very big queues.)\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Wrap an array in a Queue class 🏗️: enqueue (join back), dequeue (serve front), peek, isEmpty.",
+          "steps": [
+            {
+              "title": "Empty Queue class",
+              "instructions": "Class with an `items` array and an `isEmpty()` method.",
+              "starterCode": "class Queue {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() {\n    return this.items.length === 0;\n  }\n}\n\nconst q = new Queue();\nconsole.log(q.isEmpty());\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "enqueue and peek",
+              "instructions": "Add `enqueue(x)` to push to the back, and `peek()` to see the front.",
+              "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  peek() { return this.items[0]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst q = new Queue();\nq.enqueue(\"Alex\"); q.enqueue(\"Sam\");\nconsole.log(q.peek());\n",
+              "expectedOutput": "Alex",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "dequeue",
+              "instructions": "Add `dequeue()` to pop from the front using `.shift()`.",
+              "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() { return this.items.shift(); }\n  peek() { return this.items[0]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst q = new Queue();\nq.enqueue(1); q.enqueue(2); q.enqueue(3);\nconsole.log(q.dequeue());\nconsole.log(q.dequeue());\n",
+              "expectedOutput": "1\n2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Run a tiny print queue",
+              "instructions": "Send 3 pages to the printer, then print them in order.",
+              "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() { return this.items.shift(); }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst jobs = new Queue();\njobs.enqueue(\"invoice.pdf\");\njobs.enqueue(\"photo.jpg\");\njobs.enqueue(\"report.docx\");\nwhile (!jobs.isEmpty()) {\n  console.log(\"Printing:\", jobs.dequeue());\n}\n",
+              "expectedOutput": "Printing: invoice.pdf\nPrinting: photo.jpg\nPrinting: report.docx",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "queues-in-action",
+          "title": "Queues in action — Hot Potato",
+          "content": "# 🥔 Hot Potato!\n\nTime for a classic queue puzzle. Kids stand in a circle and pass a hot potato. Every **N** passes, whoever is holding it is **out**. Last one standing wins!\n\nIn code: the kids are a queue. Each \"pass\" means take the front kid and put them at the back. After N passes, dequeue someone — they're out.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Hot potato 🥔 — pass N times, eliminate the kid holding it, repeat. The queue is the circle of kids; passing is move-from-front-to-back!",
+          "steps": [
+            {
+              "title": "Pass once",
+              "instructions": "Move the front person to the back of the queue (one \"pass\").",
+              "starterCode": "const kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\nkids.push(kids.shift());      // one pass\nconsole.log(JSON.stringify(kids));\n",
+              "expectedOutput": "[\"Sam\",\"Theo\",\"Mia\",\"Alex\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Pass N times, then eliminate",
+              "instructions": "After N passes, the kid at the front is OUT. Try N=3 on 4 kids.",
+              "starterCode": "const kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\nconst N = 3;\nfor (let i = 0; i < N; i++) {\n  kids.push(kids.shift());\n}\nconst out = kids.shift();\nconsole.log(\"Out:\", out);\nconsole.log(\"Remaining:\", JSON.stringify(kids));\n",
+              "expectedOutput": "Out: Alex\nRemaining: [\"Sam\",\"Theo\",\"Mia\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Play the whole game",
+              "instructions": "Keep going until only one kid is left.",
+              "starterCode": "function hotPotato(names, n) {\n  const q = [...names];\n  while (q.length > 1) {\n    for (let i = 0; i < n; i++) {\n      q.push(q.shift());\n    }\n    q.shift();  // eliminate\n  }\n  return q[0];\n}\n\nconsole.log(\"Winner:\", hotPotato([\"Alex\", \"Sam\", \"Theo\", \"Mia\"], 3));\n",
+              "expectedOutput": "Winner: Mia",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "slug": "trees",
+      "title": "Module 4: Trees",
+      "description": "🌳 Branching data — folders, family trees, org charts. Roots, parents, children, leaves. And recursion clicks here!",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "tree-idea",
+          "title": "The tree idea",
+          "content": "# 🌳 Trees — branching data\n\nSo far our structures have been **linear** — one item after another. But lots of real data isn't linear:\n\n- 📁 **Folders on your computer**: each folder can contain other folders, which contain other folders…\n- 🧬 **A family tree**: each person can have multiple children.\n- 🏢 **An organization chart**: each manager has people reporting to them.\n- 🏆 **A tournament bracket**: each match has two earlier matches feeding into it.\n\nThat branching shape is called a **tree**. The terms:\n\n- 🌱 **Root** — the top node (e.g. the top folder)\n- 🪵 **Parent / child** — a node and the ones directly below it\n- 🍂 **Leaf** — a node with no children\n\nIn JavaScript we can build a tree with nested **objects and arrays**.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Trees branch out 🌳 — folders, family trees, tournament brackets. Root at the top, leaves at the bottom. We'll build one!",
+          "steps": [
+            {
+              "title": "A tiny tree as an object",
+              "instructions": "A folder with two files inside.",
+              "starterCode": "const folder = {\n  name: \"Music\",\n  children: [\"song1.mp3\", \"song2.mp3\"]\n};\nconsole.log(folder.name);\nconsole.log(JSON.stringify(folder.children));\n",
+              "expectedOutput": "Music\n[\"song1.mp3\",\"song2.mp3\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "A folder inside a folder",
+              "instructions": "Nest an object inside the `children` array — that's a sub-folder.",
+              "starterCode": "const pictures = {\n  name: \"Pictures\",\n  children: [\n    \"selfie.jpg\",\n    { name: \"Holiday\", children: [\"beach.jpg\", \"sunset.jpg\"] }\n  ]\n};\nconsole.log(pictures.children[1].name);\n",
+              "expectedOutput": "Holiday",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "How many top-level items?",
+              "instructions": "Count the items directly inside the root folder.",
+              "starterCode": "const pictures = {\n  name: \"Pictures\",\n  children: [\"selfie.jpg\", { name: \"Holiday\", children: [] }, \"cat.jpg\"]\n};\n// print the number of items in pictures.children\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Reach a deep file",
+              "instructions": "Print the path to the second beach photo.",
+              "starterCode": "const tree = {\n  name: \"root\",\n  children: [\n    { name: \"Holiday\", children: [\n      { name: \"Beach\", children: [\"wave.jpg\", \"sunset.jpg\"] }\n    ]}\n  ]\n};\nconsole.log(tree.children[0].children[0].children[1]);\n",
+              "expectedOutput": "sunset.jpg",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "tree-node-class",
+          "title": "Build a Tree node class",
+          "content": "# 🏗️ A proper Tree node\n\nNested objects work but get ugly fast. A **Node** class is cleaner: each node has a name (or value) and an array of child nodes. You can add children with a method.\n\nOnce you have nodes, building a tree is just: make a root, add children, give each child its own children.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "A Tree is just nodes pointing at other nodes 🪢. Make a Node class with a name + children array, and you can build any tree.",
+          "steps": [
+            {
+              "title": "Empty Node class",
+              "instructions": "Each Node has a name and an empty array of children.",
+              "starterCode": "class Node {\n  constructor(name) {\n    this.name = name;\n    this.children = [];\n  }\n}\n\nconst root = new Node(\"Music\");\nconsole.log(root.name, JSON.stringify(root.children));\n",
+              "expectedOutput": "Music []",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Add a child method",
+              "instructions": "Add an `addChild(node)` method.",
+              "starterCode": "class Node {\n  constructor(name) {\n    this.name = name;\n    this.children = [];\n  }\n  addChild(child) { this.children.push(child); }\n}\n\nconst root = new Node(\"Music\");\nroot.addChild(new Node(\"Pop\"));\nroot.addChild(new Node(\"Rock\"));\nconsole.log(JSON.stringify(root.children.map(c => c.name)));\n",
+              "expectedOutput": "[\"Pop\",\"Rock\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Build a 3-level tree",
+              "instructions": "Music → Pop → Espresso. Print the deep grandchild's name.",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nconst root = new Node(\"Music\");\nconst pop = new Node(\"Pop\");\nroot.addChild(pop);\npop.addChild(new Node(\"Espresso\"));\nconsole.log(root.children[0].children[0].name);\n",
+              "expectedOutput": "Espresso",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Count children",
+              "instructions": "How many direct children does the root have?",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nconst root = new Node(\"Folder\");\nfor (const n of [\"A\", \"B\", \"C\", \"D\"]) {\n  root.addChild(new Node(n));\n}\nconsole.log(root.children.length);\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "walking-the-tree",
+          "title": "Walking the tree (recursion!)",
+          "content": "# 🚶 Walking a tree\n\nTo do anything useful with a tree — print everything, count everything, find a node — you need to **walk** it: visit every node from the root downwards.\n\nA tree's shape is naturally recursive (\"a tree is a node with children, which are themselves trees\"). So our walk function is recursive too: visit the current node, then ask each child to do the same.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Walking a tree = visit a node, then ask each child to do the same 🚶. Recursion 🌀 fits trees perfectly because trees ARE recursive.",
+          "steps": [
+            {
+              "title": "Print every node",
+              "instructions": "Walk the tree, printing each name. Use recursion.",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction printTree(node) {\n  console.log(node.name);\n  for (const child of node.children) {\n    printTree(child);\n  }\n}\n\nconst root = new Node(\"root\");\nfor (const n of [\"A\", \"B\"]) {\n  const child = new Node(n);\n  child.addChild(new Node(n + \"1\"));\n  root.addChild(child);\n}\nprintTree(root);\n",
+              "expectedOutput": "root\nA\nA1\nB\nB1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Count every node",
+              "instructions": "Return 1 (for me) + count of every child's subtree.",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction count(node) {\n  let total = 1;\n  for (const child of node.children) {\n    total += count(child);\n  }\n  return total;\n}\n\nconst root = new Node(\"root\");\nfor (const n of [\"A\", \"B\", \"C\"]) {\n  root.addChild(new Node(n));\n}\nconsole.log(count(root));\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Count leaves only",
+              "instructions": "A leaf is a node with no children. Count them recursively.",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction leaves(node) {\n  if (node.children.length === 0) return 1;\n  let total = 0;\n  for (const c of node.children) total += leaves(c);\n  return total;\n}\n\nconst root = new Node(\"R\");\nfor (const n of [\"A\", \"B\"]) {\n  const child = new Node(n);\n  child.addChild(new Node(n + \"1\"));\n  child.addChild(new Node(n + \"2\"));\n  root.addChild(child);\n}\nconsole.log(leaves(root));\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Find a node by name",
+              "instructions": "Search the tree for a name, return true/false.",
+              "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction contains(node, target) {\n  if (node.name === target) return true;\n  for (const c of node.children) {\n    if (contains(c, target)) return true;\n  }\n  return false;\n}\n\nconst root = new Node(\"Music\");\nconst pop = new Node(\"Pop\");\npop.addChild(new Node(\"Espresso\"));\nroot.addChild(pop);\nconsole.log(contains(root, \"Espresso\"));\nconsole.log(contains(root, \"Rap\"));\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "slug": "binary-trees",
+      "title": "Module 5: Binary Trees & BSTs",
+      "description": "🏆 Every node has at most 2 children. The Binary Search Tree (BST) lets you find any value in ~20 steps among a million.",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "binary-tree-idea",
+          "title": "The binary tree idea",
+          "content": "# 🏆 Binary trees — exactly two children\n\nA **binary tree** is a tree where every node has at most **two** children, usually called `left` and `right`.\n\nYou see binary trees everywhere:\n\n- 🏆 **Tournament brackets** — each match has 2 earlier matches feeding into it.\n- 🤔 **\"20 Questions\"** — each yes/no answer takes you left or right.\n- 📂 **Decision flowcharts** — every choice has two paths.\n\nWe'll build a tiny binary tree node first, then turn it into something *really* useful: a **Binary Search Tree** in the next lesson.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "A binary tree gives each node at most 2 children: left and right 🏆. Tournament brackets and 20-Questions are binary trees in disguise!",
+          "steps": [
+            {
+              "title": "A BinaryNode class",
+              "instructions": "Each node has a value, a left, and a right (both start as `null`).",
+              "starterCode": "class BinaryNode {\n  constructor(value) {\n    this.value = value;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nconst root = new BinaryNode(10);\nconsole.log(root.value, root.left, root.right);\n",
+              "expectedOutput": "10 null null",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Add two children",
+              "instructions": "Set `root.left` and `root.right` to new nodes.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nconst root = new BinaryNode(10);\nroot.left = new BinaryNode(5);\nroot.right = new BinaryNode(15);\nconsole.log(root.left.value, root.right.value);\n",
+              "expectedOutput": "5 15",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Three-level tree",
+              "instructions": "Build a small tree of 7 nodes and print the root's grandchildren values.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nconst root = new BinaryNode(1);\nroot.left = new BinaryNode(2); root.right = new BinaryNode(3);\nroot.left.left = new BinaryNode(4); root.left.right = new BinaryNode(5);\nroot.right.left = new BinaryNode(6); root.right.right = new BinaryNode(7);\nconsole.log(root.left.left.value, root.right.right.value);\n",
+              "expectedOutput": "4 7",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Count nodes recursively",
+              "instructions": "Same recursion pattern as last module — but with `left` and `right` instead of an array.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction count(node) {\n  if (node === null) return 0;\n  return 1 + count(node.left) + count(node.right);\n}\n\nconst root = new BinaryNode(1);\nroot.left = new BinaryNode(2); root.right = new BinaryNode(3);\nroot.left.left = new BinaryNode(4);\nconsole.log(count(root));\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "binary-search-tree",
+          "title": "The Binary Search Tree",
+          "content": "# 🔎 Binary Search Tree (BST)\n\nNow a special binary tree with a magic rule:\n\n> For every node: everything in the **left** subtree is **smaller**, everything in the **right** subtree is **bigger**.\n\nSounds simple but it's hugely powerful. Searching is like the *\"higher / lower\"* number-guessing game — every comparison eliminates half the tree. That makes BST searches **really fast** even for huge trees.\n\nWe're going to build one by inserting values one at a time.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "BST rule: left subtree < node < right subtree 🔎. That ordering lets you search by playing higher/lower — half the tree dropped each step!",
+          "steps": [
+            {
+              "title": "Insert one value",
+              "instructions": "Manually insert 10 (root), then 5 (smaller → goes left), then 15 (bigger → right).",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nconst root = new BinaryNode(10);\nroot.left = new BinaryNode(5);\nroot.right = new BinaryNode(15);\nconsole.log(root.left.value, root.value, root.right.value);\n",
+              "expectedOutput": "5 10 15",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Write an insert function",
+              "instructions": "Recursive insert: if smaller, go left; if bigger, go right.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, value) {\n  if (value < node.value) {\n    if (node.left === null) node.left = new BinaryNode(value);\n    else insert(node.left, value);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(value);\n    else insert(node.right, value);\n  }\n}\n\nconst root = new BinaryNode(10);\ninsert(root, 5);\ninsert(root, 15);\ninsert(root, 3);\nconsole.log(root.left.left.value);\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Build a BST from an array",
+              "instructions": "Insert several values and print a couple of positions.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, value) {\n  if (value < node.value) {\n    if (node.left === null) node.left = new BinaryNode(value);\n    else insert(node.left, value);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(value);\n    else insert(node.right, value);\n  }\n}\n\nconst values = [50, 30, 70, 20, 40, 60, 80];\nconst root = new BinaryNode(values[0]);\nfor (const v of values.slice(1)) {\n  insert(root, v);\n}\nconsole.log(root.left.value, root.right.value);\nconsole.log(root.left.left.value, root.left.right.value);\n",
+              "expectedOutput": "30 70\n20 40",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "In-order walk gives sorted output!",
+              "instructions": "Walk left, push self, walk right. That's BST magic — output is sorted.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, value) {\n  if (value < node.value) {\n    if (node.left === null) node.left = new BinaryNode(value);\n    else insert(node.left, value);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(value);\n    else insert(node.right, value);\n  }\n}\n\nfunction inOrder(node, out) {\n  if (node === null) return;\n  inOrder(node.left, out);\n  out.push(node.value);\n  inOrder(node.right, out);\n}\n\nconst values = [50, 30, 70, 20, 40, 60, 80];\nconst root = new BinaryNode(values[0]);\nfor (const v of values.slice(1)) insert(root, v);\nconst result = [];\ninOrder(root, result);\nconsole.log(JSON.stringify(result));\n",
+              "expectedOutput": "[20,30,40,50,60,70,80]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "searching-a-bst",
+          "title": "Searching a BST",
+          "content": "# ⚡ Searching a BST (the fun part)\n\nHere's why BSTs are amazing. To check whether a value is in the tree:\n\n1. Start at the root.\n2. If it matches — found!\n3. If your value is smaller — go LEFT (the right side has only bigger things).\n4. If your value is bigger — go RIGHT.\n\nEvery step **throws away half the remaining tree**. A tree with a million items can be searched in only ~20 steps. Compare to a flat array (max 1,000,000 steps)!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "BST search is like the higher/lower game ⚡. One million items in 20 steps. The shape of the tree IS the algorithm.",
+          "steps": [
+            {
+              "title": "Search by going left or right",
+              "instructions": "Recursive search returning true/false.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, v) {\n  if (v < node.value) {\n    if (node.left === null) node.left = new BinaryNode(v);\n    else insert(node.left, v);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(v);\n    else insert(node.right, v);\n  }\n}\n\nfunction contains(node, target) {\n  if (node === null) return false;\n  if (node.value === target) return true;\n  if (target < node.value) return contains(node.left, target);\n  return contains(node.right, target);\n}\n\nconst root = new BinaryNode(50);\nfor (const v of [30, 70, 20, 40, 60, 80]) insert(root, v);\nconsole.log(contains(root, 40));\nconsole.log(contains(root, 99));\n",
+              "expectedOutput": "true\nfalse",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Count the steps",
+              "instructions": "Add a step counter to see how few visits a BST search needs.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, v) {\n  if (v < node.value) {\n    if (node.left === null) node.left = new BinaryNode(v);\n    else insert(node.left, v);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(v);\n    else insert(node.right, v);\n  }\n}\n\nfunction containsWithSteps(node, target, steps) {\n  if (node === null) return [false, steps];\n  steps += 1;\n  if (node.value === target) return [true, steps];\n  if (target < node.value) return containsWithSteps(node.left, target, steps);\n  return containsWithSteps(node.right, target, steps);\n}\n\nconst root = new BinaryNode(50);\nfor (const v of [30, 70, 20, 40, 60, 80, 10, 25, 35, 45]) insert(root, v);\nconst [found, steps] = containsWithSteps(root, 45, 0);\nconsole.log(found, \"in\", steps, \"steps\");\n",
+              "expectedOutput": "true in 4 steps",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Find the smallest in a BST",
+              "instructions": "The smallest is always the leftmost node. Walk left until you can't.",
+              "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction insert(node, v) {\n  if (v < node.value) {\n    if (node.left === null) node.left = new BinaryNode(v);\n    else insert(node.left, v);\n  } else {\n    if (node.right === null) node.right = new BinaryNode(v);\n    else insert(node.right, v);\n  }\n}\n\nfunction smallest(node) {\n  while (node.left !== null) {\n    node = node.left;\n  }\n  return node.value;\n}\n\nconst root = new BinaryNode(50);\nfor (const v of [30, 70, 20, 40, 60, 80, 10]) insert(root, v);\nconsole.log(smallest(root));\n",
+              "expectedOutput": "10",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "slug": "graphs",
+      "title": "Module 6: Graphs",
+      "description": "🌐 The most general structure — Instagram followers, Google Maps roads, the web. Walk one with BFS to find how many hops away someone is.",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "graph-idea",
+          "title": "The graph idea",
+          "content": "# 🌐 Graphs — connections everywhere\n\nA graph is the most general data structure of all. It's just **nodes connected by edges** — no root, no parent/child rules, any node can connect to any other.\n\nReal-world graphs are *everywhere*:\n\n- 📱 **Instagram/TikTok followers** — each person is a node; \"follows\" is an edge.\n- 🗺️ **Google Maps** — each junction is a node; each road is an edge.\n- 🌐 **The web** — each page is a node; each link is an edge.\n- 👫 **Friendships** — you and your friends form a graph.\n\nThe simplest way to store a graph in JavaScript is an **object of arrays**: each key is a person, each value is the array of their friends.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Graphs are nodes connected by edges 🌐. Instagram, Google Maps, the web — all graphs! Simplest JS form: object of arrays.",
+          "steps": [
+            {
+              "title": "Build a friend graph",
+              "instructions": "An object where each name maps to an array of friends.",
+              "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"],\n  \"Sam\": [\"Alex\", \"Theo\"],\n  \"Mia\": [\"Alex\"],\n  \"Theo\": [\"Sam\"]\n};\nconsole.log(JSON.stringify(friends[\"Alex\"]));\n",
+              "expectedOutput": "[\"Sam\",\"Mia\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "How many friends?",
+              "instructions": "Print how many friends Sam has.",
+              "starterCode": "const friends = { \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"], \"Mia\": [\"Alex\"], \"Theo\": [\"Sam\"] };\n// print the number of Sam's friends\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Is X a friend of Y?",
+              "instructions": "Check whether Mia is in Alex's friends array.",
+              "starterCode": "const friends = { \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"], \"Mia\": [\"Alex\"], \"Theo\": [\"Sam\"] };\n// print whether \"Mia\" is in friends[\"Alex\"]\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Add a new friend (both directions!)",
+              "instructions": "Friendship is mutual — add Mia and Theo to each other's arrays.",
+              "starterCode": "const friends = { \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"], \"Mia\": [\"Alex\"], \"Theo\": [\"Sam\"] };\nfriends[\"Mia\"].push(\"Theo\");\nfriends[\"Theo\"].push(\"Mia\");\nconsole.log(JSON.stringify(friends[\"Mia\"]));\nconsole.log(JSON.stringify(friends[\"Theo\"]));\n",
+              "expectedOutput": "[\"Alex\",\"Theo\"]\n[\"Sam\",\"Mia\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "graph-class",
+          "title": "Build a Graph class",
+          "content": "# 🏗️ A clean Graph API\n\nSame idea as before: wrap the object in a class so the moves have names — `addPerson`, `addFriendship`, `friendsOf`.\n\nBonus: `addFriendship` should add the edge in **both directions** automatically so we don't forget. (For follower graphs you'd skip that — those are *directed* graphs where A→B doesn't mean B→A.)\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Wrap the object in a Graph class 🏗️ so `addFriendship` handles both directions automatically. No more one-sided friendships!",
+          "steps": [
+            {
+              "title": "Empty Graph class",
+              "instructions": "Class with an internal `people` object mapping name → array of friends.",
+              "starterCode": "class Graph {\n  constructor() {\n    this.people = {};\n  }\n  addPerson(name) {\n    if (!(name in this.people)) {\n      this.people[name] = [];\n    }\n  }\n}\n\nconst g = new Graph();\ng.addPerson(\"Alex\");\nconsole.log(JSON.stringify(g.people));\n",
+              "expectedOutput": "{\"Alex\":[]}",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "addFriendship works both ways",
+              "instructions": "Add an edge from a → b AND b → a.",
+              "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(name) {\n    if (!(name in this.people)) this.people[name] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a);\n    this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Sam\");\nconsole.log(JSON.stringify(g.people[\"Alex\"]));\nconsole.log(JSON.stringify(g.people[\"Sam\"]));\n",
+              "expectedOutput": "[\"Sam\"]\n[\"Alex\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "friendsOf helper",
+              "instructions": "Method to get someone's friend array.",
+              "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(n) {\n    if (!(n in this.people)) this.people[n] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a); this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n  friendsOf(name) {\n    return this.people[name] || [];\n  }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Sam\");\ng.addFriendship(\"Alex\", \"Mia\");\ng.addFriendship(\"Sam\", \"Theo\");\nconsole.log(JSON.stringify(g.friendsOf(\"Alex\")));\nconsole.log(JSON.stringify(g.friendsOf(\"Sam\")));\n",
+              "expectedOutput": "[\"Sam\",\"Mia\"]\n[\"Alex\",\"Theo\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Count of mutual friends",
+              "instructions": "How many people are friends with BOTH Alex and Sam?",
+              "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(n) {\n    if (!(n in this.people)) this.people[n] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a); this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n  friendsOf(n) { return this.people[n] || []; }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Mia\");\ng.addFriendship(\"Alex\", \"Theo\");\ng.addFriendship(\"Sam\", \"Mia\");\ng.addFriendship(\"Sam\", \"Lila\");\nconst aSet = new Set(g.friendsOf(\"Alex\"));\nconst mutual = g.friendsOf(\"Sam\").filter(p => aSet.has(p));\nmutual.sort();\nconsole.log(JSON.stringify(mutual));\n",
+              "expectedOutput": "[\"Mia\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "walking-the-graph",
+          "title": "Walking the graph (BFS)",
+          "content": "# 🚶 BFS — How many hops away?\n\nThe most famous graph operation: **how many people away** is someone in your network? Your direct friends are 1 hop, friends-of-friends are 2 hops, etc.\n\nThe algorithm is **BFS (Breadth-First Search)**:\n\n1. Start at YOU, distance 0.\n2. Visit all your direct friends, distance 1.\n3. Visit all their friends (that we haven't seen), distance 2.\n4. Keep going until you find the target.\n\nA **queue** keeps track of \"who to visit next\" — yes, the queue from Module 3! Data structures team up. 🤝\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "BFS walks a graph by 'rings' 🚶 — friends first, then friends-of-friends, then 3 hops, and so on. Uses a QUEUE — they team up!",
+          "steps": [
+            {
+              "title": "Set up the BFS",
+              "instructions": "Build a small friend graph and try a BFS from Alex.",
+              "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"],\n  \"Sam\":  [\"Alex\", \"Theo\"],\n  \"Mia\":  [\"Alex\", \"Lila\"],\n  \"Theo\": [\"Sam\"],\n  \"Lila\": [\"Mia\"]\n};\n\nconst seen = new Set([\"Alex\"]);\nconst q = [\"Alex\"];\nwhile (q.length > 0) {\n  const person = q.shift();\n  console.log(person);\n  for (const friend of friends[person]) {\n    if (!seen.has(friend)) {\n      seen.add(friend);\n      q.push(friend);\n    }\n  }\n}\n",
+              "expectedOutput": "Alex\nSam\nMia\nTheo\nLila",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "How many hops to a target?",
+              "instructions": "Track distance for each person while we BFS. Print the distance to Lila.",
+              "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n  \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n};\n\nfunction hops(start, target) {\n  const seen = new Set([start]);\n  const q = [[start, 0]];\n  while (q.length > 0) {\n    const [person, dist] = q.shift();\n    if (person === target) return dist;\n    for (const friend of (friends[person] || [])) {\n      if (!seen.has(friend)) {\n        seen.add(friend);\n        q.push([friend, dist + 1]);\n      }\n    }\n  }\n  return -1;\n}\n\nconsole.log(hops(\"Alex\", \"Lila\"));\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Friend-of-a-friend list",
+              "instructions": "All the people exactly 2 hops away from Alex.",
+              "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n  \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n};\n\nconst start = \"Alex\";\nconst seen = new Set([start]);\nconst q = [[start, 0]];\nconst atDistance2 = [];\nwhile (q.length > 0) {\n  const [person, dist] = q.shift();\n  if (dist === 2) atDistance2.push(person);\n  for (const friend of (friends[person] || [])) {\n    if (!seen.has(friend)) {\n      seen.add(friend);\n      q.push([friend, dist + 1]);\n    }\n  }\n}\natDistance2.sort();\nconsole.log(JSON.stringify(atDistance2));\n",
+              "expectedOutput": "[\"Lila\",\"Theo\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    }
+  ]
+}

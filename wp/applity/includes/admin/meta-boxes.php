@@ -29,6 +29,7 @@ function applity_meta_box_fields(): array {
 			[ '_applity_lock_lessons', 'Lock lessons (must complete previous one)', 'checkbox' ],
 			[ '_applity_cover_image', 'Cover image URL', 'text' ],
 			[ '_applity_is_published', 'Published (visible in curriculum)', 'checkbox' ],
+			[ '_applity_min_age', 'Minimum recommended age (years; 0 = not shown)', 'number' ],
 			[ '_applity_sort_order', 'Sort order', 'number' ],
 		],
 		'applity_module' => [

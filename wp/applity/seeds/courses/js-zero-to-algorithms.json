@@ -10123,5 +10123,6 @@
       ],
       "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."
     }
-  ]
+  ],
+  "minAge": 10
 }
