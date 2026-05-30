@@ -218,7 +218,19 @@ export default function CodeRunner({
           disabled={isRunning}
           className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-2"
         >
-          {isRunning ? 'Running...' : '▶ Run'}
+          {isRunning ? (
+            'Running...'
+          ) : (
+            <>
+              {/* Inline SVG triangle — the unicode `▶` glyph gets upgraded to
+                  Apple Color Emoji on macOS/iOS (rendered with a blue
+                  background), so we draw our own to match the green button. */}
+              <svg viewBox="0 0 10 12" aria-hidden className="w-2.5 h-3 fill-current">
+                <path d="M0 0L10 6L0 12Z" />
+              </svg>
+              Run
+            </>
+          )}
         </button>
         <button
           onClick={resetCode}
