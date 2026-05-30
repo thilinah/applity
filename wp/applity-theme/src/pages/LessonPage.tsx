@@ -6,6 +6,74 @@ import { courseApi, type Lesson, type LessonStep } from '../api/courses';
 import { progressApi } from '../api/progress';
 import CodeRunner from '../components/Editor/CodeRunner';
 import { useAuthStore } from '../store/authStore';
+import { RobotPal } from '../components/Kids/KidArt';
+
+/**
+ * KoalaBot-style speech bubble that types the lesson's coachTip out one
+ * character at a time. The koala does a small "talking" wobble while typing.
+ * Restarts the animation whenever the lesson (and therefore the tip) changes.
+ */
+/**
+ * Picks the text KoalaBot should speak. Default = the lesson's coach tip.
+ * On a wrong Run, switches to a friendly "oops" with the diff. On a correct
+ * Run, switches to a cheer. The bubble's `key` is bumped externally so the
+ * typewriter restarts even when the same string repeats.
+ */
+function coachMessage(
+  stepResult: { passed: boolean; message: string } | null,
+  defaultTip: string | undefined,
+): string {
+  if (!stepResult) return defaultTip ?? '';
+  if (stepResult.passed) {
+    return `🎉 ${stepResult.message}`;
+  }
+  // Wrong — wrap the compact diff in a friendly nudge. Single newlines only
+  // (the bubble uses whitespace-pre-line so each `\n` is one line break, and
+  // double newlines double-space which looks airy on screen).
+  return `Oops! 🤔 Not quite right yet.\n${stepResult.message}\nTake another look — you've got this! 💪`;
+}
+
+function CoachBubble({ tip, mood = 'idle' }: { tip: string; mood?: 'idle' | 'wrong' | 'right' }) {
+  const [shown, setShown] = useState('');
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    setShown('');
+    setDone(false);
+    if (!tip) { setDone(true); return; }
+    let i = 0;
+    const speed = 22; // ms per char — feels deliberate without dragging
+    const timer = setInterval(() => {
+      i++;
+      setShown(tip.slice(0, i));
+      if (i >= tip.length) {
+        clearInterval(timer);
+        setDone(true);
+      }
+    }, speed);
+    return () => clearInterval(timer);
+  }, [tip]);
+
+  // Body animation: 'happy-hop' (handled inside RobotPal) when right,
+  // otherwise the existing talk/bounce based on typewriter progress.
+  const bodyAnim = mood === 'right'
+    ? ''                                 // RobotPal adds happy-hop itself
+    : (done ? 'kid-bounce' : 'coach-talk');
+
+  return (
+    <div className="flex items-start gap-3 mb-3">
+      <RobotPal
+        mood={mood}
+        className={`w-16 sm:w-20 h-auto flex-shrink-0 ${bodyAnim}`}
+      />
+      <div className="coach-bubble flex-1 bg-white dark:bg-gray-800 border-2 border-indigo-200 dark:border-indigo-700 rounded-2xl px-4 py-3 shadow-sm">
+        <div className="text-sm text-gray-700 dark:text-gray-200 whitespace-pre-line leading-relaxed">
+          {shown}
+          {!done && <span className="coach-caret">▮</span>}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function LessonPage() {
   const { lessonId } = useParams();
@@ -17,7 +85,39 @@ export default function LessonPage() {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [completedSteps, setCompletedSteps] = useState<Set<string>>(new Set());
   const [stepResult, setStepResult] = useState<{ passed: boolean; message: string } | null>(null);
-  const [showHint, setShowHint] = useState(false);
+  // Bumps every time stepResult changes — used to force the CoachBubble to
+  // remount and re-type, even when the user hits Run twice with the same
+  // wrong output (same message string would otherwise be a no-op).
+  const [bubbleVersion, setBubbleVersion] = useState(0);
+  useEffect(() => { setBubbleVersion((v) => v + 1); }, [stepResult]);
+
+  // Course-content panel can be collapsed (slides away to the left, revealing
+  // a small re-open tab) or expanded into a near-full-screen reading dialog.
+  // Both states are local to the lesson view — no persistence.
+  const [contentCollapsed, setContentCollapsed] = useState(false);
+  const [contentExpanded, setContentExpanded] = useState(false);
+
+  // ESC closes the full-screen content dialog.
+  useEffect(() => {
+    if (!contentExpanded) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setContentExpanded(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [contentExpanded]);
+
+  // After a WRONG answer, KoalaBot's bubble shows the nudge for long enough
+  // to read it, then quietly reverts to the lesson's coachTip. The dwell time
+  // scales with the message length: ≈ typewriter time + a comfortable read
+  // pace, with a 4s floor so even tiny messages don't snap back too quickly.
+  // Correct answers DO NOT auto-revert — the celebration stays until the
+  // user moves on, because the Next Step button is anchored to it.
+  useEffect(() => {
+    if (!stepResult || stepResult.passed) return;
+    const text = coachMessage(stepResult, lesson?.coachTip);
+    const dwellMs = Math.max(4000, text.length * 70 + 1500);
+    const t = setTimeout(() => setStepResult(null), dwellMs);
+    return () => clearTimeout(t);
+  }, [stepResult, lesson?.coachTip]);
 
   const steps = lesson?.steps || [];
   const currentStep = steps[currentStepIndex] || null;
@@ -59,7 +159,14 @@ export default function LessonPage() {
     const alreadyDone = completedSteps.has(currentStep.id);
 
     if (actual !== expected) {
-      setStepResult({ passed: false, message: `Expected output:\n${expected}\n\nYour output:\n${actual}` });
+      // Compact, single-newline diff so KoalaBot's bubble doesn't get
+      // ballooned by paragraph breaks. Show "(nothing)" when the user's
+      // output is empty, otherwise an empty "Your output:" reads as a bug.
+      const yourOutput = actual === '' ? '(nothing)' : actual;
+      setStepResult({
+        passed: false,
+        message: `Expected: ${expected}\nGot: ${yourOutput}`,
+      });
       if (!alreadyDone) progressApi.attemptFailed(currentStep.id).catch(() => {});
       return;
     }
@@ -105,7 +212,6 @@ export default function LessonPage() {
   const goToStep = (index: number) => {
     setCurrentStepIndex(index);
     setStepResult(null);
-    setShowHint(false);
   };
 
   const nextStep = () => {
@@ -151,42 +257,115 @@ export default function LessonPage() {
 
       {/* Three columns: lesson details | workspace | steps */}
       <div className="flex flex-col lg:flex-row gap-4 xl:gap-6 items-start">
-        {/* Column 1 — Lesson details (rich content) */}
-        <aside className="w-full lg:w-[27%] lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
-          <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
-            <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-lg prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
+        {/* Column 1 — Lesson details (rich content). When collapsed, the
+            whole aside is replaced with a small sticky re-open tab so the
+            workspace gets the extra room. The expand button opens a near-
+            full-screen reading dialog (rendered further below). */}
+        {!contentCollapsed && (
+          <aside className="w-full lg:w-[27%] lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
+            <div className="relative bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 pt-12">
+              {/* Flashy header buttons */}
+              <div className="absolute top-3 right-3 flex gap-2 z-10">
+                <button
+                  type="button"
+                  onClick={() => setContentExpanded(true)}
+                  className="btn-chip flash-amber"
+                  title="Open course content in full screen"
+                  aria-label="Open course content in full screen"
+                >
+                  ⛶
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setContentCollapsed(true)}
+                  className="btn-chip flash-indigo"
+                  title="Hide course content"
+                  aria-label="Hide course content"
+                >
+                  ◀
+                </button>
+              </div>
+              <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-2xl prose-h2:text-lg prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
+              </div>
             </div>
+          </aside>
+        )}
+        {contentCollapsed && (
+          <div className="w-full lg:w-auto lg:flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => setContentCollapsed(false)}
+              className="content-tab"
+              title="Show course content"
+            >
+              📖 <span className="hidden sm:inline">Show course content</span>
+            </button>
           </div>
-        </aside>
+        )}
 
         {/* Column 2 — Workspace (active section + code runner) */}
         <main className="w-full lg:flex-1 min-w-0">
           {hasSteps && currentStep ? (
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  Step {currentStepIndex + 1}: {currentStep.title}
-                </h2>
-                {completedSteps.has(currentStep.id) && (
-                  <span className="text-xs bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2 py-1 rounded-full">
-                    Completed
-                  </span>
-                )}
-              </div>
-
-              {/* Step instructions, shown right above the code box */}
-              <div className="prose dark:prose-invert max-w-none prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none mb-4 bg-white dark:bg-gray-800 rounded-lg p-5 border border-gray-200 dark:border-gray-700">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{currentStep.instructions}</ReactMarkdown>
-              </div>
-
-              {/* The target output, so the learner always knows what success looks like */}
-              {currentStep.expectedOutput && (
-                <div className="mb-4 bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">
-                    Expected output
+              {/* ─── Flashy task box at the very top ───
+                  Pulsing amber ring + animated rainbow top-stripe + a
+                  tilted "YOUR TASK" badge make it the first thing the kid
+                  sees. The badge flips to "DONE" once the step is solved. */}
+              <div className="relative mb-4 mt-4">
+                <span
+                  className={`task-badge absolute -top-3 left-4 z-10 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold tracking-wider border-2 shadow-md ${
+                    completedSteps.has(currentStep.id)
+                      ? 'bg-green-400 border-green-700 text-green-900'
+                      : 'bg-amber-300 border-amber-700 text-amber-900'
+                  }`}
+                >
+                  {completedSteps.has(currentStep.id)
+                    ? <>✓ DONE</>
+                    : <>🎯 YOUR TASK</>}
+                </span>
+                <div
+                  className={`task-pulse rounded-2xl overflow-hidden border-4 ${
+                    completedSteps.has(currentStep.id)
+                      ? 'border-green-300 dark:border-green-700'
+                      : 'border-amber-300 dark:border-amber-600'
+                  } bg-white dark:bg-gray-800 shadow-lg`}
+                >
+                  {/* moving rainbow stripe at the top edge */}
+                  <div className="task-stripe h-1.5 w-full" />
+                  <div className="p-5 pt-6">
+                    <h2 className="text-lg lg:text-xl font-extrabold text-gray-900 dark:text-white mb-3">
+                      Step {currentStepIndex + 1}: {currentStep.title}
+                    </h2>
+                    <div className="prose dark:prose-invert max-w-none prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{currentStep.instructions}</ReactMarkdown>
+                    </div>
                   </div>
-                  <pre className="text-sm font-mono whitespace-pre-wrap text-gray-800 dark:text-gray-200 m-0">{currentStep.expectedOutput}</pre>
+                </div>
+              </div>
+
+              {/* KoalaBot coach — sits below the task. By default speaks the
+                  lesson's coachTip; on a wrong Run it nudges, on a correct
+                  Run it cheers. The `key` bumps so the typewriter restarts
+                  even when the same message text repeats. */}
+              {(lesson.coachTip || stepResult) && (
+                <CoachBubble
+                  key={bubbleVersion}
+                  tip={coachMessage(stepResult, lesson.coachTip)}
+                  mood={stepResult ? (stepResult.passed ? 'right' : 'wrong') : 'idle'}
+                />
+              )}
+
+              {/* Next step button — appears under the speech bubble so the
+                  kid sees the cheer + the way forward together. */}
+              {stepResult?.passed && currentStepIndex < steps.length - 1 && (
+                <div className="mb-4">
+                  <button
+                    onClick={nextStep}
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-md"
+                  >
+                    Next Step &rarr;
+                  </button>
                 </div>
               )}
 
@@ -196,47 +375,6 @@ export default function LessonPage() {
                 initialCode={currentStep.starterCode || '# Write your code here\n'}
                 onRun={handleStepRun}
               />
-
-              {/* Step result feedback */}
-              {stepResult && (
-                <div className={`mt-3 p-4 rounded-lg ${
-                  stepResult.passed
-                    ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
-                    : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'
-                }`}>
-                  <div className={`font-semibold mb-1 ${
-                    stepResult.passed ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400'
-                  }`}>
-                    {stepResult.passed ? 'Correct!' : 'Not quite right'}
-                  </div>
-                  <pre className="text-sm whitespace-pre-wrap text-gray-700 dark:text-gray-300">{stepResult.message}</pre>
-                </div>
-              )}
-
-              {/* Hint toggle */}
-              {currentStep.hint && !completedSteps.has(currentStep.id) && (
-                <button
-                  onClick={() => setShowHint(!showHint)}
-                  className="mt-3 text-sm text-amber-600 dark:text-amber-400 hover:underline"
-                >
-                  {showHint ? 'Hide hint' : 'Need a hint?'}
-                </button>
-              )}
-              {showHint && currentStep.hint && (
-                <div className="mt-2 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg text-sm text-amber-800 dark:text-amber-300">
-                  {currentStep.hint}
-                </div>
-              )}
-
-              {/* Next step button */}
-              {stepResult?.passed && currentStepIndex < steps.length - 1 && (
-                <button
-                  onClick={nextStep}
-                  className="mt-3 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
-                >
-                  Next Step &rarr;
-                </button>
-              )}
             </div>
           ) : (
             <div>
@@ -315,6 +453,39 @@ export default function LessonPage() {
           >
             Mark as Complete
           </button>
+        </div>
+      )}
+
+      {/* ─────── Full-screen course-content dialog ───────
+          Opens when the ⛶ button is clicked. ESC, the green close button,
+          or clicking the backdrop all dismiss it. */}
+      {contentExpanded && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setContentExpanded(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Course content"
+        >
+          <div
+            className="relative bg-white dark:bg-gray-900 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl border-4 border-emerald-400 dark:border-emerald-600"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Sticky green close button — always reachable while scrolling. */}
+            <button
+              type="button"
+              onClick={() => setContentExpanded(false)}
+              className="btn-close-green sticky top-0 float-right -mr-2 -mt-2 sm:-mr-4 sm:-mt-4 z-10"
+              title="Close (Esc)"
+              aria-label="Close course content"
+            >
+              ✕
+            </button>
+            <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-4">{lesson.title}</h2>
+            <div className="prose dark:prose-invert max-w-none prose-headings:font-semibold prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-2 prose-p:leading-relaxed prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-table:text-sm prose-th:text-left">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{lesson.content}</ReactMarkdown>
+            </div>
+          </div>
         </div>
       )}
     </div>

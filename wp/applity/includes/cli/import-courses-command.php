@@ -108,6 +108,7 @@ class Applity_Import_Courses_CLI {
 					'_applity_parent_id'   => $module_id,
 					'_applity_sort_order'  => (int) ( $lesson['sortOrder'] ?? $l_idx + 1 ),
 					'_applity_starter_code' => (string) ( $lesson['starterCode'] ?? '' ),
+					'_applity_coach_tip'   => (string) ( $lesson['coachTip'] ?? '' ),
 				] );
 				$seen_lessons[] = $lesson_id;
 				$stats['lessons']++;

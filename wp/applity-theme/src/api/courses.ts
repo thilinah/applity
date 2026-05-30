@@ -18,6 +18,8 @@ export interface Lesson {
   slug: string;
   content: string;
   starterCode: string | null;
+  /** ≤ 5 lines — KoalaBot says this in the speech bubble above the code editor. */
+  coachTip?: string;
   sortOrder: number;
   steps?: LessonStep[];
   module?: { id?: string; course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' } };

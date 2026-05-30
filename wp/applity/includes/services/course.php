@@ -76,6 +76,7 @@ function applity_serialize_lesson( WP_Post $lesson, bool $with_steps = false ): 
 		'slug'        => get_post_meta( $lesson->ID, '_applity_slug', true ) ?: $lesson->post_name,
 		'content'     => $lesson->post_content,
 		'starterCode' => get_post_meta( $lesson->ID, '_applity_starter_code', true ) ?: null,
+		'coachTip'    => get_post_meta( $lesson->ID, '_applity_coach_tip', true ) ?: '',
 		'sortOrder'   => (int) get_post_meta( $lesson->ID, '_applity_sort_order', true ),
 	];
 	if ( $with_steps ) {

@@ -224,12 +224,167 @@ body {
 .kid-mascot { width: 140px; height: auto; }
 .kid-mascot-lg { width: 200px; height: auto; }
 
+/* KoalaBot speech bubble — small left-pointing tail; light + dark variants. */
+.coach-bubble {
+  position: relative;
+}
+.coach-bubble::before,
+.coach-bubble::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 22px;
+  border-style: solid;
+  border-width: 9px 10px 9px 0;
+}
+.coach-bubble::before {
+  /* outer border colour (matches border-indigo-200) */
+  left: -12px;
+  border-color: transparent #c7d2fe transparent transparent;
+}
+.coach-bubble::after {
+  /* fill (matches bg-white) */
+  border-color: transparent #ffffff transparent transparent;
+}
+.dark .coach-bubble::before { border-right-color: #4338ca; }
+.dark .coach-bubble::after  { border-right-color: #1f2937; }
+
+/* A gentle "talking" wobble for the KoalaBot when the bubble is animating. */
+@keyframes coachTalk {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  20%      { transform: translateY(-2px) rotate(-2deg); }
+  60%      { transform: translateY(-3px) rotate(2deg); }
+}
+.coach-talk { animation: coachTalk 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+
+/* Blinking caret used at the end of the typewriter text. */
+.coach-caret {
+  display: inline-block;
+  width: 0.5ch;
+  animation: blink 1.05s steps(1, end) infinite;
+}
+
+/* The "task" box — flashy attention-grabber at the top of every step. A
+   slow ring-pulse + a sliding gradient stripe along the top edge make it
+   the obvious thing to look at first. */
+@keyframes taskRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  50%      { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+.task-pulse { animation: taskRing 2.4s ease-out infinite; }
+
+@keyframes taskStripe {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.task-stripe {
+  background-image: linear-gradient(90deg, #fbbf24, #f43f5e, #6366f1, #22d3ee, #fbbf24);
+  background-size: 200% 100%;
+  animation: taskStripe 6s linear infinite;
+}
+
+/* Bouncy "YOUR TASK" badge that hangs on the task box header. */
+@keyframes taskBadgeBob {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50%      { transform: rotate(-3deg) translateY(-3px); }
+}
+.task-badge { animation: taskBadgeBob 2.6s ease-in-out infinite; }
+
+/* ──────────────────────────────────────────────────────────────────
+   Course-content panel: flashy header buttons + close button.
+   ────────────────────────────────────────────────────────────────── */
+
+/* Small chunky chip buttons (used for collapse + expand in the
+   course-content panel header). Gradient fill, hard 3D shadow, springy
+   hover, satisfying press. */
+.btn-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: 2px solid;
+  font-size: 14px; font-weight: 700;
+  color: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  user-select: none;
+}
+.btn-chip:hover  { transform: translateY(-1px); filter: brightness(1.05); }
+.btn-chip:active { transform: translateY(2px); }
+
+.btn-chip.flash-amber {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border-color: #b45309;
+  box-shadow: 0 3px 0 #92400e, 0 4px 8px -2px rgba(245, 158, 11, 0.45);
+}
+.btn-chip.flash-amber:hover  { box-shadow: 0 4px 0 #92400e, 0 6px 10px -2px rgba(245, 158, 11, 0.6); }
+.btn-chip.flash-amber:active { box-shadow: 0 1px 0 #92400e; }
+
+.btn-chip.flash-indigo {
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  border-color: #3730a3;
+  box-shadow: 0 3px 0 #312e81, 0 4px 8px -2px rgba(99, 102, 241, 0.45);
+}
+.btn-chip.flash-indigo:hover  { box-shadow: 0 4px 0 #312e81, 0 6px 10px -2px rgba(99, 102, 241, 0.6); }
+.btn-chip.flash-indigo:active { box-shadow: 0 1px 0 #312e81; }
+
+/* Re-open "tab" that sticks to the left edge after the panel is collapsed. */
+.content-tab {
+  position: sticky; top: 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #818cf8, #6366f1);
+  color: white; font-weight: 700; font-size: 13px;
+  border: 2px solid #3730a3;
+  box-shadow: 0 4px 0 #312e81, 0 6px 12px -3px rgba(99, 102, 241, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.content-tab:hover  { transform: translateY(-1px); filter: brightness(1.05); }
+.content-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 #312e81; }
+
+/* Big circular green close button for the full-screen content dialog. */
+.btn-close-green {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: white; font-size: 20px; font-weight: 800;
+  border: 3px solid #047857;
+  box-shadow: 0 4px 0 #065f46, 0 6px 14px -4px rgba(16, 185, 129, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-close-green:hover  { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-close-green:active { transform: translateY(2px); box-shadow: 0 1px 0 #065f46; }
+
+/* ───────── RobotPal moods (eye roll on wrong, happy bounce on right) ─────────
+   The bubble's React `key` bumps on every result, so the SVG remounts and
+   these animations re-trigger naturally. */
+
+@keyframes pupilRoll {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(3px, -3px); }
+  40%  { transform: translate(0, -4px); }
+  60%  { transform: translate(-3px, -3px); }
+  80%  { transform: translate(0, 0); }
+  100% { transform: translate(0, 0); }
+}
+.pupil-roll { animation: pupilRoll 1.4s ease-in-out 2; }
+
+@keyframes happyHop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30%      { transform: translateY(-6px) rotate(-3deg); }
+  60%      { transform: translateY(-3px) rotate(3deg); }
+}
+.happy-hop { animation: happyHop 0.9s ease-in-out 2; }
+
 /* Respect prefers-reduced-motion: kill all animations for accessibility. */
 @media (prefers-reduced-motion: reduce) {
   .applity-gradient, .applity-logo-float, .caret, .typed, .term-line, .float-char,
   .xp-pulse, .xp-float,
   .kid-bounce, .kid-wiggle, .kid-spin-slow, .kid-pop, .kid-float-x, .kid-rainbow,
-  .kid-sparkle, .kids-sticker {
+  .kid-sparkle, .kids-sticker,
+  .coach-talk, .coach-caret,
+  .task-pulse, .task-stripe, .task-badge,
+  .pupil-roll, .happy-hop {
     animation: none !important;
   }
   .typed { width: auto; }

@@ -387,7 +387,8 @@
               "xp": 4,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "This lesson is all about showing things on the screen 🖨️. Words go in quotes, numbers don't — and the computer does maths too. Try `2 + 3` and see!"
         },
         {
           "slug": "variables-and-assignment",
@@ -732,7 +733,8 @@
               "xp": 4,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "A variable is a labelled box 📦. Remember: `=` means *put this in the box*, NOT *is equal to*. Pick names that explain what they hold (`score`, not `x`)."
         },
         {
           "slug": "strings-and-fstrings",
@@ -1078,7 +1080,8 @@
               "xp": 4,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Strings are just text in quotes 🧵. You can glue them together, repeat them, or drop variables straight inside with template strings."
         }
       ],
       "challenges": [
@@ -1446,7 +1449,8 @@
               "xp": 4,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Time to teach your code to choose 🛤️. `if` runs only when the question is true; `else` covers the rest. Watch out — `=` assigns, `==`/`===` compares."
         },
         {
           "slug": "booleans-and-comparisons",
@@ -1818,7 +1822,8 @@
               "xp": 4,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Booleans have just two values: `true` and `false` ✅. Every comparison gives you one, and `!` flips it. Keep them lowercase!"
         }
       ],
       "challenges": [
@@ -2166,7 +2171,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Stop copy-pasting 🔁. A `for` loop repeats your code as many times as you want. Counting usually starts at 0 — that's totally normal in code."
         },
         {
           "slug": "accumulators",
@@ -2503,7 +2509,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "The accumulator pattern 🛒: start a `total` at 0, then add to it inside a loop. Start at 1 instead if you're multiplying. It's everywhere in coding."
         }
       ],
       "challenges": [
@@ -2878,7 +2885,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Every value has a type 🏷️. `5` is a number; `\"5\"` is text — totally different! Use the converter functions when you need to switch between them."
         },
         {
           "slug": "operators-in-depth",
@@ -3242,7 +3250,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Order of operations matters 📐: brackets first, then powers, then `* / %`, then `+ -`. When in doubt, add brackets — clarity beats cleverness."
         }
       ],
       "challenges": [
@@ -3619,7 +3628,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "More than two roads? Stack `else if` 🪜. Check the strictest condition first — the first true branch wins, the rest are skipped."
         },
         {
           "slug": "boolean-logic",
@@ -3961,7 +3971,8 @@
               "xp": 6,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Glue conditions together 🔗 with `and`/`&&` (both true) and `or`/`||` (at least one). `not`/`!` flips a boolean. Brackets help when you mix them."
         }
       ],
       "challenges": [
@@ -4309,7 +4320,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "`while` repeats until a condition becomes false 🔄. Every loop needs **start → check → change** — forget the change and you'll get an infinite loop! 💥"
         },
         {
           "slug": "break-continue-flags",
@@ -4653,7 +4665,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "`break` jumps out of a loop entirely 🛑; `continue` skips to the next round. Use a boolean *flag* to remember if you found what you were looking for."
         },
         {
           "slug": "nested-loops",
@@ -4982,7 +4995,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "A loop inside a loop = grids 🪆. Outer picks rows, inner picks columns. Use different counter names (`i` outer, `j` inner) to avoid silly bugs."
         }
       ],
       "challenges": [
@@ -5342,7 +5356,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Build your own commands with `function` 🧰. Parameters are inputs; `return` sends a value back. A good function does ONE thing well."
         },
         {
           "slug": "scope-defaults-composition",
@@ -5688,7 +5703,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Variables inside a function stay there 🏠 — use `return` to ship them out. Small functions calling smaller functions = clean, Lego-style code."
         }
       ],
       "challenges": [
@@ -6040,7 +6056,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Letters in a string have positions called *indexes* 🔢 — and counting starts at **0**. Slicing grabs a chunk: start, up to (but not including) end."
         },
         {
           "slug": "string-methods",
@@ -6373,7 +6390,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Strings come with built-in tricks 🪄: change case, trim spaces, replace, split, join. They return *new* strings — remember to save the result!"
         },
         {
           "slug": "looping-over-strings",
@@ -6710,7 +6728,8 @@
               "xp": 8,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "A string is a sequence — loop through it letter by letter 🔁. Great for counting vowels, building new strings, or filtering characters."
         }
       ],
       "challenges": [
@@ -7066,7 +7085,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Arrays are one variable holding many values 📋. Indexes start at 0; `.push` adds to the end, `.pop` removes. Loop with `for (const x of arr)`."
         },
         {
           "slug": "tuples-and-dictionaries",
@@ -7388,7 +7408,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Two tools 🗂️: small fixed pairs (destructure with `[a, b] = pair`) and *objects* `{ name: \"Sam\" }`. Use `??` for a default when a key is missing."
         },
         {
           "slug": "sets-and-nested-data",
@@ -7716,7 +7737,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Sets remove duplicates automatically and check *is this in?* really fast 🟢. Nested data is just lists of dicts, dicts of lists — read it left to right."
         }
       ],
       "challenges": [
@@ -8067,7 +8089,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Bugs are normal — every coder gets them 🔍. Trace by hand, print *everything*, watch for `=` vs `==`/`===` and off-by-one. Finding bugs fast IS real coding skill."
         },
         {
           "slug": "recursion",
@@ -8410,7 +8433,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "A function that calls itself = recursion 🪆. Two questions: what's the **base case**, and what's the smaller problem? No base case → infinite loop. 💥"
         }
       ],
       "challenges": [
@@ -8757,7 +8781,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Look at every item until you find it — that's *linear search* 🔎. Return the index, or `-1` if missing. Fine for small lists; we'll do better soon."
         },
         {
           "slug": "sorting-algorithms",
@@ -9082,7 +9107,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Sorting puts things in order 🔢. Bubble, selection, insertion — all simple, all slow on big lists. Real coders use the built-in; you're learning *why*."
         },
         {
           "slug": "binary-search-big-o",
@@ -9397,7 +9423,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Binary search halves the list each step 🪜 — 20 steps for a million items! It needs *sorted* data. Meet **Big-O**: how speed grows as data gets bigger."
         }
       ],
       "challenges": [
@@ -9749,7 +9776,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Stacks = pancakes 🥞. **L**ast **I**n, **F**irst **O**ut. Push on top, pop from top. Great for undo, browser back, and the function call stack."
         },
         {
           "slug": "queues",
@@ -10072,7 +10100,8 @@
               "xp": 10,
               "sortOrder": 20
             }
-          ]
+          ],
+          "coachTip": "Queues = lining up at the shop 🚂. **F**irst **I**n, **F**irst **O**ut. Enqueue at the back, dequeue from the front. Last lesson — you made it! 🏆"
         }
       ],
       "challenges": [

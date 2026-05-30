@@ -42,6 +42,7 @@ function applity_meta_box_fields(): array {
 			[ '_applity_parent_id', 'Parent module', 'parent', [ 'post_type' => 'applity_module' ] ],
 			[ '_applity_sort_order', 'Sort order', 'number' ],
 			[ '_applity_starter_code', 'Starter code (top of lesson)', 'code' ],
+			[ '_applity_coach_tip', 'Coach tip (KoalaBot speech bubble — keep to ≤5 short lines)', 'textarea' ],
 		],
 		'applity_step' => [
 			[ '_applity_slug', 'Slug', 'text' ],
