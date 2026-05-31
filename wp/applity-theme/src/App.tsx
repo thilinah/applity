@@ -16,6 +16,7 @@ import LessonPage from './pages/LessonPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import ProfilePage from './pages/ProfilePage';
 import ChallengePage from './pages/ChallengePage';
+import TrainingPage from './pages/TrainingPage';
 
 export default function App() {
   const { darkMode } = useSettingsStore();
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/curriculum/:courseId/module/:moduleId/challenge/:challengeId" element={<ProtectedRoute><ModuleChallengePage /></ProtectedRoute>} />
           <Route path="/lesson/:moduleId/:lessonId" element={<ProtectedRoute><LessonPage /></ProtectedRoute>} />
           <Route path="/challenges" element={<ProtectedRoute><ChallengePage /></ProtectedRoute>} />
+          <Route path="/trainings" element={<ProtectedRoute><TrainingPage /></ProtectedRoute>} />
           <Route path="/playground" element={<ProtectedRoute><PlaygroundPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
         </Routes>

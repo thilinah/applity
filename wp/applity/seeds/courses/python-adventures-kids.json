@@ -1138,7 +1138,41 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's a finished solution for **Greeting**. 👇 Click any line and I'll explain it!",
+            "segments": [
+              {
+                "code": "def greeting(name):",
+                "explanation": "Defines a function `greeting` that takes one input, `name`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "greeting",
+                  "inputs": [
+                    {
+                      "name": "name",
+                      "shape": "\"Ada\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "\"Hello, Ada!\""
+                }
+              },
+              {
+                "code": "    return f\"Hello, {name}!\"",
+                "explanation": "An **f-string** (note the `f` before the quote) lets us drop the variable `{name}` straight into the text. So `greeting(\"Ada\")` returns `\"Hello, Ada!\"`, and `return` hands that string back.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"Hello, {name}!\"",
+                  "to": "\"Hello, Ada!\"",
+                  "label": "name = \"Ada\"",
+                  "title": "fill the {name} slot"
+                }
+              }
+            ],
+            "title": "Greeting — walkthrough",
+            "summary": "The whole job is to build one piece of text. `greeting` takes a `name`, then uses an **f-string** — `f\"Hello, {name}!\"` — to drop that name into a fixed sentence. The `f` is what makes `{name}` get replaced with the real value instead of staying as literal text. The finished string is handed back with `return`."
+          }
         }
       ],
       "description": "🌱 Your very first steps as a coder. Talk to the computer with print, put values into boxes called variables, and bend words to your will."
@@ -1916,7 +1950,59 @@
           "visibleTestCount": 3,
           "topic": "conditionals",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "A worked solution for **The Larger One**. 👇 Tap a line for an explanation.",
+            "segments": [
+              {
+                "code": "def larger(a, b):",
+                "explanation": "Defines `larger`, taking two numbers `a` and `b`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "larger",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "7",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "the bigger"
+                }
+              },
+              {
+                "code": "    if a >= b:\n        return a",
+                "explanation": "If `a` is greater than or equal to `b`, then `a` is the larger one (or they're equal, and the task says either is fine), so we return `a`.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "a",
+                  "right": "b",
+                  "op": "≥",
+                  "win": "left",
+                  "result": "a ≥ b  →  return a"
+                }
+              },
+              {
+                "code": "    return b",
+                "explanation": "We only reach this line when the `if` was false — meaning `b` is bigger — so we return `b`.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "a",
+                  "right": "b",
+                  "op": "<",
+                  "win": "right",
+                  "result": "otherwise  →  return b"
+                }
+              }
+            ],
+            "title": "The Larger One — walkthrough",
+            "summary": "We want the bigger of two numbers. The function compares them with a single `if`: when `a >= b`, `a` is the answer (and if they're equal it doesn't matter which we pick). If that check is false we simply fall through to the last line and `return b`. Two numbers in, the larger one out."
+          }
         }
       ],
       "description": "🛤️ Teach your code to choose. Yes/no questions, two roads, and the magic of if / else that turns one program into many."
@@ -2672,7 +2758,82 @@
           "visibleTestCount": 3,
           "topic": "loops",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Sum to N** solved. 👇 Click a line to see how it adds up.",
+            "segments": [
+              {
+                "code": "def sumTo(n):",
+                "explanation": "Defines `sumTo`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sumTo",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "total"
+                }
+              },
+              {
+                "code": "    total = 0",
+                "explanation": "An **accumulator** starting at `0`. It's also the answer when `n` is 0 or less, since the loop below simply won't run.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "0",
+                  "title": "start the counter at 0"
+                }
+              },
+              {
+                "code": "    for i in range(1, n + 1):",
+                "explanation": "`range(1, n + 1)` yields `1, 2, …, n` (the end is excluded, hence `n + 1`). `i` becomes each value in turn.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "label": "i takes each value 1 … n"
+                }
+              },
+              {
+                "code": "        total += i",
+                "explanation": "Add the current number `i` onto the running total.",
+                "visual": {
+                  "kind": "accumulate",
+                  "items": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "op": "+",
+                  "start": 0,
+                  "result": 15
+                }
+              },
+              {
+                "code": "    return total",
+                "explanation": "Return the total once every number has been added.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "15",
+                  "title": "hand back the total"
+                }
+              }
+            ],
+            "title": "Sum to N — walkthrough",
+            "summary": "This adds up every whole number from 1 to `n`. We keep a running total in `total`, starting at `0` (which is also the right answer when `n` is 0 or less, because the loop won't run). The `for` loop walks through `1, 2, …, n` and `total += i` folds each number into the total. When the loop ends, `total` holds the sum and we return it. This pattern — a counter you build up inside a loop — is called an **accumulator**."
+          }
         }
       ],
       "description": "🔁 Stop copy-pasting forever. Loops let you do the same job 5 or 50,000 times without typing it twice."
@@ -3459,7 +3620,38 @@
           "visibleTestCount": 3,
           "topic": "operators",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "A solution for **Even or Odd**. 👇 Click a line for an explanation.",
+            "segments": [
+              {
+                "code": "def isEven(n):",
+                "explanation": "Defines `isEven`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "isEven",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "6",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "True / False"
+                }
+              },
+              {
+                "code": "    return n % 2 == 0",
+                "explanation": "`%` gives the remainder after dividing by 2: `0` for even numbers, `1` for odd. `== 0` turns that into `True`/`False`, which we return.",
+                "visual": {
+                  "kind": "remainder",
+                  "n": 6
+                }
+              }
+            ],
+            "title": "Even or Odd — walkthrough",
+            "summary": "Even numbers divide by 2 with nothing left over. The `%` (modulo) operator gives that leftover: `n % 2` is `0` for even numbers and `1` for odd ones. Comparing it to `0` with `== 0` produces exactly the `True`/`False` answer we need, so the whole function is a single line."
+          }
         }
       ],
       "description": "🏷️ What's really inside your variables? Numbers, words, true/false — plus how to safely turn one type into another."
@@ -4219,7 +4411,180 @@
           "visibleTestCount": 3,
           "topic": "conditionals",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Letter Grade** solved. 👇 Tap a block to see how the choices chain together.",
+            "segments": [
+              {
+                "code": "def grade(score):",
+                "explanation": "Defines `grade`, taking a number `score`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "grade",
+                  "inputs": [
+                    {
+                      "name": "score",
+                      "shape": "85",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "\"A\" … \"F\""
+                }
+              },
+              {
+                "code": "    if score >= 90:\n        return \"A\"",
+                "explanation": "First check: 90 or above is an `\"A\"`, returned immediately.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "score >= 90",
+                      "result": "A"
+                    },
+                    {
+                      "cond": "score >= 80",
+                      "result": "B"
+                    },
+                    {
+                      "cond": "score >= 70",
+                      "result": "C"
+                    },
+                    {
+                      "cond": "score >= 60",
+                      "result": "D"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "F"
+                    }
+                  ],
+                  "highlight": 0
+                }
+              },
+              {
+                "code": "    elif score >= 80:\n        return \"B\"",
+                "explanation": "`elif` only runs when the checks above failed — so we know it's under 90. 80 or above → `\"B\"`.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "score >= 90",
+                      "result": "A"
+                    },
+                    {
+                      "cond": "score >= 80",
+                      "result": "B"
+                    },
+                    {
+                      "cond": "score >= 70",
+                      "result": "C"
+                    },
+                    {
+                      "cond": "score >= 60",
+                      "result": "D"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "F"
+                    }
+                  ],
+                  "highlight": 1
+                }
+              },
+              {
+                "code": "    elif score >= 70:\n        return \"C\"",
+                "explanation": "Under 80 but 70 or above → `\"C\"`.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "score >= 90",
+                      "result": "A"
+                    },
+                    {
+                      "cond": "score >= 80",
+                      "result": "B"
+                    },
+                    {
+                      "cond": "score >= 70",
+                      "result": "C"
+                    },
+                    {
+                      "cond": "score >= 60",
+                      "result": "D"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "F"
+                    }
+                  ],
+                  "highlight": 2
+                }
+              },
+              {
+                "code": "    elif score >= 60:\n        return \"D\"",
+                "explanation": "Under 70 but 60 or above → `\"D\"`.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "score >= 90",
+                      "result": "A"
+                    },
+                    {
+                      "cond": "score >= 80",
+                      "result": "B"
+                    },
+                    {
+                      "cond": "score >= 70",
+                      "result": "C"
+                    },
+                    {
+                      "cond": "score >= 60",
+                      "result": "D"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "F"
+                    }
+                  ],
+                  "highlight": 3
+                }
+              },
+              {
+                "code": "    else:\n        return \"F\"",
+                "explanation": "`else` catches everything left — anything under 60 → `\"F\"`.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "score >= 90",
+                      "result": "A"
+                    },
+                    {
+                      "cond": "score >= 80",
+                      "result": "B"
+                    },
+                    {
+                      "cond": "score >= 70",
+                      "result": "C"
+                    },
+                    {
+                      "cond": "score >= 60",
+                      "result": "D"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "F"
+                    }
+                  ],
+                  "highlight": 4
+                }
+              }
+            ],
+            "title": "Letter Grade — walkthrough",
+            "summary": "We turn a number `score` into a letter. The `if`/`elif` chain checks the thresholds from **highest to lowest**, and that order is the trick: by the time we test `>= 80`, we already know the score is below 90, so we don't need an upper bound. The first matching branch returns its letter and stops; if nothing matches, the final `else` returns `\"F\"`."
+          }
         }
       ],
       "description": "🪜 More than two roads. Stack else-if ladders, nest decisions inside decisions, and combine questions with and / or / not."
@@ -5285,7 +5650,79 @@
           "visibleTestCount": 3,
           "topic": "loops",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "A solution for **Count the Vowels**. 👇 Click any line to learn more.",
+            "segments": [
+              {
+                "code": "def countVowels(s):",
+                "explanation": "Defines `countVowels`, taking a string `s`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "countVowels",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"hello\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "count"
+                }
+              },
+              {
+                "code": "    count = 0",
+                "explanation": "A counter starting at `0`.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "0",
+                  "title": "start counting at 0"
+                }
+              },
+              {
+                "code": "    for letter in s.lower():",
+                "explanation": "`s.lower()` lowercases the text so we catch `A` and `a` alike. The loop visits each `letter`.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"Hello\"",
+                  "to": "\"hello\"",
+                  "label": "lower()",
+                  "title": "make it lowercase first"
+                }
+              },
+              {
+                "code": "        if letter in \"aeiou\":\n            count += 1",
+                "explanation": "`letter in \"aeiou\"` is `True` for vowels. When it is, bump the count by 1.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "h",
+                    "e",
+                    "l",
+                    "l",
+                    "o"
+                  ],
+                  "highlight": [
+                    1,
+                    4
+                  ],
+                  "counter": "vowels found: 2"
+                }
+              },
+              {
+                "code": "    return count",
+                "explanation": "Return the vowel count.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "2"
+                }
+              }
+            ],
+            "title": "Count the Vowels — walkthrough",
+            "summary": "We count the vowels in a string. A counter starts at `0`. We call `s.lower()` first so capital letters count too, then loop over each `letter`. The check `letter in \"aeiou\"` is `True` for vowels, and each time it is we add one to the counter. After the loop, the counter is the answer."
+          }
         }
       ],
       "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns."
@@ -6034,7 +6471,82 @@
           "visibleTestCount": 3,
           "topic": "functions",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Power** done with a loop (no `**`). 👇 Click a line for an explanation.",
+            "segments": [
+              {
+                "code": "def power(base, exp):",
+                "explanation": "Defines `power`, taking the `base` and the exponent `exp`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "power",
+                  "inputs": [
+                    {
+                      "name": "base",
+                      "shape": "2",
+                      "type": "number"
+                    },
+                    {
+                      "name": "exp",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "base ^ exp"
+                }
+              },
+              {
+                "code": "    result = 1",
+                "explanation": "Start at `1`. Multiplying by `base` zero times leaves `1` — which is exactly why `base ** 0` is `1`.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "1",
+                  "title": "start at 1"
+                }
+              },
+              {
+                "code": "    for _ in range(exp):",
+                "explanation": "Repeat `exp` times. We use `_` as the loop variable because we don't need the number itself — just the number of repeats.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "×base",
+                    "×base",
+                    "×base"
+                  ],
+                  "label": "repeat exp times (here 3)"
+                }
+              },
+              {
+                "code": "        result *= base",
+                "explanation": "Each pass multiplies `result` by `base`. After `exp` passes that's `base` multiplied by itself `exp` times.",
+                "visual": {
+                  "kind": "accumulate",
+                  "items": [
+                    2,
+                    2,
+                    2
+                  ],
+                  "op": "×",
+                  "start": 1,
+                  "result": 8
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the computed power.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "8"
+                }
+              }
+            ],
+            "title": "Power — walkthrough",
+            "summary": "This computes `base ** exp` using only multiplication. We start `result` at `1` (multiplying by `base` zero times leaves `1`, which is why anything to the power 0 is 1). The loop runs `exp` times, and each pass does `result *= base`, multiplying `base` in one more time. After `exp` passes, `result` is `base` multiplied by itself `exp` times."
+          }
         }
       ],
       "description": "🧰 Build your own commands. Functions bundle work into a name you can reuse — your first taste of real coding power."
@@ -7093,7 +7605,41 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "A solution for **Reverse a String**. 👇 Tap the code for an explanation.",
+            "segments": [
+              {
+                "code": "def reverseString(s):",
+                "explanation": "Defines `reverseString`, taking a string `s`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "reverseString",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"abc\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "reversed"
+                }
+              },
+              {
+                "code": "    return s[::-1]",
+                "explanation": "This is a **slice**. `s[::-1]` means 'take all of `s`, stepping backwards by 1', which walks the string from end to start — giving the reverse.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"abc\"",
+                  "to": "\"cba\"",
+                  "label": "step backwards",
+                  "title": "read it back to front"
+                }
+              }
+            ],
+            "title": "Reverse a String — walkthrough",
+            "summary": "Reversing the string is done with one **slice**: `s[::-1]`. A slice is `s[start:stop:step]`; leaving start and stop empty means 'the whole string', and a step of `-1` means 'walk backwards'. So it reads the characters from the last to the first, producing the reversed string in a single line."
+          }
         }
       ],
       "description": "🧵 Words are sequences. Slice them, search them, transform them — string superpowers for handling real-world text."
@@ -8158,7 +8704,50 @@
           "visibleTestCount": 3,
           "topic": "collections",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Count Unique** solved. 👇 Click a line to learn how it works.",
+            "segments": [
+              {
+                "code": "def uniqueCount(items):",
+                "explanation": "Defines `uniqueCount`, taking a list `items`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "uniqueCount",
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "shape": "[1, 2, 2, 3]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "distinct count"
+                }
+              },
+              {
+                "code": "    return len(set(items))",
+                "explanation": "`set(items)` builds a **set**, which automatically throws away duplicates. `len(...)` then counts how many distinct values remain.",
+                "visual": {
+                  "kind": "dedupe",
+                  "items": [
+                    1,
+                    2,
+                    2,
+                    3,
+                    3,
+                    3
+                  ],
+                  "unique": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              }
+            ],
+            "title": "Count Unique — walkthrough",
+            "summary": "We need the number of *distinct* values. Turning the list into a **set** with `set(items)` automatically drops duplicates, because a set can only hold each value once. `len(...)` then counts what's left — that's the count of unique values. Empty list in → set is empty → `0` out."
+          }
         }
       ],
       "description": "📋 One variable, many things. Lists, tuples, dictionaries, sets — the boxes that hold everything else in computing."
@@ -8893,7 +9482,51 @@
           "visibleTestCount": 3,
           "topic": "recursion",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Factorial** solved with recursion. 👇 Click a block to see the magic.",
+            "segments": [
+              {
+                "code": "def factorial(n):",
+                "explanation": "Defines `factorial`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "factorial",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "n!"
+                }
+              },
+              {
+                "code": "    if n == 0:\n        return 1",
+                "explanation": "The **base case** that stops the recursion: `factorial(0)` is `1`. Without it the function would call itself forever.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "factorial(0)",
+                  "to": "1",
+                  "label": "base case",
+                  "title": "the stopping point"
+                }
+              },
+              {
+                "code": "    return n * factorial(n - 1)",
+                "explanation": "The **recursive step**: `factorial` calls *itself* with `n - 1` and multiplies by `n`. So `factorial(5)` = 5 × factorial(4) = 5 × 4 × 3 × 2 × 1 = 120.",
+                "visual": {
+                  "kind": "recursion",
+                  "expansion": "5 × 4 × 3 × 2 × 1",
+                  "result": 120,
+                  "base": "each call shrinks n by 1 until it reaches 0"
+                }
+              }
+            ],
+            "title": "Factorial — walkthrough",
+            "summary": "Factorial is solved with **recursion** — the function calls itself. There are two parts: the **base case** `if n == 0: return 1` stops the chain, and the **recursive step** `return n * factorial(n - 1)` reduces the problem by one each time. So `factorial(5)` becomes `5 * factorial(4)`, which becomes `5 * 4 * factorial(3)`, and so on down to `factorial(0)` = 1, giving `5 × 4 × 3 × 2 × 1 = 120`."
+          }
         }
       ],
       "description": "🔍 Be a code detective. Trace bugs line by line, then meet recursion — functions that call themselves like Russian dolls."
@@ -9943,7 +10576,155 @@
           "visibleTestCount": 3,
           "topic": "searching",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "A solution for **Binary Search**. 👇 Click a block — this one's clever!",
+            "segments": [
+              {
+                "code": "def binarySearch(arr, target):",
+                "explanation": "Defines `binarySearch`: a **sorted** list `arr` and the `target` to find.",
+                "visual": {
+                  "kind": "function",
+                  "name": "binarySearch",
+                  "inputs": [
+                    {
+                      "name": "arr",
+                      "shape": "[1, 3, 5, 7, 9]",
+                      "type": "sorted list"
+                    },
+                    {
+                      "name": "target",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "index or -1"
+                }
+              },
+              {
+                "code": "    low = 0\n    high = len(arr) - 1",
+                "explanation": "Two markers bounding the part of the list we're still searching — the whole list to start.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "search the whole list (low=0, high=4)"
+                }
+              },
+              {
+                "code": "    while low <= high:",
+                "explanation": "Keep going while there's still a section left to search.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "keep going while low ≤ high"
+                }
+              },
+              {
+                "code": "        mid = (low + high) // 2",
+                "explanation": "Look at the **middle** index. `//` is whole-number division, so `mid` is always a valid index.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "middle index = 2"
+                }
+              },
+              {
+                "code": "        if arr[mid] == target:\n            return mid",
+                "explanation": "If the middle item is the target, we've found it — return its index.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "found": 2,
+                  "note": "arr[2] = 5 = target → found at index 2!"
+                }
+              },
+              {
+                "code": "        elif arr[mid] < target:\n            low = mid + 1",
+                "explanation": "If the middle is too small, the target must be to the **right**, so move `low` past `mid`.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 3,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "middle too small → search the right half"
+                }
+              },
+              {
+                "code": "        else:\n            high = mid - 1",
+                "explanation": "Otherwise the middle is too big, so the target is to the **left** — move `high` before `mid`.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 1,
+                  "mid": 2,
+                  "note": "middle too big → search the left half"
+                }
+              },
+              {
+                "code": "    return -1",
+                "explanation": "If the section becomes empty without a match, the target isn't here — return `-1`.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "not found",
+                  "to": "-1",
+                  "title": "nothing left to search"
+                }
+              }
+            ],
+            "title": "Binary Search — walkthrough",
+            "summary": "Because the list is **sorted**, we don't check every item — we repeatedly look at the middle and throw away half. `low` and `high` mark the section still in play. Each loop finds `mid`; if `arr[mid]` is the target we return its index, if it's too small the target must be to the right (`low = mid + 1`), and if it's too big it's to the left (`high = mid - 1`). When the section is empty (`low > high`) the target isn't there, so we return `-1`. Halving each step makes this very fast."
+          }
         }
       ],
       "description": "🏆 The classic algorithms every coder learns. Recipes for finding things and putting them in order, plus how fast each one is."
@@ -10656,7 +11437,117 @@
           "visibleTestCount": 3,
           "topic": "stacks",
           "sortOrder": 1,
-          "minAge": 7
+          "minAge": 7,
+          "training": {
+            "intro": "Here's **Balanced Brackets** solved with a stack. 👇 Click any block to explore.",
+            "segments": [
+              {
+                "code": "def isBalanced(s):",
+                "explanation": "Defines `isBalanced`, taking a string `s` of brackets.",
+                "visual": {
+                  "kind": "function",
+                  "name": "isBalanced",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"([])\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "True / False"
+                }
+              },
+              {
+                "code": "    stack = []",
+                "explanation": "A **stack** (a list used end-first) to remember opening brackets that still need closing.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": false,
+                  "note": "start with an empty stack"
+                }
+              },
+              {
+                "code": "    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+                "explanation": "A lookup mapping each closing bracket to the opening bracket it must match.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": ")",
+                      "result": "("
+                    },
+                    {
+                      "cond": "]",
+                      "result": "["
+                    },
+                    {
+                      "cond": "}",
+                      "result": "{"
+                    }
+                  ],
+                  "highlight": -1,
+                  "title": "each closer needs its opener"
+                }
+              },
+              {
+                "code": "    for char in s:",
+                "explanation": "Walk through the string one character at a time.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "(",
+                    "[",
+                    "{",
+                    "}",
+                    "]",
+                    ")"
+                  ],
+                  "highlight": [],
+                  "title": "read each bracket in turn"
+                }
+              },
+              {
+                "code": "        if char in \"([{\":\n            stack.append(char)",
+                "explanation": "An opening bracket is **pushed** onto the stack, to be matched later.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "(",
+                    "["
+                  ],
+                  "ok": false,
+                  "note": "push each opening bracket",
+                  "action": "push"
+                }
+              },
+              {
+                "code": "        elif char in \")]}\":\n            if not stack or stack[-1] != pairs[char]:\n                return False\n            stack.pop()",
+                "explanation": "For a closing bracket: if the stack is empty, or the most recent opener (`stack[-1]`) isn't the matching type, the brackets are out of order → `False`. Otherwise **pop** that matching opener off.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "("
+                  ],
+                  "ok": false,
+                  "note": "closer matches the top → pop it",
+                  "action": "pop"
+                }
+              },
+              {
+                "code": "    return len(stack) == 0",
+                "explanation": "Balanced means every opener got matched — so the stack must be empty at the end.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": true,
+                  "note": "empty at the end → balanced ✓"
+                }
+              }
+            ],
+            "title": "Balanced Brackets — walkthrough",
+            "summary": "We decide whether brackets are properly nested using a **stack**. Every opening bracket gets pushed on; every closing bracket must match whatever is on top, which we check with the `pairs` lookup. If a closer arrives with an empty stack or the wrong opener on top, the string is unbalanced and we return `False` immediately. If we get through the whole string, balanced means nothing is left over — so the answer is whether the stack is empty at the end."
+          }
         }
       ],
       "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."

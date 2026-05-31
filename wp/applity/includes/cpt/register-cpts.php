@@ -62,6 +62,17 @@ function applity_register_cpts(): void {
 		'show_in_menu' => 'edit.php?post_type=applity_course',
 	] ) );
 
+	// A training is an optional guided walkthrough attached 1:1 to a challenge
+	// (via _applity_parent_id = challenge ID). It shows the solution code as a
+	// read-only set of clickable segments, each with a robo explanation.
+	register_post_type( 'applity_training', array_merge( $base_args, [
+		'labels' => [
+			'name'          => 'Trainings',
+			'singular_name' => 'Training',
+		],
+		'show_in_menu' => 'edit.php?post_type=applity_course',
+	] ) );
+
 	// Common meta keys (shown_in_rest=true so the block editor can read them).
 	$register = function ( string $post_type, string $key, string $type = 'string' ) {
 		register_post_meta( $post_type, $key, [
@@ -72,7 +83,7 @@ function applity_register_cpts(): void {
 		] );
 	};
 
-	foreach ( [ 'applity_course', 'applity_module', 'applity_lesson', 'applity_step', 'applity_challenge' ] as $pt ) {
+	foreach ( [ 'applity_course', 'applity_module', 'applity_lesson', 'applity_step', 'applity_challenge', 'applity_training' ] as $pt ) {
 		$register( $pt, '_applity_parent_id', 'integer' );
 		$register( $pt, '_applity_slug', 'string' );
 		$register( $pt, '_applity_sort_order', 'integer' );
@@ -117,4 +128,15 @@ function applity_register_cpts(): void {
 	$register( 'applity_challenge', '_applity_visible_test_count', 'integer' );
 	// Tags / topic — used for browsing.
 	$register( 'applity_challenge', '_applity_topic', 'string' );
+
+	// Training: guided walkthrough of a challenge's solution.
+	$register( 'applity_training', '_applity_language', 'string' );
+	$register( 'applity_training', '_applity_description', 'string' );
+	// Robo's opening line; defaults to a "click the code" prompt if empty.
+	$register( 'applity_training', '_applity_intro', 'string' );
+	// Markdown overview of the whole solution, shown below the code box.
+	$register( 'applity_training', '_applity_summary', 'string' );
+	// JSON array of { code, explanation } segments, in display order. The full
+	// code is the segments' `code` joined with newlines.
+	$register( 'applity_training', '_applity_segments', 'string' );
 }

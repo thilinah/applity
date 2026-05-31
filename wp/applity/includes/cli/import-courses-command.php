@@ -40,7 +40,7 @@ class Applity_Import_Courses_CLI {
 			WP_CLI::error( 'No JSON files found. Run wp/scripts/export-courses.ts first.' );
 		}
 
-		$totals = [ 'courses' => 0, 'modules' => 0, 'lessons' => 0, 'steps' => 0, 'challenges' => 0 ];
+		$totals = [ 'courses' => 0, 'modules' => 0, 'lessons' => 0, 'steps' => 0, 'challenges' => 0, 'trainings' => 0 ];
 
 		foreach ( $files as $file ) {
 			if ( ! file_exists( $file ) ) {
@@ -79,8 +79,8 @@ class Applity_Import_Courses_CLI {
 		}
 
 		WP_CLI::success( sprintf(
-			'Imported %d course(s): %d modules, %d lessons, %d steps, %d challenges.',
-			$totals['courses'], $totals['modules'], $totals['lessons'], $totals['steps'], $totals['challenges']
+			'Imported %d course(s): %d modules, %d lessons, %d steps, %d challenges, %d trainings.',
+			$totals['courses'], $totals['modules'], $totals['lessons'], $totals['steps'], $totals['challenges'], $totals['trainings']
 		) );
 	}
 
@@ -118,6 +118,18 @@ class Applity_Import_Courses_CLI {
 			] );
 			$seen[] = $id;
 			$count++;
+
+			// Optional 1:1 guided training for this standalone challenge.
+			$kept_training = [];
+			if ( ! empty( $challenge['training'] ) && is_array( $challenge['training'] ) ) {
+				$kept_training[] = $this->upsert_training(
+					$id,
+					$slug,
+					$challenge['training'],
+					(string) ( $challenge['language'] ?? 'python' )
+				);
+			}
+			$this->prune_orphans( 'applity_training', $id, $kept_training );
 		}
 
 		// Prune standalone challenges that used to exist but no longer appear
@@ -249,6 +261,19 @@ class Applity_Import_Courses_CLI {
 				] );
 				$seen_challenges[] = $challenge_id;
 				$stats['challenges']++;
+
+				// Optional 1:1 guided training for this challenge.
+				$kept_training = [];
+				if ( ! empty( $challenge['training'] ) && is_array( $challenge['training'] ) ) {
+					$kept_training[] = $this->upsert_training(
+						$challenge_id,
+						$challenge_slug,
+						$challenge['training'],
+						(string) ( $challenge['language'] ?? $course_language )
+					);
+					$stats['trainings'] = ( $stats['trainings'] ?? 0 ) + 1;
+				}
+				$this->prune_orphans( 'applity_training', $challenge_id, $kept_training );
 			}
 		}
 
@@ -267,6 +292,30 @@ class Applity_Import_Courses_CLI {
 
 	private function compound_slug( string $parent_slug, string $child_slug ): string {
 		return $parent_slug . '/' . $child_slug;
+	}
+
+	/**
+	 * Upsert the guided training attached to a challenge. Slug is the
+	 * challenge's compound slug + "/training" so it replaces in place on re-run.
+	 */
+	private function upsert_training( int $challenge_id, string $challenge_slug, array $training, string $language ): int {
+		$slug = $challenge_slug . '/training';
+		return $this->upsert_post( 'applity_training', $slug, [
+			'post_title'   => (string) ( $training['title'] ?? 'Walkthrough' ),
+			'post_content' => '',
+		], [
+			'_applity_slug'        => $slug,
+			'_applity_parent_id'   => $challenge_id,
+			'_applity_sort_order'  => (int) ( $training['sortOrder'] ?? 1 ),
+			'_applity_language'    => (string) ( $training['language'] ?? $language ),
+			'_applity_description' => (string) ( $training['description'] ?? '' ),
+			'_applity_intro'       => (string) ( $training['intro'] ?? '' ),
+			'_applity_summary'     => (string) ( $training['summary'] ?? '' ),
+			// wp_slash because update_metadata() wp_unslash()es the value — without
+			// this the backslashes that JSON uses to escape quotes in the code
+			// segments get stripped, corrupting the stored JSON.
+			'_applity_segments'    => wp_slash( wp_json_encode( $training['segments'] ?? [] ) ),
+		] );
 	}
 
 	/**

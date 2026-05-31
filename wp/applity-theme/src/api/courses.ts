@@ -68,6 +68,9 @@ export interface Challenge {
   functionName?: string;
   /** Optional topic / category (e.g. "loops", "strings"). */
   topic?: string;
+  /** Id of the optional guided training that walks through this challenge's
+   *  solution. When set, the challenge shows a "Walk me through" button. */
+  trainingId?: string | null;
 }
 
 export interface Module {

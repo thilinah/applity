@@ -76,6 +76,10 @@ add_action( 'before_delete_post', function ( int $post_id ): void {
 			break;
 
 		case 'applity_challenge':
+			// A challenge owns its optional guided training (parent = challenge).
+			foreach ( applity_cascade_child_ids( 'applity_training', $post_id ) as $training_id ) {
+				wp_delete_post( $training_id, true );
+			}
 			$wpdb->delete( Applity_Activator::table( 'challenge_submission' ), [ 'challenge_id' => $post_id ], [ '%d' ] );
 			break;
 	}

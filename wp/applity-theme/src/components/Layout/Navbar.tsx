@@ -77,6 +77,7 @@ export default function Navbar() {
             <>
               <Link to="/curriculum" className={linkClass}>Courses</Link>
               <Link to="/challenges" className={linkClass}>Challenges</Link>
+              <Link to="/trainings" className={linkClass}>Trainings</Link>
               <Link to="/profile" className={`${linkClass} flex items-center gap-2`}>
                 <RobotAvatar
                   username={user.username ?? user.name}
@@ -157,6 +158,7 @@ export default function Navbar() {
                 <>
                   <Link to="/curriculum" className={mobileLinkClass}>📚 Courses</Link>
                   <Link to="/challenges" className={mobileLinkClass}>🧩 Challenges</Link>
+                  <Link to="/trainings" className={mobileLinkClass}>🎓 Trainings</Link>
                   <Link to="/profile" className={mobileLinkClass}>👤 Profile</Link>
                   <hr className="my-1 border-gray-200 dark:border-gray-700" />
                   <button

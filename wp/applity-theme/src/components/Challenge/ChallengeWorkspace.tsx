@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -260,6 +261,15 @@ export default function ChallengeWorkspace({ challenge }: { challenge: Challenge
           >
             Reset
           </button>
+          {challenge.trainingId && (
+            <Link
+              to={`/trainings?id=${challenge.trainingId}`}
+              className="bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1"
+              title="A robot walks you through a worked solution"
+            >
+              🎓 Walk me through
+            </Link>
+          )}
           <span className="text-xs text-gray-500 self-center ml-1">
             First 3 inputs are public; the rest stay hidden until you submit.
           </span>

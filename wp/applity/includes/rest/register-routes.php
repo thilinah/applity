@@ -152,6 +152,20 @@ function applity_register_rest_routes(): void {
 		'permission_callback' => 'applity_require_login',
 	] );
 
+	// ─── TRAININGS ───────────────────────────────────
+	// Guided walkthroughs of a challenge's solution (read-only code + robo
+	// explanations). All content is public to logged-in users.
+	register_rest_route( $ns, '/trainings', [
+		'methods'             => 'GET',
+		'callback'            => fn() => rest_ensure_response( applity_list_trainings() ),
+		'permission_callback' => 'applity_require_login',
+	] );
+	register_rest_route( $ns, '/trainings/(?P<id>\d+)', [
+		'methods'             => 'GET',
+		'callback'            => fn( WP_REST_Request $r ) => applity_get_training( (int) $r['id'] ),
+		'permission_callback' => 'applity_require_login',
+	] );
+
 	// ─── GRADES ──────────────────────────────────────
 	register_rest_route( $ns, '/grades/course/(?P<courseId>\d+)', [
 		'methods'             => 'GET',

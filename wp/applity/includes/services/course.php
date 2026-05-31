@@ -137,7 +137,84 @@ function applity_serialize_challenge( WP_Post $ch, bool $include_hidden = true )
 		'minAge'             => (int) get_post_meta( $ch->ID, '_applity_min_age', true ),
 		'functionName'       => get_post_meta( $ch->ID, '_applity_function_name', true ) ?: '',
 		'topic'              => get_post_meta( $ch->ID, '_applity_topic', true ) ?: '',
+		// Optional guided walkthrough. The id (if any) lets the challenge UI
+		// show a "Walk me through" button linking to /trainings?id=…
+		'trainingId'         => applity_training_id_for_challenge( $ch->ID ),
 	];
+}
+
+/**
+ * Find the training (if any) attached to a challenge — a training whose
+ * _applity_parent_id points at the challenge. Returns the id as a string, or
+ * null when the challenge has no training.
+ */
+function applity_training_id_for_challenge( int $challenge_id ): ?string {
+	$q = new WP_Query( [
+		'post_type'      => 'applity_training',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'meta_query'     => [ [ 'key' => '_applity_parent_id', 'value' => $challenge_id ] ],
+		'no_found_rows'  => true,
+	] );
+	return $q->posts ? (string) $q->posts[0] : null;
+}
+
+/**
+ * Serialize a training: its ordered code/explanation segments plus the robo
+ * intro line. `challengeId` is the challenge it walks through.
+ */
+function applity_serialize_training( WP_Post $tr ): array {
+	$segments_raw = get_post_meta( $tr->ID, '_applity_segments', true );
+	$segments     = $segments_raw ? json_decode( $segments_raw, true ) : [];
+	$segments     = is_array( $segments ) ? $segments : [];
+
+	$challenge_id = (int) get_post_meta( $tr->ID, '_applity_parent_id', true );
+	$challenge    = $challenge_id ? get_post( $challenge_id ) : null;
+
+	return [
+		'id'             => (string) $tr->ID,
+		'title'          => $tr->post_title,
+		'slug'           => get_post_meta( $tr->ID, '_applity_slug', true ) ?: $tr->post_name,
+		'challengeId'    => $challenge_id ? (string) $challenge_id : null,
+		'challengeTitle' => $challenge ? $challenge->post_title : '',
+		'language'       => get_post_meta( $tr->ID, '_applity_language', true ) ?: 'python',
+		'description'    => get_post_meta( $tr->ID, '_applity_description', true ) ?: '',
+		'intro'          => get_post_meta( $tr->ID, '_applity_intro', true ) ?: '',
+		'summary'        => get_post_meta( $tr->ID, '_applity_summary', true ) ?: '',
+		'segments'       => $segments,
+		'sortOrder'      => (int) get_post_meta( $tr->ID, '_applity_sort_order', true ),
+	];
+}
+
+/** List every training, for the Trainings menu. */
+function applity_list_trainings(): array {
+	$q = new WP_Query( [
+		'post_type'      => 'applity_training',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => 'meta_value_num',
+		'meta_key'       => '_applity_sort_order',
+		'order'          => 'ASC',
+		'no_found_rows'  => true,
+	] );
+	$out = [];
+	foreach ( $q->posts as $tr ) {
+		$lang = get_post_meta( $tr->ID, '_applity_language', true ) ?: 'python';
+		if ( ! applity_is_language_enabled( $lang ) ) {
+			continue;
+		}
+		$out[] = applity_serialize_training( $tr );
+	}
+	return $out;
+}
+
+function applity_get_training( int $training_id ): array|WP_Error {
+	$tr = get_post( $training_id );
+	if ( ! $tr || $tr->post_type !== 'applity_training' ) {
+		return new WP_Error( 'applity_not_found', 'Training not found.', [ 'status' => 404 ] );
+	}
+	return applity_serialize_training( $tr );
 }
 
 /**
