@@ -20,6 +20,8 @@ export default function ModuleChallengePage() {
   const [course, setCourse] = useState<Course | null>(null);
   const [lessonStatus, setLessonStatus] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
+  // True once this challenge passes (live, via onSolved) or was already passed.
+  const [solved, setSolved] = useState(false);
 
   useEffect(() => {
     if (!courseId) return;
@@ -33,6 +35,13 @@ export default function ModuleChallengePage() {
         for (const mod of prog?.modules || []) {
           for (const lesson of mod.lessons || []) {
             map[lesson.id] = lesson.progress?.[0]?.status || 'NOT_STARTED';
+          }
+          // Surface the progression footer immediately if this challenge was
+          // already passed in a previous visit.
+          for (const ch of mod.challenges || []) {
+            if (String(ch.id) === String(challengeId) && ch.submissions?.[0]?.passed) {
+              setSolved(true);
+            }
           }
         }
         setLessonStatus(map);
@@ -72,6 +81,13 @@ export default function ModuleChallengePage() {
   const allLessonsDone = lessons.length > 0 && lessons.every((l) => lessonStatus[l.id] === 'COMPLETED');
   const unlocked = isStaff || allLessonsDone;
 
+  // Progression after solving: next challenge in this module → next module →
+  // (if this is the last module) the whole course is complete.
+  const sortedChallenges = [...(mod.challenges ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+  const nextChallenge = sortedChallenges[sortedChallenges.findIndex((c) => c.id === challenge.id) + 1];
+  const sortedModules = [...course.modules].sort((a, b) => a.sortOrder - b.sortOrder);
+  const nextModule = sortedModules[sortedModules.findIndex((m) => m.id === mod.id) + 1];
+
   return (
     <div className="max-w-5xl mx-auto px-4 lg:px-6 py-6">
       <Link to={backToModule} className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm inline-block mb-4">
@@ -92,7 +108,40 @@ export default function ModuleChallengePage() {
           </Link>
         </div>
       ) : (
-        <ChallengeWorkspace key={challenge.id} challenge={challenge} />
+        <>
+          <ChallengeWorkspace key={challenge.id} challenge={challenge} onSolved={() => setSolved(true)} />
+
+          {/* Progression: revealed once the challenge passes. */}
+          {solved && (
+            <div className="mt-6 p-5 bg-green-50 dark:bg-green-900/20 border-2 border-green-300 dark:border-green-700 rounded-2xl text-center">
+              <div className="text-green-700 dark:text-green-300 font-extrabold text-lg mb-3">
+                {nextChallenge ? '🧩 Challenge complete!' : nextModule ? '🎉 Module complete!' : '🏆 Course complete!'}
+              </div>
+              {nextChallenge ? (
+                <Link
+                  to={`/curriculum/${courseId}/module/${moduleId}/challenge/${nextChallenge.id}`}
+                  className="next-step-flash inline-block bg-amber-500 hover:bg-amber-600 text-white px-6 py-2.5 rounded-lg text-sm font-semibold"
+                >
+                  🧩 Next Challenge &rarr;
+                </Link>
+              ) : nextModule ? (
+                <Link
+                  to={`/curriculum/${courseId}/module/${nextModule.id}`}
+                  className="next-step-flash inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold"
+                >
+                  Next Module: {nextModule.title} &rarr;
+                </Link>
+              ) : (
+                <Link
+                  to="/curriculum"
+                  className="next-step-flash inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-lg text-base font-extrabold"
+                >
+                  🏆 Course Completed &mdash; back to courses &rarr;
+                </Link>
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );

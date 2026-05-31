@@ -277,6 +277,19 @@ export default function LessonPage() {
   const progressPct = hasSteps ? Math.round((completedSteps.size / steps.length) * 100) : 0;
   const courseLang = lesson.module?.course?.language ?? 'python';
 
+  // The next lesson in this module (by sort order), for the "Go to next lesson"
+  // button shown once the lesson is complete. Undefined on the last lesson.
+  const nextLesson = (() => {
+    const siblings = [...(lesson.module?.lessons ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
+    const idx = siblings.findIndex((l) => l.id === lesson.id);
+    return idx >= 0 ? siblings[idx + 1] : undefined;
+  })();
+  // The module's challenge — shown as a yellow "Next Challenge" button once the
+  // last lesson is done (all lessons complete).
+  const moduleChallenge = [...(lesson.module?.challenges ?? [])].sort((a, b) => a.sortOrder - b.sortOrder)[0];
+  const lessonCourseId = lesson.module?.course?.id;
+  const lessonModuleId = lesson.module?.id;
+
   return (
     <div className="w-full px-4 lg:px-6 py-6">
       {/* Header */}
@@ -521,10 +534,33 @@ export default function LessonPage() {
 
               {allStepsCompleted && (
                 <div className="mt-4 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg text-center">
-                  <div className="text-green-700 dark:text-green-400 font-semibold text-sm">Lesson complete!</div>
-                  <Link to="/curriculum" className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline mt-1 inline-block">
-                    Back to curriculum &rarr;
-                  </Link>
+                  <div className="text-green-700 dark:text-green-400 font-semibold text-sm mb-2">Lesson complete! 🎉</div>
+                  {nextLesson ? (
+                    <Link
+                      to={`/lesson/${lessonModuleId}/${nextLesson.id}`}
+                      className="next-step-flash inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-semibold"
+                    >
+                      Go to next lesson &rarr;
+                    </Link>
+                  ) : moduleChallenge && lessonCourseId && lessonModuleId ? (
+                    <Link
+                      to={`/curriculum/${lessonCourseId}/module/${lessonModuleId}/challenge/${moduleChallenge.id}`}
+                      className="next-step-flash inline-block bg-amber-500 hover:bg-amber-600 text-white px-5 py-2 rounded-lg text-sm font-semibold"
+                    >
+                      🧩 Next: Challenge &rarr;
+                    </Link>
+                  ) : lessonCourseId && lessonModuleId ? (
+                    <Link
+                      to={`/curriculum/${lessonCourseId}/module/${lessonModuleId}`}
+                      className="next-step-flash inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg text-sm font-semibold"
+                    >
+                      Finish &mdash; back to module &rarr;
+                    </Link>
+                  ) : (
+                    <Link to="/curriculum" className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline mt-1 inline-block">
+                      Back to curriculum &rarr;
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

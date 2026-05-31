@@ -336,6 +336,25 @@ function applity_get_lesson( int $lesson_id ): array|WP_Error {
 	$payload                = applity_serialize_lesson( $lesson, true );
 	$payload['module']      = $module ? array_merge( applity_serialize_module( $module, false ), [
 		'course' => $course ? [ 'id' => (string) $course->ID, 'language' => $language ] : null,
+		// Lightweight sibling list so the lesson page can offer a "next lesson"
+		// button (ordered by sort_order). No steps/content — just navigation.
+		'lessons' => array_map(
+			fn( $l ) => [
+				'id'        => (string) $l->ID,
+				'title'     => $l->post_title,
+				'sortOrder' => (int) get_post_meta( $l->ID, '_applity_sort_order', true ),
+			],
+			applity_children( 'applity_lesson', $module->ID )
+		),
+		// Module challenge(s), so the last lesson can offer a "Next Challenge" button.
+		'challenges' => array_map(
+			fn( $c ) => [
+				'id'        => (string) $c->ID,
+				'title'     => $c->post_title,
+				'sortOrder' => (int) get_post_meta( $c->ID, '_applity_sort_order', true ),
+			],
+			applity_children( 'applity_challenge', $module->ID )
+		),
 	] ) : null;
 	return $payload;
 }

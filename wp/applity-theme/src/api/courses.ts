@@ -27,6 +27,10 @@ export interface Lesson {
     /** Full module teaching reference — opens in a dialog from the lesson page. */
     quickReference?: string;
     course?: { id?: string; language?: 'python' | 'php' | 'javascript' | 'rust' };
+    /** Sibling lessons (navigation only) so we can offer a "next lesson" button. */
+    lessons?: { id: string; title: string; sortOrder: number }[];
+    /** Module challenge(s) (navigation only) so the last lesson can link onward. */
+    challenges?: { id: string; title: string; sortOrder: number }[];
   };
 }
 

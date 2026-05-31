@@ -86,7 +86,7 @@ interface LastSubmit {
 // keyed on `challenge.id` so switching challenges resets everything.
 // ────────────────────────────────────────────────────────────────────────
 
-export default function ChallengeWorkspace({ challenge }: { challenge: Challenge }) {
+export default function ChallengeWorkspace({ challenge, onSolved }: { challenge: Challenge; onSolved?: () => void }) {
   const { updateXp } = useAuthStore();
 
   const [code, setCode] = useState<string>(() => loadCode(challenge.id) ?? challenge.starterCode ?? '');
@@ -143,6 +143,7 @@ export default function ChallengeWorkspace({ challenge }: { challenge: Challenge
         // attempt count + the rule (full XP within 3, half after).
         const all = got as CaseResult[];
         const passed = all.length > 0 && all.every((r) => r.passed);
+        if (passed) onSolved?.();   // reveal the "next module / course complete" progression
         try {
           const { data } = await challengeApi.submit(challenge.id, {
             code,

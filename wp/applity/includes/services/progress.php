@@ -90,6 +90,18 @@ function applity_get_course_progress( int $user_id, int $course_id ): array|WP_E
 				$user_id,
 				(int) $lesson['id']
 			), ARRAY_A );
+			// Self-heal: if the lesson isn't marked complete but all its steps
+			// actually are (a completion request was lost — e.g. a client crash
+			// or dropped request), mark it now so the next lesson unlocks on
+			// this very load instead of staying stuck behind it.
+			if ( ( ! $progress || $progress['status'] !== 'COMPLETED' )
+				&& applity_maybe_complete_lesson( $user_id, (int) $lesson['id'] ) ) {
+				$progress = $wpdb->get_row( $wpdb->prepare(
+					"SELECT * FROM {$lp_table} WHERE user_id=%d AND lesson_id=%d",
+					$user_id,
+					(int) $lesson['id']
+				), ARRAY_A );
+			}
 			$lesson['progress'] = $progress ? [ [
 				'status' => $progress['status'],
 				'completedAt' => $progress['completed_at'] ? mysql2date( 'c', $progress['completed_at'] ) : null,
@@ -112,6 +124,36 @@ function applity_get_course_progress( int $user_id, int $course_id ): array|WP_E
 	return $course;
 }
 
+/**
+ * Mark a lesson COMPLETED iff every one of its (published) steps is completed for
+ * this user. Idempotent and safe to call repeatedly. This is what lets a stranded
+ * lesson self-heal: if a step-completion request was lost (e.g. a client crash or
+ * a network failure interrupted the final step), re-running any step — or just
+ * re-loading the module — re-checks and completes the lesson.
+ *
+ * Returns true if the lesson is now complete.
+ */
+function applity_maybe_complete_lesson( int $user_id, int $lesson_id ): bool {
+	global $wpdb;
+	$table         = Applity_Activator::table( 'step_progress' );
+	$sibling_steps = applity_children( 'applity_step', $lesson_id );
+	$sibling_ids   = array_map( fn( $s ) => $s->ID, $sibling_steps );
+	if ( ! $sibling_ids ) {
+		return false; // Step-less lessons are completed explicitly, not auto.
+	}
+	$placeholders    = implode( ',', array_fill( 0, count( $sibling_ids ), '%d' ) );
+	$params          = array_merge( [ $user_id ], $sibling_ids );
+	$completed_count = (int) $wpdb->get_var( $wpdb->prepare(
+		"SELECT COUNT(DISTINCT step_id) FROM {$table} WHERE completed=1 AND user_id=%d AND step_id IN ({$placeholders})",
+		$params
+	) );
+	if ( $completed_count >= count( $sibling_ids ) ) {
+		applity_update_lesson_progress( $user_id, $lesson_id, 'COMPLETED' );
+		return true;
+	}
+	return false;
+}
+
 function applity_complete_step( int $user_id, int $step_id ): array|WP_Error {
 	$step_post = get_post( $step_id );
 	if ( ! $step_post || $step_post->post_type !== 'applity_step' ) {
@@ -123,6 +165,10 @@ function applity_complete_step( int $user_id, int $step_id ): array|WP_Error {
 	$existing = applity_progress_get_step_row( $user_id, $step_id );
 
 	if ( $existing && $existing['completed'] ) {
+		// Step was already done — but still re-check the lesson. A previous
+		// completion request may have died before marking the lesson (e.g. a
+		// client crash or dropped request), so re-running any step recovers it.
+		applity_maybe_complete_lesson( $user_id, $lesson_id );
 		return [
 			'progress'         => applity_progress_serialize_step_row( $existing ),
 			'xpAwarded'        => 0,
@@ -160,20 +206,8 @@ function applity_complete_step( int $user_id, int $step_id ): array|WP_Error {
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id=%d", $wpdb->insert_id ), ARRAY_A );
 	}
 
-	// Auto-complete the lesson if all sibling steps are done.
-	$sibling_steps = applity_children( 'applity_step', $lesson_id );
-	$sibling_ids   = array_map( fn( $s ) => $s->ID, $sibling_steps );
-	if ( $sibling_ids ) {
-		$placeholders = implode( ',', array_fill( 0, count( $sibling_ids ), '%d' ) );
-		$params       = array_merge( [ $user_id ], $sibling_ids );
-		$completed_count = (int) $wpdb->get_var( $wpdb->prepare(
-			"SELECT COUNT(*) FROM {$table} WHERE completed=1 AND user_id=%d AND step_id IN ({$placeholders})",
-			$params
-		) );
-		if ( $completed_count >= count( $sibling_ids ) ) {
-			applity_update_lesson_progress( $user_id, $lesson_id, 'COMPLETED' );
-		}
-	}
+	// Auto-complete the lesson if all sibling steps are now done.
+	applity_maybe_complete_lesson( $user_id, $lesson_id );
 
 	$total_xp = (int) get_user_meta( $user_id, 'applity_xp', true ) + $xp_awarded;
 	update_user_meta( $user_id, 'applity_xp', $total_xp );
