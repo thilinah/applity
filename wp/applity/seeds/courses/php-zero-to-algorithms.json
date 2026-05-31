@@ -1129,7 +1129,46 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Make a price tag",
+            "intro": "The challenge wants `greeting`. Here's a **similar** problem — building a price tag with string interpolation. Learn the trick, then adapt it. 👇",
+            "summary": "**The idea:** *fill in a template* — no loop or branching.\n\n1. Spot the fixed text and the changing values.\n2. Slot each value into the template (an f-string / string interpolation).\n3. Return the finished text.\n\nThe diagram shows the values sliding into the template. Any \"build a message or label from values\" task works this way.",
+            "segments": [
+              {
+                "code": "function makeTag($item, $price) {",
+                "explanation": "Defines `makeTag` with two inputs. In PHP, parameters and variables start with `$` and the body is inside `{ }`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "makeTag",
+                  "inputs": [
+                    {
+                      "name": "item",
+                      "shape": "\"Pen\"",
+                      "type": "text"
+                    },
+                    {
+                      "name": "price",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "\"Pen: $3\""
+                }
+              },
+              {
+                "code": "  return \"$item: \\$$price\";\n}",
+                "explanation": "Inside double quotes, `$item` and `$price` are replaced with their values, and `\\$` is a literal `$`. So `makeTag(\"Pen\", 3)` returns `\"Pen: $3\"`.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"$item: \\$$price\"",
+                  "to": "\"Pen: $3\"",
+                  "label": "item=\"Pen\", price=3",
+                  "title": "interpolate the values"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🌱 Your very first steps as a coder. Talk to the computer with print, put values into boxes called variables, and bend words to your will."
@@ -1866,7 +1905,59 @@
           "visibleTestCount": 3,
           "topic": "conditionals",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Smaller of two",
+            "intro": "The challenge asks for the *larger* number. Here's the **opposite** — the *smaller* one — to learn compare-and-pick. 👇",
+            "summary": "**The idea:** *compare two values and pick one*.\n\n1. Pick a rule that names the winner (here `a <= b` → `a`).\n2. If it holds, return that one right away.\n3. Otherwise return the other.\n\nExactly one value comes back. Every \"which of the two?\" question has this shape — only the comparison changes.",
+            "segments": [
+              {
+                "code": "function smaller($a, $b) {",
+                "explanation": "Defines `smaller`, taking two numbers.",
+                "visual": {
+                  "kind": "function",
+                  "name": "smaller",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "7",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "the smaller"
+                }
+              },
+              {
+                "code": "  if ($a <= $b) {\n    return $a;\n  }",
+                "explanation": "If `$a` is less than or equal to `$b`, it's the smaller — return it.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "a",
+                  "right": "b",
+                  "op": "≤",
+                  "win": "left",
+                  "result": "a ≤ b  →  return a"
+                }
+              },
+              {
+                "code": "  return $b;\n}",
+                "explanation": "Otherwise `$b` was smaller, so return it.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "a",
+                  "right": "b",
+                  "op": ">",
+                  "win": "right",
+                  "result": "otherwise  →  return b"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🛤️ Teach your code to choose. Yes/no questions, two roads, and the magic of if / else that turns one program into many."
@@ -2590,7 +2681,84 @@
           "visibleTestCount": 3,
           "topic": "loops",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Add a range of numbers",
+            "intro": "The challenge sums `1…n`. Here's a **more general** cousin — summing `a` to `b` — same accumulator loop. 👇",
+            "summary": "**The idea:** combine many values into one with an **accumulator**.\n\n1. Start a total at the base value (0 for adding).\n2. Loop over exactly the values you need.\n3. Fold each one into the total.\n4. Return it after the loop.\n\nPicture a bucket you drop each number into (the diagram above). The same recipe covers summing, multiplying or counting — only the start value and per-item step change.",
+            "segments": [
+              {
+                "code": "function addRange($a, $b) {",
+                "explanation": "Defines `addRange`, taking a start `$a` and end `$b`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "addRange",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "6",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "total"
+                }
+              },
+              {
+                "code": "  $total = 0;",
+                "explanation": "An **accumulator** starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "0",
+                  "title": "start the counter"
+                }
+              },
+              {
+                "code": "  for ($i = $a; $i <= $b; $i++) {",
+                "explanation": "Loop `$i` from `$a` up to and including `$b`.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "label": "a = 3 … b = 6"
+                }
+              },
+              {
+                "code": "    $total += $i;\n  }",
+                "explanation": "Add each number onto the running total.",
+                "visual": {
+                  "kind": "accumulate",
+                  "items": [
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "op": "+",
+                  "start": 0,
+                  "result": 18
+                }
+              },
+              {
+                "code": "  return $total;\n}",
+                "explanation": "Return the sum once the loop ends.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "18"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🔁 Stop copy-pasting forever. Loops let you do the same job 5 or 50,000 times without typing it twice."
@@ -3346,7 +3514,39 @@
           "visibleTestCount": 3,
           "topic": "operators",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Multiple of three?",
+            "intro": "The challenge checks *even*. Here's the same **remainder** idea for a different divisor — multiple of 3? 👇",
+            "summary": "**The idea:** the **remainder** tells you about divisibility.\n\n1. Divide and look at the remainder (`n % 3`).\n2. A remainder of 0 means it divides evenly.\n\nThe dots in the diagram group into threes with nothing left over. Swap the divisor for any \"is it a multiple of …?\" test.",
+            "segments": [
+              {
+                "code": "function isMultipleOf3($n) {",
+                "explanation": "Defines `isMultipleOf3`, taking a number `$n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "isMultipleOf3",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "9",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "true / false"
+                }
+              },
+              {
+                "code": "  return $n % 3 === 0;\n}",
+                "explanation": "`$n % 3` is the remainder when dividing by 3 — `0` means it divides evenly. `=== 0` gives the true/false answer.",
+                "visual": {
+                  "kind": "remainder",
+                  "n": 9,
+                  "by": 3
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🏷️ What's really inside your variables? Numbers, words, true/false — plus how to safely turn one type into another."
@@ -4097,7 +4297,134 @@
           "visibleTestCount": 3,
           "topic": "conditionals",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Size label",
+            "intro": "The challenge maps a score to a letter. Here's the same **if/elseif ladder** mapping a length to a size word. 👇",
+            "summary": "**The idea:** map a number to a label with an **ordered if/else ladder**.\n\n1. Check the thresholds from highest to lowest.\n2. The first match wins and returns — so you never need an upper bound.\n3. A final else catches everything left.\n\nThe highlighted row in the diagram is the band a value falls into. Order matters: checking low-to-high would mis-label.",
+            "segments": [
+              {
+                "code": "function sizeLabel($cm) {",
+                "explanation": "Defines `sizeLabel`, taking a length `$cm`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sizeLabel",
+                  "inputs": [
+                    {
+                      "name": "cm",
+                      "shape": "60",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "a size word"
+                }
+              },
+              {
+                "code": "  if ($cm >= 100) {\n    return \"huge\";\n  }",
+                "explanation": "100 or more → \"huge\", returned right away.",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "cm >= 100",
+                      "result": "huge"
+                    },
+                    {
+                      "cond": "cm >= 50",
+                      "result": "large"
+                    },
+                    {
+                      "cond": "cm >= 20",
+                      "result": "medium"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "small"
+                    }
+                  ],
+                  "highlight": 0
+                }
+              },
+              {
+                "code": "  elseif ($cm >= 50) {\n    return \"large\";\n  }",
+                "explanation": "Below 100 but 50+ → \"large\".",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "cm >= 100",
+                      "result": "huge"
+                    },
+                    {
+                      "cond": "cm >= 50",
+                      "result": "large"
+                    },
+                    {
+                      "cond": "cm >= 20",
+                      "result": "medium"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "small"
+                    }
+                  ],
+                  "highlight": 1
+                }
+              },
+              {
+                "code": "  elseif ($cm >= 20) {\n    return \"medium\";\n  }",
+                "explanation": "Below 50 but 20+ → \"medium\".",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "cm >= 100",
+                      "result": "huge"
+                    },
+                    {
+                      "cond": "cm >= 50",
+                      "result": "large"
+                    },
+                    {
+                      "cond": "cm >= 20",
+                      "result": "medium"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "small"
+                    }
+                  ],
+                  "highlight": 2
+                }
+              },
+              {
+                "code": "  else {\n    return \"small\";\n  }\n}",
+                "explanation": "Everything below 20 → \"small\".",
+                "visual": {
+                  "kind": "branches",
+                  "rows": [
+                    {
+                      "cond": "cm >= 100",
+                      "result": "huge"
+                    },
+                    {
+                      "cond": "cm >= 50",
+                      "result": "large"
+                    },
+                    {
+                      "cond": "cm >= 20",
+                      "result": "medium"
+                    },
+                    {
+                      "cond": "else",
+                      "result": "small"
+                    }
+                  ],
+                  "highlight": 3
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🪜 More than two roads. Stack else-if ladders, nest decisions inside decisions, and combine questions with and / or / not."
@@ -5155,7 +5482,84 @@
           "visibleTestCount": 3,
           "topic": "loops",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Count the digits",
+            "intro": "The challenge counts vowels. Here's the same **scan-and-count** for a different target — digit characters. 👇",
+            "summary": "**The idea:** *scan and count* — look at each character and tally the ones you want.\n\n1. Start a counter at 0.\n2. Walk each character.\n3. If it passes the test (here, it is a digit), add one.\n4. Return the count.\n\nThe highlighted cells in the diagram are the ones counted. Change the test to count anything (vowels, spaces, …).",
+            "segments": [
+              {
+                "code": "function countDigits($s) {",
+                "explanation": "Defines `countDigits`, taking a string `$s`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "countDigits",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"a1b2c\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "count"
+                }
+              },
+              {
+                "code": "  $count = 0;",
+                "explanation": "A counter starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "0",
+                  "title": "start at 0"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < strlen($s); $i++) {",
+                "explanation": "Loop by index from 0 to the string's length; `$s[$i]` is the character there.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "a",
+                    "1",
+                    "b",
+                    "2",
+                    "c"
+                  ],
+                  "highlight": [],
+                  "title": "look at each character"
+                }
+              },
+              {
+                "code": "    $ch = $s[$i];\n    if (strpos(\"0123456789\", $ch) !== false) {\n      $count += 1;\n    }\n  }",
+                "explanation": "`strpos` finds `$ch` inside the digit string (or returns `false`). If found, add one.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "a",
+                    "1",
+                    "b",
+                    "2",
+                    "c"
+                  ],
+                  "highlight": [
+                    1,
+                    3
+                  ],
+                  "counter": "digits found: 2"
+                }
+              },
+              {
+                "code": "  return $count;\n}",
+                "explanation": "Return how many digits we found.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "2"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns."
@@ -5904,7 +6308,82 @@
           "visibleTestCount": 3,
           "topic": "functions",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Multiply by repeated adding",
+            "intro": "The challenge multiplies `base` by itself `exp` times. Here's the **adding** version — same loop pattern. 👇",
+            "summary": "**The idea:** repeating an operation N times is a **loop with an accumulator**.\n\n1. Start at the identity (0 for adding).\n2. Loop the given number of times.\n3. Apply the step each pass.\n4. Return the result.\n\nThe diagram stacks the repeated steps into the total. Start at 1 and multiply instead, and the same loop computes a power.",
+            "segments": [
+              {
+                "code": "function repeatAdd($num, $times) {",
+                "explanation": "Defines `repeatAdd`, taking a number and a repeat count.",
+                "visual": {
+                  "kind": "function",
+                  "name": "repeatAdd",
+                  "inputs": [
+                    {
+                      "name": "num",
+                      "shape": "4",
+                      "type": "number"
+                    },
+                    {
+                      "name": "times",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "num × times"
+                }
+              },
+              {
+                "code": "  $total = 0;",
+                "explanation": "Start at 0 — the right starting point for **adding**.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "0",
+                  "title": "start at 0"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < $times; $i++) {",
+                "explanation": "Repeat `$times` times.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "+num",
+                    "+num",
+                    "+num"
+                  ],
+                  "label": "repeat times times (here 3)"
+                }
+              },
+              {
+                "code": "    $total += $num;\n  }",
+                "explanation": "Each pass adds `$num` once more.",
+                "visual": {
+                  "kind": "accumulate",
+                  "items": [
+                    4,
+                    4,
+                    4
+                  ],
+                  "op": "+",
+                  "start": 0,
+                  "result": 12
+                }
+              },
+              {
+                "code": "  return $total;\n}",
+                "explanation": "Return the result.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "12"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🧰 Build your own commands. Functions bundle work into a name you can reuse — your first taste of real coding power."
@@ -6958,7 +7437,72 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Every other character",
+            "intro": "The challenge reverses a string. Here's a sibling — keeping **every 2nd character** — to learn stepping through indices. 👇",
+            "summary": "**The idea:** keep the characters at every second position (0, 2, 4 …).\n\n1. Walk those positions — a stepped slice, or a loop that jumps by 2.\n2. Collect each character you land on.\n3. Return the result.\n\nThe diagram shows which indices are kept. The same stepping idea, run backwards, walks the string in reverse.",
+            "segments": [
+              {
+                "code": "function everyOther($s) {",
+                "explanation": "Defines `everyOther`, taking a string `$s`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "everyOther",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"hello\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "every 2nd char"
+                }
+              },
+              {
+                "code": "  $result = \"\";",
+                "explanation": "Start with an empty string to build into.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "\"\"",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < strlen($s); $i += 2) {",
+                "explanation": "`$i += 2` makes the index jump by two each time — 0, 2, 4 …",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "s[0]",
+                    "s[2]",
+                    "s[4]"
+                  ],
+                  "label": "indices 0, 2, 4 …"
+                }
+              },
+              {
+                "code": "    $result .= $s[$i];\n  }",
+                "explanation": "`.=` appends the character at each stepped index.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"hello\"",
+                  "to": "\"hlo\"",
+                  "label": "keep every 2nd"
+                }
+              },
+              {
+                "code": "  return $result;\n}",
+                "explanation": "Return the built-up string.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "\"hlo\""
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🧵 Words are sequences. Slice them, search them, transform them — string superpowers for handling real-world text."
@@ -8009,7 +8553,48 @@
           "visibleTestCount": 3,
           "topic": "collections",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Any duplicates?",
+            "intro": "The challenge counts distinct values. Here's a close cousin — does the list **have** duplicates? 👇",
+            "summary": "**The idea:** a **set** keeps only distinct values, so its size reveals repeats.\n\n1. Build a set from the list (duplicates collapse).\n2. Compare its size to the original length.\n3. If they differ, something repeated.\n\nThe diagram shows the duplicates collapsing — comparing the two counts is a quick test for repeats.",
+            "segments": [
+              {
+                "code": "function hasDuplicates($items) {",
+                "explanation": "Defines `hasDuplicates`, taking a list.",
+                "visual": {
+                  "kind": "function",
+                  "name": "hasDuplicates",
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "shape": "[1, 2, 2, 3]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "true / false"
+                }
+              },
+              {
+                "code": "  return count(array_unique($items)) !== count($items);\n}",
+                "explanation": "`array_unique` removes duplicates. If its `count` differs from the original list's, the list had repeats.",
+                "visual": {
+                  "kind": "dedupe",
+                  "items": [
+                    1,
+                    2,
+                    2,
+                    3
+                  ],
+                  "unique": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "📋 One variable, many things. Arrays, associative arrays, and unique-value tricks — the boxes that hold everything else in computing."
@@ -8741,7 +9326,51 @@
           "visibleTestCount": 3,
           "topic": "recursion",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Recursive sum",
+            "intro": "The challenge is recursive factorial. Here's the same **recursion** shape adding instead of multiplying. 👇",
+            "summary": "**The idea:** **recursion** — solve a big case by trusting a smaller one.\n\n1. Find the base case that needs no work (an empty / zero input).\n2. Build this answer from the next-smaller call.\n\nEach call peels off one piece and hands the rest onward, until the base case stops it — the expansion in the diagram is the calls unrolling. Always ask: what is the simplest case, and how do I build on the next one down?",
+            "segments": [
+              {
+                "code": "function sumToRec($n) {",
+                "explanation": "Defines `sumToRec`, taking a number `$n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sumToRec",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "1 + … + n"
+                }
+              },
+              {
+                "code": "  if ($n === 0) {\n    return 0;\n  }",
+                "explanation": "The **base case** stops the recursion: the sum down to 0 is 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "sumToRec(0)",
+                  "to": "0",
+                  "label": "base case",
+                  "title": "the stopping point"
+                }
+              },
+              {
+                "code": "  return $n + sumToRec($n - 1);\n}",
+                "explanation": "The **recursive step**: add `$n` to the sum of everything below it.",
+                "visual": {
+                  "kind": "recursion",
+                  "expansion": "4 + 3 + 2 + 1",
+                  "result": 10,
+                  "base": "each call adds n, then shrinks n by 1 until 0"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🔍 Be a code detective. Trace bugs line by line, then meet recursion — functions that call themselves like Russian dolls."
@@ -9786,7 +10415,154 @@
           "visibleTestCount": 3,
           "topic": "searching",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Search a sorted list",
+            "intro": "The challenge returns the *index* via binary search. Here's the same halving search returning just **true/false**. 👇",
+            "summary": "**The idea:** when data is **sorted**, throw away half the search each step (binary search).\n\n1. Track the live section with two markers (the whole list to start).\n2. Look at the middle.\n3. Match → done; too small → search the right half; too big → the left half.\n4. Repeat until the section is empty.\n\nThe shrinking band in the diagram halves each round — far faster than checking every item.",
+            "segments": [
+              {
+                "code": "function containsSorted($arr, $target) {",
+                "explanation": "A **sorted** list `$arr` and the `$target` we're checking for.",
+                "visual": {
+                  "kind": "function",
+                  "name": "containsSorted",
+                  "inputs": [
+                    {
+                      "name": "arr",
+                      "shape": "[1, 3, 5, 7, 9]",
+                      "type": "sorted list"
+                    },
+                    {
+                      "name": "target",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "true / false"
+                }
+              },
+              {
+                "code": "  $low = 0;\n  $high = count($arr) - 1;",
+                "explanation": "Markers for the section still in play — the whole list to start.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "search the whole list (low=0, high=4)"
+                }
+              },
+              {
+                "code": "  while ($low <= $high) {",
+                "explanation": "Keep going while a section remains.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "keep going while low ≤ high"
+                }
+              },
+              {
+                "code": "    $mid = intdiv($low + $high, 2);",
+                "explanation": "The middle index. `intdiv` keeps it a whole number.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "middle index = 2"
+                }
+              },
+              {
+                "code": "    if ($arr[$mid] === $target) {\n      return true;\n    }",
+                "explanation": "Middle equals the target → return true.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "found": 2,
+                  "note": "arr[2] = 5 = target → true"
+                }
+              },
+              {
+                "code": "    elseif ($arr[$mid] < $target) {\n      $low = $mid + 1;\n    }",
+                "explanation": "Middle too small → search the right half.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 3,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "too small → search the right half"
+                }
+              },
+              {
+                "code": "    else {\n      $high = $mid - 1;\n    }\n  }",
+                "explanation": "Middle too big → search the left half.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 1,
+                  "mid": 2,
+                  "note": "too big → search the left half"
+                }
+              },
+              {
+                "code": "  return false;\n}",
+                "explanation": "Section empty without a match → not present.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "not found",
+                  "to": "false"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🏆 The classic algorithms every coder learns. Recipes for finding things and putting them in order, plus how fast each one is."
@@ -10499,7 +11275,92 @@
           "visibleTestCount": 3,
           "topic": "stacks",
           "sortOrder": 1,
-          "minAge": 10
+          "minAge": 10,
+          "training": {
+            "title": "Balanced parentheses",
+            "intro": "The challenge handles `()`, `[]` and `{}`. Here's the simpler **one-bracket** version so the stack idea is clear. 👇",
+            "summary": "**The idea:** matching pairs are a job for a **stack**.\n\n1. Keep a stack of unmatched openers.\n2. Push on an opening bracket.\n3. On a closing bracket, pop its partner — an empty stack means unbalanced.\n4. Balanced means the stack is empty at the end.\n\nThe diagram shows the stack growing and shrinking. The same push/pop idea extends to several bracket types with a small lookup.",
+            "segments": [
+              {
+                "code": "function parensBalanced($s) {",
+                "explanation": "Defines `parensBalanced`, taking a string of round brackets.",
+                "visual": {
+                  "kind": "function",
+                  "name": "parensBalanced",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"(())\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "true / false"
+                }
+              },
+              {
+                "code": "  $stack = [];",
+                "explanation": "An empty **stack** (an array) for openers waiting to be closed.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": false,
+                  "note": "start with an empty stack"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < strlen($s); $i++) {\n    $ch = $s[$i];",
+                "explanation": "Read each bracket `$ch` in turn.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "(",
+                    "(",
+                    ")",
+                    ")"
+                  ],
+                  "highlight": [],
+                  "title": "read each bracket"
+                }
+              },
+              {
+                "code": "    if ($ch === \"(\") {\n      $stack[] = $ch;\n    }",
+                "explanation": "An opening bracket is **pushed** on with `$stack[] = ...`.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "(",
+                    "("
+                  ],
+                  "ok": false,
+                  "note": "push every \"(\"",
+                  "action": "push"
+                }
+              },
+              {
+                "code": "    elseif ($ch === \")\") {\n      if (count($stack) === 0) {\n        return false;\n      }\n      array_pop($stack);\n    }\n  }",
+                "explanation": "A `)` must match an opener: empty stack → unbalanced; otherwise `array_pop` removes one.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "("
+                  ],
+                  "ok": false,
+                  "note": "a \")\" pops the last \"(\"",
+                  "action": "pop"
+                }
+              },
+              {
+                "code": "  return count($stack) === 0;\n}",
+                "explanation": "Empty stack at the end → every bracket matched.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": true,
+                  "note": "empty at the end → balanced ✓"
+                }
+              }
+            ]
+          }
         }
       ],
       "description": "🥞 Data structures with rules. Stacks (last in, first out) and queues (first in, first out) — the building blocks of bigger systems."

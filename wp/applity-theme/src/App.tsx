@@ -27,7 +27,12 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* translate="no": in-browser page translators (Chrome auto-translate /
+          Google Translate) wrap text nodes in <font> elements, which desyncs
+          React's virtual DOM from the real DOM and throws
+          "Failed to execute 'insertBefore' on 'Node'" during reconciliation.
+          Excluding the React-managed subtree from translation prevents it. */}
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900" translate="no">
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />

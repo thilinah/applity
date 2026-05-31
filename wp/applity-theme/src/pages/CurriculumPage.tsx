@@ -1,7 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courseApi, type Course } from '../api/courses';
 import { Sparkle } from '../components/Kids/KidArt';
+
+// Display order + names for the language filter (icons come from LANG_THEME).
+const LANG_ORDER = ['python', 'javascript', 'php', 'rust'];
+const LANG_LABEL: Record<string, string> = {
+  python: 'Python',
+  javascript: 'JavaScript',
+  php: 'PHP',
+  rust: 'Rust',
+};
+const langOf = (c: Course) => c.language ?? 'python';
 
 // Kid-friendly accents per language so each course card feels distinct.
 const LANG_THEME: Record<string, { emoji: string; accent: string; border: string; tilt: string }> = {
@@ -23,6 +33,8 @@ const DIFFICULTY_BADGE: Record<string, { label: string; emoji: string; className
 export default function CurriculumPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
+  // null = show all languages; otherwise filter to the picked one.
+  const [langFilter, setLangFilter] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -31,6 +43,20 @@ export default function CurriculumPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  // Languages actually present in the catalogue, in our preferred order.
+  const availableLangs = useMemo(() => {
+    const present = new Set(courses.map(langOf));
+    const ordered = LANG_ORDER.filter((l) => present.has(l));
+    // Append any languages we don't have a preferred slot for.
+    for (const l of present) if (!ordered.includes(l)) ordered.push(l);
+    return ordered;
+  }, [courses]);
+
+  const visibleCourses = useMemo(
+    () => (langFilter ? courses.filter((c) => langOf(c) === langFilter) : courses),
+    [courses, langFilter],
+  );
 
   if (loading) return <div className="p-8 text-center text-gray-500">Loading courses...</div>;
 
@@ -42,8 +68,47 @@ export default function CurriculumPage() {
         <Sparkle className="w-7 h-7 text-pink-400 kid-sparkle" style={{ animationDelay: '0.8s' }} />
       </div>
 
+      {/* Language filter — tap an icon to show only that language's courses. */}
+      {availableLangs.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 mb-6" role="group" aria-label="Filter courses by language">
+          <button
+            type="button"
+            onClick={() => setLangFilter(null)}
+            aria-pressed={langFilter === null}
+            className={`px-3 py-1.5 rounded-full text-sm font-semibold border-2 transition ${
+              langFilter === null
+                ? 'bg-indigo-600 border-indigo-600 text-white'
+                : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-indigo-400'
+            }`}
+          >
+            All
+          </button>
+          {availableLangs.map((lang) => {
+            const active = langFilter === lang;
+            const label = LANG_LABEL[lang] || lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setLangFilter(active ? null : lang)}
+                aria-pressed={active}
+                title={`Show only ${label} courses`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold border-2 transition ${
+                  active
+                    ? 'bg-indigo-600 border-indigo-600 text-white'
+                    : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-indigo-400'
+                }`}
+              >
+                <span aria-hidden className="text-base leading-none">{themeFor(lang).emoji}</span>
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="grid sm:grid-cols-2 gap-6">
-        {courses.map((course) => {
+        {visibleCourses.map((course) => {
           const theme = themeFor(course.language);
           const moduleCount = course.modules?.length ?? 0;
           const lessonCount = (course.modules ?? []).reduce((s, m) => s + (m.lessons?.length ?? 0), 0);

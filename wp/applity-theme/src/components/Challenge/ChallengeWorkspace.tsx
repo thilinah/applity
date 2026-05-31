@@ -49,6 +49,14 @@ export const languageLabel: Record<string, string> = {
   rust: 'Rust',
 };
 
+// Emoji icon per language — kept in sync with the curriculum cards / lesson header.
+export const languageIcon: Record<string, string> = {
+  python: '🐍',
+  javascript: '⚡',
+  php: '🐘',
+  rust: '🦀',
+};
+
 /** Pull the first N visible test cases (defaults to 3). The rest are hidden
  *  in the UI but still shipped to the browser for grading after Submit. */
 function visibleCases(c: Challenge): ChallengeTestCase[] {

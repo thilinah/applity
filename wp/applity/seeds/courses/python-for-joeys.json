@@ -51,7 +51,41 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 6
+          "minAge": 6,
+          "training": {
+            "title": "Cheer for a name",
+            "intro": "Joey's challenge wants `greet`. Here's a **cheer** instead — same f-string trick. 👇",
+            "summary": "**The idea:** *fill in a template* with an f-string.\n\n1. Drop the name into the fixed phrase.\n2. Return the text.\n\nThe diagram shows the name sliding in. Change the words to make any greeting or message.",
+            "segments": [
+              {
+                "code": "def cheer(name):",
+                "explanation": "Defines `cheer`, taking a `name`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "cheer",
+                  "inputs": [
+                    {
+                      "name": "name",
+                      "shape": "\"Joey\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "\"Go, Joey!\""
+                }
+              },
+              {
+                "code": "    return f\"Go, {name}!\"",
+                "explanation": "An f-string drops `{name}` into the text and returns it.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "f\"Go, {name}!\"",
+                  "to": "\"Go, Joey!\"",
+                  "label": "name=\"Joey\"",
+                  "title": "fill the slot"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -280,7 +314,45 @@
           "visibleTestCount": 3,
           "topic": "numbers",
           "sortOrder": 1,
-          "minAge": 6
+          "minAge": 6,
+          "training": {
+            "title": "Multiply two numbers",
+            "intro": "Joey's `addUp` adds two numbers. Here's the same idea **multiplying**. 👇",
+            "summary": "**The idea:** a single **arithmetic expression**, returned.\n\n1. Multiply the two inputs and return.\n\nNothing else needed. Swapping the operator turns this into add, subtract, and so on.",
+            "segments": [
+              {
+                "code": "def times(a, b):",
+                "explanation": "Defines `times`, taking two numbers.",
+                "visual": {
+                  "kind": "function",
+                  "name": "times",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "2",
+                      "type": "number"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "a × b"
+                }
+              },
+              {
+                "code": "    return a * b",
+                "explanation": "Multiply them and return the result.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "a × b",
+                  "to": "6",
+                  "label": "multiply"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -501,7 +573,45 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 6
+          "minAge": 6,
+          "training": {
+            "title": "Join with a dash",
+            "intro": "Joey's `stick` joins words with a space. Here's the same glue with a **dash**. 👇",
+            "summary": "**The idea:** glue two strings with a separator between them.\n\n1. Put the separator between the two words and return.\n\nChange the separator (a space, comma, …) for any \"stick these together\" task.",
+            "segments": [
+              {
+                "code": "def joinDash(a, b):",
+                "explanation": "Defines `joinDash`, taking two words.",
+                "visual": {
+                  "kind": "function",
+                  "name": "joinDash",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "\"Joey\"",
+                      "type": "text"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "\"hops\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "\"a-b\""
+                }
+              },
+              {
+                "code": "    return a + \"-\" + b",
+                "explanation": "Join them with a dash in the middle and return.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "a + \"-\" + b",
+                  "to": "\"Joey-hops\"",
+                  "label": "glue with a dash"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -719,7 +829,63 @@
           "visibleTestCount": 3,
           "topic": "loops",
           "sortOrder": 1,
-          "minAge": 6
+          "minAge": 6,
+          "training": {
+            "title": "Count down to 1",
+            "intro": "Joey's `countTo` counts **up**. Here's the same list-building counting **down**. 👇",
+            "summary": "**The idea:** build a list with a loop that runs **backwards**.\n\n1. Start an empty list.\n2. Loop from n down to 1.\n3. Append each number.\n4. Return the list.\n\nThe diagram shows the descending values. Run the loop upward instead to count up.",
+            "segments": [
+              {
+                "code": "def countDown(n):",
+                "explanation": "Defines `countDown`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "countDown",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[3, 2, 1]"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for i in range(n, 0, -1):\n        result.append(i)",
+                "explanation": "Count from `n` down to 1, adding each number.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    3,
+                    2,
+                    1
+                  ],
+                  "label": "count DOWN from n"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[3, 2, 1]",
+                  "title": "the list"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -914,7 +1080,64 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 6
+          "minAge": 6,
+          "training": {
+            "title": "A line of dashes",
+            "intro": "Joey's `stars` draws stars. Here's the same line-building with **dashes**. 👇",
+            "summary": "**The idea:** build a string by repeating a character.\n\n1. Start with an empty string.\n2. Add the character n times in a loop.\n3. Return it.\n\nThe diagram shows the line growing. (Most languages also let you multiply a string by n.)",
+            "segments": [
+              {
+                "code": "def dashes(n):",
+                "explanation": "Defines `dashes`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "dashes",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "\"----\""
+                }
+              },
+              {
+                "code": "    result = \"\"",
+                "explanation": "Start with an empty string.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "\"\"",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for i in range(n):\n        result += \"-\"",
+                "explanation": "Add a dash `n` times.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  "label": "add a dash n times"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the finished line.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "\"----\"",
+                  "title": "n dashes"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [

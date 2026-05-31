@@ -359,7 +359,54 @@
           "visibleTestCount": 3,
           "topic": "lists",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Second smallest",
+            "intro": "The challenge finds the **second largest**. Here's the mirror — the **second smallest** — same dedupe-sort-pick. 👇",
+            "summary": "**The idea:** *dedupe, sort, then pick by position*.\n\n1. Remove duplicates and sort the values.\n2. Take the one at index 1.\n\nThe diagram shows the sorted distinct values. Pick from the other end (second-to-last) for the second largest.",
+            "segments": [
+              {
+                "code": "def secondSmallest(nums):",
+                "explanation": "Defines the function, taking a list `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "secondSmallest",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[3, 1, 4, 1, 5]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "2nd smallest"
+                }
+              },
+              {
+                "code": "    distinct = sorted(set(nums))",
+                "explanation": "Remove duplicates and sort, so the distinct values are in order.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "set(nums)",
+                  "to": "[1, 3, 4, 5]",
+                  "label": "dedupe & sort"
+                }
+              },
+              {
+                "code": "    return distinct[1]",
+                "explanation": "The second smallest sits at index 1 — return it.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    1,
+                    3,
+                    4,
+                    5
+                  ],
+                  "label": "index 1 → the 2nd smallest"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -670,7 +717,92 @@
           "visibleTestCount": 3,
           "topic": "stacks",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Balanced parentheses",
+            "intro": "The challenge handles `()`, `[]` and `{}`. Here's the simpler **one-bracket** version so the stack idea is clear. 👇",
+            "summary": "**The idea:** matching pairs are a job for a **stack**.\n\n1. Keep a stack of unmatched openers.\n2. Push on an opening bracket.\n3. On a closing bracket, pop its partner — an empty stack means unbalanced.\n4. Balanced means the stack is empty at the end.\n\nThe diagram shows the stack growing and shrinking. The same push/pop idea extends to several bracket types with a small lookup.",
+            "segments": [
+              {
+                "code": "def parensBalanced(s):",
+                "explanation": "Defines `parensBalanced`, taking a string of round brackets.",
+                "visual": {
+                  "kind": "function",
+                  "name": "parensBalanced",
+                  "inputs": [
+                    {
+                      "name": "s",
+                      "shape": "\"(())\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "true / false"
+                }
+              },
+              {
+                "code": "    stack = []",
+                "explanation": "An empty **stack** for openers waiting to be closed.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": false,
+                  "note": "start with an empty stack"
+                }
+              },
+              {
+                "code": "    for ch in s:",
+                "explanation": "Read each bracket in turn.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "(",
+                    "(",
+                    ")",
+                    ")"
+                  ],
+                  "highlight": [],
+                  "title": "read each bracket"
+                }
+              },
+              {
+                "code": "        if ch == \"(\":\n            stack.append(ch)",
+                "explanation": "An opening bracket is **pushed** on.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "(",
+                    "("
+                  ],
+                  "ok": false,
+                  "note": "push every \"(\"",
+                  "action": "push"
+                }
+              },
+              {
+                "code": "        elif ch == \")\":\n            if not stack:\n                return False\n            stack.pop()",
+                "explanation": "A `)` must match an opener: empty stack → unbalanced; otherwise **pop** one off.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [
+                    "("
+                  ],
+                  "ok": false,
+                  "note": "a \")\" pops the last \"(\"",
+                  "action": "pop"
+                }
+              },
+              {
+                "code": "    return len(stack) == 0",
+                "explanation": "Empty stack at the end → every bracket matched.",
+                "visual": {
+                  "kind": "stack",
+                  "items": [],
+                  "ok": true,
+                  "note": "empty at the end → balanced ✓"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1006,7 +1138,68 @@
           "visibleTestCount": 3,
           "topic": "queues",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "First one out (queue)",
+            "intro": "The challenge plays Hot Potato to the end. Here's a **single round** — who's out first — using the same queue. 👇",
+            "summary": "**The idea:** a **queue** models passing or rotating — take from the front, add to the back.\n\n1. Copy the names into a queue.\n2. Move the front to the back k times.\n3. Remove the new front — that is who is out.\n\nThe diagram shows the rotation. Wrap this in an \"until one remains\" loop to run a full elimination game.",
+            "segments": [
+              {
+                "code": "def firstOut(names, k):",
+                "explanation": "Defines the function, taking `names` and a count `k`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "firstOut",
+                  "inputs": [
+                    {
+                      "name": "names",
+                      "shape": "[\"a\",\"b\",…]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "k",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "who is out"
+                }
+              },
+              {
+                "code": "    queue = list(names)",
+                "explanation": "Copy the names into a **queue** — take from the front, add to the back.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "names",
+                  "to": "queue",
+                  "label": "copy into a queue"
+                }
+              },
+              {
+                "code": "    for _ in range(k):\n        queue.append(queue.pop(0))",
+                "explanation": "Pass the potato `k` times: move the front person to the back.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "label": "move front → back, k times"
+                }
+              },
+              {
+                "code": "    return queue.pop(0)",
+                "explanation": "The person now at the front is out — remove and return them.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "front of queue",
+                  "to": "\"d\"",
+                  "label": "remove & return"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1384,7 +1577,60 @@
           "visibleTestCount": 3,
           "topic": "trees",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Sum a tree",
+            "intro": "The challenge **counts** tree nodes. Here's the same recursion **summing** the values instead. 👇",
+            "summary": "**The idea:** a tree is naturally handled by **recursion**.\n\n1. Start with this node's own value.\n2. For each child, recurse and add its total.\n3. Return the running total.\n\nEach node trusts its children to total themselves. Count nodes instead of summing values, and it is the same shape with 1 per node.",
+            "segments": [
+              {
+                "code": "def sumTree(tree):",
+                "explanation": "Defines the function, taking a `tree` node `{value, children}`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sumTree",
+                  "inputs": [
+                    {
+                      "name": "tree",
+                      "shape": "{value, children}",
+                      "type": "tree"
+                    }
+                  ],
+                  "output": "sum of values"
+                }
+              },
+              {
+                "code": "    total = tree[\"value\"]",
+                "explanation": "Start the total with this node's own value.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "tree.value",
+                  "label": "start with this value"
+                }
+              },
+              {
+                "code": "    for child in tree[\"children\"]:\n        total += sumTree(child)",
+                "explanation": "For each child subtree, **recurse** and add its total.",
+                "visual": {
+                  "kind": "recursion",
+                  "expansion": "value + Σ children",
+                  "result": "10",
+                  "base": "recurse into each child"
+                }
+              },
+              {
+                "code": "    return total",
+                "explanation": "Return the total for this whole subtree.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "total",
+                  "to": "10",
+                  "label": "subtree total"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1721,7 +1967,154 @@
           "visibleTestCount": 3,
           "topic": "binary-trees",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Index by binary search",
+            "intro": "The challenge returns **true/false** via binary search. Here's the same search returning the **index** instead. 👇",
+            "summary": "**The idea:** on **sorted** data, halve the search each step.\n\n1. Track the live section with two markers.\n2. Check the middle; return its index on a match.\n3. Too small → go right; too big → go left.\n4. Repeat until empty, then report \"not found\".\n\nThe shrinking band in the diagram halves each round. Returning true/false instead of the index gives a simple \"contains\" check.",
+            "segments": [
+              {
+                "code": "def binaryIndex(values, target):",
+                "explanation": "A **sorted** list `values` and the `target` to find.",
+                "visual": {
+                  "kind": "function",
+                  "name": "binaryIndex",
+                  "inputs": [
+                    {
+                      "name": "values",
+                      "shape": "[1, 3, 5, 7, 9]",
+                      "type": "sorted list"
+                    },
+                    {
+                      "name": "target",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "index or -1"
+                }
+              },
+              {
+                "code": "    low = 0\n    high = len(values) - 1",
+                "explanation": "Markers for the section still in play — the whole list to start.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "whole list (low=0, high=4)"
+                }
+              },
+              {
+                "code": "    while low <= high:",
+                "explanation": "Keep going while a section remains.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "note": "while low ≤ high"
+                }
+              },
+              {
+                "code": "        mid = (low + high) // 2",
+                "explanation": "The middle index (whole-number division).",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "middle index = 2"
+                }
+              },
+              {
+                "code": "        if values[mid] == target:\n            return mid",
+                "explanation": "Middle equals the target → return its index.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "found": 2,
+                  "note": "values[2] = 5 = target → index 2"
+                }
+              },
+              {
+                "code": "        elif values[mid] < target:\n            low = mid + 1",
+                "explanation": "Middle too small → search the right half.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 3,
+                  "high": 4,
+                  "mid": 2,
+                  "note": "too small → right half"
+                }
+              },
+              {
+                "code": "        else:\n            high = mid - 1",
+                "explanation": "Middle too big → search the left half.",
+                "visual": {
+                  "kind": "bsearch",
+                  "values": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                  ],
+                  "target": 5,
+                  "low": 0,
+                  "high": 1,
+                  "mid": 2,
+                  "note": "too big → left half"
+                }
+              },
+              {
+                "code": "    return -1",
+                "explanation": "Section empty without a match → return -1.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "not found",
+                  "to": "-1"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -2059,7 +2452,89 @@
           "visibleTestCount": 3,
           "topic": "graphs",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Breadth-first visit order",
+            "intro": "The challenge **counts** reachable nodes. Here's the same BFS returning the **visit order** instead. 👇",
+            "summary": "**The idea:** **BFS** explores a graph level by level with a **queue** and a **visited** set.\n\n1. Start with the start node visited and queued.\n2. Take the front node; queue any unvisited neighbours (marking them visited).\n3. Repeat until the queue is empty.\n\nThe queue makes nearer nodes come out first. Return the count of visited nodes for \"how many are reachable\".",
+            "segments": [
+              {
+                "code": "def bfsOrder(adj, start):",
+                "explanation": "Defines the function, taking a graph `adj` (node → neighbours) and a `start`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "bfsOrder",
+                  "inputs": [
+                    {
+                      "name": "adj",
+                      "shape": "node → [neighbours]",
+                      "type": "graph"
+                    },
+                    {
+                      "name": "start",
+                      "shape": "\"a\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "visit order"
+                }
+              },
+              {
+                "code": "    visited = [start]",
+                "explanation": "Mark the start as visited.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "visited",
+                  "to": "[\"a\"]",
+                  "label": "mark start visited"
+                }
+              },
+              {
+                "code": "    queue = [start]",
+                "explanation": "A **queue** of nodes still to explore, beginning with the start.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "queue",
+                  "to": "[\"a\"]",
+                  "label": "to-visit queue"
+                }
+              },
+              {
+                "code": "    while queue:",
+                "explanation": "Keep going while the queue isn't empty.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "queue",
+                  "to": "front → out",
+                  "label": "process until empty"
+                }
+              },
+              {
+                "code": "        node = queue.pop(0)\n        for nb in adj[node]:\n            if nb not in visited:\n                visited.append(nb)\n                queue.append(nb)",
+                "explanation": "Take the front node; add any unvisited neighbours to visited and the queue.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "a",
+                    "b",
+                    "c",
+                    "d"
+                  ],
+                  "label": "add unseen neighbours"
+                }
+              },
+              {
+                "code": "    return visited",
+                "explanation": "Return the nodes in the order they were visited.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "visited",
+                  "to": "[\"a\",\"b\",\"c\",\"d\"]",
+                  "label": "BFS order"
+                }
+              }
+            ]
+          }
         }
       ]
     }

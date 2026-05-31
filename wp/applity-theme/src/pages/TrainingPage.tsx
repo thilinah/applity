@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { trainingApi, type Training } from '../api/trainings';
 import { RobotPal } from '../components/Kids/KidArt';
 import TrainingVisual from '../components/Training/TrainingVisual';
+import { languageIcon } from '../components/Challenge/ChallengeWorkspace';
 
 const languageLabel: Record<string, string> = {
   python: 'Python',
@@ -98,7 +99,14 @@ export default function TrainingPage() {
                           : 'border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
                       }`}
                     >
-                      <span className="font-medium block truncate">{t.title}</span>
+                      <span className="font-medium flex items-center gap-1.5">
+                        {t.language && (
+                          <span className="flex-shrink-0" aria-hidden title={languageLabel[t.language] || t.language}>
+                            {languageIcon[t.language] ?? '💻'}
+                          </span>
+                        )}
+                        <span className="truncate">{t.title}</span>
+                      </span>
                       <span className="text-[11px] text-gray-500 dark:text-gray-400">
                         {t.language ? (languageLabel[t.language] || t.language) : ''}
                         {t.segments?.length ? ` · ${t.segments.length} steps` : ''}
@@ -164,6 +172,12 @@ function TrainingWalkthrough({ training }: { training: Training }) {
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">{training.title}</h2>
+            {training.challengeTitle && (
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                A guided warm-up for the challenge{' '}
+                <span className="font-semibold text-gray-700 dark:text-gray-300">{training.challengeTitle}</span>
+              </p>
+            )}
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
               <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
                 🎓 Guided training
@@ -259,7 +273,7 @@ function TrainingWalkthrough({ training }: { training: Training }) {
       {training.summary && (
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
           <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
-            How the whole solution works
+            How to approach it
           </h3>
           <div className="prose dark:prose-invert max-w-none prose-p:leading-relaxed prose-li:leading-relaxed prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none text-sm">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{training.summary}</ReactMarkdown>

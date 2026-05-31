@@ -127,27 +127,34 @@ function render(v: VisualSpec): React.ReactNode {
 
     case 'remainder': {
       const n: number = v.n;
-      const pairs = Math.floor(n / 2);
-      const leftover = n % 2;
-      const dots: React.ReactNode[] = [];
-      let idx = 0;
-      for (let p = 0; p < pairs; p++) {
-        const px = 30 + p * 46;
-        dots.push(<rect key={`b${p}`} x={px - 4} y={56} width={42} height={44} rx={8} fill={C.indigoFill} stroke={C.indigo} strokeWidth={1.2} />);
-        dots.push(<circle key={`d${idx++}`} cx={px + 6} cy={78} r={7} fill={C.indigo} />);
-        dots.push(<circle key={`d${idx++}`} cx={px + 24} cy={78} r={7} fill={C.indigo} />);
+      const by: number = v.by ?? 2;
+      const groups = Math.floor(n / by);
+      const leftover = n % by;
+      const dotGap = 16, boxPad = 10, boxH = 44, gap = 10;
+      const boxW = by * dotGap + boxPad;
+      const totalBoxes = groups + (leftover ? 1 : 0);
+      const totalW = totalBoxes * boxW + Math.max(0, totalBoxes - 1) * gap;
+      let x = 180 - totalW / 2;
+      const els: React.ReactNode[] = [];
+      const dotAt = (bx: number, k: number) => bx + boxPad / 2 + dotGap / 2 + k * dotGap;
+      for (let g = 0; g < groups; g++) {
+        els.push(<rect key={`b${g}`} x={x} y={56} width={boxW} height={boxH} rx={8} fill={C.indigoFill} stroke={C.indigo} strokeWidth={1.2} />);
+        for (let k = 0; k < by; k++) els.push(<circle key={`g${g}_${k}`} cx={dotAt(x, k)} cy={78} r={6} fill={C.indigo} />);
+        x += boxW + gap;
       }
       if (leftover) {
-        const px = 30 + pairs * 46;
-        dots.push(<circle key="left" cx={px + 6} cy={78} r={7} fill={C.rose} />);
+        els.push(<rect key="bl" x={x} y={56} width={boxW} height={boxH} rx={8} fill={C.roseFill} stroke={C.rose} strokeWidth={1.2} />);
+        for (let k = 0; k < leftover; k++) els.push(<circle key={`l${k}`} cx={dotAt(x, k)} cy={78} r={6} fill={C.rose} />);
       }
+      const even = by === 2;
       return (
         <>
-          <Title text={`is ${n} even?  n % 2`} />
-          {dots}
-          <Cap x={180} y={140}
-            text={leftover ? `${n} = ${pairs} pairs + 1 left over → remainder 1 → ODD (False)`
-                            : `${n} = ${pairs} pairs, nothing left → remainder 0 → EVEN (True)`}
+          <Title text={even ? `is ${n} even?  n % 2` : `is ${n} a multiple of ${by}?  n % ${by}`} />
+          {els}
+          <Cap x={180} y={132}
+            text={leftover
+              ? `${n} = ${groups}×${by} + ${leftover} left over → remainder ${leftover} → ${even ? 'ODD (False)' : 'NO (False)'}`
+              : `${n} = ${groups} group${groups === 1 ? '' : 's'} of ${by}, none left → remainder 0 → ${even ? 'EVEN (True)' : 'YES (True)'}`}
             color={leftover ? C.roseInk : C.emeraldInk} fs={12} />
         </>
       );

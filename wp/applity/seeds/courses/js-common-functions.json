@@ -65,7 +65,72 @@
           "visibleTestCount": 3,
           "topic": "strings",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "Title-case each word",
+            "intro": "The challenge makes an **acronym** (first letter of each word). Here's a cousin that also splits and rebuilds words — **Title Case**. 👇",
+            "summary": "**The idea:** *split → transform each piece → join*.\n\n1. Split the phrase into words.\n2. Capitalise each word.\n3. Join them back with spaces.\n\nThe diagram shows the split-and-rebuild. Take just the first letter of each word instead, and you have built an acronym.",
+            "segments": [
+              {
+                "code": "function capitalizeWords(phrase) {",
+                "explanation": "Defines the function, taking a `phrase`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "capitalizeWords",
+                  "inputs": [
+                    {
+                      "name": "phrase",
+                      "shape": "\"hi there\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "\"Hi There\""
+                }
+              },
+              {
+                "code": "  const words = phrase.split(\" \");",
+                "explanation": "Split the phrase into a list of words.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"hi there\"",
+                  "to": "[\"hi\",\"there\"]",
+                  "label": "split on spaces"
+                }
+              },
+              {
+                "code": "  const result = [];",
+                "explanation": "Start an empty list to collect the changed words.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "empty list to build"
+                }
+              },
+              {
+                "code": "  for (const w of words) {\n    result.push(w[0].toUpperCase() + w.slice(1));\n  }",
+                "explanation": "For each word, uppercase its first letter and keep the rest, then add it.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "Hi",
+                    "There"
+                  ],
+                  "label": "capitalize each word"
+                }
+              },
+              {
+                "code": "  return result.join(\" \");\n}",
+                "explanation": "Join the words back with spaces and return.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[\"Hi\",\"There\"]",
+                  "to": "\"Hi There\"",
+                  "title": "join with spaces"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -553,7 +618,68 @@
           "visibleTestCount": 3,
           "topic": "lists",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "Keep the positives",
+            "intro": "The challenge keeps the **even** numbers. Here's the same filter keeping the **positive** numbers. 👇",
+            "summary": "**The idea:** *filter* — build a new list of the items that pass a test.\n\n1. Start an empty list.\n2. Walk the input; keep the items that pass (here, > 0).\n3. Return the kept items.\n\nThe highlighted cells in the diagram were kept. Change the test to filter anything.",
+            "segments": [
+              {
+                "code": "function positives(nums) {",
+                "explanation": "Defines the function, taking a list `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "positives",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[1, -2, 3, -4]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "kept numbers"
+                }
+              },
+              {
+                "code": "  const result = [];",
+                "explanation": "Start an empty list for the keepers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  for (const n of nums) {\n    if (n > 0) {\n      result.push(n);\n    }\n  }",
+                "explanation": "Look at each number; if it's greater than 0, add it to the list.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "1",
+                    "-2",
+                    "3",
+                    "-4"
+                  ],
+                  "highlight": [
+                    0,
+                    2
+                  ],
+                  "counter": "kept: 1, 3"
+                }
+              },
+              {
+                "code": "  return result;\n}",
+                "explanation": "Return the kept numbers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[1, 3]",
+                  "title": "the keepers"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -1039,7 +1165,69 @@
           "visibleTestCount": 3,
           "topic": "dictionaries",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "Count each letter",
+            "intro": "The challenge tallies **words** in a list. Here's the same counting trick on the **letters** of a string. 👇",
+            "summary": "**The idea:** **tally** items into a map of thing → count.\n\n1. Start an empty map.\n2. For each item, add 1 to its count (starting from 0 if new).\n3. Return the map.\n\nThe diagram shows the running tally. The same loop tallies words in a list instead of letters in a string.",
+            "segments": [
+              {
+                "code": "function letterCounts(word) {",
+                "explanation": "Defines the function, taking a `word`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "letterCounts",
+                  "inputs": [
+                    {
+                      "name": "word",
+                      "shape": "\"hello\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "a count map"
+                }
+              },
+              {
+                "code": "  const counts = {};",
+                "explanation": "Start an empty map of letter → count.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "counts",
+                  "to": "{ }",
+                  "title": "empty map"
+                }
+              },
+              {
+                "code": "  for (const ch of word) {\n    counts[ch] = (counts[ch] || 0) + 1;\n  }",
+                "explanation": "For each letter, add 1 to its count (starting from 0 if unseen).",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "h",
+                    "e",
+                    "l",
+                    "l",
+                    "o"
+                  ],
+                  "highlight": [
+                    2,
+                    3
+                  ],
+                  "counter": "l appears twice"
+                }
+              },
+              {
+                "code": "  return counts;\n}",
+                "explanation": "Return the map of counts.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"hello\"",
+                  "to": "{h:1, e:1, l:2, o:1}",
+                  "title": "counted"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -1491,7 +1679,75 @@
           "visibleTestCount": 3,
           "topic": "numbers",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "Largest digit",
+            "intro": "The challenge **sums** a number's digits. Here's the same digit-by-digit loop finding the **biggest** digit. 👇",
+            "summary": "**The idea:** scan the digits, **tracking the best**.\n\n1. Turn the number into its digits.\n2. Keep the biggest seen so far.\n3. Return it.\n\nThe diagram compares each digit to the best. Add the digits into a total instead, and you have summed them.",
+            "segments": [
+              {
+                "code": "function largestDigit(n) {",
+                "explanation": "Defines the function, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "largestDigit",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "123",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "biggest digit"
+                }
+              },
+              {
+                "code": "  let biggest = 0;",
+                "explanation": "Track the biggest digit seen, starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "biggest",
+                  "to": "0",
+                  "title": "start at 0"
+                }
+              },
+              {
+                "code": "  for (const ch of String(n)) {",
+                "explanation": "Go through each digit of the number (as text).",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "label": "each digit of 123"
+                }
+              },
+              {
+                "code": "    const d = Number(ch);\n    if (d > biggest) {\n      biggest = d;\n    }\n  }",
+                "explanation": "If this digit beats the current biggest, it becomes the new biggest.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "d",
+                  "right": "biggest",
+                  "op": ">",
+                  "win": "left",
+                  "result": "keep the bigger"
+                }
+              },
+              {
+                "code": "  return biggest;\n}",
+                "explanation": "Return the biggest digit.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "biggest",
+                  "to": "3",
+                  "title": "the largest"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -1994,7 +2250,66 @@
           "visibleTestCount": 3,
           "topic": "sets",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "In the first list only",
+            "intro": "The challenge finds values in **both** lists. Here's the mirror — values in the **first list only**. 👇",
+            "summary": "**The idea:** **set operations** compare two collections.\n\n1. Treat each list as a set.\n2. Keep the values in the first that are not in the second (a difference).\n3. Sort the result.\n\nThe diagram shows the difference. Use the intersection instead for values in both.",
+            "segments": [
+              {
+                "code": "function onlyInFirst(a, b) {",
+                "explanation": "Defines the function, taking two lists.",
+                "visual": {
+                  "kind": "function",
+                  "name": "onlyInFirst",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "[1, 2, 3]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "[2, 3, 4]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "sorted list"
+                }
+              },
+              {
+                "code": "  const setB = new Set(b);",
+                "explanation": "Put `b` into a Set for fast 'is it in b?' checks.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "b",
+                  "to": "Set(b)",
+                  "title": "for fast lookup"
+                }
+              },
+              {
+                "code": "  const result = [...new Set(a)].filter(x => !setB.has(x));",
+                "explanation": "Keep the distinct values of `a` that are NOT in b.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "a",
+                  "to": "[1]",
+                  "label": "drop anything in b",
+                  "title": "keep a-only"
+                }
+              },
+              {
+                "code": "  return result.sort((x, y) => x - y);\n}",
+                "explanation": "Sort ascending and return.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[1]",
+                  "to": "[1]",
+                  "title": "sort ascending"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [
@@ -2464,7 +2779,63 @@
           "visibleTestCount": 3,
           "topic": "builtins",
           "sortOrder": 1,
-          "minAge": 14
+          "minAge": 14,
+          "training": {
+            "title": "Shortest word",
+            "intro": "The challenge finds the **longest** word. Here's the same track-the-best loop for the **shortest**. 👇",
+            "summary": "**The idea:** *track the best* across a list.\n\n1. Assume the first word wins.\n2. Compare each word; keep whichever is shorter (a strict < keeps the first on a tie).\n3. Return the best.\n\nThe diagram walks the words. Flip the comparison to find the longest.",
+            "segments": [
+              {
+                "code": "function shortestWord(words) {",
+                "explanation": "Defines the function, taking a list of `words`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "shortestWord",
+                  "inputs": [
+                    {
+                      "name": "words",
+                      "shape": "[\"pear\",\"fig\",…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "a word"
+                }
+              },
+              {
+                "code": "  let best = words[0];",
+                "explanation": "Assume the first word is the shortest, to start.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "best",
+                  "to": "\"pear\"",
+                  "title": "assume first"
+                }
+              },
+              {
+                "code": "  for (const w of words) {\n    if (w.length < best.length) {\n      best = w;\n    }\n  }",
+                "explanation": "For each word, if it's shorter than the current best, it becomes the new best.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "pear",
+                    "fig",
+                    "apple"
+                  ],
+                  "label": "check each word"
+                }
+              },
+              {
+                "code": "  return best;\n}",
+                "explanation": "Return the shortest word found.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "best",
+                  "to": "\"fig\"",
+                  "title": "the shortest"
+                }
+              }
+            ]
+          }
         }
       ],
       "lessons": [

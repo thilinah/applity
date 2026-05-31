@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { challengeApi } from '../api/challenges';
 import type { Challenge } from '../api/courses';
-import ChallengeWorkspace, { difficultyBadge, languageLabel } from '../components/Challenge/ChallengeWorkspace';
+import ChallengeWorkspace, { difficultyBadge, languageLabel, languageIcon } from '../components/Challenge/ChallengeWorkspace';
 
 export default function ChallengePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -136,7 +136,14 @@ export default function ChallengePage() {
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="font-medium truncate">{c.title}</span>
+                        <span className="font-medium truncate flex items-center gap-1.5">
+                          {c.language && (
+                            <span className="flex-shrink-0" aria-hidden title={languageLabel[c.language] || c.language}>
+                              {languageIcon[c.language] ?? '💻'}
+                            </span>
+                          )}
+                          <span className="truncate">{c.title}</span>
+                        </span>
                         <span className={`text-[10px] px-1.5 py-0.5 rounded-full flex-shrink-0 ${difficultyBadge(c.difficulty)}`}>
                           {c.difficulty}
                         </span>

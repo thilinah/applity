@@ -264,7 +264,40 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Sort ascending",
+            "intro": "The challenge sorts **largest first** (built-in allowed). Here's the **ascending** version. 👇",
+            "summary": "**The idea:** lean on the **built-in sort** when allowed.\n\n1. Sort a copy of the list smallest-first and return it.\n\nThe diagram shows the unordered list becoming ordered. Ask for the reverse order to sort largest-first.",
+            "segments": [
+              {
+                "code": "function sortAscending($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sortAscending",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "sorted list"
+                }
+              },
+              {
+                "code": "  $copy = $nums;\n  sort($copy);\n  return $copy;\n}",
+                "explanation": "Use the built-in sort to order the numbers smallest → largest, and return them.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[1, 2, 5, 9]",
+                  "label": "built-in sort, ascending"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -533,7 +566,76 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Bubble sort",
+            "intro": "The challenge is **bubble sort** (ascending). Here's the very same algorithm sorting **descending** — learn the swaps, then flip them. 👇",
+            "summary": "**The idea:** **bubble sort** repeatedly swaps out-of-order neighbours.\n\n1. Make repeated passes over the list.\n2. Compare each neighbour pair; swap when they are in the wrong order so the right value moves forward.\n3. After enough passes everything settles.\n\nThe diagram shows neighbours being compared and swapped. Flip the comparison to sort the other direction.",
+            "segments": [
+              {
+                "code": "function bubbleSortDesc($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "bubbleSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  $arr = $nums;\n  $n = count($arr);",
+                "explanation": "Copy the list (don't change the original) and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < $n; $i++) {",
+                "explanation": "Make repeated passes over the list.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "compare neighbours, pass by pass"
+                }
+              },
+              {
+                "code": "    for ($j = 0; $j < $n - 1 - $i; $j++) {\n      if ($arr[$j] < $arr[$j + 1]) {\n        $tmp = $arr[$j];\n        $arr[$j] = $arr[$j + 1];\n        $arr[$j + 1] = $tmp;\n      }\n    }\n  }",
+                "explanation": "Compare each pair of neighbours; if the left is **smaller**, swap them so the bigger moves left.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[j+1]",
+                  "op": "<",
+                  "win": "right",
+                  "result": "swap so the bigger is first"
+                }
+              },
+              {
+                "code": "  return $arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -792,7 +894,86 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Selection sort",
+            "intro": "The challenge is **selection sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **selection sort** places one extreme at a time.\n\n1. For each position, scan the rest for the best remaining value.\n2. Swap it into that position.\n3. Move on.\n\nThe diagram shows positions filled left to right. Search for the opposite extreme to flip the sort direction.",
+            "segments": [
+              {
+                "code": "function selectionSortDesc($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "selectionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  $arr = $nums;\n  $n = count($arr);",
+                "explanation": "Copy the list and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < $n; $i++) {\n    $best = $i;",
+                "explanation": "For each position, assume the current index holds the best (largest).",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "fill positions left → right"
+                }
+              },
+              {
+                "code": "    for ($j = $i + 1; $j < $n; $j++) {\n      if ($arr[$j] > $arr[$best]) {\n        $best = $j;\n      }\n    }",
+                "explanation": "Scan the rest; if something is **larger**, remember its index.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[best]",
+                  "op": ">",
+                  "win": "left",
+                  "result": "track the largest"
+                }
+              },
+              {
+                "code": "    $tmp = $arr[$i];\n    $arr[$i] = $arr[$best];\n    $arr[$best] = $tmp;\n  }",
+                "explanation": "Swap the largest found into the current position.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "largest",
+                  "to": "→ front",
+                  "label": "place it next"
+                }
+              },
+              {
+                "code": "  return $arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1051,7 +1232,84 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Insertion sort",
+            "intro": "The challenge is **insertion sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **insertion sort** grows a sorted part one item at a time.\n\n1. Take each item as a key.\n2. Shift the already-sorted items aside until the key's slot appears.\n3. Drop the key in.\n\nThe diagram shows items being inserted in order. Reverse the shift condition to sort the other way.",
+            "segments": [
+              {
+                "code": "function insertionSortDesc($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "insertionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  $arr = $nums;",
+                "explanation": "Copy the list to work on.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for ($i = 1; $i < count($arr); $i++) {\n    $key = $arr[$i];\n    $j = $i - 1;",
+                "explanation": "Take each item (the `key`) and look at the sorted part to its left.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "insert items one by one"
+                }
+              },
+              {
+                "code": "    while ($j >= 0 && $arr[$j] < $key) {\n      $arr[$j + 1] = $arr[$j];\n      $j -= 1;\n    }",
+                "explanation": "Shift items right while they are **smaller** than the key (so bigger stays left).",
+                "visual": {
+                  "kind": "transform",
+                  "from": "shift",
+                  "to": "while arr[j] < key",
+                  "label": "make room for the key"
+                }
+              },
+              {
+                "code": "    $arr[$j + 1] = $key;\n  }",
+                "explanation": "Drop the key into the gap.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "key",
+                  "to": "→ slot",
+                  "label": "drop it in place"
+                }
+              },
+              {
+                "code": "  return $arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1320,7 +1578,82 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Merge sort",
+            "intro": "The challenge is **merge sort** (ascending). Here's the same split-sort-merge producing **descending** order. 👇",
+            "summary": "**The idea:** **merge sort** = split, sort each half, then merge.\n\n1. Base case: a 0/1-item list is already sorted.\n2. Split in half and recursively sort each.\n3. Merge by repeatedly taking the better of the two fronts.\n\nThe diagram shows the split and merge. Flip the merge comparison to choose the sort direction.",
+            "segments": [
+              {
+                "code": "function mergeSortDesc($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "mergeSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  if (count($nums) <= 1) {\n    return $nums;\n  }",
+                "explanation": "**Base case**: a list of 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "  $mid = intdiv(count($nums), 2);\n  $left = mergeSortDesc(array_slice($nums, 0, $mid));\n  $right = mergeSortDesc(array_slice($nums, $mid));",
+                "explanation": "Split in half and **recursively** sort each half.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[5, 2] + [9, 1]",
+                  "label": "split & recurse"
+                }
+              },
+              {
+                "code": "  $result = [];\n  $i = 0; $j = 0;",
+                "explanation": "Prepare an empty result and two pointers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "label": "merge into result"
+                }
+              },
+              {
+                "code": "  while ($i < count($left) && $j < count($right)) {\n    if ($left[$i] >= $right[$j]) {\n      $result[] = $left[$i];\n      $i++;\n    } else {\n      $result[] = $right[$j];\n      $j++;\n    }\n  }",
+                "explanation": "Merge: repeatedly take the **bigger** of the two front items.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "left[i]",
+                  "right": "right[j]",
+                  "op": "≥",
+                  "win": "left",
+                  "result": "take the bigger first"
+                }
+              },
+              {
+                "code": "  return array_merge($result, array_slice($left, $i), array_slice($right, $j));\n}",
+                "explanation": "Add any leftovers and return the merged list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "merged",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1579,7 +1912,70 @@
           "visibleTestCount": 3,
           "topic": "sorting",
           "sortOrder": 1,
-          "minAge": 11
+          "minAge": 11,
+          "training": {
+            "title": "Quick sort",
+            "intro": "The challenge is **quick sort** (ascending). Here's the same pivot-partition-recurse producing **descending** order. 👇",
+            "summary": "**The idea:** **quick sort** = pick a pivot, partition, recurse.\n\n1. Base case: 0/1 item is sorted.\n2. Pick a pivot, then split the rest into the two sides relative to it.\n3. Recurse on each side and join with the pivot in the middle.\n\nThe diagram shows the partition. Which side gets the bigger values decides the sort direction.",
+            "segments": [
+              {
+                "code": "function quickSortDesc($nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "quickSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  if (count($nums) <= 1) {\n    return $nums;\n  }",
+                "explanation": "**Base case**: 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "  $pivot = $nums[0];",
+                "explanation": "Pick the first item as the **pivot**.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "pivot",
+                  "to": "nums[0] = 5",
+                  "label": "pick a pivot"
+                }
+              },
+              {
+                "code": "  $rest = array_slice($nums, 1);\n  $bigger = array_values(array_filter($rest, fn($x) => $x >= $pivot));\n  $smaller = array_values(array_filter($rest, fn($x) => $x < $pivot));",
+                "explanation": "Partition the rest: items **≥ pivot** go left (bigger), items **< pivot** go right.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "rest",
+                  "to": "≥5 | <5",
+                  "label": "partition around pivot"
+                }
+              },
+              {
+                "code": "  return array_merge(quickSortDesc($bigger), [$pivot], quickSortDesc($smaller));\n}",
+                "explanation": "Recurse on each side and join: bigger + pivot + smaller.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "bigger + pivot + smaller"
+                }
+              }
+            ]
+          }
         }
       ]
     }

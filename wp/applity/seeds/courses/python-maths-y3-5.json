@@ -215,7 +215,40 @@
           "visibleTestCount": 3,
           "topic": "place value",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "The units digit",
+            "intro": "The challenge wants the **tens** digit. Here's the **units** digit — same modulo trick. 👇",
+            "summary": "**The idea:** the **remainder by 10** is the last digit.\n\n1. Take `n % 10`.\n\nThe diagram shows 10 splitting off the final digit. Dividing by 10 first shifts to the next digit along — that is how you reach the tens, hundreds, and so on.",
+            "segments": [
+              {
+                "code": "def onesDigit(n):",
+                "explanation": "Defines `onesDigit`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "onesDigit",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "347",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "units digit"
+                }
+              },
+              {
+                "code": "    return n % 10",
+                "explanation": "`n % 10` is the remainder by 10 — the last digit.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "347 % 10",
+                  "to": "7",
+                  "label": "remainder by 10 = last digit"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -491,7 +524,65 @@
           "visibleTestCount": 3,
           "topic": "multiplication",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "First five multiples",
+            "intro": "The challenge builds a full **times table** (1–12). Here's the first **five** multiples — same loop. 👇",
+            "summary": "**The idea:** build a list of multiples with a counting loop.\n\n1. Start an empty list.\n2. Loop a counter from 1 to 5.\n3. Append the number times the counter.\n4. Return the list.\n\nThe diagram lists the multiples. Widen the loop's range to make a longer table.",
+            "segments": [
+              {
+                "code": "def firstFive(n):",
+                "explanation": "Defines `firstFive`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "firstFive",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[3, 6, 9, 12, 15]"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for i in range(1, 6):\n        result.append(n * i)",
+                "explanation": "For 1 through 5, add `n` times that number.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "n×1",
+                    "n×2",
+                    "n×3",
+                    "n×4",
+                    "n×5"
+                  ],
+                  "label": "multiples 1–5"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the list of multiples.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[3, 6, 9, 12, 15]",
+                  "title": "first five multiples"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -716,7 +807,40 @@
           "visibleTestCount": 3,
           "topic": "money",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "Highest price",
+            "intro": "The challenge **totals** a shopping bill. Here's the same list-then-round, finding the **highest** price. 👇",
+            "summary": "**The idea:** *reduce a list to one value*, then tidy the result.\n\n1. Take the biggest.\n2. Round it to 2 decimals.\n\nThe same reduce-then-round shape works for totals or averages — swap the max for a sum (and divide) as needed.",
+            "segments": [
+              {
+                "code": "def highestPrice(prices):",
+                "explanation": "Defines `highestPrice`, taking a list of `prices`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "highestPrice",
+                  "inputs": [
+                    {
+                      "name": "prices",
+                      "shape": "[1.5, 2.25, 0.5]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "biggest price"
+                }
+              },
+              {
+                "code": "    return round(max(prices), 2)",
+                "explanation": "Take the biggest price and round it to 2 decimals.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "round(max(prices), 2)",
+                  "to": "2.25",
+                  "label": "biggest, rounded"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -932,7 +1056,45 @@
           "visibleTestCount": 3,
           "topic": "shapes",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "Rectangle area",
+            "intro": "The challenge finds the **perimeter**. Here's the **area** — the other rectangle formula. 👇",
+            "summary": "**The idea:** apply the right **formula** to the inputs.\n\n1. Multiply width by height.\n\nOne formula, one return. The perimeter is a different formula on the same inputs.",
+            "segments": [
+              {
+                "code": "def rectangleArea(w, h):",
+                "explanation": "Defines `rectangleArea`, taking width and height.",
+                "visual": {
+                  "kind": "function",
+                  "name": "rectangleArea",
+                  "inputs": [
+                    {
+                      "name": "w",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "h",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "area"
+                }
+              },
+              {
+                "code": "    return w * h",
+                "explanation": "Multiply them to get the area.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "w × h",
+                  "to": "12",
+                  "label": "area"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1158,7 +1320,60 @@
           "visibleTestCount": 3,
           "topic": "time",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "Inches to feet",
+            "intro": "The challenge converts minutes → [hours, minutes]. Here's the same divide-and-remainder for **inches → [feet, inches]**. 👇",
+            "summary": "**The idea:** split a quantity into whole units and a remainder.\n\n1. Whole units = the amount divided by the unit size (integer division).\n2. Left-over = the remainder by the unit size.\n3. Return both together.\n\nThe diagram shows 12 splitting the inches into feet + remainder. The same divide / remainder pair converts seconds→minutes, minutes→hours, and so on.",
+            "segments": [
+              {
+                "code": "def inchesToFeet(inches):",
+                "explanation": "Defines `inchesToFeet`, taking a number of `inches`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "inchesToFeet",
+                  "inputs": [
+                    {
+                      "name": "inches",
+                      "shape": "30",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[feet, inches]"
+                }
+              },
+              {
+                "code": "    feet = inches // 12",
+                "explanation": "Whole feet = inches divided by 12 (integer division).",
+                "visual": {
+                  "kind": "transform",
+                  "from": "inches // 12",
+                  "to": "2",
+                  "label": "whole feet"
+                }
+              },
+              {
+                "code": "    rem = inches % 12",
+                "explanation": "Left-over inches = the remainder by 12.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "inches % 12",
+                  "to": "6",
+                  "label": "left-over inches"
+                }
+              },
+              {
+                "code": "    return [feet, rem]",
+                "explanation": "Return both in a list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[feet, rem]",
+                  "to": "[2, 6]",
+                  "title": "feet & inches"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1388,7 +1603,45 @@
           "visibleTestCount": 3,
           "topic": "data",
           "sortOrder": 1,
-          "minAge": 8
+          "minAge": 8,
+          "training": {
+            "title": "Split a bill",
+            "intro": "The challenge finds the **average** of a list. Here's the same divide-and-round, splitting a bill. 👇",
+            "summary": "**The idea:** *divide and round*.\n\n1. Divide the total by the number of people.\n2. Round to 2 decimals.\n\nWhenever you need an even share or a mean it is divide-then-round — for an average you would sum a list first, then divide by its length.",
+            "segments": [
+              {
+                "code": "def splitBill(total, people):",
+                "explanation": "Defines `splitBill`, taking a `total` and number of `people`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "splitBill",
+                  "inputs": [
+                    {
+                      "name": "total",
+                      "shape": "100",
+                      "type": "number"
+                    },
+                    {
+                      "name": "people",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "each pays"
+                }
+              },
+              {
+                "code": "    return round(total / people, 2)",
+                "explanation": "Divide and round to 2 decimals for each person's share.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "round(total / people, 2)",
+                  "to": "25.0",
+                  "label": "divide & round"
+                }
+              }
+            ]
+          }
         }
       ]
     }

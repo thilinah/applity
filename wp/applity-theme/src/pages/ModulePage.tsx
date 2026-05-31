@@ -137,7 +137,7 @@ export default function ModulePage() {
                 title="Complete the previous lesson to unlock this one"
                 className="text-sm bg-gray-100 dark:bg-gray-700/40 text-gray-400 dark:text-gray-600 px-3 py-1 rounded-full cursor-not-allowed select-none"
               >
-                {'\u{1F512}'} {lesson.title}
+                {`\u{1F512} ${lesson.title}`}
               </span>
             );
           }
@@ -151,7 +151,7 @@ export default function ModulePage() {
                   : 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50'
               }`}
             >
-              {completed ? '✓ ' : ''}{lesson.title}
+              {(completed ? '✓ ' : '') + lesson.title}
             </Link>
           );
         })}
@@ -169,7 +169,7 @@ export default function ModulePage() {
                     title="Complete all lessons in this module to unlock this challenge step"
                     className="text-sm bg-gray-100 dark:bg-gray-700/40 text-gray-400 dark:text-gray-600 px-3 py-1 rounded-full cursor-not-allowed select-none"
                   >
-                    {'\u{1F512}'} {challenge.title}
+                    {`\u{1F512} ${challenge.title}`}
                   </span>
                 );
               }
@@ -179,7 +179,7 @@ export default function ModulePage() {
                   to={`/curriculum/${course.id}/module/${mod.id}/challenge/${challenge.id}`}
                   className="text-sm bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-3 py-1 rounded-full hover:bg-amber-100 dark:hover:bg-amber-900/50"
                 >
-                  🧩 {challenge.title}
+                  {`🧩 ${challenge.title}`}
                 </Link>
               );
             })}

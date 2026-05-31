@@ -1140,38 +1140,43 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's a finished solution for **Greeting**. 👇 Click any line and I'll explain it!",
+            "title": "Make a price tag",
+            "intro": "The challenge wants `greeting`. Here's a **similar** problem first — building a price tag with an f-string. Learn the trick, then adapt it. 👇 Click any line!",
+            "summary": "**The idea:** *fill in a template* — no loop or branching.\n\n1. Spot the fixed text and the changing values.\n2. Slot each value into the template (an f-string / string interpolation).\n3. Return the finished text.\n\nThe diagram shows the values sliding into the template. Any \"build a message or label from values\" task works this way.",
             "segments": [
               {
-                "code": "def greeting(name):",
-                "explanation": "Defines a function `greeting` that takes one input, `name`.",
+                "code": "def makeTag(item, price):",
+                "explanation": "Defines `makeTag` with two inputs: an `item` name and a `price`.",
                 "visual": {
                   "kind": "function",
-                  "name": "greeting",
+                  "name": "makeTag",
                   "inputs": [
                     {
-                      "name": "name",
-                      "shape": "\"Ada\"",
+                      "name": "item",
+                      "shape": "\"Pen\"",
                       "type": "text"
+                    },
+                    {
+                      "name": "price",
+                      "shape": "3",
+                      "type": "number"
                     }
                   ],
-                  "output": "\"Hello, Ada!\""
+                  "output": "\"Pen: $3\""
                 }
               },
               {
-                "code": "    return f\"Hello, {name}!\"",
-                "explanation": "An **f-string** (note the `f` before the quote) lets us drop the variable `{name}` straight into the text. So `greeting(\"Ada\")` returns `\"Hello, Ada!\"`, and `return` hands that string back.",
+                "code": "    return f\"{item}: ${price}\"",
+                "explanation": "An **f-string** drops both values into one piece of text — `{item}` and `{price}` become the real values, the `$` is just text. So `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`.",
                 "visual": {
                   "kind": "transform",
-                  "from": "\"Hello, {name}!\"",
-                  "to": "\"Hello, Ada!\"",
-                  "label": "name = \"Ada\"",
-                  "title": "fill the {name} slot"
+                  "from": "f\"{item}: ${price}\"",
+                  "to": "\"Pen: $3\"",
+                  "label": "item=\"Pen\", price=3",
+                  "title": "fill in the slots"
                 }
               }
-            ],
-            "title": "Greeting — walkthrough",
-            "summary": "The whole job is to build one piece of text. `greeting` takes a `name`, then uses an **f-string** — `f\"Hello, {name}!\"` — to drop that name into a fixed sentence. The `f` is what makes `{name}` get replaced with the real value instead of staying as literal text. The finished string is handed back with `return`."
+            ]
           }
         }
       ],
@@ -1952,14 +1957,16 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "A worked solution for **The Larger One**. 👇 Tap a line for an explanation.",
+            "title": "Smaller of two",
+            "intro": "The challenge asks for the *larger* number. Here's the **opposite** worked out — finding the *smaller* one — so you learn the compare-and-pick trick. 👇",
+            "summary": "**The idea:** *compare two values and pick one*.\n\n1. Pick a rule that names the winner (here `a <= b` → `a`).\n2. If it holds, return that one right away.\n3. Otherwise return the other.\n\nExactly one value comes back. Every \"which of the two?\" question has this shape — only the comparison changes.",
             "segments": [
               {
-                "code": "def larger(a, b):",
-                "explanation": "Defines `larger`, taking two numbers `a` and `b`.",
+                "code": "def smaller(a, b):",
+                "explanation": "Defines `smaller`, taking two numbers.",
                 "visual": {
                   "kind": "function",
-                  "name": "larger",
+                  "name": "smaller",
                   "inputs": [
                     {
                       "name": "a",
@@ -1972,36 +1979,34 @@
                       "type": "number"
                     }
                   ],
-                  "output": "the bigger"
+                  "output": "the smaller"
                 }
               },
               {
-                "code": "    if a >= b:\n        return a",
-                "explanation": "If `a` is greater than or equal to `b`, then `a` is the larger one (or they're equal, and the task says either is fine), so we return `a`.",
+                "code": "    if a <= b:\n        return a",
+                "explanation": "If `a` is less than or equal to `b`, then `a` is the smaller one — return it.",
                 "visual": {
                   "kind": "compare",
                   "left": "a",
                   "right": "b",
-                  "op": "≥",
+                  "op": "≤",
                   "win": "left",
-                  "result": "a ≥ b  →  return a"
+                  "result": "a ≤ b  →  return a"
                 }
               },
               {
                 "code": "    return b",
-                "explanation": "We only reach this line when the `if` was false — meaning `b` is bigger — so we return `b`.",
+                "explanation": "Otherwise `b` is smaller, so we return `b`.",
                 "visual": {
                   "kind": "compare",
                   "left": "a",
                   "right": "b",
-                  "op": "<",
+                  "op": ">",
                   "win": "right",
                   "result": "otherwise  →  return b"
                 }
               }
-            ],
-            "title": "The Larger One — walkthrough",
-            "summary": "We want the bigger of two numbers. The function compares them with a single `if`: when `a >= b`, `a` is the answer (and if they're equal it doesn't matter which we pick). If that check is false we simply fall through to the last line and `return b`. Two numbers in, the larger one out."
+            ]
           }
         }
       ],
@@ -2760,18 +2765,25 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Sum to N** solved. 👇 Click a line to see how it adds up.",
+            "title": "Add a range of numbers",
+            "intro": "The challenge sums `1…n`. Here's a **more general** cousin — summing from `a` to `b` — using the same accumulator loop. 👇",
+            "summary": "**The idea:** combine many values into one with an **accumulator**.\n\n1. Start a total at the base value (0 for adding).\n2. Loop over exactly the values you need.\n3. Fold each one into the total.\n4. Return it after the loop.\n\nPicture a bucket you drop each number into (the diagram above). The same recipe covers summing, multiplying or counting — only the start value and per-item step change.",
             "segments": [
               {
-                "code": "def sumTo(n):",
-                "explanation": "Defines `sumTo`, taking a number `n`.",
+                "code": "def addRange(a, b):",
+                "explanation": "Defines `addRange`, taking a start `a` and end `b`.",
                 "visual": {
                   "kind": "function",
-                  "name": "sumTo",
+                  "name": "addRange",
                   "inputs": [
                     {
-                      "name": "n",
-                      "shape": "5",
+                      "name": "a",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "6",
                       "type": "number"
                     }
                   ],
@@ -2780,59 +2792,54 @@
               },
               {
                 "code": "    total = 0",
-                "explanation": "An **accumulator** starting at `0`. It's also the answer when `n` is 0 or less, since the loop below simply won't run.",
+                "explanation": "An **accumulator** starting at 0.",
                 "visual": {
                   "kind": "transform",
                   "from": "total",
                   "to": "0",
-                  "title": "start the counter at 0"
+                  "title": "start the counter"
                 }
               },
               {
-                "code": "    for i in range(1, n + 1):",
-                "explanation": "`range(1, n + 1)` yields `1, 2, …, n` (the end is excluded, hence `n + 1`). `i` becomes each value in turn.",
+                "code": "    for i in range(a, b + 1):",
+                "explanation": "`range(a, b + 1)` gives every number from `a` up to and including `b`.",
                 "visual": {
                   "kind": "sequence",
                   "items": [
-                    1,
-                    2,
                     3,
                     4,
-                    5
+                    5,
+                    6
                   ],
-                  "label": "i takes each value 1 … n"
+                  "label": "a = 3 … b = 6"
                 }
               },
               {
                 "code": "        total += i",
-                "explanation": "Add the current number `i` onto the running total.",
+                "explanation": "Add each number onto the running total.",
                 "visual": {
                   "kind": "accumulate",
                   "items": [
-                    1,
-                    2,
                     3,
                     4,
-                    5
+                    5,
+                    6
                   ],
                   "op": "+",
                   "start": 0,
-                  "result": 15
+                  "result": 18
                 }
               },
               {
                 "code": "    return total",
-                "explanation": "Return the total once every number has been added.",
+                "explanation": "Return the sum once the loop ends.",
                 "visual": {
                   "kind": "transform",
                   "from": "total",
-                  "to": "15",
-                  "title": "hand back the total"
+                  "to": "18"
                 }
               }
-            ],
-            "title": "Sum to N — walkthrough",
-            "summary": "This adds up every whole number from 1 to `n`. We keep a running total in `total`, starting at `0` (which is also the right answer when `n` is 0 or less, because the loop won't run). The `for` loop walks through `1, 2, …, n` and `total += i` folds each number into the total. When the loop ends, `total` holds the sum and we return it. This pattern — a counter you build up inside a loop — is called an **accumulator**."
+            ]
           }
         }
       ],
@@ -3622,18 +3629,20 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "A solution for **Even or Odd**. 👇 Click a line for an explanation.",
+            "title": "Multiple of three?",
+            "intro": "The challenge checks *even*. Here's the same **modulo** idea for a different divisor — is a number a multiple of 3? 👇",
+            "summary": "**The idea:** the **remainder** tells you about divisibility.\n\n1. Divide and look at the remainder (`n % 3`).\n2. A remainder of 0 means it divides evenly.\n\nThe dots in the diagram group into threes with nothing left over. Swap the divisor for any \"is it a multiple of …?\" test.",
             "segments": [
               {
-                "code": "def isEven(n):",
-                "explanation": "Defines `isEven`, taking a number `n`.",
+                "code": "def isMultipleOf3(n):",
+                "explanation": "Defines `isMultipleOf3`, taking a number `n`.",
                 "visual": {
                   "kind": "function",
-                  "name": "isEven",
+                  "name": "isMultipleOf3",
                   "inputs": [
                     {
                       "name": "n",
-                      "shape": "6",
+                      "shape": "9",
                       "type": "number"
                     }
                   ],
@@ -3641,16 +3650,15 @@
                 }
               },
               {
-                "code": "    return n % 2 == 0",
-                "explanation": "`%` gives the remainder after dividing by 2: `0` for even numbers, `1` for odd. `== 0` turns that into `True`/`False`, which we return.",
+                "code": "    return n % 3 == 0",
+                "explanation": "`n % 3` is the remainder after dividing by 3 — `0` means it divides evenly. `== 0` gives the True/False answer.",
                 "visual": {
                   "kind": "remainder",
-                  "n": 6
+                  "n": 9,
+                  "by": 3
                 }
               }
-            ],
-            "title": "Even or Odd — walkthrough",
-            "summary": "Even numbers divide by 2 with nothing left over. The `%` (modulo) operator gives that leftover: `n % 2` is `0` for even numbers and `1` for odd ones. Comparing it to `0` with `== 0` produces exactly the `True`/`False` answer we need, so the whole function is a single line."
+            ]
           }
         }
       ],
@@ -4413,177 +4421,131 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Letter Grade** solved. 👇 Tap a block to see how the choices chain together.",
+            "title": "Size label",
+            "intro": "The challenge maps a score to a letter. Here's the same **if/elif ladder** mapping a length to a size word. 👇",
+            "summary": "**The idea:** map a number to a label with an **ordered if/else ladder**.\n\n1. Check the thresholds from highest to lowest.\n2. The first match wins and returns — so you never need an upper bound.\n3. A final else catches everything left.\n\nThe highlighted row in the diagram is the band a value falls into. Order matters: checking low-to-high would mis-label.",
             "segments": [
               {
-                "code": "def grade(score):",
-                "explanation": "Defines `grade`, taking a number `score`.",
+                "code": "def sizeLabel(cm):",
+                "explanation": "Defines `sizeLabel`, taking a length `cm`.",
                 "visual": {
                   "kind": "function",
-                  "name": "grade",
+                  "name": "sizeLabel",
                   "inputs": [
                     {
-                      "name": "score",
-                      "shape": "85",
+                      "name": "cm",
+                      "shape": "60",
                       "type": "number"
                     }
                   ],
-                  "output": "\"A\" … \"F\""
+                  "output": "a size word"
                 }
               },
               {
-                "code": "    if score >= 90:\n        return \"A\"",
-                "explanation": "First check: 90 or above is an `\"A\"`, returned immediately.",
+                "code": "    if cm >= 100:\n        return \"huge\"",
+                "explanation": "100 or more → \"huge\", returned right away.",
                 "visual": {
                   "kind": "branches",
                   "rows": [
                     {
-                      "cond": "score >= 90",
-                      "result": "A"
+                      "cond": "cm >= 100",
+                      "result": "huge"
                     },
                     {
-                      "cond": "score >= 80",
-                      "result": "B"
+                      "cond": "cm >= 50",
+                      "result": "large"
                     },
                     {
-                      "cond": "score >= 70",
-                      "result": "C"
-                    },
-                    {
-                      "cond": "score >= 60",
-                      "result": "D"
+                      "cond": "cm >= 20",
+                      "result": "medium"
                     },
                     {
                       "cond": "else",
-                      "result": "F"
+                      "result": "small"
                     }
                   ],
                   "highlight": 0
                 }
               },
               {
-                "code": "    elif score >= 80:\n        return \"B\"",
-                "explanation": "`elif` only runs when the checks above failed — so we know it's under 90. 80 or above → `\"B\"`.",
+                "code": "    elif cm >= 50:\n        return \"large\"",
+                "explanation": "Below 100 but 50+ → \"large\".",
                 "visual": {
                   "kind": "branches",
                   "rows": [
                     {
-                      "cond": "score >= 90",
-                      "result": "A"
+                      "cond": "cm >= 100",
+                      "result": "huge"
                     },
                     {
-                      "cond": "score >= 80",
-                      "result": "B"
+                      "cond": "cm >= 50",
+                      "result": "large"
                     },
                     {
-                      "cond": "score >= 70",
-                      "result": "C"
-                    },
-                    {
-                      "cond": "score >= 60",
-                      "result": "D"
+                      "cond": "cm >= 20",
+                      "result": "medium"
                     },
                     {
                       "cond": "else",
-                      "result": "F"
+                      "result": "small"
                     }
                   ],
                   "highlight": 1
                 }
               },
               {
-                "code": "    elif score >= 70:\n        return \"C\"",
-                "explanation": "Under 80 but 70 or above → `\"C\"`.",
+                "code": "    elif cm >= 20:\n        return \"medium\"",
+                "explanation": "Below 50 but 20+ → \"medium\".",
                 "visual": {
                   "kind": "branches",
                   "rows": [
                     {
-                      "cond": "score >= 90",
-                      "result": "A"
+                      "cond": "cm >= 100",
+                      "result": "huge"
                     },
                     {
-                      "cond": "score >= 80",
-                      "result": "B"
+                      "cond": "cm >= 50",
+                      "result": "large"
                     },
                     {
-                      "cond": "score >= 70",
-                      "result": "C"
-                    },
-                    {
-                      "cond": "score >= 60",
-                      "result": "D"
+                      "cond": "cm >= 20",
+                      "result": "medium"
                     },
                     {
                       "cond": "else",
-                      "result": "F"
+                      "result": "small"
                     }
                   ],
                   "highlight": 2
                 }
               },
               {
-                "code": "    elif score >= 60:\n        return \"D\"",
-                "explanation": "Under 70 but 60 or above → `\"D\"`.",
+                "code": "    else:\n        return \"small\"",
+                "explanation": "Everything below 20 → \"small\".",
                 "visual": {
                   "kind": "branches",
                   "rows": [
                     {
-                      "cond": "score >= 90",
-                      "result": "A"
+                      "cond": "cm >= 100",
+                      "result": "huge"
                     },
                     {
-                      "cond": "score >= 80",
-                      "result": "B"
+                      "cond": "cm >= 50",
+                      "result": "large"
                     },
                     {
-                      "cond": "score >= 70",
-                      "result": "C"
-                    },
-                    {
-                      "cond": "score >= 60",
-                      "result": "D"
+                      "cond": "cm >= 20",
+                      "result": "medium"
                     },
                     {
                       "cond": "else",
-                      "result": "F"
+                      "result": "small"
                     }
                   ],
                   "highlight": 3
                 }
-              },
-              {
-                "code": "    else:\n        return \"F\"",
-                "explanation": "`else` catches everything left — anything under 60 → `\"F\"`.",
-                "visual": {
-                  "kind": "branches",
-                  "rows": [
-                    {
-                      "cond": "score >= 90",
-                      "result": "A"
-                    },
-                    {
-                      "cond": "score >= 80",
-                      "result": "B"
-                    },
-                    {
-                      "cond": "score >= 70",
-                      "result": "C"
-                    },
-                    {
-                      "cond": "score >= 60",
-                      "result": "D"
-                    },
-                    {
-                      "cond": "else",
-                      "result": "F"
-                    }
-                  ],
-                  "highlight": 4
-                }
               }
-            ],
-            "title": "Letter Grade — walkthrough",
-            "summary": "We turn a number `score` into a letter. The `if`/`elif` chain checks the thresholds from **highest to lowest**, and that order is the trick: by the time we test `>= 80`, we already know the score is below 90, so we don't need an upper bound. The first matching branch returns its letter and stops; if nothing matches, the final `else` returns `\"F\"`."
+            ]
           }
         }
       ],
@@ -5652,18 +5614,20 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "A solution for **Count the Vowels**. 👇 Click any line to learn more.",
+            "title": "Count the digits",
+            "intro": "The challenge counts vowels. Here's the same **scan-and-count** for a different target — counting digit characters. 👇",
+            "summary": "**The idea:** *scan and count* — look at each character and tally the ones you want.\n\n1. Start a counter at 0.\n2. Walk each character.\n3. If it passes the test (here, it is a digit), add one.\n4. Return the count.\n\nThe highlighted cells in the diagram are the ones counted. Change the test to count anything (vowels, spaces, …).",
             "segments": [
               {
-                "code": "def countVowels(s):",
-                "explanation": "Defines `countVowels`, taking a string `s`.",
+                "code": "def countDigits(s):",
+                "explanation": "Defines `countDigits`, taking a string `s`.",
                 "visual": {
                   "kind": "function",
-                  "name": "countVowels",
+                  "name": "countDigits",
                   "inputs": [
                     {
                       "name": "s",
-                      "shape": "\"hello\"",
+                      "shape": "\"a1b2c\"",
                       "type": "text"
                     }
                   ],
@@ -5672,56 +5636,59 @@
               },
               {
                 "code": "    count = 0",
-                "explanation": "A counter starting at `0`.",
+                "explanation": "A counter starting at 0.",
                 "visual": {
                   "kind": "transform",
                   "from": "count",
                   "to": "0",
-                  "title": "start counting at 0"
+                  "title": "start at 0"
                 }
               },
               {
-                "code": "    for letter in s.lower():",
-                "explanation": "`s.lower()` lowercases the text so we catch `A` and `a` alike. The loop visits each `letter`.",
-                "visual": {
-                  "kind": "transform",
-                  "from": "\"Hello\"",
-                  "to": "\"hello\"",
-                  "label": "lower()",
-                  "title": "make it lowercase first"
-                }
-              },
-              {
-                "code": "        if letter in \"aeiou\":\n            count += 1",
-                "explanation": "`letter in \"aeiou\"` is `True` for vowels. When it is, bump the count by 1.",
+                "code": "    for ch in s:",
+                "explanation": "Walk through each character of the string.",
                 "visual": {
                   "kind": "scan",
                   "items": [
-                    "h",
-                    "e",
-                    "l",
-                    "l",
-                    "o"
+                    "a",
+                    "1",
+                    "b",
+                    "2",
+                    "c"
+                  ],
+                  "highlight": [],
+                  "title": "look at each character"
+                }
+              },
+              {
+                "code": "        if ch in \"0123456789\":\n            count += 1",
+                "explanation": "If the character is a digit, add one to the counter.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "a",
+                    "1",
+                    "b",
+                    "2",
+                    "c"
                   ],
                   "highlight": [
                     1,
-                    4
+                    3
                   ],
-                  "counter": "vowels found: 2"
+                  "counter": "digits found: 2"
                 }
               },
               {
                 "code": "    return count",
-                "explanation": "Return the vowel count.",
+                "explanation": "Return how many digits we found.",
                 "visual": {
                   "kind": "transform",
                   "from": "count",
                   "to": "2"
                 }
               }
-            ],
-            "title": "Count the Vowels — walkthrough",
-            "summary": "We count the vowels in a string. A counter starts at `0`. We call `s.lower()` first so capital letters count too, then loop over each `letter`. The check `letter in \"aeiou\"` is `True` for vowels, and each time it is we add one to the counter. After the loop, the counter is the answer."
+            ]
           }
         }
       ],
@@ -6473,79 +6440,79 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Power** done with a loop (no `**`). 👇 Click a line for an explanation.",
+            "title": "Multiply by repeated adding",
+            "intro": "The challenge multiplies `base` by itself `exp` times. Here's the **adding** version — `num` added `times` times — which is the same loop pattern. 👇",
+            "summary": "**The idea:** repeating an operation N times is a **loop with an accumulator**.\n\n1. Start at the identity (0 for adding).\n2. Loop the given number of times.\n3. Apply the step each pass.\n4. Return the result.\n\nThe diagram stacks the repeated steps into the total. Start at 1 and multiply instead, and the same loop computes a power.",
             "segments": [
               {
-                "code": "def power(base, exp):",
-                "explanation": "Defines `power`, taking the `base` and the exponent `exp`.",
+                "code": "def repeatAdd(num, times):",
+                "explanation": "Defines `repeatAdd`, taking a number and a repeat count.",
                 "visual": {
                   "kind": "function",
-                  "name": "power",
+                  "name": "repeatAdd",
                   "inputs": [
                     {
-                      "name": "base",
-                      "shape": "2",
+                      "name": "num",
+                      "shape": "4",
                       "type": "number"
                     },
                     {
-                      "name": "exp",
+                      "name": "times",
                       "shape": "3",
                       "type": "number"
                     }
                   ],
-                  "output": "base ^ exp"
+                  "output": "num × times"
                 }
               },
               {
-                "code": "    result = 1",
-                "explanation": "Start at `1`. Multiplying by `base` zero times leaves `1` — which is exactly why `base ** 0` is `1`.",
+                "code": "    total = 0",
+                "explanation": "Start at 0 — the right starting point for **adding**.",
                 "visual": {
                   "kind": "transform",
-                  "from": "result",
-                  "to": "1",
-                  "title": "start at 1"
+                  "from": "total",
+                  "to": "0",
+                  "title": "start at 0"
                 }
               },
               {
-                "code": "    for _ in range(exp):",
-                "explanation": "Repeat `exp` times. We use `_` as the loop variable because we don't need the number itself — just the number of repeats.",
+                "code": "    for _ in range(times):",
+                "explanation": "Repeat `times` times. `_` means we don't need the loop number itself.",
                 "visual": {
                   "kind": "sequence",
                   "items": [
-                    "×base",
-                    "×base",
-                    "×base"
+                    "+num",
+                    "+num",
+                    "+num"
                   ],
-                  "label": "repeat exp times (here 3)"
+                  "label": "repeat times times (here 3)"
                 }
               },
               {
-                "code": "        result *= base",
-                "explanation": "Each pass multiplies `result` by `base`. After `exp` passes that's `base` multiplied by itself `exp` times.",
+                "code": "        total += num",
+                "explanation": "Each pass adds `num` once more.",
                 "visual": {
                   "kind": "accumulate",
                   "items": [
-                    2,
-                    2,
-                    2
+                    4,
+                    4,
+                    4
                   ],
-                  "op": "×",
-                  "start": 1,
-                  "result": 8
+                  "op": "+",
+                  "start": 0,
+                  "result": 12
                 }
               },
               {
-                "code": "    return result",
-                "explanation": "Return the computed power.",
+                "code": "    return total",
+                "explanation": "Return the result.",
                 "visual": {
                   "kind": "transform",
-                  "from": "result",
-                  "to": "8"
+                  "from": "total",
+                  "to": "12"
                 }
               }
-            ],
-            "title": "Power — walkthrough",
-            "summary": "This computes `base ** exp` using only multiplication. We start `result` at `1` (multiplying by `base` zero times leaves `1`, which is why anything to the power 0 is 1). The loop runs `exp` times, and each pass does `result *= base`, multiplying `base` in one more time. After `exp` passes, `result` is `base` multiplied by itself `exp` times."
+            ]
           }
         }
       ],
@@ -7607,38 +7574,38 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "A solution for **Reverse a String**. 👇 Tap the code for an explanation.",
+            "title": "Every other character",
+            "intro": "The challenge reverses a string. Here's a sibling **slice** trick — taking every 2nd character — so you learn how slice steps work. 👇",
+            "summary": "**The idea:** keep the characters at every second position (0, 2, 4 …).\n\n1. Walk those positions — a stepped slice, or a loop that jumps by 2.\n2. Collect each character you land on.\n3. Return the result.\n\nThe diagram shows which indices are kept. The same stepping idea, run backwards, walks the string in reverse.",
             "segments": [
               {
-                "code": "def reverseString(s):",
-                "explanation": "Defines `reverseString`, taking a string `s`.",
+                "code": "def everyOther(s):",
+                "explanation": "Defines `everyOther`, taking a string `s`.",
                 "visual": {
                   "kind": "function",
-                  "name": "reverseString",
+                  "name": "everyOther",
                   "inputs": [
                     {
                       "name": "s",
-                      "shape": "\"abc\"",
+                      "shape": "\"hello\"",
                       "type": "text"
                     }
                   ],
-                  "output": "reversed"
+                  "output": "every 2nd char"
                 }
               },
               {
-                "code": "    return s[::-1]",
-                "explanation": "This is a **slice**. `s[::-1]` means 'take all of `s`, stepping backwards by 1', which walks the string from end to start — giving the reverse.",
+                "code": "    return s[::2]",
+                "explanation": "A **slice** `s[start:stop:step]`. Empty start/stop means 'the whole string'; a step of `2` keeps every second character.",
                 "visual": {
                   "kind": "transform",
-                  "from": "\"abc\"",
-                  "to": "\"cba\"",
-                  "label": "step backwards",
-                  "title": "read it back to front"
+                  "from": "\"hello\"",
+                  "to": "\"hlo\"",
+                  "label": "step by 2",
+                  "title": "slice s[::2]"
                 }
               }
-            ],
-            "title": "Reverse a String — walkthrough",
-            "summary": "Reversing the string is done with one **slice**: `s[::-1]`. A slice is `s[start:stop:step]`; leaving start and stop empty means 'the whole string', and a step of `-1` means 'walk backwards'. So it reads the characters from the last to the first, producing the reversed string in a single line."
+            ]
           }
         }
       ],
@@ -8706,14 +8673,16 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Count Unique** solved. 👇 Click a line to learn how it works.",
+            "title": "Any duplicates?",
+            "intro": "The challenge counts distinct values. Here's a close cousin — does the list **have** duplicates? — using the same set idea. 👇",
+            "summary": "**The idea:** a **set** keeps only distinct values, so its size reveals repeats.\n\n1. Build a set from the list (duplicates collapse).\n2. Compare its size to the original length.\n3. If they differ, something repeated.\n\nThe diagram shows the duplicates collapsing — comparing the two counts is a quick test for repeats.",
             "segments": [
               {
-                "code": "def uniqueCount(items):",
-                "explanation": "Defines `uniqueCount`, taking a list `items`.",
+                "code": "def hasDuplicates(items):",
+                "explanation": "Defines `hasDuplicates`, taking a list.",
                 "visual": {
                   "kind": "function",
-                  "name": "uniqueCount",
+                  "name": "hasDuplicates",
                   "inputs": [
                     {
                       "name": "items",
@@ -8721,20 +8690,18 @@
                       "type": "list"
                     }
                   ],
-                  "output": "distinct count"
+                  "output": "True / False"
                 }
               },
               {
-                "code": "    return len(set(items))",
-                "explanation": "`set(items)` builds a **set**, which automatically throws away duplicates. `len(...)` then counts how many distinct values remain.",
+                "code": "    return len(set(items)) != len(items)",
+                "explanation": "`set(items)` removes duplicates. If its length differs from the original list's length, the list had repeats.",
                 "visual": {
                   "kind": "dedupe",
                   "items": [
                     1,
                     2,
                     2,
-                    3,
-                    3,
                     3
                   ],
                   "unique": [
@@ -8744,9 +8711,7 @@
                   ]
                 }
               }
-            ],
-            "title": "Count Unique — walkthrough",
-            "summary": "We need the number of *distinct* values. Turning the list into a **set** with `set(items)` automatically drops duplicates, because a set can only hold each value once. `len(...)` then counts what's left — that's the count of unique values. Empty list in → set is empty → `0` out."
+            ]
           }
         }
       ],
@@ -9484,48 +9449,48 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Factorial** solved with recursion. 👇 Click a block to see the magic.",
+            "title": "Recursive sum",
+            "intro": "The challenge is recursive factorial. Here's the same **recursion** shape adding numbers instead of multiplying. 👇",
+            "summary": "**The idea:** **recursion** — solve a big case by trusting a smaller one.\n\n1. Find the base case that needs no work (an empty / zero input).\n2. Build this answer from the next-smaller call.\n\nEach call peels off one piece and hands the rest onward, until the base case stops it — the expansion in the diagram is the calls unrolling. Always ask: what is the simplest case, and how do I build on the next one down?",
             "segments": [
               {
-                "code": "def factorial(n):",
-                "explanation": "Defines `factorial`, taking a number `n`.",
+                "code": "def sumToRec(n):",
+                "explanation": "Defines `sumToRec`, taking a number `n`.",
                 "visual": {
                   "kind": "function",
-                  "name": "factorial",
+                  "name": "sumToRec",
                   "inputs": [
                     {
                       "name": "n",
-                      "shape": "5",
+                      "shape": "4",
                       "type": "number"
                     }
                   ],
-                  "output": "n!"
+                  "output": "1 + … + n"
                 }
               },
               {
-                "code": "    if n == 0:\n        return 1",
-                "explanation": "The **base case** that stops the recursion: `factorial(0)` is `1`. Without it the function would call itself forever.",
+                "code": "    if n == 0:\n        return 0",
+                "explanation": "The **base case** stops the recursion: the sum down to 0 is 0.",
                 "visual": {
                   "kind": "transform",
-                  "from": "factorial(0)",
-                  "to": "1",
+                  "from": "sumToRec(0)",
+                  "to": "0",
                   "label": "base case",
                   "title": "the stopping point"
                 }
               },
               {
-                "code": "    return n * factorial(n - 1)",
-                "explanation": "The **recursive step**: `factorial` calls *itself* with `n - 1` and multiplies by `n`. So `factorial(5)` = 5 × factorial(4) = 5 × 4 × 3 × 2 × 1 = 120.",
+                "code": "    return n + sumToRec(n - 1)",
+                "explanation": "The **recursive step**: add `n` to the sum of everything below it.",
                 "visual": {
                   "kind": "recursion",
-                  "expansion": "5 × 4 × 3 × 2 × 1",
-                  "result": 120,
-                  "base": "each call shrinks n by 1 until it reaches 0"
+                  "expansion": "4 + 3 + 2 + 1",
+                  "result": 10,
+                  "base": "each call adds n, then shrinks n by 1 until 0"
                 }
               }
-            ],
-            "title": "Factorial — walkthrough",
-            "summary": "Factorial is solved with **recursion** — the function calls itself. There are two parts: the **base case** `if n == 0: return 1` stops the chain, and the **recursive step** `return n * factorial(n - 1)` reduces the problem by one each time. So `factorial(5)` becomes `5 * factorial(4)`, which becomes `5 * 4 * factorial(3)`, and so on down to `factorial(0)` = 1, giving `5 × 4 × 3 × 2 × 1 = 120`."
+            ]
           }
         }
       ],
@@ -10578,14 +10543,16 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "A solution for **Binary Search**. 👇 Click a block — this one's clever!",
+            "title": "Search a sorted list",
+            "intro": "The challenge returns the *index* via binary search. Here's the same halving search that returns just **True/False**. 👇",
+            "summary": "**The idea:** when data is **sorted**, throw away half the search each step (binary search).\n\n1. Track the live section with two markers (the whole list to start).\n2. Look at the middle.\n3. Match → done; too small → search the right half; too big → the left half.\n4. Repeat until the section is empty.\n\nThe shrinking band in the diagram halves each round — far faster than checking every item.",
             "segments": [
               {
-                "code": "def binarySearch(arr, target):",
-                "explanation": "Defines `binarySearch`: a **sorted** list `arr` and the `target` to find.",
+                "code": "def containsSorted(arr, target):",
+                "explanation": "A **sorted** list `arr` and the `target` we're checking for.",
                 "visual": {
                   "kind": "function",
-                  "name": "binarySearch",
+                  "name": "containsSorted",
                   "inputs": [
                     {
                       "name": "arr",
@@ -10598,12 +10565,12 @@
                       "type": "number"
                     }
                   ],
-                  "output": "index or -1"
+                  "output": "True / False"
                 }
               },
               {
                 "code": "    low = 0\n    high = len(arr) - 1",
-                "explanation": "Two markers bounding the part of the list we're still searching — the whole list to start.",
+                "explanation": "Markers for the section still in play — the whole list to start.",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10621,7 +10588,7 @@
               },
               {
                 "code": "    while low <= high:",
-                "explanation": "Keep going while there's still a section left to search.",
+                "explanation": "Keep going while a section remains.",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10639,7 +10606,7 @@
               },
               {
                 "code": "        mid = (low + high) // 2",
-                "explanation": "Look at the **middle** index. `//` is whole-number division, so `mid` is always a valid index.",
+                "explanation": "Look at the middle index (`//` is whole-number division).",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10657,8 +10624,8 @@
                 }
               },
               {
-                "code": "        if arr[mid] == target:\n            return mid",
-                "explanation": "If the middle item is the target, we've found it — return its index.",
+                "code": "        if arr[mid] == target:\n            return True",
+                "explanation": "Middle equals the target → it's here, return True.",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10670,12 +10637,12 @@
                   ],
                   "target": 5,
                   "found": 2,
-                  "note": "arr[2] = 5 = target → found at index 2!"
+                  "note": "arr[2] = 5 = target → True"
                 }
               },
               {
                 "code": "        elif arr[mid] < target:\n            low = mid + 1",
-                "explanation": "If the middle is too small, the target must be to the **right**, so move `low` past `mid`.",
+                "explanation": "Middle too small → search the right half.",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10689,12 +10656,12 @@
                   "low": 3,
                   "high": 4,
                   "mid": 2,
-                  "note": "middle too small → search the right half"
+                  "note": "too small → search the right half"
                 }
               },
               {
                 "code": "        else:\n            high = mid - 1",
-                "explanation": "Otherwise the middle is too big, so the target is to the **left** — move `high` before `mid`.",
+                "explanation": "Middle too big → search the left half.",
                 "visual": {
                   "kind": "bsearch",
                   "values": [
@@ -10708,22 +10675,19 @@
                   "low": 0,
                   "high": 1,
                   "mid": 2,
-                  "note": "middle too big → search the left half"
+                  "note": "too big → search the left half"
                 }
               },
               {
-                "code": "    return -1",
-                "explanation": "If the section becomes empty without a match, the target isn't here — return `-1`.",
+                "code": "    return False",
+                "explanation": "Section empty without a match → not present.",
                 "visual": {
                   "kind": "transform",
                   "from": "not found",
-                  "to": "-1",
-                  "title": "nothing left to search"
+                  "to": "False"
                 }
               }
-            ],
-            "title": "Binary Search — walkthrough",
-            "summary": "Because the list is **sorted**, we don't check every item — we repeatedly look at the middle and throw away half. `low` and `high` mark the section still in play. Each loop finds `mid`; if `arr[mid]` is the target we return its index, if it's too small the target must be to the right (`low = mid + 1`), and if it's too big it's to the left (`high = mid - 1`). When the section is empty (`low > high`) the target isn't there, so we return `-1`. Halving each step makes this very fast."
+            ]
           }
         }
       ],
@@ -11439,18 +11403,20 @@
           "sortOrder": 1,
           "minAge": 7,
           "training": {
-            "intro": "Here's **Balanced Brackets** solved with a stack. 👇 Click any block to explore.",
+            "title": "Balanced parentheses",
+            "intro": "The challenge handles `()`, `[]` and `{}`. Here's the simpler **one-bracket** version so the stack idea is clear. 👇",
+            "summary": "**The idea:** matching pairs are a job for a **stack**.\n\n1. Keep a stack of unmatched openers.\n2. Push on an opening bracket.\n3. On a closing bracket, pop its partner — an empty stack means unbalanced.\n4. Balanced means the stack is empty at the end.\n\nThe diagram shows the stack growing and shrinking. The same push/pop idea extends to several bracket types with a small lookup.",
             "segments": [
               {
-                "code": "def isBalanced(s):",
-                "explanation": "Defines `isBalanced`, taking a string `s` of brackets.",
+                "code": "def parensBalanced(s):",
+                "explanation": "Defines `parensBalanced`, taking a string of round brackets.",
                 "visual": {
                   "kind": "function",
-                  "name": "isBalanced",
+                  "name": "parensBalanced",
                   "inputs": [
                     {
                       "name": "s",
-                      "shape": "\"([])\"",
+                      "shape": "\"(())\"",
                       "type": "text"
                     }
                   ],
@@ -11459,7 +11425,7 @@
               },
               {
                 "code": "    stack = []",
-                "explanation": "A **stack** (a list used end-first) to remember opening brackets that still need closing.",
+                "explanation": "An empty **stack** to track openers waiting to be closed.",
                 "visual": {
                   "kind": "stack",
                   "items": [],
@@ -11468,75 +11434,50 @@
                 }
               },
               {
-                "code": "    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
-                "explanation": "A lookup mapping each closing bracket to the opening bracket it must match.",
-                "visual": {
-                  "kind": "branches",
-                  "rows": [
-                    {
-                      "cond": ")",
-                      "result": "("
-                    },
-                    {
-                      "cond": "]",
-                      "result": "["
-                    },
-                    {
-                      "cond": "}",
-                      "result": "{"
-                    }
-                  ],
-                  "highlight": -1,
-                  "title": "each closer needs its opener"
-                }
-              },
-              {
-                "code": "    for char in s:",
-                "explanation": "Walk through the string one character at a time.",
+                "code": "    for ch in s:",
+                "explanation": "Read each bracket in turn.",
                 "visual": {
                   "kind": "scan",
                   "items": [
                     "(",
-                    "[",
-                    "{",
-                    "}",
-                    "]",
+                    "(",
+                    ")",
                     ")"
                   ],
                   "highlight": [],
-                  "title": "read each bracket in turn"
+                  "title": "read each bracket"
                 }
               },
               {
-                "code": "        if char in \"([{\":\n            stack.append(char)",
-                "explanation": "An opening bracket is **pushed** onto the stack, to be matched later.",
+                "code": "        if ch == \"(\":\n            stack.append(ch)",
+                "explanation": "An opening bracket is **pushed** on.",
                 "visual": {
                   "kind": "stack",
                   "items": [
                     "(",
-                    "["
+                    "("
                   ],
                   "ok": false,
-                  "note": "push each opening bracket",
+                  "note": "push every \"(\"",
                   "action": "push"
                 }
               },
               {
-                "code": "        elif char in \")]}\":\n            if not stack or stack[-1] != pairs[char]:\n                return False\n            stack.pop()",
-                "explanation": "For a closing bracket: if the stack is empty, or the most recent opener (`stack[-1]`) isn't the matching type, the brackets are out of order → `False`. Otherwise **pop** that matching opener off.",
+                "code": "        elif ch == \")\":\n            if not stack:\n                return False\n            stack.pop()",
+                "explanation": "A `)` must match an opener: if the stack is empty it's unbalanced; otherwise **pop** one off.",
                 "visual": {
                   "kind": "stack",
                   "items": [
                     "("
                   ],
                   "ok": false,
-                  "note": "closer matches the top → pop it",
+                  "note": "a \")\" pops the last \"(\"",
                   "action": "pop"
                 }
               },
               {
                 "code": "    return len(stack) == 0",
-                "explanation": "Balanced means every opener got matched — so the stack must be empty at the end.",
+                "explanation": "Empty stack at the end → every bracket matched.",
                 "visual": {
                   "kind": "stack",
                   "items": [],
@@ -11544,9 +11485,7 @@
                   "note": "empty at the end → balanced ✓"
                 }
               }
-            ],
-            "title": "Balanced Brackets — walkthrough",
-            "summary": "We decide whether brackets are properly nested using a **stack**. Every opening bracket gets pushed on; every closing bracket must match whatever is on top, which we check with the `pairs` lookup. If a closer arrives with an empty stack or the wrong opener on top, the string is unbalanced and we return `False` immediately. If we get through the whole string, balanced means nothing is left over — so the answer is whether the stack is empty at the end."
+            ]
           }
         }
       ],
