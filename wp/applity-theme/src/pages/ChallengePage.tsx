@@ -43,6 +43,8 @@ export default function ChallengePage() {
   }, [selectedId, challenges]);
 
   const pickChallenge = useCallback((id: string) => {
+    // On mobile the list sits below the workspace — jump back up to it.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set('id', id);
@@ -84,7 +86,7 @@ export default function ChallengePage() {
     <div className="w-full px-4 lg:px-6 py-6">
       <div className="flex flex-col lg:flex-row gap-4 xl:gap-6 items-start">
         {/* ─── Left sidebar — challenge picker ─── */}
-        <aside className="w-full lg:w-72 xl:w-80 lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
+        <aside className="order-2 lg:order-1 w-full lg:w-72 xl:w-80 lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
           <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-4">
             <h1 className="text-lg font-extrabold text-gray-900 dark:text-white mb-3">
               🧩 Challenges
@@ -167,7 +169,7 @@ export default function ChallengePage() {
         </aside>
 
         {/* ─── Main area ─── */}
-        <main className="w-full lg:flex-1 min-w-0">
+        <main className="order-1 lg:order-2 w-full lg:flex-1 min-w-0">
           {!selected ? (
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-10 text-center">
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-2">

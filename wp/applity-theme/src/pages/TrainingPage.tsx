@@ -43,6 +43,8 @@ export default function TrainingPage() {
   }, [selectedId, trainings]);
 
   const pick = useCallback((id: string) => {
+    // On mobile the list sits below the walkthrough — jump back up to it.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set('id', id);
@@ -66,8 +68,9 @@ export default function TrainingPage() {
   return (
     <div className="w-full px-4 lg:px-6 py-6">
       <div className="flex flex-col lg:flex-row gap-4 xl:gap-6 items-start">
-        {/* ─── Sidebar — training picker ─── */}
-        <aside className="w-full lg:w-72 xl:w-80 lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
+        {/* ─── Sidebar — training picker. On mobile it drops BELOW the
+            walkthrough (order-2); on desktop it returns to the left (order-1). ─── */}
+        <aside className="order-2 lg:order-1 w-full lg:w-72 xl:w-80 lg:flex-shrink-0 lg:sticky lg:top-4 lg:max-h-[calc(100vh-130px)] lg:overflow-y-auto">
           <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-4">
             <h1 className="text-lg font-extrabold text-gray-900 dark:text-white mb-3">🎓 Trainings</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
@@ -123,7 +126,7 @@ export default function TrainingPage() {
         </aside>
 
         {/* ─── Main area ─── */}
-        <main className="w-full lg:flex-1 min-w-0">
+        <main className="order-1 lg:order-2 w-full lg:flex-1 min-w-0">
           {!selected ? (
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-10 text-center">
               <RobotPal mood="idle" className="w-24 h-auto mx-auto mb-4" />
@@ -199,8 +202,11 @@ function TrainingWalkthrough({ training }: { training: Training }) {
           )}
         </div>
         {training.description && (
-          <div className="prose dark:prose-invert max-w-none mt-3 prose-p:leading-relaxed prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none text-sm">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{training.description}</ReactMarkdown>
+          <div className="mt-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-900/15 border border-indigo-100 dark:border-indigo-900/40 px-4 py-3">
+            <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300 mb-1">📝 The task</div>
+            <div className="prose dark:prose-invert max-w-none text-sm prose-p:my-0 prose-p:leading-relaxed prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{training.description}</ReactMarkdown>
+            </div>
           </div>
         )}
       </div>

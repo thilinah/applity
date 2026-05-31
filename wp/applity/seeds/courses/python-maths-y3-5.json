@@ -247,7 +247,8 @@
                   "label": "remainder by 10 = last digit"
                 }
               }
-            ]
+            ],
+            "description": "Return the last (units) digit of a whole number `n`. e.g. `onesDigit(347)` → `7`."
           }
         }
       ]
@@ -581,7 +582,8 @@
                   "title": "first five multiples"
                 }
               }
-            ]
+            ],
+            "description": "Return the first five multiples of `n` as a list. e.g. `firstFive(3)` → `[3, 6, 9, 12, 15]`."
           }
         }
       ]
@@ -839,7 +841,8 @@
                   "label": "biggest, rounded"
                 }
               }
-            ]
+            ],
+            "description": "Return the largest value in `prices`, rounded to 2 decimals. e.g. `highestPrice([1.5, 2.25, 0.5])` → `2.25`."
           }
         }
       ]
@@ -1093,7 +1096,8 @@
                   "label": "area"
                 }
               }
-            ]
+            ],
+            "description": "Return the area of a rectangle with width `w` and height `h`. e.g. `rectangleArea(3, 4)` → `12`."
           }
         }
       ]
@@ -1372,7 +1376,8 @@
                   "title": "feet & inches"
                 }
               }
-            ]
+            ],
+            "description": "Convert `inches` into `[feet, left-over inches]`. e.g. `inchesToFeet(30)` → `[2, 6]`."
           }
         }
       ]
@@ -1640,7 +1645,8 @@
                   "label": "divide & round"
                 }
               }
-            ]
+            ],
+            "description": "Split a `total` evenly among `people`, rounded to 2 decimals. e.g. `splitBill(100, 4)` → `25.0`."
           }
         }
       ]

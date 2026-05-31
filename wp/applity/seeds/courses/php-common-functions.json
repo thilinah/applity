@@ -129,7 +129,8 @@
                   "title": "join with spaces"
                 }
               }
-            ]
+            ],
+            "description": "Return the phrase with the first letter of each word capitalised. e.g. `capitalizeWords(\"hi there\")` → `\"Hi There\"`."
           }
         }
       ],
@@ -678,7 +679,8 @@
                   "title": "the keepers"
                 }
               }
-            ]
+            ],
+            "description": "Return a new list of just the positive numbers from `numbers`, in order. e.g. `positives([1, -2, 3, -4])` → `[1, 3]`."
           }
         }
       ],
@@ -1226,7 +1228,8 @@
                   "title": "counted"
                 }
               }
-            ]
+            ],
+            "description": "Return a map of each letter in `word` → how many times it appears. e.g. `letterCounts(\"hello\")` → `{h:1, e:1, l:2, o:1}`."
           }
         }
       ],
@@ -1746,7 +1749,8 @@
                   "title": "the largest"
                 }
               }
-            ]
+            ],
+            "description": "Return the largest digit of a number `n`. e.g. `largestDigit(123)` → `3`."
           }
         }
       ],
@@ -2307,7 +2311,8 @@
                   "title": "re-index keys"
                 }
               }
-            ]
+            ],
+            "description": "Return the sorted values that appear in `a` but not in `b` (no duplicates). e.g. `onlyInFirst([1,2,3], [2,3,4])` → `[1]`."
           }
         }
       ],
@@ -2833,7 +2838,8 @@
                   "title": "the shortest"
                 }
               }
-            ]
+            ],
+            "description": "Return the shortest word in the list (first one on a tie). e.g. `shortestWord([\"pear\",\"fig\",\"apple\"])` → `\"fig\"`."
           }
         }
       ],

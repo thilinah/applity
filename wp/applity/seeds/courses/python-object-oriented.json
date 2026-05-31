@@ -407,7 +407,8 @@
                   "title": "return both"
                 }
               }
-            ]
+            ],
+            "description": "Given a square's `side`, return `[area, perimeter]`. e.g. `squareStats(5)` → `[25, 20]`."
           }
         }
       ],
@@ -834,7 +835,8 @@
                   "title": "final stock"
                 }
               }
-            ]
+            ],
+            "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`."
           }
         }
       ],
@@ -1276,7 +1278,8 @@
                   "title": "capped at 10"
                 }
               }
-            ]
+            ],
+            "description": "Return a list where each value above `limit` becomes `limit`. e.g. `capAt([5, 12, 7], 10)` → `[5, 10, 7]`."
           }
         }
       ],
@@ -1711,7 +1714,8 @@
                   "title": "half off"
                 }
               }
-            ]
+            ],
+            "description": "Given items `[\"regular\"|\"sale\", n]`, return each price (a sale is half off). e.g. `[[\"regular\",1000],[\"sale\",1000]]` → `[1000, 500]`."
           }
         }
       ],
@@ -2134,7 +2138,8 @@
                   "title": "actions"
                 }
               }
-            ]
+            ],
+            "description": "Given a list of colours, return each one's action — `red`→`Stop`, `yellow`→`Slow`, `green`→`Go`, anything else→`?`. e.g. `[\"red\",\"green\"]` → `[\"Stop\",\"Go\"]`."
           }
         }
       ],
@@ -2570,7 +2575,8 @@
                   "title": "how many over 300"
                 }
               }
-            ]
+            ],
+            "description": "Given parts `[name, price]` and a `threshold`, return how many cost more than the threshold. e.g. `([[\"cpu\",200],[\"gpu\",500]], 300)` → `1`."
           }
         }
       ],

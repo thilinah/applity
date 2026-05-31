@@ -1167,7 +1167,8 @@
                   "title": "interpolate the values"
                 }
               }
-            ]
+            ],
+            "description": "Given an `item` name and a `price`, return a label `\"<item>: $<price>\"`. e.g. `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`."
           }
         }
       ],
@@ -1956,7 +1957,8 @@
                   "result": "otherwise  →  return b"
                 }
               }
-            ]
+            ],
+            "description": "Return the smaller of two numbers `a` and `b`. e.g. `smaller(3, 7)` → `3`."
           }
         }
       ],
@@ -2757,7 +2759,8 @@
                   "to": "18"
                 }
               }
-            ]
+            ],
+            "description": "Return the sum of every whole number from `a` to `b` (inclusive). e.g. `addRange(3, 6)` → `18`."
           }
         }
       ],
@@ -3545,7 +3548,8 @@
                   "by": 3
                 }
               }
-            ]
+            ],
+            "description": "Return `True` if `n` is a multiple of 3. e.g. `isMultipleOf3(9)` → `True`."
           }
         }
       ],
@@ -4423,7 +4427,8 @@
                   "highlight": 3
                 }
               }
-            ]
+            ],
+            "description": "Given a length `cm`, return a size word: 100+ → `\"huge\"`, 50+ → `\"large\"`, 20+ → `\"medium\"`, else `\"small\"`. e.g. `sizeLabel(60)` → `\"large\"`."
           }
         }
       ],
@@ -5558,7 +5563,8 @@
                   "to": "2"
                 }
               }
-            ]
+            ],
+            "description": "Return how many digit characters are in the string `s`. e.g. `countDigits(\"a1b2c\")` → `2`."
           }
         }
       ],
@@ -6382,7 +6388,8 @@
                   "to": "12"
                 }
               }
-            ]
+            ],
+            "description": "Return `num` added to itself `times` times (multiplication via adding). e.g. `repeatAdd(4, 3)` → `12`."
           }
         }
       ],
@@ -7501,7 +7508,8 @@
                   "to": "\"hlo\""
                 }
               }
-            ]
+            ],
+            "description": "Return the characters of `s` at every second position (0, 2, 4 …). e.g. `everyOther(\"hello\")` → `\"hlo\"`."
           }
         }
       ],
@@ -8593,7 +8601,8 @@
                   ]
                 }
               }
-            ]
+            ],
+            "description": "Return `True` if the list `items` has any repeated value. e.g. `hasDuplicates([1, 2, 2, 3])` → `True`."
           }
         }
       ],
@@ -9369,7 +9378,8 @@
                   "base": "each call adds n, then shrinks n by 1 until 0"
                 }
               }
-            ]
+            ],
+            "description": "Return the sum `1 + 2 + … + n` using recursion. e.g. `sumToRec(4)` → `10`."
           }
         }
       ],
@@ -10561,7 +10571,8 @@
                   "to": "false"
                 }
               }
-            ]
+            ],
+            "description": "Given a sorted list `values` and a `target`, return `True` if present (binary search). e.g. `containsSorted([1,3,5,7,9], 5)` → `True`."
           }
         }
       ],
@@ -11359,7 +11370,8 @@
                   "note": "empty at the end → balanced ✓"
                 }
               }
-            ]
+            ],
+            "description": "Return `True` if every `(` in `s` has a matching `)` in the right order. e.g. `parensBalanced(\"(())\")` → `True`."
           }
         }
       ],

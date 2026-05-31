@@ -296,7 +296,8 @@
                   "label": "built-in sort, ascending"
                 }
               }
-            ]
+            ],
+            "description": "Return `nums` sorted smallest-first. e.g. `sortAscending([3, 1, 2])` → `[1, 2, 3]`."
           }
         }
       ]
@@ -634,7 +635,8 @@
                   "label": "sorted high→low"
                 }
               }
-            ]
+            ],
+            "description": "Sort `nums` largest-first using bubble sort. e.g. `bubbleSortDesc([5, 2, 4, 1, 3])` → `[5, 4, 3, 2, 1]`."
           }
         }
       ]
@@ -972,7 +974,8 @@
                   "label": "sorted high→low"
                 }
               }
-            ]
+            ],
+            "description": "Sort `nums` largest-first using selection sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
           }
         }
       ]
@@ -1308,7 +1311,8 @@
                   "label": "sorted high→low"
                 }
               }
-            ]
+            ],
+            "description": "Sort `nums` largest-first using insertion sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
           }
         }
       ]
@@ -1652,7 +1656,8 @@
                   "label": "sorted high→low"
                 }
               }
-            ]
+            ],
+            "description": "Sort `nums` largest-first using merge sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
           }
         }
       ]
@@ -1974,7 +1979,8 @@
                   "label": "bigger + pivot + smaller"
                 }
               }
-            ]
+            ],
+            "description": "Sort `nums` largest-first using quick sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
           }
         }
       ]

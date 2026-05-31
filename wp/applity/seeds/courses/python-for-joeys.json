@@ -84,7 +84,8 @@
                   "title": "fill the slot"
                 }
               }
-            ]
+            ],
+            "description": "Return a cheer `\"Go, <name>!\"`. e.g. `cheer(\"Joey\")` → `\"Go, Joey!\"`."
           }
         }
       ],
@@ -351,7 +352,8 @@
                   "label": "multiply"
                 }
               }
-            ]
+            ],
+            "description": "Return `a` multiplied by `b`. e.g. `times(2, 3)` → `6`."
           }
         }
       ],
@@ -610,7 +612,8 @@
                   "label": "glue with a dash"
                 }
               }
-            ]
+            ],
+            "description": "Join two words with a dash between them. e.g. `joinDash(\"Joey\", \"hops\")` → `\"Joey-hops\"`."
           }
         }
       ],
@@ -884,7 +887,8 @@
                   "title": "the list"
                 }
               }
-            ]
+            ],
+            "description": "Return a list counting down from `n` to 1. e.g. `countDown(3)` → `[3, 2, 1]`."
           }
         }
       ],
@@ -1136,7 +1140,8 @@
                   "title": "n dashes"
                 }
               }
-            ]
+            ],
+            "description": "Return a string of `n` dashes. e.g. `dashes(4)` → `\"----\"`."
           }
         }
       ],
