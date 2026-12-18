@@ -1,5 +1,8 @@
 # Applity — WordPress Port
 
+<img width="2048" height="906" alt="1780229776775" src="https://github.com/user-attachments/assets/60d555a6-7980-40aa-90d3-a6c5434085b3" />
+
+
 A WordPress theme + plugin that runs the Applity learn-to-code app inside WordPress, powered by `@wordpress/env` (Docker). The React SPA from `../client` lives inside the theme; the Express backend from `../server` is reimplemented as a WP plugin (CPTs, custom tables, REST API).
 
 ```
