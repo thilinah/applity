@@ -1,0 +1,346 @@
+{
+  "uid": "zr_d249ec50c631599b3bb0",
+  "moduleId": "zr_a91cb934ea9fdcbc78b3",
+  "title": "Indexing & Slicing",
+  "slug": "python-adventures-kids/strings-in-depth/indexing-and-slicing",
+  "content": "# 🔢 Indexing & Slicing — Picking letters from a word\n\n## 🪪 Each letter has a number\n\nStrings aren't just blobs of text — they're sequences. Each character has a **position number** called an **index**. And here's the surprise:\n\n🚨 **Counting starts at 0, not 1.** 🚨\n\nSo in the word `\"applity\"`:\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| Letter | a | p | p | l | i | t | y |\n\nTo grab one letter, use **square brackets**:\n\n```python\nword = \"applity\"\nprint(word[0])    # a\nprint(word[4])    # i\nprint(word[6])    # y\n```\n\n> 🤯 **Why start at 0?** It comes from how computers store things in memory. After a while, it'll feel natural — and the math actually works out better. Promise.\n\n---\n\n## ↩️ Negative indexes — counting from the end\n\nThis is a Python superpower. `-1` is the **last** letter, `-2` the second-to-last, and so on.\n\n| Negative | -7 | -6 | -5 | -4 | -3 | -2 | -1 |\n|---|---|---|---|---|---|---|---|\n| Letter | a | p | p | l | i | t | y |\n\n```python\nword = \"applity\"\nprint(word[-1])    # y\nprint(word[-2])    # t\n```\n\n> 🪞 Negative indexes are amazing for *\"the last thing\"* without having to compute the length.\n\n---\n\n## ✂️ Slicing — grab a range of letters\n\nA **slice** takes a chunk of a string. The syntax is `word[start:stop]` — from `start` *up to but not including* `stop`.\n\n```python\nword = \"applity\"\nprint(word[0:3])    # app\nprint(word[3:7])    # lity\nprint(word[2:5])    # pli\n```\n\nWhy \"up to but not including\"? Because it makes math easy: `word[0:3]` gives you exactly 3 letters. `word[2:5]` gives you 3 letters too (5 - 2 = 3).\n\n### Shortcuts\n\nYou can leave parts blank:\n\n| You write | Meaning | Result on `\"applity\"` |\n|---|---|---|\n| `word[:3]`  | from start to index 3 | `\"app\"` |\n| `word[3:]`  | from index 3 to end | `\"lity\"` |\n| `word[:]`   | the whole string | `\"applity\"` |\n| `word[-3:]` | last 3 letters | `\"ity\"` |\n\n### Step — every Nth letter\n\nA third number in the slice is the **step**:\n\n```python\nword = \"applity\"\nprint(word[::2])     # apiy   (every 2nd letter)\nprint(word[::-1])    # ytilppa  (reversed!)\n```\n\nThat `[::-1]` trick is famous — coders use it to reverse a string in one short line.\n\n---\n\n## 📏 `len()` — how many characters?\n\n```python\nprint(len(\"applity\"))    # 7\n```\n\nUseful because the **last** index of a string of length `n` is `n - 1` (because we start counting at 0).\n\n```python\nword = \"applity\"\nlast = word[len(word) - 1]\nprint(last)              # y\n```\n\nOr, easier with negative indexing:\n\n```python\nprint(word[-1])          # y\n```\n\n---\n\n## ⚠️ Out of range\n\nIf you ask for a letter that doesn't exist, Python crashes:\n\n```python\nword = \"hi\"\nprint(word[5])    # 💥 IndexError: string index out of range\n```\n\nSlices are kinder — they just give you what they can:\n\n```python\nprint(word[0:100])    # \"hi\"  (no crash)\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔢 Grab letters by index (including negative).\n- ✂️ Cut chunks out with slicing.\n- 🔁 Reverse a string in one line.\n- 🚀 Final step: build initials from a person's first and last name. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Letters in a string have positions called *indexes* 🔢 — and counting starts at **0**. Slicing grabs a chunk: start, up to (but not including) end.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First character",
+      "instructions": "Create `s = \"PYTHON\"`. Print the first character using `s[0]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "P",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "s[0]"
+        ],
+        "message": "Use s[0]."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Last character",
+      "instructions": "Create `s = \"PYTHON\"`. Print the last character using `s[-1]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "N",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Use s[-1]."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Slice the front",
+      "instructions": "Create `s = \"PYTHON\"`. Print `s[0:3]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "PYT",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0:3]"
+        ],
+        "message": "Use the slice [0:3]."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse it",
+      "instructions": "Create `s = \"PYTHON\"`. Print it reversed with `s[::-1]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "NOHTYP",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[::-1]"
+        ],
+        "message": "Use [::-1]."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Middle slice",
+      "instructions": "Print `\"dragon\"[2:5]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ago",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[2:5]"
+        ],
+        "exclude": [
+          "ago"
+        ],
+        "message": "Use the slice, not the literal."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last three",
+      "instructions": "Print the last three characters of `\"computer\"` with a negative slice.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ter",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[-3:]"
+        ],
+        "exclude": [
+          "ter"
+        ],
+        "message": "Use [-3:]."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Index 1",
+      "instructions": "Print the character at index 1 of `\"hello\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "e",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[1]"
+        ],
+        "message": "Use [1]."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Up to index",
+      "instructions": "Print `\"banana\"[:3]` (the first three).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ban",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[:3]"
+        ],
+        "message": "Use [:3]."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "From index",
+      "instructions": "Print `\"banana\"[3:]` (from index 3 to the end).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ana",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[3:]"
+        ],
+        "message": "Use [3:]."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Every other",
+      "instructions": "Print `\"abcdef\"[::2]` (every second character).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ace",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[::2]"
+        ],
+        "message": "Use the step [::2]."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Last via len",
+      "instructions": "Create `word = \"python\"`. Print the last char using `word[len(word) - 1]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "n",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len",
+          "-"
+        ],
+        "message": "Index with len(word) - 1."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Two slices",
+      "instructions": "Create `s = \"ABCDEF\"`. Print `s[0:2]` then `s[4:6]` (two lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "AB\nEF",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0:2]",
+          "[4:6]"
+        ],
+        "message": "Two slice prints."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "First plus last",
+      "instructions": "Create `s = \"robot\"`. Print `s[0] + s[-1]` (first and last joined).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "rt",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[-1]",
+          "+"
+        ],
+        "message": "Join s[0] and s[-1]."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Reverse a word",
+      "instructions": "Print `\"stressed\"[::-1]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "desserts",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[::-1]"
+        ],
+        "message": "Use [::-1]."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: char report",
+      "instructions": "For `word = \"rocket\"`, print the first character, the last character, and the reversed word (three lines).",
+      "starterCode": "word = \"rocket\"\n# first, last, reversed\n",
+      "expectedOutput": "r\nt\ntekcor",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[-1]",
+          "[::-1]"
+        ],
+        "message": "Three lines: [0], [-1], [::-1]."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: middle three",
+      "instructions": "Print the slice `[1:4]` of `\"abcdef\"`.",
+      "starterCode": "# print \"abcdef\"[1:4]\n",
+      "expectedOutput": "bcd",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[1:4]"
+        ],
+        "message": "Use the slice [1:4]."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: pick two",
+      "instructions": "Create `name = \"Ada Lovelace\"`. Print `name[0]` then `name[4]` (two lines).",
+      "starterCode": "name = \"Ada Lovelace\"\n# print name[0] then name[4]\n",
+      "expectedOutput": "A\nL",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[4]"
+        ],
+        "message": "Index 0 then 4."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: reverse then first",
+      "instructions": "Create `s = \"level\"`. Print it reversed, then print its first character (two lines).",
+      "starterCode": "s = \"level\"\n# reversed, then first char\n",
+      "expectedOutput": "level\nl",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[::-1]",
+          "[0]"
+        ],
+        "message": "[::-1] then [0]."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: every other letter",
+      "instructions": "Print every second letter of `\"computer\"` using `[::2]`.",
+      "starterCode": "# print \"computer\"[::2]\n",
+      "expectedOutput": "cmue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[::2]"
+        ],
+        "message": "Use [::2]."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: last two",
+      "instructions": "Create `s = \"hello\"`. Print the last two characters using a negative slice.",
+      "starterCode": "s = \"hello\"\n# print the last two characters\n",
+      "expectedOutput": "lo",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[-2:]"
+        ],
+        "message": "Use [-2:]."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

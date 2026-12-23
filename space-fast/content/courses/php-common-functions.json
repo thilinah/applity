@@ -1,0 +1,13 @@
+{
+  "uid": "zr_bd966039040950bf8705",
+  "title": "PHP: Common Functions",
+  "slug": "php-common-functions",
+  "description": "A practical tour of the PHP functions you use every day — for strings, arrays, associative arrays, numbers, set operations, and the powerful array_* toolbox. Every step is a hands-on task: read the goal, write the code, run it.",
+  "coverImage": null,
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 14,
+  "sortOrder": 25,
+  "difficulty": "BEGINNER"
+}

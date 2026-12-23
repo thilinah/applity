@@ -1,0 +1,111 @@
+{
+  "uid": "zr_8c9e23f92ea332949bd2",
+  "moduleId": "zr_dc711d1d9ff8a4971b08",
+  "title": "Insertion Sort",
+  "slug": "python-sorting-algorithms/insertion-sort/insertion-sort",
+  "description": "# Insertion Sort\n\nImplement **insertion sort**: build the sorted list one item at a time, inserting each into place. Return the sorted list.\n\n**Examples:**\n- `insertionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `insertionSort([3, 3, 3])` → `[3, 3, 3]`\n- `insertionSort([42])` → `[42]`\n\n_Implement the function `insertionSort` in **Python**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def insertionSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          9,
+          1,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        5,
+        5,
+        6,
+        9
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        3
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          42
+        ]
+      ],
+      "expected": [
+        42
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          -3,
+          10,
+          -1,
+          0,
+          4
+        ]
+      ],
+      "expected": [
+        -3,
+        -1,
+        0,
+        4,
+        10
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "insertionSort",
+  "visibleTestCount": 3,
+  "topic": "sorting"
+}

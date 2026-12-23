@@ -1,0 +1,39 @@
+{
+  "uid": "zr_a5c8574d163403a4a757",
+  "challengeId": "zr_5aed38ed774e5cbc1f3a",
+  "title": "Sort ascending",
+  "slug": "php-sorting-algorithms/why-sort/why-sort/training",
+  "language": "php",
+  "description": "Return `nums` sorted smallest-first. e.g. `sortAscending([3, 1, 2])` → `[1, 2, 3]`.",
+  "intro": "The challenge sorts **largest first** (built-in allowed). Here's the **ascending** version. 👇",
+  "summary": "**The idea:** lean on the **built-in sort** when allowed.\n\n1. Sort a copy of the list smallest-first and return it.\n\nThe diagram shows the unordered list becoming ordered. Ask for the reverse order to sort largest-first.",
+  "segments": [
+    {
+      "code": "function sortAscending($nums) {",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "sortAscending",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "sorted list"
+      }
+    },
+    {
+      "code": "  $copy = $nums;\n  sort($copy);\n  return $copy;\n}",
+      "explanation": "Use the built-in sort to order the numbers smallest → largest, and return them.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "[1, 2, 5, 9]",
+        "label": "built-in sort, ascending"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

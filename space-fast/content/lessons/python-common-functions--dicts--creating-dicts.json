@@ -1,0 +1,140 @@
+{
+  "uid": "zr_e798386675c8a5132d45",
+  "moduleId": "zr_1ebbb2f2453c70b4b992",
+  "title": "Creating and accessing",
+  "slug": "python-common-functions/dicts/creating-dicts",
+  "content": "# Dictionaries\n\nLook up values by key instead of by position.",
+  "starterCode": "",
+  "coachTip": "Use `get(key, default)` to avoid a KeyError.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Read by key",
+      "instructions": "Print the value of the `\"name\"` key in `user`.\n\n**Expected output:**\n```\nAda\n```",
+      "starterCode": "user = {\"name\": \"Ada\", \"age\": 36}\n# Write your code here\n",
+      "expectedOutput": "Ada",
+      "hint": "user[\"name\"]",
+      "codeCheck": {
+        "include": [
+          "user["
+        ],
+        "message": "Make sure your code actually uses `user[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Safe lookup with get",
+      "instructions": "Print `user.get(\"age\", \"unknown\")` — the default is used if the key is missing.\n\n**Expected output:**\n```\nunknown\n```",
+      "starterCode": "user = {\"name\": \"Ada\"}\n# Write your code here\n",
+      "expectedOutput": "unknown",
+      "hint": "get returns the default when the key is absent.",
+      "codeCheck": {
+        "include": [
+          ".get("
+        ],
+        "message": "Make sure your code actually uses `get` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Key exists?",
+      "instructions": "Print whether `\"debug\"` is a key in `config`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "config = {\"debug\": True}\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "\"debug\" in config",
+      "codeCheck": {
+        "include": [
+          " in "
+        ],
+        "message": "Make sure your code actually uses `in` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Number of keys",
+      "instructions": "Print how many keys are in `prices`.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "prices = {\"tea\": 2, \"coffee\": 3}\n# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "len(prices)",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Make sure your code actually uses `len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "All keys",
+      "instructions": "Print a list of the keys in `inv`.\n\n**Expected output:**\n```\n['apple', 'pear']\n```",
+      "starterCode": "inv = {\"apple\": 3, \"pear\": 5}\n# Write your code here\n",
+      "expectedOutput": "['apple', 'pear']",
+      "hint": "list(inv.keys())",
+      "codeCheck": {
+        "include": [
+          ".keys("
+        ],
+        "message": "Make sure your code actually uses `keys` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "All values",
+      "instructions": "Print a list of the values in `inv`.\n\n**Expected output:**\n```\n[3, 5]\n```",
+      "starterCode": "inv = {\"apple\": 3, \"pear\": 5}\n# Write your code here\n",
+      "expectedOutput": "[3, 5]",
+      "hint": "list(inv.values())",
+      "codeCheck": {
+        "include": [
+          ".values("
+        ],
+        "message": "Make sure your code actually uses `values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Nested access",
+      "instructions": "Print the value at `data[\"a\"][\"b\"]`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "data = {\"a\": {\"b\": 9}}\n# Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "Chain the keys: data[\"a\"][\"b\"].",
+      "codeCheck": {
+        "include": [
+          "[\"b\"]"
+        ],
+        "message": "Make sure your code actually uses `[\"b\"]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Use a value in a calc",
+      "instructions": "Print `item[\"price\"]` multiplied by `item[\"qty\"]`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "item = {\"price\": 4, \"qty\": 3}\n# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "item[\"price\"] * item[\"qty\"]",
+      "codeCheck": {
+        "include": [
+          "item["
+        ],
+        "message": "Make sure your code actually uses `item[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

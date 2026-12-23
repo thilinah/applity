@@ -1,0 +1,100 @@
+{
+  "uid": "zr_5d0a079fed78fc81fe8c",
+  "moduleId": "zr_c230f7d31dd20d38b1e0",
+  "title": "Sorting in real life",
+  "slug": "python-sorting-algorithms/why-sort/sorting-in-real-life",
+  "content": "# 📦 Sorting in real life\n\n## 🌟 Why bother?\n\nImagine your music app showed songs in a random order. Or your phone listed contacts not by name but by who-knows-what. You'd never find anything! 🤯\n\n**Sorting** is just putting things in order — alphabetical, numerical, biggest first, smallest first. Once a list is in order, you can scan it, find things, count things, and **make sense** of it.\n\nIn this lesson we'll just *look* at sorted vs unsorted data and meet Python's quickest sort tool: `.sort()`.\n",
+  "starterCode": "",
+  "coachTip": "Sorting puts things in order so you can find stuff fast 🔎. We're warming up — soon you'll write the algorithms yourself!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A messy shopping list",
+      "instructions": "Run this — see how scattered the items look.",
+      "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\nprint(items)\n",
+      "expectedOutput": "['milk', 'apples', 'bread', 'cheese', 'biscuits']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A messy shopping list",
+      "instructions": "Run this — see how scattered the items look.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['milk', 'apples', 'bread', 'cheese', 'biscuits']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort the list alphabetically",
+      "instructions": "Call `items.sort()` to put them in alphabetical order, then `print(items)`.",
+      "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# call items.sort() then print(items)\n",
+      "expectedOutput": "['apples', 'biscuits', 'bread', 'cheese', 'milk']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Sort the list alphabetically",
+      "instructions": "Call `items.sort()` to put them in alphabetical order, then `print(items)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# call items.sort() then print(items)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['apples', 'biscuits', 'bread', 'cheese', 'milk']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sort numbers",
+      "instructions": "Numbers sort smallest → biggest by default. Sort and print.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort then print\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Sort numbers",
+      "instructions": "Numbers sort smallest → biggest by default. Sort and print.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Biggest first",
+      "instructions": "Pass `reverse=True` to flip the order.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort biggest-first, then print\n",
+      "expectedOutput": "[9, 8, 5, 3, 2, 1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Biggest first",
+      "instructions": "Pass `reverse=True` to flip the order.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort biggest-first, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[9, 8, 5, 3, 2, 1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

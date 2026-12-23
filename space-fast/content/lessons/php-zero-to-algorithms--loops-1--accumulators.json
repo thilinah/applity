@@ -1,0 +1,361 @@
+{
+  "uid": "zr_aacf4bb5d9482dec5845",
+  "moduleId": "zr_4ba659813824e376d420",
+  "title": "Accumulators",
+  "slug": "php-zero-to-algorithms/loops-1/accumulators",
+  "content": "# ➕ Accumulators — Adding stuff up in a loop\n\n## 🛒 The shopping-cart pattern\n\n5 items at the store: £3, £4, £2, £6, £1. Total? In your head you'd start at 0 and keep adding: 0 → 3 → 7 → 9 → 15 → 16. **£16.** 💷\n\nThat running-total variable is called an **accumulator** — it *accumulates* (gathers up) the answer.\n\n```php\n$total = 0;\nforeach ([3, 4, 2, 6, 1] as $price) {\n    $total = $total + $price;\n}\necho $total;    // 16\n```\n\n`foreach` is PHP's \"for each item in the list\" loop. It hands you one item at a time as `$price`.\n\nWalk through:\n\n| Loop step | `$price` | `$total` before | `$total` after |\n|---|---|---|---|\n| 1 | 3 | 0 | 3 |\n| 2 | 4 | 3 | 7 |\n| 3 | 2 | 7 | 9 |\n| 4 | 6 | 9 | 15 |\n| 5 | 1 | 15 | 16 |\n\n---\n\n## ⚡ The `+=` shortcut\n\n`$total = $total + $price;` has a shorter form: `$total += $price;` — same thing, less typing.\n\n```php\n$total = 0;\nforeach ([3, 4, 2, 6, 1] as $price) {\n    $total += $price;\n}\necho $total;    // 16\n```\n\nYou'll use `+=` *all the time*.\n\n---\n\n## 🔢 Counting — same pattern, count by 1\n\nWant to count how many items match a rule? Add **1** each time.\n\n```php\n$evens = 0;\nforeach ([3, 4, 7, 10, 2, 5, 6] as $n) {\n    if ($n % 2 === 0) {\n        $evens++;\n    }\n}\necho $evens;    // 4\n```\n\nThe numbers 4, 10, 2, 6 are even, so the counter ends at **4**.\n\n> 🪙 **Think of the counter as a piggy bank.** Each time the rule is true, drop in a coin.\n\n---\n\n## 🧮 Sum 1 to 100 — the classic\n\nYoung Gauss did this in his head as a kid. You can do it in 5 lines:\n\n```php\n$total = 0;\nfor ($i = 1; $i <= 100; $i++) {\n    $total += $i;\n}\necho $total;    // 5050\n```\n\n---\n\n## ✖️ Multiplying — start at 1\n\nFor *multiplication*, the accumulator starts at **1** (not 0!). Multiplying by 0 wipes everything.\n\n```php\n$product = 1;\nforeach ([2, 3, 5] as $n) {\n    $product *= $n;\n}\necho $product;    // 30\n```\n\n| Pattern | Starting box | Operation |\n|---|---|---|\n| Sum     | 0 | `+=` |\n| Product | 1 | `*=` |\n| Count   | 0 | `++` |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🛒 Add up a list of numbers.\n- 🔢 Count how many items match a condition.\n- ✖️ Multiply numbers together.\n- 🚀 Final step: compute the average of a list. Solving it unlocks the next lesson!\n\n> 💡 If your total is wrong, the #1 thing to check is: did you start your accumulator at 0 (for sums) or 1 (for products)?\n",
+  "starterCode": "",
+  "coachTip": "The accumulator pattern 🛒: start a `total` at 0, then add to it inside a loop. Start at 1 instead if you're multiplying. It's everywhere in coding.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Sum 1 to 5",
+      "instructions": "Start `$total = 0;`, add each number 1..5 with `+=`, then echo `$total`.",
+      "starterCode": "$total = 0;\n// add 1..5 into total\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Add $i to $total each pass."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Product 1 to 4",
+      "instructions": "Start `$product = 1;`, multiply by 1..4 with `*=`, then echo it.",
+      "starterCode": "$product = 1;\n// multiply 1..4\n",
+      "expectedOutput": "24",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*="
+        ],
+        "message": "Multiply $product by $i."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sum to 100",
+      "instructions": "Sum 1 to 100 with a loop and echo the total.",
+      "starterCode": "$total = 0;\n// sum 1..100\n",
+      "expectedOutput": "5050",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Loop to 100 and accumulate."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count the loops",
+      "instructions": "Start `$count = 0;`, add 1 each pass over 7 iterations, then echo `$count`.",
+      "starterCode": "$count = 0;\n// count the loops\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "Increment $count each pass."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sum of evens",
+      "instructions": "Sum the even numbers 2..10 (step 2) and echo the total.",
+      "starterCode": "$total = 0;\n// sum 2,4,6,8,10\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Loop the evens and accumulate."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Build stars",
+      "instructions": "Start `$result = \"\";`, append a `\"*\"` 5 times with `.=`, then echo it.",
+      "starterCode": "$result = \"\";\n// append 5 stars\n",
+      "expectedOutput": "*****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          ".="
+        ],
+        "message": "Use .= to append."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count vowels",
+      "instructions": "Count the vowels in `$word = \"education\"` and echo the count.",
+      "starterCode": "$word = \"education\";\n$count = 0;\n// count the vowels\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Loop the characters and count vowels."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Sum an array",
+      "instructions": "Sum `$nums = [3, 7, 2, 8]` with a `foreach` loop (no `array_sum`) and echo the total.",
+      "starterCode": "$nums = [3, 7, 2, 8];\n$total = 0;\n// add them up\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "+="
+        ],
+        "exclude": [
+          "array_sum"
+        ],
+        "message": "Loop with foreach — no array_sum."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Multiply an array",
+      "instructions": "Multiply all of `$nums = [2, 3, 4]` together with a loop and echo the result.",
+      "starterCode": "$nums = [2, 3, 4];\n$product = 1;\n// multiply them\n",
+      "expectedOutput": "24",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "*="
+        ],
+        "message": "Multiply each value."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Count big numbers",
+      "instructions": "Count how many of `$nums = [4, 11, 7, 20, 3]` are greater than 5, and echo the count.",
+      "starterCode": "$nums = [4, 11, 7, 20, 3];\n$count = 0;\n// count values > 5\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if",
+          ">"
+        ],
+        "message": "Loop with an if and a counter."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sum of squares",
+      "instructions": "Sum the squares of 1 to 4 (1+4+9+16) and echo it.",
+      "starterCode": "$total = 0;\n// sum of squares 1..4\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Add $i * $i each pass."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Join words",
+      "instructions": "Start `$sentence = \"\";`. For each word in `[\"I\", \"love\", \"Python\"]`, append the word and a space; echo `trim($sentence)`.",
+      "starterCode": "$sentence = \"\";\n// build \"I love Python\"\n",
+      "expectedOutput": "I love Python",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          ".="
+        ],
+        "message": "Append each word and a space, then trim."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Largest in an array",
+      "instructions": "Find the largest in `$nums = [4, 9, 2, 7]` with a loop (no `max`) and echo it.",
+      "starterCode": "$nums = [4, 9, 2, 7];\n// echo the largest\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "max("
+        ],
+        "message": "Track the biggest — no max()."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Average",
+      "instructions": "Sum `$nums = [10, 20, 30]` with a loop, then echo the sum divided by `count($nums)`.",
+      "starterCode": "$nums = [10, 20, 30];\n$total = 0;\n// echo the average\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "/"
+        ],
+        "message": "Divide by count($nums)."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: factorial of 5",
+      "instructions": "Compute 5 factorial (1*2*3*4*5) with a loop and echo it.",
+      "starterCode": "// multiply 1..5\n",
+      "expectedOutput": "120",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*="
+        ],
+        "message": "Multiply 1..5."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: sum of odds",
+      "instructions": "Sum the odd numbers 1 to 9 and echo the total.",
+      "starterCode": "$total = 0;\n// sum 1,3,5,7,9\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Loop the odds."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: count the a's",
+      "instructions": "Count how many times `\"a\"` appears in `\"banana\"` and echo it.",
+      "starterCode": "$word = \"banana\";\n$count = 0;\n// count the letter a\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Loop the characters and count."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: total price",
+      "instructions": "`$prices = [4, 9, 2, 5]`. Add them with `foreach` and echo the total.",
+      "starterCode": "$prices = [4, 9, 2, 5];\n$total = 0;\n// echo the total\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "+="
+        ],
+        "message": "Accumulate the prices."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: countdown sum",
+      "instructions": "Sum the numbers from 10 down to 1 with a loop and echo the total.",
+      "starterCode": "$total = 0;\n// sum 10..1\n",
+      "expectedOutput": "55",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Loop down and accumulate."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: build a number line",
+      "instructions": "Start `$line = \"\";`. For `$i` from 1 to 5, append `$i`. Echo `$line` (should be `12345`).",
+      "starterCode": "$line = \"\";\n// build \"12345\"\n",
+      "expectedOutput": "12345",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          ".="
+        ],
+        "message": "Append $i each pass."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

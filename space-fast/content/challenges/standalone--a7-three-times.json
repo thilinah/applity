@@ -1,0 +1,48 @@
+{
+  "uid": "zr_d791b35101047ecf24fe",
+  "moduleId": null,
+  "title": "Three times",
+  "slug": "standalone/a7-three-times",
+  "description": "Return `n` multiplied by 3.\n\n**Examples:**\n- `triple(4) → 12`\n\n_Implement the function `triple` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def triple(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": 12
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": -6
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 30
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 9,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "triple",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

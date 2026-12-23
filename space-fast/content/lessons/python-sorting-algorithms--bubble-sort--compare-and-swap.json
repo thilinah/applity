@@ -1,0 +1,100 @@
+{
+  "uid": "zr_434980db067813f3ae3b",
+  "moduleId": "zr_ce1a4c96c5e8d6499f2b",
+  "title": "Compare and swap",
+  "slug": "python-sorting-algorithms/bubble-sort/compare-and-swap",
+  "content": "# 🫧 Compare and swap\n\nBubble sort is built from **one tiny rule**: if two next-door numbers are in the wrong order, swap them.\n\nSo first we need two superpowers:\n- ⚖️ Compare two values\n- 🔄 Swap two values\n\nWe'll meet both in this lesson, then put them together in the next.\n",
+  "starterCode": "",
+  "coachTip": "Bubble sort is built from one rule: compare two neighbours, swap if they're out of order 🫧. First let's learn the compare and the swap.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Which is bigger?",
+      "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.",
+      "starterCode": "a = 5\nb = 2\n# print whether a > b\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Which is bigger?",
+      "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "a = 5\nb = 2\n# print whether a > b\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Swap with a temp variable",
+      "instructions": "To swap two values the classic way you need a temporary holder. Use `temp = a`, then `a = b`, then `b = temp`.",
+      "starterCode": "a = 5\nb = 2\n# swap a and b using a temp variable, then print(a, b)\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Swap with a temp variable",
+      "instructions": "To swap two values the classic way you need a temporary holder. Use `temp = a`, then `a = b`, then `b = temp`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "a = 5\nb = 2\n# swap a and b using a temp variable, then print(a, b)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Python's magic swap",
+      "instructions": "Python has a beautiful one-liner: `a, b = b, a`. Try it.",
+      "starterCode": "a = 5\nb = 2\n# do the one-line swap, then print(a, b)\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Python's magic swap",
+      "instructions": "Python has a beautiful one-liner: `a, b = b, a`. Try it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "a = 5\nb = 2\n# do the one-line swap, then print(a, b)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Swap two list items",
+      "instructions": "Same trick works on list positions: `nums[0], nums[1] = nums[1], nums[0]`.",
+      "starterCode": "nums = [9, 4, 7]\n# swap the first two items, then print(nums)\n",
+      "expectedOutput": "[4, 9, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Swap two list items",
+      "instructions": "Same trick works on list positions: `nums[0], nums[1] = nums[1], nums[0]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [9, 4, 7]\n# swap the first two items, then print(nums)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[4, 9, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

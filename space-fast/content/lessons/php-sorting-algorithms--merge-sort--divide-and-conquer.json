@@ -1,0 +1,56 @@
+{
+  "uid": "zr_80c958aa141d0e468b64",
+  "moduleId": "zr_90dcb7bf5f9febd6a368",
+  "title": "Divide and conquer",
+  "slug": "php-sorting-algorithms/merge-sort/divide-and-conquer",
+  "content": "# ⚔️ Divide and conquer\n\nBubble, selection, insertion — they all compare next-door items. Merge sort uses a completely different idea: **break the problem in half, sort each half, then merge them back together.**\n\nThis trick is called **divide and conquer** and it's *much* faster on big lists. The first step is just splitting. Sounds easy — and it is!\n",
+  "starterCode": "",
+  "coachTip": "Merge sort splits the list in half, sorts each half, then merges them back ⚔️. Step 1: just split.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split in half",
+      "instructions": "Use `intdiv` and `array_slice` to find the midpoint. Print left then right on separate lines.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$mid = intdiv(count($nums), 2);\n$left = array_slice($nums, 0, $mid);\n$right = array_slice($nums, $mid);\necho implode(\", \", $left) . \"\\n\";\necho implode(\", \", $right);\n",
+      "expectedOutput": "5, 2, 8\n1, 9, 3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Split an odd-length list",
+      "instructions": "What happens with 7 items? `intdiv` rounds down, so right is one bigger.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3, 7];\n$mid = intdiv(count($nums), 2);\necho implode(\", \", array_slice($nums, 0, $mid)) . \"\\n\";\necho implode(\", \", array_slice($nums, $mid));\n",
+      "expectedOutput": "5, 2, 8\n1, 9, 3, 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Split again — and again",
+      "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.",
+      "starterCode": "$nums = [5, 2, 8, 1];\n$mid = intdiv(count($nums), 2);\n$left = array_slice($nums, 0, $mid);\n$right = array_slice($nums, $mid);\necho implode(\", \", array_slice($left, 0, 1)) . \" \" . implode(\", \", array_slice($left, 1)) . \" \" . implode(\", \", array_slice($right, 0, 1)) . \" \" . implode(\", \", array_slice($right, 1));\n",
+      "expectedOutput": "5 2 8 1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "When can we stop splitting?",
+      "instructions": "An array of length 1 is *already sorted*! That's where the splitting stops. Print which arrays in `[[5], [2], [8], [1]]` are already sorted.",
+      "starterCode": "$pieces = [[5], [2], [8], [1]];\nforeach ($pieces as $p) {\n    echo \"[\" . implode(\", \", $p) . \"] sorted? \" . (count($p) <= 1 ? \"true\" : \"false\") . \"\\n\";\n}\n",
+      "expectedOutput": "[5] sorted? true\n[2] sorted? true\n[8] sorted? true\n[1] sorted? true\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "uid": "zr_677dba43acea398c6971",
+  "moduleId": "zr_c3f07bb87f98b90e897b",
+  "title": "Pivot choice matters",
+  "slug": "js-sorting-algorithms/quick-sort/pivot-choice-matters",
+  "content": "# 🤔 Pivot choice matters\n\nWe always picked **the first element** as the pivot. That's the simplest choice, but it has a problem: if the array is already sorted, the pivot is always the smallest, and quick sort runs slower than bubble sort! 😱\n\nIn real code, pros pick the **middle** element to avoid this worst case. (A *random* pivot is even safer, but JS's `Math.random()` isn't seedable so we can't show a repeatable demo — middle-pivot it is.)\n",
+  "starterCode": "",
+  "coachTip": "Picking the wrong pivot is slow 🐢 — especially on sorted data! Real-world quick sort picks the middle item to stay fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First-pivot on sorted input",
+      "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([1, 2, 3, 4, 5])));\n",
+      "expectedOutput": "[1,2,3,4,5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Middle pivot — better balance",
+      "instructions": "Picking the middle item splits the array more evenly. Same algorithm, just a different pivot.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const mid = Math.floor(nums.length / 2);\n  const pivot = nums[mid];\n  const rest = [...nums.slice(0, mid), ...nums.slice(mid + 1)];\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3, 7, 4, 6])));\n",
+      "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Why not random in JS?",
+      "instructions": "In real-world quick sort the pros pick a *random* pivot so an attacker can't feed you the worst-case input. JS's `Math.random()` isn't seedable for repeatable demos, but the idea is the same — just swap the middle pivot for `nums[Math.floor(Math.random() * nums.length)]`.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  // Use middle pivot for a safe, repeatable demo in JS\n  const p = Math.floor(nums.length / 2);\n  const pivot = nums[p];\n  const rest = [...nums.slice(0, p), ...nums.slice(p + 1)];\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3, 7, 4, 6])));\n",
+      "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "uid": "zr_959ccdafeb54c8125234",
+  "moduleId": null,
+  "title": "FizzBuzz",
+  "slug": "standalone/a11-fizzbuzz",
+  "description": "For each i from 1 to `n`, return \"Fizz\" if divisible by 3, \"Buzz\" if by 5, \"FizzBuzz\" if both, else the number as a STRING. Return a list of those strings.\n\n**Examples:**\n- `fizzbuzz(5) → [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]`\n\n_Implement the function `fizzbuzz` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def fizzbuzz(n):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz"
+      ]
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz"
+      ]
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz"
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        "1"
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": []
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 41,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "fizzbuzz",
+  "visibleTestCount": 3,
+  "topic": "control flow"
+}

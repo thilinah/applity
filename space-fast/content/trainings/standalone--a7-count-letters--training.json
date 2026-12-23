@@ -1,0 +1,39 @@
+{
+  "uid": "zr_31d4766cbf441fdb3d87",
+  "challengeId": "zr_eb7b73743c27b06d67d2",
+  "title": "Is the word long?",
+  "slug": "standalone/a7-count-letters/training",
+  "language": "python",
+  "description": "Return `True` if the word has more than 3 letters. e.g. `isLong(\"hello\")` → `True`.",
+  "intro": "The challenge counts a word's **letters** (`len`). Here's a length **check**. 👇",
+  "summary": "**The idea:** measure, then **compare**.\n\n1. Take the length and check it against a threshold.\n\nDrop the comparison to just return the length itself.",
+  "segments": [
+    {
+      "code": "def isLong(word):",
+      "explanation": "Defines `isLong`, taking a `word`.",
+      "visual": {
+        "kind": "function",
+        "name": "isLong",
+        "inputs": [
+          {
+            "name": "word",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return len(word) > 3",
+      "explanation": "`len(word)` is the number of characters; compare it to 3.",
+      "visual": {
+        "kind": "transform",
+        "from": "len(word) > 3",
+        "to": "True",
+        "label": "longer than 3?"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

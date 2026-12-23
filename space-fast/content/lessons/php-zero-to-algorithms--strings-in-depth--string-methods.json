@@ -1,0 +1,346 @@
+{
+  "uid": "zr_7b23f1bbe9cdac17ba42",
+  "moduleId": "zr_7bb4c0d7e035e5e44abd",
+  "title": "String Functions",
+  "slug": "php-zero-to-algorithms/strings-in-depth/string-methods",
+  "content": "# 🪄 String Functions — Tricks for strings\n\n## 📞 PHP uses standalone functions, not methods\n\nWhere Python writes `\"hello\".upper()`, PHP writes `strtoupper(\"hello\")` — the string is the **argument**, not the owner of the function. Same idea, different shape.\n\n```php\necho strtoupper(\"hello\");     // HELLO\necho strtolower(\"HELLO\");     // hello\n```\n\nThe string functions you'll use most:\n\n| Function | What it does | Example | Result |\n|---|---|---|---|\n| `strtoupper(s)` | SHOUT | `strtoupper(\"hi\")` | `\"HI\"` |\n| `strtolower(s)` | whisper | `strtolower(\"HI\")` | `\"hi\"` |\n| `trim(s)` | trim spaces from ends | `trim(\"  hi  \")` | `\"hi\"` |\n| `ucfirst(s)` | Capitalise first letter | `ucfirst(\"sam\")` | `\"Sam\"` |\n| `ucwords(s)` | Capitalise Each Word | `ucwords(\"applity rocks\")` | `\"Applity Rocks\"` |\n| `str_replace(a, b, s)` | swap `a` with `b` | `str_replace(\"c\", \"b\", \"cat\")` | `\"bat\"` |\n| `substr_count(s, x)` | count `x` in `s` | `substr_count(\"banana\", \"a\")` | `3` |\n| `str_starts_with(s, x)` | begins with `x`? | `str_starts_with(\"hello\", \"he\")` | `true` |\n| `str_ends_with(s, x)` | ends with `x`? | `str_ends_with(\"hello\", \"lo\")` | `true` |\n| `strlen(s)` | length | `strlen(\"hi\")` | `2` |\n\n---\n\n## 🧹 Cleaning user input\n\n```php\n$raw = \"   YES   \";\n$clean = strtolower(trim($raw));\necho $clean;     // \"yes\"\n```\n\nRead inside-out: `trim($raw)` first (gives `\"YES\"`), then `strtolower` (gives `\"yes\"`).\n\n> 🧼 **Pro tip:** before comparing user input, almost always `trim` and `strtolower` it. Catches the *\"why didn't 'YES ' match?!\"* bugs.\n\n---\n\n## 🪓 `explode` — split a string into pieces\n\n`explode(separator, string)` chops a string into an array of pieces:\n\n```php\n$sentence = \"the quick brown fox\";\n$words = explode(\" \", $sentence);\nprint_r($words);\n// Array ( [0] => the [1] => quick [2] => brown [3] => fox )\necho count($words);    // 4\n```\n\nDifferent separator:\n\n```php\n$date = \"2026-05-29\";\n$parts = explode(\"-\", $date);\nprint_r($parts);    // [2026, 05, 29]\n```\n\n---\n\n## 🔗 `implode` — stick pieces back together\n\nThe reverse of `explode`. Glue string first, then the array:\n\n```php\n$parts = [\"2026\", \"05\", \"29\"];\necho implode(\"-\", $parts);              // \"2026-05-29\"\necho implode(\" \", [\"hi\", \"there\"]);     // \"hi there\"\n```\n\n| Glue | Pieces | Result |\n|---|---|---|\n| `\"-\"` | `[\"a\", \"b\", \"c\"]` | `\"a-b-c\"` |\n| `\" \"` | `[\"hi\", \"there\"]` | `\"hi there\"` |\n| `\"\"`  | `[\"x\", \"y\", \"z\"]` | `\"xyz\"` |\n\n---\n\n## ⚠️ String functions don't change the original\n\nPHP strings are immutable — functions return **a new string**.\n\n```php\n$name = \"sam\";\nstrtoupper($name);     // returns \"SAM\" — thrown away!\necho $name;            // still \"sam\"\n```\n\nSave the result:\n\n```php\n$name = strtoupper($name);\necho $name;            // \"SAM\"\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔠 Change case with `strtoupper`, `strtolower`, `ucwords`.\n- 🧹 Clean dirty input with `trim`.\n- 🔄 Swap text with `str_replace`.\n- 🪓 `explode` and `implode` to chop and rebuild.\n- 🚀 Final step: tidy a messy name like `\"   alice JONES  \"` into `\"Alice Jones\"`. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Strings come with built-in tricks 🪄: change case, trim spaces, replace, split, join. They return *new* strings — remember to save the result!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Upper",
+      "instructions": "Echo `strtoupper(\"hello\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strtoupper"
+        ],
+        "exclude": [
+          "HELLO"
+        ],
+        "message": "Use strtoupper."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Lower",
+      "instructions": "Echo `strtolower(\"HELLO\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hello",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strtolower"
+        ],
+        "exclude": [
+          "hello"
+        ],
+        "message": "Use strtolower."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Replace",
+      "instructions": "Echo `str_replace(\"c\", \"b\", \"cat\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "bat",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_replace"
+        ],
+        "exclude": [
+          "bat"
+        ],
+        "message": "Use str_replace."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Split and count",
+      "instructions": "Split `\"a,b,c\"` on commas with `explode` and echo how many parts (`count`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "explode",
+          "count"
+        ],
+        "message": "count(explode(\",\", ...))."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Contains",
+      "instructions": "Show `str_contains(\"Python\", \"y\")` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_contains"
+        ],
+        "message": "Use str_contains."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count occurrences",
+      "instructions": "Echo `substr_count(\"banana\", \"a\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "substr_count"
+        ],
+        "message": "Use substr_count."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Trim spaces",
+      "instructions": "Echo `trim(\"  hi  \")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "trim"
+        ],
+        "message": "Use trim."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Starts with",
+      "instructions": "Show `str_starts_with(\"hello\", \"he\")` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_starts_with"
+        ],
+        "message": "Use str_starts_with."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Find index",
+      "instructions": "Echo `strpos(\"hello\", \"l\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strpos"
+        ],
+        "message": "Use strpos."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Upper a name",
+      "instructions": "`$name = \"ada\";`. Echo `strtoupper($name)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ADA",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strtoupper"
+        ],
+        "message": "Use strtoupper($name)."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Replace spaces",
+      "instructions": "Echo `str_replace(\" \", \"-\", \"a b c\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_replace"
+        ],
+        "message": "Replace spaces with dashes."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Length of upper",
+      "instructions": "Echo `strlen(strtoupper(\"hello\"))`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strlen",
+          "strtoupper"
+        ],
+        "message": "Combine strlen and strtoupper."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Capitalize",
+      "instructions": "Echo `ucfirst(\"hello world\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello world",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "ucfirst"
+        ],
+        "message": "Use ucfirst."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Replace a word",
+      "instructions": "Echo `str_replace(\"cats\", \"dogs\", \"I like cats\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "I like dogs",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_replace"
+        ],
+        "message": "Replace \"cats\" with \"dogs\"."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: count vowels",
+      "instructions": "Count the vowels in `$word = \"programming\"` and echo the count.",
+      "starterCode": "$word = \"programming\";\n$count = 0;\n// count the vowels\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Loop and count vowels."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: shout it",
+      "instructions": "`$s = \"be quiet\";`. Echo it in all capitals.",
+      "starterCode": "$s = \"be quiet\";\n// echo it shouting\n",
+      "expectedOutput": "BE QUIET",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strtoupper"
+        ],
+        "message": "Use strtoupper($s)."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: censor a word",
+      "instructions": "`$s = \"I love spam\";`. Replace `\"spam\"` with `\"***\"` and echo.",
+      "starterCode": "$s = \"I love spam\";\n// censor \"spam\"\n",
+      "expectedOutput": "I love ***",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_replace"
+        ],
+        "message": "Use str_replace."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: count spaces",
+      "instructions": "`$s = \"a b c d\";`. Echo how many spaces it has with `substr_count`.",
+      "starterCode": "$s = \"a b c d\";\n// count the spaces\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "substr_count"
+        ],
+        "message": "Use substr_count($s, \" \")."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it there?",
+      "instructions": "`$s = \"teamwork\";`. Show whether `\"work\"` is in it.",
+      "starterCode": "$s = \"teamwork\";\n// is \"work\" inside?\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_contains"
+        ],
+        "message": "Use str_contains."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: clean and upper",
+      "instructions": "`$s = \"  hello  \";`. Trim the spaces and echo it in upper case.",
+      "starterCode": "$s = \"  hello  \";\n// trim then upper\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "trim",
+          "strtoupper"
+        ],
+        "message": "Combine trim and strtoupper."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

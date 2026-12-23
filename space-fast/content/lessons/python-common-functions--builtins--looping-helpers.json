@@ -1,0 +1,140 @@
+{
+  "uid": "zr_189366b0825d7a508201",
+  "moduleId": "zr_6569353617e07e2faa4b",
+  "title": "Looping helpers",
+  "slug": "python-common-functions/builtins/looping-helpers",
+  "content": "# Built-ins for loops\n\n`range`, `enumerate`, and `zip` remove manual index bookkeeping.",
+  "starterCode": "",
+  "coachTip": "`zip` pairs two sequences position-by-position.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Range as a list",
+      "instructions": "Print `list(range(1, 6))`.\n\n**Expected output:**\n```\n[1, 2, 3, 4, 5]\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 2, 3, 4, 5]",
+      "hint": "range(1, 6) is 1..5.",
+      "codeCheck": {
+        "include": [
+          "range("
+        ],
+        "message": "Make sure your code actually uses `range` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sum a range",
+      "instructions": "Print the sum of the numbers 1 to 10 using `range`.\n\n**Expected output:**\n```\n55\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "55",
+      "hint": "sum(range(1, 11))",
+      "codeCheck": {
+        "include": [
+          "range("
+        ],
+        "message": "Make sure your code actually uses `range` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Enumerate from 1",
+      "instructions": "Loop `enumerate(items, start=1)` and print `index value`.\n\n**Expected output:**\n```\n1 a\n2 b\n3 c\n```",
+      "starterCode": "items = [\"a\", \"b\", \"c\"]\n# Write your code here\n",
+      "expectedOutput": "1 a\n2 b\n3 c",
+      "hint": "enumerate(items, start=1)",
+      "codeCheck": {
+        "include": [
+          "start=1"
+        ],
+        "message": "Make sure your code actually uses `start=1` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Zip two lists",
+      "instructions": "Loop `zip(names, ages)` and print each `name age`.\n\n**Expected output:**\n```\nMo 30\nJo 25\n```",
+      "starterCode": "names = [\"Mo\", \"Jo\"]\nages = [30, 25]\n# Write your code here\n",
+      "expectedOutput": "Mo 30\nJo 25",
+      "hint": "zip pairs the lists by position.",
+      "codeCheck": {
+        "include": [
+          "zip("
+        ],
+        "message": "Make sure your code actually uses `zip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Zip into a dict",
+      "instructions": "Build a dict from `keys` and `vals` with `dict(zip(...))` and print it.\n\n**Expected output:**\n```\n{'a': 1, 'b': 2}\n```",
+      "starterCode": "keys = [\"a\", \"b\"]\nvals = [1, 2]\n# Write your code here\n",
+      "expectedOutput": "{'a': 1, 'b': 2}",
+      "hint": "dict(zip(keys, vals))",
+      "codeCheck": {
+        "include": [
+          "zip("
+        ],
+        "message": "Make sure your code actually uses `zip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reversed list",
+      "instructions": "Print `list(reversed(nums))`.\n\n**Expected output:**\n```\n[3, 2, 1]\n```",
+      "starterCode": "nums = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "[3, 2, 1]",
+      "hint": "reversed gives a backwards iterator.",
+      "codeCheck": {
+        "include": [
+          "reversed("
+        ],
+        "message": "Make sure your code actually uses `reversed` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sorted by key",
+      "instructions": "Print `words` sorted by length using `key=len`.\n\n**Expected output:**\n```\n['fig', 'pear', 'apple']\n```",
+      "starterCode": "words = [\"pear\", \"fig\", \"apple\"]\n# Write your code here\n",
+      "expectedOutput": "['fig', 'pear', 'apple']",
+      "hint": "sorted(words, key=len)",
+      "codeCheck": {
+        "include": [
+          "key=len"
+        ],
+        "message": "Make sure your code actually uses `key=len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Length again",
+      "instructions": "Print the length of the range `range(0, 100, 5)`.\n\n**Expected output:**\n```\n20\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "len works on a range too.",
+      "codeCheck": {
+        "include": [
+          "len("
+        ],
+        "message": "Make sure your code actually uses `len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

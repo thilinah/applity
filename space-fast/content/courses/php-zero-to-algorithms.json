@@ -1,0 +1,13 @@
+{
+  "uid": "zr_7d55d48c40ee450a5ceb",
+  "title": "PHP Programming Basics",
+  "slug": "php-zero-to-algorithms",
+  "description": "A complete first-programming course in PHP 8.0, no experience needed. Build from echo and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "coverImage": null,
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 10,
+  "sortOrder": 1,
+  "difficulty": "BEGINNER"
+}

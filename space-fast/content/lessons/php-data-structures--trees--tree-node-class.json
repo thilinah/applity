@@ -1,0 +1,56 @@
+{
+  "uid": "zr_055908ca7976098d300c",
+  "moduleId": "zr_f62f9c2500fd76d21e27",
+  "title": "Build a Tree node class",
+  "slug": "php-data-structures/trees/tree-node-class",
+  "content": "# 🏗️ A proper Tree node\n\nNested arrays work but get ugly fast. A **Node** class is cleaner: each node has a name (or value) and an array of child nodes. You can add children with a method.\n\nOnce you have nodes, building a tree is just: make a root, add children, give each child its own children.\n",
+  "starterCode": "",
+  "coachTip": "A Tree is just nodes pointing at other nodes 🪢. Make a Node class with a name + children array, and you can build any tree.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Node class",
+      "instructions": "Each Node has a name and an empty array of children.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) {\n        $this->name = $name;\n    }\n}\n\n$root = new Node(\"Music\");\necho $root->name . \" \" . json_encode($root->children);\n",
+      "expectedOutput": "Music []",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add a child method",
+      "instructions": "Add an `addChild(Node $child)` method.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $child): void { $this->children[] = $child; }\n}\n\n$root = new Node(\"Music\");\n$root->addChild(new Node(\"Pop\"));\n$root->addChild(new Node(\"Rock\"));\n$names = array_map(fn($c) => $c->name, $root->children);\necho json_encode($names);\n",
+      "expectedOutput": "[\"Pop\",\"Rock\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Build a 3-level tree",
+      "instructions": "Music → Pop → Espresso. Print the deep grandchild's name.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\n$root = new Node(\"Music\");\n$pop = new Node(\"Pop\");\n$root->addChild($pop);\n$pop->addChild(new Node(\"Espresso\"));\necho $root->children[0]->children[0]->name;\n",
+      "expectedOutput": "Espresso",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count children",
+      "instructions": "How many direct children does the root have?",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\n$root = new Node(\"Folder\");\nforeach ([\"A\", \"B\", \"C\", \"D\"] as $n) {\n    $root->addChild(new Node($n));\n}\necho count($root->children);\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

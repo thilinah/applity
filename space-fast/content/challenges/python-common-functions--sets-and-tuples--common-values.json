@@ -1,0 +1,104 @@
+{
+  "uid": "zr_7310c2329effd28e0f8c",
+  "moduleId": "zr_b233038d27f6618bb8bf",
+  "title": "Common Values",
+  "slug": "python-common-functions/sets-and-tuples/common-values",
+  "description": "# Common Values\n\nReturn the **sorted** list of values that appear in **both** lists `a` and `b` (no duplicates).\n\n**Examples:**\n- `common([1, 2, 3], [2, 3, 4])` → `[2, 3]`\n- `common([1, 2, 3], [4, 5, 6])` → `[]`\n- `common([5, 5, 6], [6, 6, 7])` → `[6]`\n\n_Implement the function `common` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def common(a, b):\n    # Return the sorted values found in both lists.\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        2,
+        3
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          6
+        ],
+        [
+          6,
+          6,
+          7
+        ]
+      ],
+      "expected": [
+        6
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expected": [
+        2,
+        4
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          10
+        ],
+        [
+          10
+        ]
+      ],
+      "expected": [
+        10
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 14,
+  "functionName": "common",
+  "visibleTestCount": 3,
+  "topic": "sets"
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_3c7da0909a4f50c1d2e5",
+  "moduleId": "zr_67d673f49617cd738746",
+  "title": "Polymorphism in action — Media Player",
+  "slug": "js-object-oriented/polymorphism/media-player",
+  "content": "# 🎵 Media Player\n\nReal-world polymorphism: a playlist app holds **songs, videos, podcasts** — all completely different inside but all playable. The user just clicks \"play next\" and the right thing happens.\n\nThis is the perfect job for polymorphism: every media item has a `play()` method that does its own thing. The playlist just loops and calls `play()` on each.\n",
+  "starterCode": "",
+  "coachTip": "Media player 🎵 — every kind of media (song, video, podcast) has its own `play()`. Playlist just loops and calls `.play()`. Add a new type — no other code changes!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Song, Video, Podcast",
+      "instructions": "Each class has a `play()` method that prints its own message.",
+      "starterCode": "class Song {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎵 Playing song:\", this.name); }\n}\n\nclass Video {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"📺 Playing video:\", this.name); }\n}\n\nclass Podcast {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎙️  Playing podcast:\", this.name); }\n}\n\nnew Song(\"Espresso\").play();\nnew Video(\"Cat falls off table\").play();\nnew Podcast(\"Tech Talk\").play();\n",
+      "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Song, Video, Podcast",
+      "instructions": "Each class has a `play()` method that prints its own message.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A mixed playlist",
+      "instructions": "Put them in one array and loop.",
+      "starterCode": "class Song {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎵\", this.n); }\n}\nclass Video {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"📺\", this.n); }\n}\nclass Podcast {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎙️ \", this.n); }\n}\n\nconst playlist = [new Song(\"Track A\"), new Video(\"Clip B\"), new Podcast(\"Ep C\"), new Song(\"Track D\")];\nfor (const item of playlist) {\n  item.play();\n}\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A mixed playlist",
+      "instructions": "Put them in one array and loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a new media type — no other code changes",
+      "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.",
+      "starterCode": "class Song {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎵\", this.n); }\n}\nclass Video {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"📺\", this.n); }\n}\nclass LiveStream {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🔴 LIVE:\", this.n); }\n}\n\nconst playlist = [new Song(\"A\"), new LiveStream(\"Big match\"), new Video(\"B\")];\nfor (const item of playlist) {\n  item.play();\n}\n",
+      "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add a new media type — no other code changes",
+      "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Inheritance + polymorphism",
+      "instructions": "All three could extend a common `Media` base — both worlds combined.",
+      "starterCode": "class Media {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"Playing\", this.name); }\n}\n\nclass Song extends Media {\n  play() { console.log(\"🎵\", this.name); }\n}\nclass Video extends Media {\n  play() { console.log(\"📺\", this.name); }\n}\n\nfor (const m of [new Song(\"Track A\"), new Video(\"Clip B\"), new Media(\"Mystery file\")]) {\n  m.play();\n}\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Inheritance + polymorphism",
+      "instructions": "All three could extend a common `Media` base — both worlds combined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

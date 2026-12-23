@@ -1,0 +1,140 @@
+{
+  "uid": "zr_94f3fb7d9ffc18fce966",
+  "moduleId": "zr_ca402210cc0389b3d070",
+  "title": "Iterating and building",
+  "slug": "python-common-functions/lists/iterating-lists",
+  "content": "# Looping over lists\n\nComprehensions build a new list from an old one in one line.",
+  "starterCode": "",
+  "coachTip": "A list comprehension `[expr for x in xs]` replaces a build-up loop.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop and print",
+      "instructions": "Loop over `items` and print each one on its own line.\n\n**Expected output:**\n```\na\nb\nc\n```",
+      "starterCode": "items = [\"a\", \"b\", \"c\"]\n# Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "for x in items:",
+      "codeCheck": {
+        "include": [
+          "for "
+        ],
+        "message": "Make sure your code actually uses `for` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Enumerate",
+      "instructions": "Loop with `enumerate` and print the index and value, e.g. `0 Mo`.\n\n**Expected output:**\n```\n0 Mo\n1 Jo\n```",
+      "starterCode": "people = [\"Mo\", \"Jo\"]\n# Write your code here\n",
+      "expectedOutput": "0 Mo\n1 Jo",
+      "hint": "enumerate gives (index, value).",
+      "codeCheck": {
+        "include": [
+          "enumerate("
+        ],
+        "message": "Make sure your code actually uses `enumerate` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "List comprehension",
+      "instructions": "Build a list of each number in `nums` squared, and print it.\n\n**Expected output:**\n```\n[1, 4, 9, 16]\n```",
+      "starterCode": "nums = [1, 2, 3, 4]\n# Write your code here\n",
+      "expectedOutput": "[1, 4, 9, 16]",
+      "hint": "[n * n for n in nums]",
+      "codeCheck": {
+        "include": [
+          "for "
+        ],
+        "message": "Make sure your code actually uses `for` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Filter with a comprehension",
+      "instructions": "Print a list of only the even numbers in `nums`.\n\n**Expected output:**\n```\n[2, 4, 6]\n```",
+      "starterCode": "nums = [1, 2, 3, 4, 5, 6]\n# Write your code here\n",
+      "expectedOutput": "[2, 4, 6]",
+      "hint": "[n for n in nums if n % 2 == 0]",
+      "codeCheck": {
+        "include": [
+          "if "
+        ],
+        "message": "Make sure your code actually uses `if` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Largest item",
+      "instructions": "Print the largest value in `nums` with `max()`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "nums = [4, 9, 1, 7]\n# Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "max(nums)",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Smallest item",
+      "instructions": "Print the smallest value in `nums` with `min()`.\n\n**Expected output:**\n```\n1\n```",
+      "starterCode": "nums = [4, 9, 1, 7]\n# Write your code here\n",
+      "expectedOutput": "1",
+      "hint": "min(nums)",
+      "codeCheck": {
+        "include": [
+          "min("
+        ],
+        "message": "Make sure your code actually uses `min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sort descending",
+      "instructions": "Print `nums` sorted from largest to smallest using `reverse=True`.\n\n**Expected output:**\n```\n[9, 7, 4, 1]\n```",
+      "starterCode": "nums = [4, 9, 1, 7]\n# Write your code here\n",
+      "expectedOutput": "[9, 7, 4, 1]",
+      "hint": "sorted(nums, reverse=True)",
+      "codeCheck": {
+        "include": [
+          "reverse=True"
+        ],
+        "message": "Make sure your code actually uses `reverse=True` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Join a list of strings",
+      "instructions": "Join `words` into one string separated by spaces and print it.\n\n**Expected output:**\n```\npython is fun\n```",
+      "starterCode": "words = [\"python\", \"is\", \"fun\"]\n# Write your code here\n",
+      "expectedOutput": "python is fun",
+      "hint": "\" \".join(words)",
+      "codeCheck": {
+        "include": [
+          ".join("
+        ],
+        "message": "Make sure your code actually uses `join` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

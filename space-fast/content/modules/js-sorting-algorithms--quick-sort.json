@@ -1,0 +1,9 @@
+{
+  "uid": "zr_c3f07bb87f98b90e897b",
+  "courseId": "zr_9156c82bf07efe5f738e",
+  "title": "Module 6: Quick Sort",
+  "slug": "js-sorting-algorithms/quick-sort",
+  "description": "⚡ Pick a pivot, split smaller/bigger, recurse. The fastest of the classic sorts on average — used in real-world engines (with tweaks).",
+  "quickReference": "",
+  "sortOrder": 6
+}

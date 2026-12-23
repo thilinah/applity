@@ -1,0 +1,368 @@
+{
+  "uid": "zr_5e4d62e76f949a92bb95",
+  "moduleId": "zr_15b3edd478583fedeeb9",
+  "title": "Boolean Logic",
+  "slug": "python-adventures-kids/conditionals-2/boolean-logic",
+  "content": "# 🔗 Boolean Logic — `and`, `or`, `not`\n\n## 🚪 Two doors at once\n\nSometimes a decision depends on **two things** being true. Like:\n\n- \"I can go to the pool **if** it's sunny **AND** I've finished my homework.\"\n- \"I should grab a jacket **if** it's cold **OR** it's raining.\"\n\nPython has three little words that glue booleans together:\n\n| Word | Truth-table summary |\n|---|---|\n| `and` | True only when **both** sides are True |\n| `or`  | True when **at least one** side is True |\n| `not` | flips True to False, and False to True |\n\n---\n\n## 🤝 `and` — both must be true\n\n```python\nsunny = True\nhomework_done = False\nif sunny and homework_done:\n    print(\"Pool time! 🏊\")\nelse:\n    print(\"Maybe later.\")\n```\n\nOutput: `Maybe later.` — because `homework_done` is False, so `sunny and homework_done` is False overall.\n\nThe full truth table for `and`:\n\n| Left  | Right | `Left and Right` |\n|---|---|---|\n| True  | True  | True  |\n| True  | False | False |\n| False | True  | False |\n| False | False | False |\n\n---\n\n## 🤷 `or` — at least one must be true\n\n```python\ncold = False\nraining = True\nif cold or raining:\n    print(\"Grab a jacket 🧥\")\n```\n\nOutput: `Grab a jacket 🧥` — because `raining` is True, the whole `or` is True.\n\n| Left  | Right | `Left or Right` |\n|---|---|---|\n| True  | True  | True  |\n| True  | False | True  |\n| False | True  | True  |\n| False | False | False |\n\n> 🤓 **Tip:** `or` is *inclusive*. If both sides are True, the answer is still True. Coders don't mean \"either-or, but not both\" — they mean \"at least one.\"\n\n---\n\n## 🪞 `not` — flip it\n\n```python\nprint(not True)        # False\nprint(not False)       # True\nprint(not (5 == 5))    # False\n```\n\n`not` is useful for writing conditions in plain English:\n\n```python\nif not raining:\n    print(\"Go outside 🌞\")\n```\n\nThat reads way more naturally than `if raining == False:`.\n\n---\n\n## 🧠 Combining — number ranges\n\nA classic use: *\"is this number between 1 and 10?\"*\n\n```python\nn = 7\nif n >= 1 and n <= 10:\n    print(\"in range ✅\")\nelse:\n    print(\"out of range ❌\")\n```\n\nPython actually lets you write that even nicer:\n\n```python\nif 1 <= n <= 10:\n    print(\"in range ✅\")\n```\n\nYes — Python supports the natural maths \"between\" form. Cool!\n\n---\n\n## 📐 Operator order — `not` is most eager\n\nWhen you combine `and`, `or`, `not`, the order is:\n\n1. `not` runs first\n2. then `and`\n3. then `or`\n\nSo `True or False and False` is `True or (False and False)` = `True or False` = `True`.\n\nWhen unsure, **use brackets**. `(True or False) and False` makes your intention obvious.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔗 Glue conditions together with `and` and `or`.\n- 🪞 Flip with `not`.\n- 📐 Check if a number is in a range.\n- 🚀 Final step: a \"can this person ride the rollercoaster?\" check using two conditions. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Glue conditions together 🔗 with `and`/`&&` (both true) and `or`/`||` (at least one). `not`/`!` flips a boolean. Brackets help when you mix them.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "and: both true",
+      "instructions": "Create `age = 16`. If age>=13 AND age<=19, print `teen`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "if"
+        ],
+        "message": "Use and."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "or: one true",
+      "instructions": "Create `day = \"Sun\"`. If day is `\"Sat\"` OR `\"Sun\"`, print `weekend`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "weekend",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "or",
+          "if"
+        ],
+        "message": "Use or."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "not: flip a flag",
+      "instructions": "Create `logged_in = False`. If NOT logged in, print `please log in`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "not",
+          "if"
+        ],
+        "message": "Use not."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "and truth table",
+      "instructions": "Print the result of `True and False`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "True",
+          "and",
+          "False"
+        ],
+        "message": "Print the and expression."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "or truth table",
+      "instructions": "Print the result of `True or False`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "True",
+          "or",
+          "False"
+        ],
+        "message": "Print the or expression."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "not truth table",
+      "instructions": "Print the result of `not True`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "not",
+          "True"
+        ],
+        "message": "Print not True."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Combined and",
+      "instructions": "Create `temp = 30` and `sunny = True`. If temp>25 AND sunny, print `beach day`, else `stay in`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "beach day",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "if",
+          "else"
+        ],
+        "message": "Combine with and."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Either qualifies",
+      "instructions": "Create `score = 45` and `bonus = True`. If score>=50 OR bonus, print `pass`, else `fail`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "or",
+          "if",
+          "else"
+        ],
+        "message": "Combine with or."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Single digit",
+      "instructions": "Create `n = 7`. If n>0 AND n<10, print `single digit`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "single digit",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and"
+        ],
+        "message": "Combine two comparisons with and."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "not equal via not",
+      "instructions": "Create `x = 5`. If not (x == 3), print `not three`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "not three",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "not"
+        ],
+        "message": "Use not (x == 3)."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Increasing order",
+      "instructions": "Create `a = 2`, `b = 4`, `c = 6`. If a<b AND b<c, print `increasing`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "increasing",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "<"
+        ],
+        "message": "Chain comparisons with and."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Day off",
+      "instructions": "Create `is_weekend = False` and `is_holiday = True`. If either is True, print `day off`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "day off",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "or",
+          "if"
+        ],
+        "message": "Use or."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Both false",
+      "instructions": "Print the result of `False or False`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "False",
+          "or"
+        ],
+        "message": "Print the or expression."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "not of a compare",
+      "instructions": "Create `n = 10`. Print the result of `not (n > 100)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "not",
+          ">"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print not (n > 100)."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: entry check",
+      "instructions": "Set `age = 20` and `has_ticket = True`. Print `Allowed` if age>=18 AND has_ticket, else `Denied`.",
+      "starterCode": "age = 20\nhas_ticket = True\n# Allowed or Denied\n",
+      "expectedOutput": "Allowed",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "if",
+          "else"
+        ],
+        "message": "Combine with and."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: discount rule",
+      "instructions": "Set `member = False` and `total = 150`. Print `discount` if member OR total>100, else `full price`.",
+      "starterCode": "member = False\ntotal = 150\n# discount or full price\n",
+      "expectedOutput": "discount",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "or",
+          "if",
+          "else"
+        ],
+        "message": "Combine with or."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen check",
+      "instructions": "Set `age = 25`. Print `teen` if between 13 and 19 inclusive, else `not teen` (use and).",
+      "starterCode": "age = 25\n# teen range check\n",
+      "expectedOutput": "not teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "if",
+          "else"
+        ],
+        "message": "Use and for the range."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: leap year",
+      "instructions": "Set `year = 2024`. Print `True` if divisible by 4 AND (not by 100 OR by 400), else `False`.",
+      "starterCode": "year = 2024\n# leap year rule -> True/False\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "or",
+          "%"
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Combine the rules with and / or."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: safe to drive",
+      "instructions": "Set `has_license = True` and `had_drink = False`. Print `OK to drive` if has_license AND not had_drink, else `do not drive`.",
+      "starterCode": "has_license = True\nhad_drink = False\n# print the verdict\n",
+      "expectedOutput": "OK to drive",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "not",
+          "if"
+        ],
+        "message": "Combine and + not."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: FizzBuzz with and",
+      "instructions": "Set `n = 30`. Using `and` to test divisible by 3 AND 5, print `FizzBuzz` if so, else the number.",
+      "starterCode": "n = 30\n# FizzBuzz using and\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "and",
+          "%",
+          "if",
+          "else"
+        ],
+        "message": "Test both divisibility conditions with and."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

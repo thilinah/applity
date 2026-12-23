@@ -1,0 +1,58 @@
+{
+  "uid": "zr_c8868966c5859a9f97ab",
+  "moduleId": null,
+  "title": "Add two numbers",
+  "slug": "standalone/a7-add-two",
+  "description": "Return the sum of `a` and `b`.\n\n**Examples:**\n- `add(2, 3) → 5`\n- `add(10, 4) → 14`\n\n_Implement the function `add` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def add(a, b):\n    # return the sum\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "expected": 5,
+      "label": "small numbers"
+    },
+    {
+      "args": [
+        10,
+        4
+      ],
+      "expected": 14,
+      "label": "larger"
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "label": "zeros"
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "expected": 0,
+      "label": "negative + positive"
+    },
+    {
+      "args": [
+        100,
+        250
+      ],
+      "expected": 350,
+      "label": "hundreds"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "add",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

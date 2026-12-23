@@ -1,0 +1,100 @@
+{
+  "uid": "zr_3e7175ee2bb1d1c5fc3f",
+  "moduleId": "zr_44d4c2748f5bd6514ec7",
+  "title": "Polymorphism in action — Media Player",
+  "slug": "python-object-oriented/polymorphism/media-player",
+  "content": "# 🎵 Media Player\n\nReal-world polymorphism: a playlist app holds **songs, videos, podcasts** — all completely different inside but all playable. The user just clicks \"play next\" and the right thing happens.\n\nThis is the perfect job for polymorphism: every media item has a `play()` method that does its own thing. The playlist just loops and calls `play()` on each.\n",
+  "starterCode": "",
+  "coachTip": "Media player 🎵 — every kind of media (song, video, podcast) has its own `play()`. Playlist just loops and calls `.play()`. Add a new type — no other code changes!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Song, Video, Podcast",
+      "instructions": "Each class has a `play()` method that prints its own message.",
+      "starterCode": "class Song:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎵 Playing song:\", self.name)\n\nclass Video:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"📺 Playing video:\", self.name)\n\nclass Podcast:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎙️  Playing podcast:\", self.name)\n\nSong(\"Espresso\").play()\nVideo(\"Cat falls off table\").play()\nPodcast(\"Tech Talk\").play()\n",
+      "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Song, Video, Podcast",
+      "instructions": "Each class has a `play()` method that prints its own message.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A mixed playlist",
+      "instructions": "Put them in one list and loop.",
+      "starterCode": "class Song:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎵\", self.n)\nclass Video:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"📺\", self.n)\nclass Podcast:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎙️ \", self.n)\n\nplaylist = [Song(\"Track A\"), Video(\"Clip B\"), Podcast(\"Ep C\"), Song(\"Track D\")]\nfor item in playlist:\n    item.play()\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A mixed playlist",
+      "instructions": "Put them in one list and loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a new media type — no other code changes",
+      "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.",
+      "starterCode": "class Song:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎵\", self.n)\nclass Video:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"📺\", self.n)\nclass LiveStream:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🔴 LIVE:\", self.n)\n\nplaylist = [Song(\"A\"), LiveStream(\"Big match\"), Video(\"B\")]\nfor item in playlist:\n    item.play()\n",
+      "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add a new media type — no other code changes",
+      "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Inheritance + polymorphism",
+      "instructions": "All three could inherit from a common `Media` base — both worlds combined.",
+      "starterCode": "class Media:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"Playing\", self.name)\n\nclass Song(Media):\n    def play(self): print(\"🎵\", self.name)\nclass Video(Media):\n    def play(self): print(\"📺\", self.name)\n\nfor m in [Song(\"Track A\"), Video(\"Clip B\"), Media(\"Mystery file\")]:\n    m.play()\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Inheritance + polymorphism",
+      "instructions": "All three could inherit from a common `Media` base — both worlds combined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

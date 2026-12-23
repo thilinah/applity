@@ -1,0 +1,100 @@
+{
+  "uid": "zr_c93761df71b5ab28fd8c",
+  "moduleId": "zr_3de7f133bf714d01ecb9",
+  "title": "Build a Graph class",
+  "slug": "python-data-structures/graphs/graph-class",
+  "content": "# 🏗️ A clean Graph API\n\nSame idea as before: wrap the dict in a class so the moves have names — `add_person`, `add_friendship`, `friends_of`.\n\nBonus: `add_friendship` should add the edge in **both directions** automatically so we don't forget. (For follower graphs you'd skip that — those are *directed* graphs where A→B doesn't mean B→A.)\n",
+  "starterCode": "",
+  "coachTip": "Wrap the dict in a Graph class 🏗️ so `add_friendship` handles both directions automatically. No more one-sided friendships!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Graph class",
+      "instructions": "Class with an internal `people` dict mapping name → list of friends.",
+      "starterCode": "class Graph:\n    def __init__(self):\n        self.people = {}\n\n    def add_person(self, name):\n        if name not in self.people:\n            self.people[name] = []\n\ng = Graph()\ng.add_person(\"Alex\")\nprint(g.people)\n",
+      "expectedOutput": "{'Alex': []}",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Empty Graph class",
+      "instructions": "Class with an internal `people` dict mapping name → list of friends.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "{'Alex': []}",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "add_friendship works both ways",
+      "instructions": "Add an edge from a → b AND b → a.",
+      "starterCode": "class Graph:\n    def __init__(self): self.people = {}\n    def add_person(self, name):\n        if name not in self.people: self.people[name] = []\n    def add_friendship(self, a, b):\n        self.add_person(a)\n        self.add_person(b)\n        if b not in self.people[a]: self.people[a].append(b)\n        if a not in self.people[b]: self.people[b].append(a)\n\ng = Graph()\ng.add_friendship(\"Alex\", \"Sam\")\nprint(g.people[\"Alex\"])\nprint(g.people[\"Sam\"])\n",
+      "expectedOutput": "['Sam']\n['Alex']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: add_friendship works both ways",
+      "instructions": "Add an edge from a → b AND b → a.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Sam']\n['Alex']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "friends_of helper",
+      "instructions": "Method to get someone's friend list.",
+      "starterCode": "class Graph:\n    def __init__(self): self.people = {}\n    def add_person(self, n):\n        if n not in self.people: self.people[n] = []\n    def add_friendship(self, a, b):\n        self.add_person(a); self.add_person(b)\n        if b not in self.people[a]: self.people[a].append(b)\n        if a not in self.people[b]: self.people[b].append(a)\n    def friends_of(self, name):\n        return self.people.get(name, [])\n\ng = Graph()\ng.add_friendship(\"Alex\", \"Sam\")\ng.add_friendship(\"Alex\", \"Mia\")\ng.add_friendship(\"Sam\", \"Theo\")\nprint(g.friends_of(\"Alex\"))\nprint(g.friends_of(\"Sam\"))\n",
+      "expectedOutput": "['Sam', 'Mia']\n['Alex', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: friends_of helper",
+      "instructions": "Method to get someone's friend list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Sam', 'Mia']\n['Alex', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count of mutual friends",
+      "instructions": "How many people are friends with BOTH Alex and Sam?",
+      "starterCode": "class Graph:\n    def __init__(self): self.people = {}\n    def add_person(self, n):\n        if n not in self.people: self.people[n] = []\n    def add_friendship(self, a, b):\n        self.add_person(a); self.add_person(b)\n        if b not in self.people[a]: self.people[a].append(b)\n        if a not in self.people[b]: self.people[b].append(a)\n    def friends_of(self, n): return self.people.get(n, [])\n\ng = Graph()\ng.add_friendship(\"Alex\", \"Mia\")\ng.add_friendship(\"Alex\", \"Theo\")\ng.add_friendship(\"Sam\", \"Mia\")\ng.add_friendship(\"Sam\", \"Lila\")\nmutual = set(g.friends_of(\"Alex\")) & set(g.friends_of(\"Sam\"))\nprint(sorted(mutual))\n",
+      "expectedOutput": "['Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Count of mutual friends",
+      "instructions": "How many people are friends with BOTH Alex and Sam?\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

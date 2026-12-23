@@ -1,0 +1,140 @@
+{
+  "uid": "zr_5a1a774d26c58d1b412c",
+  "moduleId": "zr_3bea93e1d4457903ea77",
+  "title": "Iterating arrays",
+  "slug": "php-common-functions/arrays/iterating-arrays",
+  "content": "# Looping over arrays\n\n`foreach` is the everyday loop; `array_map`/`array_filter` transform.",
+  "starterCode": "",
+  "coachTip": "`foreach ($a as $i => $v)` gives the index and value.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop and print",
+      "instructions": "Loop over `$items` and print each one followed by a newline.\n\n**Expected output:**\n```\na\nb\nc\n```",
+      "starterCode": "$items = [\"a\", \"b\", \"c\"];\n// Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "foreach ($items as $x)",
+      "codeCheck": {
+        "include": [
+          "foreach"
+        ],
+        "message": "Make sure your code actually uses `foreach` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Loop with index",
+      "instructions": "Loop `$people` and print `$i $name` per line.\n\n**Expected output:**\n```\n0 Mo\n1 Jo\n```",
+      "starterCode": "$people = [\"Mo\", \"Jo\"];\n// Write your code here\n",
+      "expectedOutput": "0 Mo\n1 Jo",
+      "hint": "foreach ($people as $i => $name)",
+      "codeCheck": {
+        "include": [
+          "$i => $name"
+        ],
+        "message": "Make sure your code actually uses `$i => $name` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Map",
+      "instructions": "Print each number in `$nums` squared with `array_map`, as JSON.\n\n**Expected output:**\n```\n[1,4,9,16]\n```",
+      "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1,4,9,16]",
+      "hint": "array_map(fn($n) => $n * $n, $nums)",
+      "codeCheck": {
+        "include": [
+          "array_map("
+        ],
+        "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Filter",
+      "instructions": "Print only the even numbers in `$nums` (use `array_values`), as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+      "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "[2,4,6]",
+      "hint": "array_filter keeps items where the function is true.",
+      "codeCheck": {
+        "include": [
+          "array_filter("
+        ],
+        "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sum",
+      "instructions": "Print the total of `$nums` with `array_sum`.\n\n**Expected output:**\n```\n60\n```",
+      "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "60",
+      "hint": "array_sum($nums)",
+      "codeCheck": {
+        "include": [
+          "array_sum("
+        ],
+        "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reduce",
+      "instructions": "Print the product of `$nums` using `array_reduce`.\n\n**Expected output:**\n```\n24\n```",
+      "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "array_reduce($nums, fn($c, $n) => $c * $n, 1)",
+      "codeCheck": {
+        "include": [
+          "array_reduce("
+        ],
+        "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Largest",
+      "instructions": "Print the largest value in `$nums` with `max`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "$nums = [4, 9, 1, 7];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "max($nums)",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Join",
+      "instructions": "Print `$words` joined by spaces with `implode`.\n\n**Expected output:**\n```\nphp is fun\n```",
+      "starterCode": "$words = [\"php\", \"is\", \"fun\"];\n// Write your code here\n",
+      "expectedOutput": "php is fun",
+      "hint": "implode(\" \", $words)",
+      "codeCheck": {
+        "include": [
+          "implode("
+        ],
+        "message": "Make sure your code actually uses `implode` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

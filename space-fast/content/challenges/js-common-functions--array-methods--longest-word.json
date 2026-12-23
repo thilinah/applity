@@ -1,0 +1,71 @@
+{
+  "uid": "zr_ebfd18078fa87d379d22",
+  "moduleId": "zr_2b94892aa990bc9a3cce",
+  "title": "Longest Word",
+  "slug": "js-common-functions/array-methods/longest-word",
+  "description": "# Longest Word\n\nReturn the **longest** word in the list. If several tie, return the first of them.\n\n**Examples:**\n- `longestWord([\"pear\", \"fig\", \"apple\"])` → `\"apple\"`\n- `longestWord([\"a\", \"bb\", \"ccc\"])` → `\"ccc\"`\n- `longestWord([\"one\", \"three\", \"to\"])` → `\"three\"`\n\n_Implement the function `longestWord` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function longestWord(words) {\n  // Return the longest word.\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "pear",
+          "fig",
+          "apple"
+        ]
+      ],
+      "expected": "apple",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "bb",
+          "ccc"
+        ]
+      ],
+      "expected": "ccc",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "one",
+          "three",
+          "to"
+        ]
+      ],
+      "expected": "three",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "hello"
+        ]
+      ],
+      "expected": "hello",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          "cat",
+          "dog",
+          "bird"
+        ]
+      ],
+      "expected": "bird",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 14,
+  "functionName": "longestWord",
+  "visibleTestCount": 3,
+  "topic": "builtins"
+}

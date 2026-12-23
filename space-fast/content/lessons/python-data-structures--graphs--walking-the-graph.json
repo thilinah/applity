@@ -1,0 +1,78 @@
+{
+  "uid": "zr_b19c3870d5d58d496e3d",
+  "moduleId": "zr_3de7f133bf714d01ecb9",
+  "title": "Walking the graph (BFS)",
+  "slug": "python-data-structures/graphs/walking-the-graph",
+  "content": "# 🚶 BFS — How many hops away?\n\nThe most famous graph operation: **how many people away** is someone in your network? Your direct friends are 1 hop, friends-of-friends are 2 hops, etc.\n\nThe algorithm is **BFS (Breadth-First Search)**:\n\n1. Start at YOU, distance 0.\n2. Visit all your direct friends, distance 1.\n3. Visit all their friends (that we haven't seen), distance 2.\n4. Keep going until you find the target.\n\nA **queue** keeps track of \"who to visit next\" — yes, the queue from Module 3! Data structures team up. 🤝\n",
+  "starterCode": "",
+  "coachTip": "BFS walks a graph by 'rings' 🚶 — friends first, then friends-of-friends, then 3 hops, and so on. Uses a QUEUE — they team up!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Set up the BFS",
+      "instructions": "Build a small friend graph and try a BFS from Alex.",
+      "starterCode": "from collections import deque\n\nfriends = {\n    \"Alex\": [\"Sam\", \"Mia\"],\n    \"Sam\":  [\"Alex\", \"Theo\"],\n    \"Mia\":  [\"Alex\", \"Lila\"],\n    \"Theo\": [\"Sam\"],\n    \"Lila\": [\"Mia\"]\n}\n\nseen = {\"Alex\"}\nq = deque([\"Alex\"])\nwhile q:\n    person = q.popleft()\n    print(person)\n    for friend in friends[person]:\n        if friend not in seen:\n            seen.add(friend)\n            q.append(friend)\n",
+      "expectedOutput": "Alex\nSam\nMia\nTheo\nLila",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Set up the BFS",
+      "instructions": "Build a small friend graph and try a BFS from Alex.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n\nfriends = {\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Alex\nSam\nMia\nTheo\nLila",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "How many hops to a target?",
+      "instructions": "Track distance for each person while we BFS. Print the distance to Lila.",
+      "starterCode": "from collections import deque\n\nfriends = {\n    \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n    \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n}\n\ndef hops(start, target):\n    seen = {start}\n    q = deque([(start, 0)])\n    while q:\n        person, dist = q.popleft()\n        if person == target:\n            return dist\n        for friend in friends.get(person, []):\n            if friend not in seen:\n                seen.add(friend)\n                q.append((friend, dist + 1))\n    return -1\n\nprint(hops(\"Alex\", \"Lila\"))\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: How many hops to a target?",
+      "instructions": "Track distance for each person while we BFS. Print the distance to Lila.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n\nfriends = {\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Friend-of-a-friend list",
+      "instructions": "All the people exactly 2 hops away from Alex.",
+      "starterCode": "from collections import deque\n\nfriends = {\n    \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n    \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n}\n\nstart = \"Alex\"\nseen = {start}\nq = deque([(start, 0)])\nat_distance_2 = []\nwhile q:\n    person, dist = q.popleft()\n    if dist == 2:\n        at_distance_2.append(person)\n    for friend in friends.get(person, []):\n        if friend not in seen:\n            seen.add(friend)\n            q.append((friend, dist + 1))\nprint(sorted(at_distance_2))\n",
+      "expectedOutput": "['Lila', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Friend-of-a-friend list",
+      "instructions": "All the people exactly 2 hops away from Alex.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n\nfriends = {\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Lila', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

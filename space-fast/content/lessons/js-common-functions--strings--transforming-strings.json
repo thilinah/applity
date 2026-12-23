@@ -1,0 +1,140 @@
+{
+  "uid": "zr_bea3a0883e623962e091",
+  "moduleId": "zr_6f2953894b6d248d04e6",
+  "title": "Transforming strings",
+  "slug": "js-common-functions/strings/transforming-strings",
+  "content": "# Cleaning and changing text\n\nThese methods return a **new** string — strings are immutable.",
+  "starterCode": "",
+  "coachTip": "Methods never mutate; they return a new string.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Lowercase",
+      "instructions": "Print `text` in all lowercase.\n\n**Expected output:**\n```\nhello world\n```",
+      "starterCode": "const text = \"HELLO World\";\n// Write your code here\n",
+      "expectedOutput": "hello world",
+      "hint": "text.toLowerCase()",
+      "codeCheck": {
+        "include": [
+          ".toLowerCase("
+        ],
+        "message": "Make sure your code actually uses `toLowerCase` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Uppercase",
+      "instructions": "Print `text` in all uppercase.\n\n**Expected output:**\n```\nHELLO WORLD\n```",
+      "starterCode": "const text = \"hello world\";\n// Write your code here\n",
+      "expectedOutput": "HELLO WORLD",
+      "hint": "text.toUpperCase()",
+      "codeCheck": {
+        "include": [
+          ".toUpperCase("
+        ],
+        "message": "Make sure your code actually uses `toUpperCase` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Trim",
+      "instructions": "Print `raw` with surrounding whitespace removed.\n\n**Expected output:**\n```\nhello@example.com\n```",
+      "starterCode": "const raw = \"   hello@example.com  \";\n// Write your code here\n",
+      "expectedOutput": "hello@example.com",
+      "hint": "raw.trim()",
+      "codeCheck": {
+        "include": [
+          ".trim("
+        ],
+        "message": "Make sure your code actually uses `trim` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Replace all",
+      "instructions": "Replace every `/` in `path` with `.` and print it.\n\n**Expected output:**\n```\na.b.c.d\n```",
+      "starterCode": "const path = \"a/b/c/d\";\n// Write your code here\n",
+      "expectedOutput": "a.b.c.d",
+      "hint": "path.replaceAll(\"/\", \".\")",
+      "codeCheck": {
+        "include": [
+          ".replaceAll("
+        ],
+        "message": "Make sure your code actually uses `replaceAll` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Contains?",
+      "instructions": "Print whether `sentence` includes `\"cat\"`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const sentence = \"the cat sat\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "sentence.includes(\"cat\")",
+      "codeCheck": {
+        "include": [
+          ".includes("
+        ],
+        "message": "Make sure your code actually uses `includes` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Index of",
+      "instructions": "Print the index where `\"sat\"` starts in `sentence`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "const sentence = \"the cat sat\";\n// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "sentence.indexOf(\"sat\")",
+      "codeCheck": {
+        "include": [
+          ".indexOf("
+        ],
+        "message": "Make sure your code actually uses `indexOf` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Last index of",
+      "instructions": "Print the last index of `\"a\"` in `word`.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "const word = \"banana\";\n// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "word.lastIndexOf(\"a\")",
+      "codeCheck": {
+        "include": [
+          ".lastIndexOf("
+        ],
+        "message": "Make sure your code actually uses `lastIndexOf` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Remove with replaceAll",
+      "instructions": "Remove every space from `phone` and print it.\n\n**Expected output:**\n```\n07123456\n```",
+      "starterCode": "const phone = \"07 123 456\";\n// Write your code here\n",
+      "expectedOutput": "07123456",
+      "hint": "replaceAll(\" \", \"\")",
+      "codeCheck": {
+        "include": [
+          ".replaceAll("
+        ],
+        "message": "Make sure your code actually uses `replaceAll` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

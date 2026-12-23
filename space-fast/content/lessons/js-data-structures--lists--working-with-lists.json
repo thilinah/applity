@@ -1,0 +1,56 @@
+{
+  "uid": "zr_1c604baabd60cc4c5117",
+  "moduleId": "zr_68088c4b3ba27ac07f94",
+  "title": "Working with arrays",
+  "slug": "js-data-structures/lists/working-with-lists",
+  "content": "# 🛠️ Arrays are flexible\n\nArrays give you a whole toolbox for managing ordered data:\n\n| Operation | What it does |\n|---|---|\n| `.push(x)` | add to the end |\n| `.unshift(x)` | add to the front |\n| `.splice(i, 1)` | remove 1 item at position `i` |\n| `.pop()` | remove and return the last item |\n| `.slice(a, b)` | a *slice* — gets items `a` through `b-1` |\n\nThink of a Spotify playlist again: pushing is \"add to bottom,\" unshifting is \"make this the next song,\" splicing is \"delete from playlist.\"\n",
+  "starterCode": "",
+  "coachTip": "Arrays shine for ordered data 🎯. push, unshift, splice, slice — your everyday toolkit.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert at the top",
+      "instructions": "Use `.unshift(...)` to put `\"New Song\"` at position 0 (the new top track).",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\"];\n// unshift \"New Song\", then print with JSON.stringify\n",
+      "expectedOutput": "[\"New Song\",\"Espresso\",\"Cruel Summer\",\"Flowers\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remove a song by name",
+      "instructions": "Find the index of `\"Flowers\"` with `.indexOf` then use `.splice(idx, 1)`. Print the result.",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// remove \"Flowers\", then print with JSON.stringify\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"As It Was\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Get a slice",
+      "instructions": "Print the middle three songs (indexes 1, 2, 3) using `.slice(1, 4)`.",
+      "starterCode": "const playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// print playlist.slice(1, 4) with JSON.stringify\n",
+      "expectedOutput": "[\"B\",\"C\",\"D\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse the playlist",
+      "instructions": "Call `.reverse()` to flip the order in place, then print with JSON.stringify.",
+      "starterCode": "const playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// reverse it, then print with JSON.stringify\n",
+      "expectedOutput": "[\"E\",\"D\",\"C\",\"B\",\"A\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "uid": "zr_9c0642ccdd3164814818",
+  "moduleId": "zr_f0fe7f739b558b7f3512",
+  "title": "More set operations",
+  "slug": "js-common-functions/sets-and-destructuring/set-operations",
+  "content": "# Combining sets\n\nDifference, subset, and per-string uniqueness, built from spread and filter.",
+  "starterCode": "",
+  "coachTip": "Convert arrays to Sets for fast `.has` lookups.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Difference",
+      "instructions": "Print items in `a` not in the set `b`, as JSON.\n\n**Expected output:**\n```\n[\"sam\",\"kim\"]\n```",
+      "starterCode": "const a = [\"sam\", \"jo\", \"kim\"];\nconst b = new Set([\"jo\"]);\n// Write your code here\n",
+      "expectedOutput": "[\"sam\",\"kim\"]",
+      "hint": "a.filter(x => !b.has(x))",
+      "codeCheck": {
+        "include": [
+          "!"
+        ],
+        "message": "Make sure your code actually uses `!` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Subset",
+      "instructions": "Print whether every item of `a` is in the set `b` using `every`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const a = [1, 2];\nconst b = new Set([1, 2, 3]);\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "a.every(x => b.has(x))",
+      "codeCheck": {
+        "include": [
+          ".every("
+        ],
+        "message": "Make sure your code actually uses `every` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Unique characters",
+      "instructions": "Print the unique characters of `word` as a JSON array.\n\n**Expected output:**\n```\n[\"m\",\"i\",\"s\",\"p\"]\n```",
+      "starterCode": "const word = \"mississippi\";\n// Write your code here\n",
+      "expectedOutput": "[\"m\",\"i\",\"s\",\"p\"]",
+      "hint": "[...new Set(word)]",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Common to both lists",
+      "instructions": "Print values present in both `x` and `y` (use a Set), as JSON.\n\n**Expected output:**\n```\n[2,3]\n```",
+      "starterCode": "const x = [1, 2, 3];\nconst y = [2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[2,3]",
+      "hint": "Build a Set of y, then filter x.",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Only in the first",
+      "instructions": "Print values in `x` but not in `y` (use a Set), as JSON.\n\n**Expected output:**\n```\n[1]\n```",
+      "starterCode": "const x = [1, 2, 3];\nconst y = [2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1]",
+      "hint": "x.filter(v => !ys.has(v))",
+      "codeCheck": {
+        "include": [
+          "!"
+        ],
+        "message": "Make sure your code actually uses `!` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Add many",
+      "instructions": "Spread `extra` into a set built from `base`, then print the sorted size... print `[...s]` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+      "starterCode": "const base = [1, 2];\nconst extra = [2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3,4]",
+      "hint": "new Set([...base, ...extra])",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Set to array",
+      "instructions": "Print `JSON.stringify([...s])` for the set `s`.\n\n**Expected output:**\n```\n[5,6,7]\n```",
+      "starterCode": "const s = new Set([5, 6, 7]);\n// Write your code here\n",
+      "expectedOutput": "[5,6,7]",
+      "hint": "[...s] spreads a Set into an array.",
+      "codeCheck": {
+        "include": [
+          "...s"
+        ],
+        "message": "Make sure your code actually uses `s` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Has a value?",
+      "instructions": "Print whether the set `ids` has `42`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const ids = new Set([7, 42, 99]);\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "ids.has(42)",
+      "codeCheck": {
+        "include": [
+          ".has("
+        ],
+        "message": "Make sure your code actually uses `has` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

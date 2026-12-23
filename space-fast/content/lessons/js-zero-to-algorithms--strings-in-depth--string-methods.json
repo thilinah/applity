@@ -1,0 +1,356 @@
+{
+  "uid": "zr_eb5dbb619d270ec68106",
+  "moduleId": "zr_a63d4214c140c8cb3e92",
+  "title": "String Methods",
+  "slug": "js-zero-to-algorithms/strings-in-depth/string-methods",
+  "content": "# 🪄 String Methods — Tricks attached to strings\n\n## 📞 The dot `.` — \"do this thing to me\"\n\nA **method** is a function attached to a value. Call it with a dot:\n\n```javascript\nconsole.log(\"hello\".toUpperCase());     // HELLO\nconsole.log(\"HELLO\".toLowerCase());     // hello\n```\n\nRead as: *\"take the string and ask it to .toUpperCase itself.\"*\n\n| Method | What it does | Example | Result |\n|---|---|---|---|\n| `.toUpperCase()` | SHOUT | `\"hi\".toUpperCase()` | `\"HI\"` |\n| `.toLowerCase()` | whisper | `\"HI\".toLowerCase()` | `\"hi\"` |\n| `.trim()` | trim spaces from ends | `\"  hi  \".trim()` | `\"hi\"` |\n| `.replace(a, b)` | swap text | `\"cat\".replace(\"c\", \"b\")` | `\"bat\"` |\n| `.replaceAll(a, b)` | swap **every** match | `\"aaa\".replaceAll(\"a\",\"b\")` | `\"bbb\"` |\n| `.includes(x)` | does it contain `x`? | `\"hello\".includes(\"ell\")` | `true` |\n| `.startsWith(x)` | begins with `x`? | `\"hello\".startsWith(\"he\")` | `true` |\n| `.endsWith(x)` | ends with `x`? | `\"hello\".endsWith(\"lo\")` | `true` |\n| `.indexOf(x)` | position of first `x` (or -1) | `\"hello\".indexOf(\"l\")` | `2` |\n\n---\n\n## 🧹 Cleaning user input\n\nReal text from people is messy. `.trim()` and `.toLowerCase()` together are the cleaner combo:\n\n```javascript\nconst raw = \"   YES   \";\nconst clean = raw.trim().toLowerCase();\nconsole.log(clean);    // \"yes\"\n```\n\nThe dots **chain**. Read left to right: trim the spaces, then lowercase the result.\n\n> 🧼 **Pro tip:** before comparing user input, almost always `.trim().toLowerCase()`. Catches the *\"why didn't 'YES ' match?!\"* bugs.\n\n---\n\n## 🪓 `.split` — break a string into pieces\n\n`.split()` chops a string at every match of the separator and returns an **array** of pieces:\n\n```javascript\nconst sentence = \"the quick brown fox\";\nconst words = sentence.split(\" \");\nconsole.log(words);            // ['the', 'quick', 'brown', 'fox']\nconsole.log(words.length);     // 4\n```\n\nDifferent separator:\n\n```javascript\nconst date = \"2026-05-29\";\nconst parts = date.split(\"-\");\nconsole.log(parts);    // ['2026', '05', '29']\n```\n\n---\n\n## 🔗 `.join` — stick pieces back together\n\nThe reverse of `.split`. Call `.join(glue)` on an array:\n\n```javascript\nconst parts = [\"2026\", \"05\", \"29\"];\nconsole.log(parts.join(\"-\"));               // \"2026-05-29\"\nconsole.log([\"hi\", \"there\"].join(\" \"));     // \"hi there\"\n```\n\n| Glue | Pieces | Result |\n|---|---|---|\n| `\"-\"` | `[\"a\", \"b\", \"c\"]` | `\"a-b-c\"` |\n| `\"\"`  | `[\"x\", \"y\", \"z\"]` | `\"xyz\"` |\n\n---\n\n## ⚠️ Methods don't change the original\n\nStrings are **immutable** in JS. Methods give you a *new* string — they don't modify the old one.\n\n```javascript\nlet name = \"sam\";\nname.toUpperCase();    // returns \"SAM\" — but we threw it away!\nconsole.log(name);     // still \"sam\"\n```\n\nYou have to save the result:\n\n```javascript\nname = name.toUpperCase();\nconsole.log(name);     // \"SAM\"\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔠 Use `.toUpperCase`, `.toLowerCase`.\n- 🧹 Clean dirty input with `.trim`.\n- 🔄 Use `.replace` and `.replaceAll`.\n- 🪓 `.split` and `.join` to chop and rebuild.\n- 🚀 Final step: take a messy name like `\"   alice JONES  \"` and tidy it to `\"Alice Jones\"`. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Strings come with built-in tricks 🪄: change case, trim spaces, replace, split, join. They return *new* strings — remember to save the result!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Upper",
+      "instructions": "Log `\"hello\".toUpperCase()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "toUpperCase"
+        ],
+        "exclude": [
+          "HELLO"
+        ],
+        "message": "Use toUpperCase."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Lower",
+      "instructions": "Log `\"HELLO\".toLowerCase()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hello",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "toLowerCase"
+        ],
+        "exclude": [
+          "hello"
+        ],
+        "message": "Use toLowerCase."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Replace",
+      "instructions": "Log `\"cat\".replace(\"c\", \"b\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "bat",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "exclude": [
+          "bat"
+        ],
+        "message": "Use replace."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Split and count",
+      "instructions": "Split `\"a,b,c\"` on commas with `split` and log the number of parts (`.length`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "split",
+          "length"
+        ],
+        "message": "Use split(\",\").length."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Contains",
+      "instructions": "Log `\"Python\".includes(\"y\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "includes"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use includes."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count occurrences (split)",
+      "instructions": "Count the `\"a\"` in `\"banana\"` via `\"banana\".split(\"a\").length - 1`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "split"
+        ],
+        "message": "split then length - 1."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Trim spaces",
+      "instructions": "Log `\"  hi  \".trim()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "trim"
+        ],
+        "message": "Use trim."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Starts with",
+      "instructions": "Log `\"hello\".startsWith(\"he\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "startsWith"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use startsWith."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Find index",
+      "instructions": "Log `\"hello\".indexOf(\"l\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "indexOf"
+        ],
+        "message": "Use indexOf."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Upper a name",
+      "instructions": "`let name = \"ada\";`. Log `name.toUpperCase()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ADA",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "toUpperCase"
+        ],
+        "message": "Use name.toUpperCase()."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Replace spaces",
+      "instructions": "Log `\"a b c\".replaceAll(\" \", \"-\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replaceAll"
+        ],
+        "message": "Use replaceAll."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Length of upper",
+      "instructions": "Log `\"hello\".toUpperCase().length`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length",
+          "toUpperCase"
+        ],
+        "message": "Combine toUpperCase and length."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Capitalize first",
+      "instructions": "Log the first letter of `\"hello\"` upper-cased plus the rest: `\"hello\"[0].toUpperCase() + \"hello\".slice(1)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "toUpperCase",
+          "slice"
+        ],
+        "message": "Upper the first letter, keep the rest."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Replace a word",
+      "instructions": "Log `\"I like cats\".replace(\"cats\", \"dogs\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "I like dogs",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "message": "Replace \"cats\" with \"dogs\"."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: count vowels",
+      "instructions": "Count the vowels in `let word = \"programming\"` and log the count.",
+      "starterCode": "let word = \"programming\";\nlet count = 0;\n// count the vowels\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Loop and count vowels."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: shout it",
+      "instructions": "`let s = \"be quiet\";`. Log it in all capitals.",
+      "starterCode": "let s = \"be quiet\";\n// log it shouting\n",
+      "expectedOutput": "BE QUIET",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "toUpperCase"
+        ],
+        "message": "Use s.toUpperCase()."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: censor a word",
+      "instructions": "`let s = \"I love spam\";`. Replace `\"spam\"` with `\"***\"` and log.",
+      "starterCode": "let s = \"I love spam\";\n// censor \"spam\"\n",
+      "expectedOutput": "I love ***",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "message": "Use replace."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: count spaces",
+      "instructions": "`let s = \"a b c d\";`. Log how many spaces it has via `split(\" \").length - 1`.",
+      "starterCode": "let s = \"a b c d\";\n// count the spaces\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "split"
+        ],
+        "message": "split(\" \").length - 1."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it there?",
+      "instructions": "`let s = \"teamwork\";`. Log whether `\"work\"` is in it.",
+      "starterCode": "let s = \"teamwork\";\n// is \"work\" inside?\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "includes"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use includes."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: clean and upper",
+      "instructions": "`let s = \"  hello  \";`. Trim the spaces and log it upper-cased (chain `.trim().toUpperCase()`).",
+      "starterCode": "let s = \"  hello  \";\n// trim then upper\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "trim",
+          "toUpperCase"
+        ],
+        "message": "Chain .trim().toUpperCase()."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

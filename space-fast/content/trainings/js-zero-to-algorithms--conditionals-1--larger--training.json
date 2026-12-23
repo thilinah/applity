@@ -1,0 +1,58 @@
+{
+  "uid": "zr_449aa3610a4aef5adbf4",
+  "challengeId": "zr_f0b5100daa3cd9f7488b",
+  "title": "Smaller of two",
+  "slug": "js-zero-to-algorithms/conditionals-1/larger/training",
+  "language": "javascript",
+  "description": "Return the smaller of two numbers `a` and `b`. e.g. `smaller(3, 7)` → `3`.",
+  "intro": "The challenge asks for the *larger* number. Here's the **opposite** — finding the *smaller* one — so you learn compare-and-pick. 👇",
+  "summary": "**The idea:** *compare two values and pick one*.\n\n1. Pick a rule that names the winner (here `a <= b` → `a`).\n2. If it holds, return that one right away.\n3. Otherwise return the other.\n\nExactly one value comes back. Every \"which of the two?\" question has this shape — only the comparison changes.",
+  "segments": [
+    {
+      "code": "function smaller(a, b) {",
+      "explanation": "Defines `smaller`, taking two numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "smaller",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "7",
+            "type": "number"
+          }
+        ],
+        "output": "the smaller"
+      }
+    },
+    {
+      "code": "  if (a <= b) {\n    return a;\n  }",
+      "explanation": "If `a` is less than or equal to `b`, then `a` is the smaller one — return it.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": "≤",
+        "win": "left",
+        "result": "a ≤ b  →  return a"
+      }
+    },
+    {
+      "code": "  return b;\n}",
+      "explanation": "Otherwise `b` was smaller, so we return `b`.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": ">",
+        "win": "right",
+        "result": "otherwise  →  return b"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

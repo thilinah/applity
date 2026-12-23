@@ -1,0 +1,48 @@
+{
+  "uid": "zr_ff2e684612fbb46f76ec",
+  "moduleId": null,
+  "title": "Nth Fibonacci",
+  "slug": "standalone/a11-fibonacci",
+  "description": "Return the `n`th Fibonacci number where fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, ...\n\n**Examples:**\n- `fib(6) → 8`\n\n_Implement the function `fib` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def fib(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 55
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": 610
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 44,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "fib",
+  "visibleTestCount": 3,
+  "topic": "recursion"
+}

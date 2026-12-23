@@ -1,0 +1,39 @@
+{
+  "uid": "zr_d00a7d58995b34b48333",
+  "challengeId": "zr_34ad8e91069034de62d1",
+  "title": "Add ten",
+  "slug": "standalone/a9-js-add/training",
+  "language": "javascript",
+  "description": "Return `n` plus 10. e.g. `addTen(5)` → `15`.",
+  "intro": "The challenge `add` sums **two** numbers. Here's a one-input cousin — add 10. 👇",
+  "summary": "**The idea:** a single **arithmetic expression**, returned.\n\n1. Add 10 to the input and return.\n\nThe diagram shows the input plus ten. A two-number add is the same idea with both as inputs.",
+  "segments": [
+    {
+      "code": "function addTen(n) {",
+      "explanation": "Defines `addTen`, taking one number.",
+      "visual": {
+        "kind": "function",
+        "name": "addTen",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "n + 10"
+      }
+    },
+    {
+      "code": "  return n + 10;\n}",
+      "explanation": "Add 10 and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "n + 10",
+        "to": "15",
+        "label": "add ten"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

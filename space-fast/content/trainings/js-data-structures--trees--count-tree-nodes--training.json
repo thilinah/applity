@@ -1,0 +1,59 @@
+{
+  "uid": "zr_fd63e3fa25491d4cbd66",
+  "challengeId": "zr_1325f81e1c7433941c70",
+  "title": "Sum a tree",
+  "slug": "js-data-structures/trees/count-tree-nodes/training",
+  "language": "javascript",
+  "description": "Given a tree node `{value, children}`, return the sum of all values (recursion). e.g. a tree of 1,2,3,4 → `10`.",
+  "intro": "The challenge **counts** tree nodes. Here's the same recursion **summing** the values instead. 👇",
+  "summary": "**The idea:** a tree is naturally handled by **recursion**.\n\n1. Start with this node's own value.\n2. For each child, recurse and add its total.\n3. Return the running total.\n\nEach node trusts its children to total themselves. Count nodes instead of summing values, and it is the same shape with 1 per node.",
+  "segments": [
+    {
+      "code": "function sumTree(tree) {",
+      "explanation": "Defines the function, taking a `tree` node `{value, children}`.",
+      "visual": {
+        "kind": "function",
+        "name": "sumTree",
+        "inputs": [
+          {
+            "name": "tree",
+            "shape": "{value, children}",
+            "type": "tree"
+          }
+        ],
+        "output": "sum of values"
+      }
+    },
+    {
+      "code": "  let total = tree.value;",
+      "explanation": "Start the total with this node's own value.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "tree.value",
+        "label": "start with this value"
+      }
+    },
+    {
+      "code": "  for (const child of tree.children) {\n    total += sumTree(child);\n  }",
+      "explanation": "For each child subtree, **recurse** and add its total.",
+      "visual": {
+        "kind": "recursion",
+        "expansion": "value + Σ children",
+        "result": "10",
+        "base": "recurse into each child"
+      }
+    },
+    {
+      "code": "  return total;\n}",
+      "explanation": "Return the total for this whole subtree.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "10",
+        "label": "subtree total"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

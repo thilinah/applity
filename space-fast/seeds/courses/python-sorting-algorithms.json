@@ -1,0 +1,2669 @@
+{
+  "slug": "python-sorting-algorithms",
+  "title": "Python: Sorting Algorithms",
+  "description": "Learn how computers put things in order. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
+  "language": "python",
+  "difficulty": "ADVANCED",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 10,
+  "modules": [
+    {
+      "slug": "why-sort",
+      "title": "Module 1: Why Sort?",
+      "description": "🌟 Why sorting matters, plus a tour of Python's built-in sort tools. Warm-up before we build the algorithms ourselves.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "sorting-in-real-life",
+          "title": "Sorting in real life",
+          "content": "# 📦 Sorting in real life\n\n## 🌟 Why bother?\n\nImagine your music app showed songs in a random order. Or your phone listed contacts not by name but by who-knows-what. You'd never find anything! 🤯\n\n**Sorting** is just putting things in order — alphabetical, numerical, biggest first, smallest first. Once a list is in order, you can scan it, find things, count things, and **make sense** of it.\n\nIn this lesson we'll just *look* at sorted vs unsorted data and meet Python's quickest sort tool: `.sort()`.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Sorting puts things in order so you can find stuff fast 🔎. We're warming up — soon you'll write the algorithms yourself!",
+          "steps": [
+            {
+              "title": "A messy shopping list",
+              "instructions": "Run this — see how scattered the items look.",
+              "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\nprint(items)\n",
+              "expectedOutput": "['milk', 'apples', 'bread', 'cheese', 'biscuits']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A messy shopping list",
+              "instructions": "Run this — see how scattered the items look.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['milk', 'apples', 'bread', 'cheese', 'biscuits']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort the list alphabetically",
+              "instructions": "Call `items.sort()` to put them in alphabetical order, then `print(items)`.",
+              "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# call items.sort() then print(items)\n",
+              "expectedOutput": "['apples', 'biscuits', 'bread', 'cheese', 'milk']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Sort the list alphabetically",
+              "instructions": "Call `items.sort()` to put them in alphabetical order, then `print(items)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"]\n# call items.sort() then print(items)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['apples', 'biscuits', 'bread', 'cheese', 'milk']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Sort numbers",
+              "instructions": "Numbers sort smallest → biggest by default. Sort and print.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort then print\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Sort numbers",
+              "instructions": "Numbers sort smallest → biggest by default. Sort and print.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Biggest first",
+              "instructions": "Pass `reverse=True` to flip the order.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort biggest-first, then print\n",
+              "expectedOutput": "[9, 8, 5, 3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Biggest first",
+              "instructions": "Pass `reverse=True` to flip the order.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# sort biggest-first, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[9, 8, 5, 3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "python-sort-tools",
+          "title": "Python's sort tools",
+          "content": "# 🪄 Python's sort tools\n\nPython gives you **two** ways to sort, plus tricks to sort by anything you like.\n\n| Tool | What it does |\n|---|---|\n| `list.sort()` | sorts in place (changes the original) |\n| `sorted(list)` | returns a NEW sorted list (original untouched) |\n| `sort(key=...)` | sort by anything — length, second letter, etc |\n\nUse `.sort()` when you're done with the original. Use `sorted()` when you want to keep both.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Two flavours of sort 🧊: `.sort()` changes the list, `sorted()` gives you a copy. Add a `key=` to sort by *anything* you like.",
+          "steps": [
+            {
+              "title": "sorted() keeps the original",
+              "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsorted_nums = sorted(nums)\n# print nums on one line, sorted_nums on the next\n",
+              "expectedOutput": "[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: sorted() keeps the original",
+              "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsorted_nums = sorted(nums)\n# print nums on one line, sorted_nums on the next\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort by length",
+              "instructions": "Pass `key=len` to sort the words by length instead of alphabetically.",
+              "starterCode": "words = [\"sun\", \"octopus\", \"cat\", \"tomato\"]\n# sort by length, then print\n",
+              "expectedOutput": "['sun', 'cat', 'tomato', 'octopus']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Sort by length",
+              "instructions": "Pass `key=len` to sort the words by length instead of alphabetically.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "words = [\"sun\", \"octopus\", \"cat\", \"tomato\"]\n# sort by length, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['sun', 'cat', 'tomato', 'octopus']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Sort pairs by the second item",
+              "instructions": "Each item is a `(name, age)` tuple. Sort by age (the index-1 item).",
+              "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by the second item in each tuple, then print\n# Tip: key=lambda p: p[1]\n",
+              "expectedOutput": "[('Lila', 9), ('Sam', 12), ('Theo', 15)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Sort pairs by the second item",
+              "instructions": "Each item is a `(name, age)` tuple. Sort by age (the index-1 item).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by the second item in each tuple, then print\n# Tip: key=lambda p: p[1]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[('Lila', 9), ('Sam', 12), ('Theo', 15)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Reverse-sort the same pairs",
+              "instructions": "Same `key=` trick plus `reverse=True` to get oldest first.",
+              "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by age, oldest first, then print\n",
+              "expectedOutput": "[('Theo', 15), ('Sam', 12), ('Lila', 9)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Reverse-sort the same pairs",
+              "instructions": "Same `key=` trick plus `reverse=True` to get oldest first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by age, oldest first, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[('Theo', 15), ('Sam', 12), ('Lila', 9)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "why-learn-algorithms",
+          "title": "Why learn the algorithms?",
+          "content": "# 🧠 Why learn the algorithms?\n\nPython already sorts perfectly. So why bother building the algorithms ourselves?\n\n- 🏗️ **They teach you how to think.** Algorithm = recipe. Coding is just writing recipes.\n- 🪜 **They show how computers really work.** Every fast app uses these ideas.\n- 🏆 **They're a coder rite of passage.** Job interviews still ask about them.\n\nIn the next 5 modules you'll write **bubble**, **selection**, **insertion**, **merge** and **quick** sort with your own hands. By the end you'll *get* why \"fast\" really matters when there are a million items to sort.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Python sorts for us 🪄 — but soon YOU'LL write each algorithm yourself. It's a coder rite of passage!",
+          "steps": [
+            {
+              "title": "A 100-number sort",
+              "instructions": "Run this. Python sorts 100 numbers in a blink — even though we have no idea HOW.",
+              "starterCode": "nums = list(range(100, 0, -1))   # 100 down to 1\nnums.sort()\nprint(nums[:5], \"...\", nums[-5:])\n",
+              "expectedOutput": "[1, 2, 3, 4, 5] ... [96, 97, 98, 99, 100]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A 100-number sort",
+              "instructions": "Run this. Python sorts 100 numbers in a blink — even though we have no idea HOW.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = list(range(100, 0, -1))   # 100 down to 1\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5] ... [96, 97, 98, 99, 100]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "A 1000-number sort",
+              "instructions": "Same trick with 1000 numbers. Still instant.",
+              "starterCode": "nums = list(range(1000, 0, -1))\nnums.sort()\nprint(len(nums), \"sorted; first:\", nums[0], \"last:\", nums[-1])\n",
+              "expectedOutput": "1000 sorted; first: 1 last: 1000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A 1000-number sort",
+              "instructions": "Same trick with 1000 numbers. Still instant.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = list(range(1000, 0, -1))\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1000 sorted; first: 1 last: 1000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 4
+            },
+            {
+              "title": "Preview: how many comparisons?",
+              "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.",
+              "starterCode": "n = 1000\nbubble = n * n\nquick = n * 10                # rough O(n log n) ≈ n × log2(n)\nprint(bubble, \"vs\", quick)\n",
+              "expectedOutput": "1000000 vs 10000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Preview: how many comparisons?",
+              "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "n = 1000\nbubble = n * n\nquick = n * 10                # rough O(n log n) ≈ n × log2(n)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1000000 vs 10000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 6
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "why-sort",
+          "title": "Sort Descending",
+          "description": "# Sort Descending\n\nReturn `nums` sorted from **largest to smallest**. (You may use your language's built-in sort here.)\n\n**Examples:**\n- `sortDescending([5, 2, 9, 1, 5, 6])` → `[9, 6, 5, 5, 2, 1]`\n- `sortDescending([3, 3, 3])` → `[3, 3, 3]`\n- `sortDescending([42])` → `[42]`\n\n_Implement the function `sortDescending` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def sortDescending(nums):\n    # Return nums sorted from largest to smallest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                9,
+                6,
+                5,
+                5,
+                2,
+                1
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                10,
+                4,
+                0,
+                -1,
+                -3
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "sortDescending",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Sort ascending",
+            "intro": "The challenge sorts **largest first** (built-in allowed). Here's the **ascending** version. 👇",
+            "summary": "**The idea:** lean on the **built-in sort** when allowed.\n\n1. Sort a copy of the list smallest-first and return it.\n\nThe diagram shows the unordered list becoming ordered. Ask for the reverse order to sort largest-first.",
+            "segments": [
+              {
+                "code": "def sortAscending(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sortAscending",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "sorted list"
+                }
+              },
+              {
+                "code": "    return sorted(nums)",
+                "explanation": "Use the built-in sort to order the numbers smallest → largest, and return them.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[1, 2, 5, 9]",
+                  "label": "built-in sort, ascending"
+                }
+              }
+            ],
+            "description": "Return `nums` sorted smallest-first. e.g. `sortAscending([3, 1, 2])` → `[1, 2, 3]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bubble-sort",
+      "title": "Module 2: Bubble Sort",
+      "description": "🫧 Compare neighbours and swap. The simplest sort — the biggest number \"bubbles\" to the end each pass.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "compare-and-swap",
+          "title": "Compare and swap",
+          "content": "# 🫧 Compare and swap\n\nBubble sort is built from **one tiny rule**: if two next-door numbers are in the wrong order, swap them.\n\nSo first we need two superpowers:\n- ⚖️ Compare two values\n- 🔄 Swap two values\n\nWe'll meet both in this lesson, then put them together in the next.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Bubble sort is built from one rule: compare two neighbours, swap if they're out of order 🫧. First let's learn the compare and the swap.",
+          "steps": [
+            {
+              "title": "Which is bigger?",
+              "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.",
+              "starterCode": "a = 5\nb = 2\n# print whether a > b\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Which is bigger?",
+              "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "a = 5\nb = 2\n# print whether a > b\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Swap with a temp variable",
+              "instructions": "To swap two values the classic way you need a temporary holder. Use `temp = a`, then `a = b`, then `b = temp`.",
+              "starterCode": "a = 5\nb = 2\n# swap a and b using a temp variable, then print(a, b)\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Swap with a temp variable",
+              "instructions": "To swap two values the classic way you need a temporary holder. Use `temp = a`, then `a = b`, then `b = temp`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "a = 5\nb = 2\n# swap a and b using a temp variable, then print(a, b)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Python's magic swap",
+              "instructions": "Python has a beautiful one-liner: `a, b = b, a`. Try it.",
+              "starterCode": "a = 5\nb = 2\n# do the one-line swap, then print(a, b)\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Python's magic swap",
+              "instructions": "Python has a beautiful one-liner: `a, b = b, a`. Try it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "a = 5\nb = 2\n# do the one-line swap, then print(a, b)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Swap two list items",
+              "instructions": "Same trick works on list positions: `nums[0], nums[1] = nums[1], nums[0]`.",
+              "starterCode": "nums = [9, 4, 7]\n# swap the first two items, then print(nums)\n",
+              "expectedOutput": "[4, 9, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Swap two list items",
+              "instructions": "Same trick works on list positions: `nums[0], nums[1] = nums[1], nums[0]`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [9, 4, 7]\n# swap the first two items, then print(nums)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[4, 9, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "one-pass-bubble",
+          "title": "One pass through the list",
+          "content": "# 🚶 One pass through the list\n\nTime to walk through the list. We'll compare every neighbour pair and swap the out-of-order ones.\n\nAfter **one full pass** something cool happens: the **biggest number ends up at the very end**, like a big bubble rising to the top. After another pass, the second-biggest settles. And so on.\n\nThis lesson does one pass and then notices what one pass *doesn't* do.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "One pass through the list bubbles the biggest number to the end 🎈. But it takes more than one pass to sort everything — let's see why.",
+          "steps": [
+            {
+              "title": "Just the first pair",
+              "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the list.",
+              "starterCode": "nums = [3, 1, 4, 2]\nif nums[0] > nums[1]:\n    nums[0], nums[1] = nums[1], nums[0]\nprint(nums)\n",
+              "expectedOutput": "[1, 3, 4, 2]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Just the first pair",
+              "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 3, 4, 2]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Walk every pair",
+              "instructions": "Loop `i` from 0 up to (but not including) `len(nums) - 1` and swap each out-of-order pair. The biggest should land at the end.",
+              "starterCode": "nums = [3, 1, 4, 2]\nfor i in range(len(nums) - 1):\n    if nums[i] > nums[i + 1]:\n        nums[i], nums[i + 1] = nums[i + 1], nums[i]\nprint(nums)\n",
+              "expectedOutput": "[1, 3, 2, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Walk every pair",
+              "instructions": "Loop `i` from 0 up to (but not including) `len(nums) - 1` and swap each out-of-order pair. The biggest should land at the end.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 3, 2, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Is the list sorted yet?",
+              "instructions": "Look at the previous output: `[1, 3, 2, 4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!",
+              "starterCode": "print(\"After one pass:\", [1, 3, 2, 4])\nprint(\"Sorted?\", [1, 3, 2, 4] == sorted([1, 3, 2, 4]))\n",
+              "expectedOutput": "After one pass: [1, 3, 2, 4]\nSorted? False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Is the list sorted yet?",
+              "instructions": "Look at the previous output: `[1, 3, 2, 4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "After one pass: [1, 3, 2, 4]\nSorted? False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Two passes",
+              "instructions": "Run two passes back-to-back. Print after each pass.",
+              "starterCode": "nums = [3, 1, 4, 2]\nfor _ in range(2):                       # two passes\n    for i in range(len(nums) - 1):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    print(nums)\n",
+              "expectedOutput": "[1, 3, 2, 4]\n[1, 2, 3, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Two passes",
+              "instructions": "Run two passes back-to-back. Print after each pass.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 3, 2, 4]\n[1, 2, 3, 4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "bubble-sort-full",
+          "title": "The full bubble sort",
+          "content": "# 🏗️ Build the full bubble sort\n\nTwo passes weren't enough for a 4-item list. In general, **n items** can take up to **n passes** to fully settle. So the trick is: wrap the inner loop in an outer loop that runs that many times.\n\nThen we bundle it into a function and call it a real algorithm. Finally we add a tiny optimisation: if no swaps happened in a pass, the list is already sorted — we can stop early. 🚀\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "The full bubble sort = outer loop × inner loop ⚙️. Then wrap in a function. Bonus: an 'early-exit' flag lets it skip work when the list is already sorted!",
+          "steps": [
+            {
+              "title": "Many passes — fully sorted",
+              "instructions": "Wrap the inner loop in an outer loop that runs `len(nums)` times.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\nfor _ in range(n):\n    for i in range(n - 1):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Many passes — fully sorted",
+              "instructions": "Wrap the inner loop in an outer loop that runs `len(nums)` times.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Wrap it in a function",
+              "instructions": "Move the algorithm into `bubble_sort(nums)` and return the sorted list. Then call it.",
+              "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    return nums\n\nprint(bubble_sort([7, 3, 1, 5, 2]))\n",
+              "expectedOutput": "[1, 2, 3, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Wrap it in a function",
+              "instructions": "Move the algorithm into `bubble_sort(nums)` and return the sorted list. Then call it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Try it on another list",
+              "instructions": "Reuse the function with a different list.",
+              "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    return nums\n\nprint(bubble_sort([4, 1, 9, 6, 2, 8, 5, 3, 7]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Try it on another list",
+              "instructions": "Reuse the function with a different list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Smart bubble sort with early exit",
+              "instructions": "Add a `swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.",
+              "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        swapped = False\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n                swapped = True\n        if not swapped:\n            break\n    return nums\n\nprint(bubble_sort([1, 2, 3, 4, 5]))   # already sorted — only one pass!\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Smart bubble sort with early exit",
+              "instructions": "Add a `swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "bubble-sort",
+          "title": "Bubble Sort",
+          "description": "# Bubble Sort\n\nImplement **bubble sort**: return `nums` sorted from smallest to largest by repeatedly swapping adjacent out-of-order items.\n\n**Examples:**\n- `bubbleSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `bubbleSort([3, 3, 3])` → `[3, 3, 3]`\n- `bubbleSort([42])` → `[42]`\n\n_Implement the function `bubbleSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def bubbleSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "bubbleSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Bubble sort",
+            "intro": "The challenge is **bubble sort** (ascending). Here's the very same algorithm sorting **descending** — learn the swaps, then flip them. 👇",
+            "summary": "**The idea:** **bubble sort** repeatedly swaps out-of-order neighbours.\n\n1. Make repeated passes over the list.\n2. Compare each neighbour pair; swap when they are in the wrong order so the right value moves forward.\n3. After enough passes everything settles.\n\nThe diagram shows neighbours being compared and swapped. Flip the comparison to sort the other direction.",
+            "segments": [
+              {
+                "code": "def bubbleSortDesc(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "bubbleSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "    arr = list(nums)\n    n = len(arr)",
+                "explanation": "Copy the list (don't change the original) and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "    for i in range(n):",
+                "explanation": "Make repeated passes over the list.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "compare neighbours, pass by pass"
+                }
+              },
+              {
+                "code": "        for j in range(n - 1 - i):\n            if arr[j] < arr[j + 1]:\n                arr[j], arr[j + 1] = arr[j + 1], arr[j]",
+                "explanation": "Compare each pair of neighbours; if the left is **smaller**, swap them so the bigger moves left.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[j+1]",
+                  "op": "<",
+                  "win": "right",
+                  "result": "swap so the bigger is first"
+                }
+              },
+              {
+                "code": "    return arr",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using bubble sort. e.g. `bubbleSortDesc([5, 2, 4, 1, 3])` → `[5, 4, 3, 2, 1]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "selection-sort",
+      "title": "Module 3: Selection Sort",
+      "description": "🎯 Find the smallest each round and slide it to the front. Slow on big lists but uses fewer swaps than bubble sort.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "find-the-smallest",
+          "title": "Find the smallest",
+          "content": "# 🎯 Find the smallest\n\nSelection sort relies on one move: **find the smallest** and bring it to the front. So before we sort anything, let's learn how to *find* it.\n\nPython has `min()` built in. But the algorithm needs to do it manually, because that's how real algorithms work under the hood — and because once we know the **position** of the smallest, we can swap it.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Selection sort starts with finding the smallest 🎯. Python has `min()`, but we'll also do it by hand because the algorithm needs the POSITION, not just the value.",
+          "steps": [
+            {
+              "title": "Use min()",
+              "instructions": "Print the smallest number in the list using Python's `min()`.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the smallest\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Use min()",
+              "instructions": "Print the smallest number in the list using Python's `min()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the smallest\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Find its position",
+              "instructions": "Use `.index()` to print *where* the smallest is.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the index of the smallest\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Find its position",
+              "instructions": "Use `.index()` to print *where* the smallest is.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the index of the smallest\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Find smallest by hand",
+              "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\nfor i in range(1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nprint(smallest_pos)\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Find smallest by hand",
+              "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Find smallest in a section",
+              "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\nfor i in range(start + 1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nprint(smallest_pos)\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Find smallest in a section",
+              "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "move-and-repeat",
+          "title": "Move and repeat",
+          "content": "# 🔁 Move and repeat\n\nNow we put it together. Round 1: find the smallest, swap it to position 0. Round 2: find the smallest of what's *left* (from position 1 onwards), swap it to position 1. Round 3: ... and so on.\n\nAfter n rounds the list is sorted!\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Find the smallest, swap it to the front, then repeat for the rest 🔁. After n rounds, the list is sorted.",
+          "steps": [
+            {
+              "title": "Round 1: smallest to position 0",
+              "instructions": "Find smallest, swap with index 0, print.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\nfor i in range(1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nnums[0], nums[smallest_pos] = nums[smallest_pos], nums[0]\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 8, 5, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Round 1: smallest to position 0",
+              "instructions": "Find smallest, swap with index 0, print.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 8, 5, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Round 2: smallest of rest to position 1",
+              "instructions": "After round 1 the list is `[1, 2, 8, 5, 9, 3]`. Find smallest from index 1 onwards, swap with index 1.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 1\nsmallest_pos = start\nfor i in range(start + 1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nnums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 8, 5, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Round 2: smallest of rest to position 1",
+              "instructions": "After round 1 the list is `[1, 2, 8, 5, 9, 3]`. Find smallest from index 1 onwards, swap with index 1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 1\nsmallest_pos = start\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 8, 5, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Round 3 — see the pattern",
+              "instructions": "Now from index 2. Notice the same code with `start = 2`.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\nfor i in range(start + 1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nnums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 3, 5, 9, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Round 3 — see the pattern",
+              "instructions": "Now from index 2. Notice the same code with `start = 2`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 9, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Wrap rounds in a loop",
+              "instructions": "The `start` value goes 0, 1, 2, ... — a `for` loop! Run the whole thing.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\nfor start in range(n):\n    smallest_pos = start\n    for i in range(start + 1, n):\n        if nums[i] < nums[smallest_pos]:\n            smallest_pos = i\n    nums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Wrap rounds in a loop",
+              "instructions": "The `start` value goes 0, 1, 2, ... — a `for` loop! Run the whole thing.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "selection-sort-full",
+          "title": "The full selection sort",
+          "content": "# 🏆 Build the full selection sort\n\nYou already have all the pieces! Now we wrap them in a function. Bonus: a tiny tweak lets you sort **descending** by flipping the comparison from `<` to `>`.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "All the pieces are ready — wrap them in `selection_sort()` 📦. Flip `<` to `>` and you've got descending sort for free.",
+          "steps": [
+            {
+              "title": "Write selection_sort()",
+              "instructions": "Bundle the algorithm into a function and return the sorted list.",
+              "starterCode": "def selection_sort(nums):\n    n = len(nums)\n    for start in range(n):\n        smallest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] < nums[smallest_pos]:\n                smallest_pos = i\n        nums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\n    return nums\n\nprint(selection_sort([7, 3, 1, 5, 2]))\n",
+              "expectedOutput": "[1, 2, 3, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Write selection_sort()",
+              "instructions": "Bundle the algorithm into a function and return the sorted list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Test on a longer list",
+              "instructions": "Same function, longer list.",
+              "starterCode": "def selection_sort(nums):\n    n = len(nums)\n    for start in range(n):\n        smallest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] < nums[smallest_pos]:\n                smallest_pos = i\n        nums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\n    return nums\n\nprint(selection_sort([6, 1, 8, 3, 9, 2, 7, 4, 5]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Test on a longer list",
+              "instructions": "Same function, longer list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 4
+            },
+            {
+              "title": "Sort descending",
+              "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.",
+              "starterCode": "def selection_sort_desc(nums):\n    n = len(nums)\n    for start in range(n):\n        largest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] > nums[largest_pos]:\n                largest_pos = i\n        nums[start], nums[largest_pos] = nums[largest_pos], nums[start]\n    return nums\n\nprint(selection_sort_desc([7, 3, 1, 5, 2]))\n",
+              "expectedOutput": "[7, 5, 3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Sort descending",
+              "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[7, 5, 3, 2, 1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 6
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "selection-sort",
+          "title": "Selection Sort",
+          "description": "# Selection Sort\n\nImplement **selection sort**: repeatedly find the smallest remaining item and place it next. Return the sorted list.\n\n**Examples:**\n- `selectionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `selectionSort([3, 3, 3])` → `[3, 3, 3]`\n- `selectionSort([42])` → `[42]`\n\n_Implement the function `selectionSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def selectionSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "selectionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Selection sort",
+            "intro": "The challenge is **selection sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **selection sort** places one extreme at a time.\n\n1. For each position, scan the rest for the best remaining value.\n2. Swap it into that position.\n3. Move on.\n\nThe diagram shows positions filled left to right. Search for the opposite extreme to flip the sort direction.",
+            "segments": [
+              {
+                "code": "def selectionSortDesc(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "selectionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "    arr = list(nums)\n    n = len(arr)",
+                "explanation": "Copy the list and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "    for i in range(n):\n        best = i",
+                "explanation": "For each position, assume the current index holds the best (largest).",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "fill positions left → right"
+                }
+              },
+              {
+                "code": "        for j in range(i + 1, n):\n            if arr[j] > arr[best]:\n                best = j",
+                "explanation": "Scan the rest; if something is **larger**, remember its index.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[best]",
+                  "op": ">",
+                  "win": "left",
+                  "result": "track the largest"
+                }
+              },
+              {
+                "code": "        arr[i], arr[best] = arr[best], arr[i]",
+                "explanation": "Swap the largest found into the current position.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "largest",
+                  "to": "→ front",
+                  "label": "place it next"
+                }
+              },
+              {
+                "code": "    return arr",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using selection sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "insertion-sort",
+      "title": "Module 4: Insertion Sort",
+      "description": "✋ Grow a sorted part one item at a time. Like sorting cards in your hand — slide each new card into the right spot.",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "card-player-idea",
+          "title": "The card player's idea",
+          "content": "# ✋ The card player's idea\n\nPicture someone dealing you cards one at a time. As each card arrives, you slide it into the right place among the cards already in your hand. The \"hand\" stays sorted the whole time.\n\nThat's **insertion sort**. We treat the start of the list as our \"sorted hand\" and slot the rest in, one at a time.\n\nThis lesson practises *inserting into an already-sorted list* — the core trick.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Insertion sort = sorting cards in your hand ✋. Slide each new card into the right place among the sorted ones.",
+          "steps": [
+            {
+              "title": "Insert a card into a 1-card hand",
+              "instructions": "Your hand has just `[5]`. A `2` arrives. Insert so it stays sorted.",
+              "starterCode": "hand = [5]\nnew_card = 2\n# insert new_card so hand stays sorted, then print(hand)\n",
+              "expectedOutput": "[2, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Insert a card into a 1-card hand",
+              "instructions": "Your hand has just `[5]`. A `2` arrives. Insert so it stays sorted.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "hand = [5]\nnew_card = 2\n# insert new_card so hand stays sorted, then print(hand)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Insert into a 3-card hand",
+              "instructions": "Sorted hand `[1, 4, 7]`, new `5`. Use Python's `.insert(index, value)` to place it.",
+              "starterCode": "hand = [1, 4, 7]\nnew_card = 5\n# Tip: find the right index, then hand.insert(index, new_card)\nprint(hand)\n",
+              "expectedOutput": "[1, 4, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Insert into a 3-card hand",
+              "instructions": "Sorted hand `[1, 4, 7]`, new `5`. Use Python's `.insert(index, value)` to place it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "hand = [1, 4, 7]\nnew_card = 5\n# Tip: find the right index, then hand.insert(index, new_card)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 5, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 4
+            },
+            {
+              "title": "Where does it go?",
+              "instructions": "Print the index where `5` should land in `[1, 4, 7, 9]`. (Hint: count how many items are < 5.)",
+              "starterCode": "hand = [1, 4, 7, 9]\nnew_card = 5\n# print the index where new_card belongs\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Where does it go?",
+              "instructions": "Print the index where `5` should land in `[1, 4, 7, 9]`. (Hint: count how many items are < 5.)\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "hand = [1, 4, 7, 9]\nnew_card = 5\n# print the index where new_card belongs\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 6
+            }
+          ]
+        },
+        {
+          "slug": "shift-right-pattern",
+          "title": "The shift-right pattern",
+          "content": "# ➡️ The shift-right pattern\n\nPython's `.insert()` is doing a lot of work for us behind the scenes. To understand the real algorithm we'll do it by hand: **shift the bigger numbers right** to make room, then drop the new value into the gap.\n\nThis is the engine room of insertion sort. Once you've done it for one card, you do it for every card.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "To insert without `.insert()` we shift the big numbers right one slot ➡️, then drop the new value into the gap.",
+          "steps": [
+            {
+              "title": "Shift one item right",
+              "instructions": "Position 4 is empty (`0`). Copy `nums[3]` into `nums[4]` to shift it right. Print.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]   # last slot is a placeholder\nnums[4] = nums[3]\nprint(nums)\n",
+              "expectedOutput": "[1, 4, 7, 9, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Shift one item right",
+              "instructions": "Position 4 is empty (`0`). Copy `nums[3]` into `nums[4]` to shift it right. Print.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]   # last slot is a placeholder\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 7, 9, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Shift only the bigger ones",
+              "instructions": "Walk left from the end. While the item is bigger than 5, shift it right.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]   # placeholder at end\nnew_value = 5\ni = 3\nwhile i >= 0 and nums[i] > new_value:\n    nums[i + 1] = nums[i]\n    i -= 1\nprint(nums)\n",
+              "expectedOutput": "[1, 4, 7, 7, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Shift only the bigger ones",
+              "instructions": "Walk left from the end. While the item is bigger than 5, shift it right.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]   # placeholder at end\nnew_value = 5\ni = 3\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 7, 7, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Drop the new value in",
+              "instructions": "After the loop, `i + 1` is the gap. Put `new_value` there.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]\nnew_value = 5\ni = 3\nwhile i >= 0 and nums[i] > new_value:\n    nums[i + 1] = nums[i]\n    i -= 1\nnums[i + 1] = new_value\nprint(nums)\n",
+              "expectedOutput": "[1, 4, 5, 7, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Drop the new value in",
+              "instructions": "After the loop, `i + 1` is the gap. Put `new_value` there.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [1, 4, 7, 9, 0]\nnew_value = 5\ni = 3\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 5, 7, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Do the same on a tiny list",
+              "instructions": "Treat `nums[0]` as already sorted. Insert `nums[1]` into the right spot.",
+              "starterCode": "nums = [3, 1]\ncurrent = nums[1]\ni = 0\nwhile i >= 0 and nums[i] > current:\n    nums[i + 1] = nums[i]\n    i -= 1\nnums[i + 1] = current\nprint(nums)\n",
+              "expectedOutput": "[1, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Do the same on a tiny list",
+              "instructions": "Treat `nums[0]` as already sorted. Insert `nums[1]` into the right spot.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [3, 1]\ncurrent = nums[1]\ni = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "insertion-sort-full",
+          "title": "The full insertion sort",
+          "content": "# 🏗️ Build the full insertion sort\n\nYou have the inner trick. Now apply it to every position from 1 onward. Position 0 is \"already sorted\" (a list of one is trivially sorted).\n\nInsertion sort has a superpower: it's **really fast on nearly-sorted data**. That's why real-world sorting code often uses it for small or almost-sorted pieces inside fancier algorithms.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Wrap the shift-and-drop in an outer loop and you've got insertion sort 🎯. Bonus: it's the fastest classic sort for *nearly-sorted* lists.",
+          "steps": [
+            {
+              "title": "The outer loop",
+              "instructions": "Walk `pos` from 1 to the end. For each, insert `nums[pos]` into the sorted left.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nfor pos in range(1, len(nums)):\n    current = nums[pos]\n    i = pos - 1\n    while i >= 0 and nums[i] > current:\n        nums[i + 1] = nums[i]\n        i -= 1\n    nums[i + 1] = current\nprint(nums)\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The outer loop",
+              "instructions": "Walk `pos` from 1 to the end. For each, insert `nums[pos]` into the sorted left.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Wrap it in a function",
+              "instructions": "Move it into `insertion_sort(nums)` and return the sorted list.",
+              "starterCode": "def insertion_sort(nums):\n    for pos in range(1, len(nums)):\n        current = nums[pos]\n        i = pos - 1\n        while i >= 0 and nums[i] > current:\n            nums[i + 1] = nums[i]\n            i -= 1\n        nums[i + 1] = current\n    return nums\n\nprint(insertion_sort([4, 1, 3, 2, 5]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Wrap it in a function",
+              "instructions": "Move it into `insertion_sort(nums)` and return the sorted list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Try a longer list",
+              "instructions": "Same function, more items.",
+              "starterCode": "def insertion_sort(nums):\n    for pos in range(1, len(nums)):\n        current = nums[pos]\n        i = pos - 1\n        while i >= 0 and nums[i] > current:\n            nums[i + 1] = nums[i]\n            i -= 1\n        nums[i + 1] = current\n    return nums\n\nprint(insertion_sort([9, 4, 7, 1, 8, 3, 2, 6, 5]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Try a longer list",
+              "instructions": "Same function, more items.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Watch it FLY on a sorted list",
+              "instructions": "On `[1, 2, 3, 4, 5]`, the inner `while` never runs — each step exits immediately. That's why insertion sort is fast on near-sorted data.",
+              "starterCode": "def insertion_sort(nums):\n    work = 0\n    for pos in range(1, len(nums)):\n        current = nums[pos]\n        i = pos - 1\n        while i >= 0 and nums[i] > current:\n            nums[i + 1] = nums[i]\n            i -= 1\n            work += 1\n        nums[i + 1] = current\n    return nums, work\n\nresult, work = insertion_sort([1, 2, 3, 4, 5])\nprint(result, \"— shifts:\", work)\n",
+              "expectedOutput": "[1, 2, 3, 4, 5] — shifts: 0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Watch it FLY on a sorted list",
+              "instructions": "On `[1, 2, 3, 4, 5]`, the inner `while` never runs — each step exits immediately. That's why insertion sort is fast on near-sorted data.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5] — shifts: 0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "insertion-sort",
+          "title": "Insertion Sort",
+          "description": "# Insertion Sort\n\nImplement **insertion sort**: build the sorted list one item at a time, inserting each into place. Return the sorted list.\n\n**Examples:**\n- `insertionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `insertionSort([3, 3, 3])` → `[3, 3, 3]`\n- `insertionSort([42])` → `[42]`\n\n_Implement the function `insertionSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def insertionSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "insertionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Insertion sort",
+            "intro": "The challenge is **insertion sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **insertion sort** grows a sorted part one item at a time.\n\n1. Take each item as a key.\n2. Shift the already-sorted items aside until the key's slot appears.\n3. Drop the key in.\n\nThe diagram shows items being inserted in order. Reverse the shift condition to sort the other way.",
+            "segments": [
+              {
+                "code": "def insertionSortDesc(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "insertionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "    arr = list(nums)",
+                "explanation": "Copy the list to work on.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "    for i in range(1, len(arr)):\n        key = arr[i]\n        j = i - 1",
+                "explanation": "Take each item (the `key`) and look at the sorted part to its left.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "insert items one by one"
+                }
+              },
+              {
+                "code": "        while j >= 0 and arr[j] < key:\n            arr[j + 1] = arr[j]\n            j -= 1",
+                "explanation": "Shift items right while they are **smaller** than the key (so bigger stays left).",
+                "visual": {
+                  "kind": "transform",
+                  "from": "shift",
+                  "to": "while arr[j] < key",
+                  "label": "make room for the key"
+                }
+              },
+              {
+                "code": "        arr[j + 1] = key",
+                "explanation": "Drop the key into the gap.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "key",
+                  "to": "→ slot",
+                  "label": "drop it in place"
+                }
+              },
+              {
+                "code": "    return arr",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using insertion sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "merge-sort",
+      "title": "Module 5: Merge Sort",
+      "description": "🪓 Divide and conquer. Split the list in half, sort each half, then merge them. Much faster than bubble sort on big lists!",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "divide-and-conquer",
+          "title": "Divide and conquer",
+          "content": "# ⚔️ Divide and conquer\n\nBubble, selection, insertion — they all compare next-door items. Merge sort uses a completely different idea: **break the problem in half, sort each half, then merge them back together.**\n\nThis trick is called **divide and conquer** and it's *much* faster on big lists. The first step is just splitting. Sounds easy — and it is!\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Merge sort splits the list in half, sorts each half, then merges them back ⚔️. Step 1: just split.",
+          "steps": [
+            {
+              "title": "Split in half",
+              "instructions": "Use slicing and `//` to find the midpoint. Print left then right on separate lines.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nmid = len(nums) // 2\nleft = nums[:mid]\nright = nums[mid:]\nprint(left)\nprint(right)\n",
+              "expectedOutput": "[5, 2, 8]\n[1, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Split in half",
+              "instructions": "Use slicing and `//` to find the midpoint. Print left then right on separate lines.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nmid = len(nums) // 2\nleft = nums[:mid]\nright = nums[mid:]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[5, 2, 8]\n[1, 9, 3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Split an odd-length list",
+              "instructions": "What happens with 7 items? `//` rounds down, so right is one bigger.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3, 7]\nmid = len(nums) // 2\nprint(nums[:mid])\nprint(nums[mid:])\n",
+              "expectedOutput": "[5, 2, 8]\n[1, 9, 3, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Split an odd-length list",
+              "instructions": "What happens with 7 items? `//` rounds down, so right is one bigger.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3, 7]\nmid = len(nums) // 2\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[5, 2, 8]\n[1, 9, 3, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Split again — and again",
+              "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.",
+              "starterCode": "nums = [5, 2, 8, 1]\nmid = len(nums) // 2\nleft, right = nums[:mid], nums[mid:]\nprint(left[:1], left[1:], right[:1], right[1:])\n",
+              "expectedOutput": "[5] [2] [8] [1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Split again — and again",
+              "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1]\nmid = len(nums) // 2\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[5] [2] [8] [1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "When can we stop splitting?",
+              "instructions": "A list of length 1 is *already sorted*! That's where the splitting stops. Print which lists in `[[5], [2], [8], [1]]` are already sorted.",
+              "starterCode": "pieces = [[5], [2], [8], [1]]\nfor p in pieces:\n    print(p, \"sorted?\", len(p) <= 1)\n",
+              "expectedOutput": "[5] sorted? True\n[2] sorted? True\n[8] sorted? True\n[1] sorted? True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: When can we stop splitting?",
+              "instructions": "A list of length 1 is *already sorted*! That's where the splitting stops. Print which lists in `[[5], [2], [8], [1]]` are already sorted.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "pieces = [[5], [2], [8], [1]]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[5] sorted? True\n[2] sorted? True\n[8] sorted? True\n[1] sorted? True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "the-merge-step",
+          "title": "The merge step",
+          "content": "# 🔗 The merge step\n\nSplitting was easy. The clever part is **merging** two already-sorted lists back into one sorted list.\n\nThe trick: use **two pointers**, one on each list. Compare the items they point at, pick the smaller, advance that pointer. Repeat until one list runs out — then add the leftovers from the other.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Merge takes two already-sorted lists and weaves them into one sorted list 🔗. Use two pointers and compare the front of each.",
+          "steps": [
+            {
+              "title": "Trying with +",
+              "instructions": "Could we just glue the two halves together with `+`? Let's see — it doesn't actually sort them!",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nprint(left + right)\n",
+              "expectedOutput": "[1, 4, 7, 2, 3, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Trying with +",
+              "instructions": "Could we just glue the two halves together with `+`? Let's see — it doesn't actually sort them!\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 4, 7, 2, 3, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Two-pointer merge",
+              "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i])\n        i += 1\n    else:\n        merged.append(right[j])\n        j += 1\nprint(merged)\n",
+              "expectedOutput": "[1, 2, 3, 4, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Two-pointer merge",
+              "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add the leftovers",
+              "instructions": "One list runs out before the other. Add whatever's left.",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i]); i += 1\n    else:\n        merged.append(right[j]); j += 1\nmerged.extend(left[i:])\nmerged.extend(right[j:])\nprint(merged)\n",
+              "expectedOutput": "[1, 2, 3, 4, 7, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add the leftovers",
+              "instructions": "One list runs out before the other. Add whatever's left.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 7, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Wrap it in merge()",
+              "instructions": "Move it into a function `merge(left, right)` and test.",
+              "starterCode": "def merge(left, right):\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i]); i += 1\n        else:\n            merged.append(right[j]); j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n\nprint(merge([1, 5, 9], [2, 4, 6]))\n",
+              "expectedOutput": "[1, 2, 4, 5, 6, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Wrap it in merge()",
+              "instructions": "Move it into a function `merge(left, right)` and test.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 4, 5, 6, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "merge-sort-full",
+          "title": "The recursive merge sort",
+          "content": "# 🪞 The recursive merge sort\n\nTime to combine **split** + **merge** into one elegant function.\n\nThe trick is **recursion**: `merge_sort` calls itself on each half. Each half is smaller, so each recursive call is a smaller problem — until we reach lists of size 1 (the base case), which are sorted by definition.\n\nThis is your first real algorithm that calls itself. It looks magical when it works! 🪄\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Recursion! `merge_sort` calls itself on each half 🪞. Base case: a list of 1 is already sorted. Then merge the halves back.",
+          "steps": [
+            {
+              "title": "Base case: size 1",
+              "instructions": "If the list has 0 or 1 items, return it unchanged (it's already sorted).",
+              "starterCode": "def merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    return nums  # we'll fix this for bigger lists next\n\nprint(merge_sort([7]))\nprint(merge_sort([]))\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Base case: size 1",
+              "instructions": "If the list has 0 or 1 items, return it unchanged (it's already sorted).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Recursive split",
+              "instructions": "For bigger lists: split, sort each half by *calling merge_sort on it*, then merge.",
+              "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    left = merge_sort(nums[:mid])\n    right = merge_sort(nums[mid:])\n    return merge(left, right)\n\nprint(merge_sort([5, 2, 8, 1]))\n",
+              "expectedOutput": "[1, 2, 5, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Recursive split",
+              "instructions": "For bigger lists: split, sort each half by *calling merge_sort on it*, then merge.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 5, 8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Test on a longer list",
+              "instructions": "9 items, fully mixed.",
+              "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))\n\nprint(merge_sort([9, 4, 7, 1, 8, 3, 2, 6, 5]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Test on a longer list",
+              "instructions": "9 items, fully mixed.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Sort strings too",
+              "instructions": "Same algorithm works on anything that supports `<=`. Try sorting names.",
+              "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))\n\nprint(merge_sort([\"Theo\", \"Sam\", \"Lila\", \"Mia\"]))\n",
+              "expectedOutput": "['Lila', 'Mia', 'Sam', 'Theo']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Sort strings too",
+              "instructions": "Same algorithm works on anything that supports `<=`. Try sorting names.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['Lila', 'Mia', 'Sam', 'Theo']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "merge-sort",
+          "title": "Merge Sort",
+          "description": "# Merge Sort\n\nImplement **merge sort**: split, sort each half, and merge. Return the sorted list.\n\n**Examples:**\n- `mergeSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `mergeSort([3, 3, 3])` → `[3, 3, 3]`\n- `mergeSort([42])` → `[42]`\n\n_Implement the function `mergeSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def mergeSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "mergeSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Merge sort",
+            "intro": "The challenge is **merge sort** (ascending). Here's the same split-sort-merge producing **descending** order. 👇",
+            "summary": "**The idea:** **merge sort** = split, sort each half, then merge.\n\n1. Base case: a 0/1-item list is already sorted.\n2. Split in half and recursively sort each.\n3. Merge by repeatedly taking the better of the two fronts.\n\nThe diagram shows the split and merge. Flip the merge comparison to choose the sort direction.",
+            "segments": [
+              {
+                "code": "def mergeSortDesc(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "mergeSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "    if len(nums) <= 1:\n        return list(nums)",
+                "explanation": "**Base case**: a list of 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "    mid = len(nums) // 2\n    left = mergeSortDesc(nums[:mid])\n    right = mergeSortDesc(nums[mid:])",
+                "explanation": "Split in half and **recursively** sort each half.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[5, 2] + [9, 1]",
+                  "label": "split & recurse"
+                }
+              },
+              {
+                "code": "    result = []\n    i = j = 0",
+                "explanation": "Prepare an empty result and two pointers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "label": "merge into result"
+                }
+              },
+              {
+                "code": "    while i < len(left) and j < len(right):\n        if left[i] >= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1",
+                "explanation": "Merge: repeatedly take the **bigger** of the two front items.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "left[i]",
+                  "right": "right[j]",
+                  "op": "≥",
+                  "win": "left",
+                  "result": "take the bigger first"
+                }
+              },
+              {
+                "code": "    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+                "explanation": "Add any leftovers and return the merged list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "merged",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using merge sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "quick-sort",
+      "title": "Module 6: Quick Sort",
+      "description": "⚡ Pick a pivot, split smaller/bigger, recurse. The fastest of the classic sorts on average — and what Python uses internally (with tweaks).",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "pivot-and-partition",
+          "title": "Pivot and partition",
+          "content": "# 🎯 Pivot and partition\n\nQuick sort starts with one move: **pick a pivot** (any item from the list) and **partition** the rest into two groups — *smaller than pivot* and *bigger or equal*.\n\nAfter one partition, the pivot is in roughly the right neighbourhood. The two groups still need sorting — that's where recursion comes in (next lesson).\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Quick sort picks a pivot 🎯 and splits everything into 'smaller' and 'bigger' groups. Let's nail the partition step first.",
+          "steps": [
+            {
+              "title": "Pick the pivot",
+              "instructions": "Use the first element of the list as our pivot.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nprint(pivot)\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Pick the pivot",
+              "instructions": "Use the first element of the list as our pivot.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Group by pivot",
+              "instructions": "Walk the rest of the list. Put each item in `smaller` or `bigger`.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\nsmaller, bigger = [], []\nfor x in rest:\n    if x < pivot:\n        smaller.append(x)\n    else:\n        bigger.append(x)\nprint(smaller)\nprint(bigger)\n",
+              "expectedOutput": "[2, 1, 3]\n[8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Group by pivot",
+              "instructions": "Walk the rest of the list. Put each item in `smaller` or `bigger`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 1, 3]\n[8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Pythonic version",
+              "instructions": "Python's *list comprehension* does the filter in one line.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\nsmaller = [x for x in rest if x < pivot]\nbigger  = [x for x in rest if x >= pivot]\nprint(smaller)\nprint(bigger)\n",
+              "expectedOutput": "[2, 1, 3]\n[8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Pythonic version",
+              "instructions": "Python's *list comprehension* does the filter in one line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\nsmaller = [x for x in rest if x < pivot]\nbigger  = [x for x in rest if x >= pivot]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 1, 3]\n[8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Glue it back",
+              "instructions": "Combine `smaller + [pivot] + bigger`. The pivot is now between two unsorted groups.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\nsmaller = [x for x in rest if x < pivot]\nbigger  = [x for x in rest if x >= pivot]\nprint(smaller + [pivot] + bigger)\n",
+              "expectedOutput": "[2, 1, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Glue it back",
+              "instructions": "Combine `smaller + [pivot] + bigger`. The pivot is now between two unsorted groups.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "nums = [5, 2, 8, 1, 9, 3]\npivot = nums[0]\nrest = nums[1:]\nsmaller = [x for x in rest if x < pivot]\nbigger  = [x for x in rest if x >= pivot]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[2, 1, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "quick-sort-recursive",
+          "title": "The recursive sort",
+          "content": "# 🪞 The recursive sort\n\nThe two groups (`smaller` and `bigger`) aren't sorted yet — but we have a tool for sorting any list: **`quick_sort` itself!** Just call it on each group.\n\nBase case (the part that stops the recursion): an empty list or a list with one item is already sorted. Done!\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "The smaller and bigger groups need sorting — just call quick_sort on each 🪞. Base case: empty/single-item lists are already sorted.",
+          "steps": [
+            {
+              "title": "Add the base case",
+              "instructions": "If the list has 0 or 1 items, return it.",
+              "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    return nums  # we'll add the recursion next\n\nprint(quick_sort([7]))\nprint(quick_sort([]))\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add the base case",
+              "instructions": "If the list has 0 or 1 items, return it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Recursive call on both halves",
+              "instructions": "Glue: `quick_sort(smaller) + [pivot] + quick_sort(bigger)`.",
+              "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    smaller = [x for x in rest if x < pivot]\n    bigger  = [x for x in rest if x >= pivot]\n    return quick_sort(smaller) + [pivot] + quick_sort(bigger)\n\nprint(quick_sort([5, 2, 8, 1, 9, 3]))\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Recursive call on both halves",
+              "instructions": "Glue: `quick_sort(smaller) + [pivot] + quick_sort(bigger)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Tricky list with duplicates and a negative",
+              "instructions": "Quick sort handles duplicates fine because of the `>=` split.",
+              "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([3, -1, 4, 1, 5, 9, 2, 6, 5, 3, 5]))\n",
+              "expectedOutput": "[-1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Tricky list with duplicates and a negative",
+              "instructions": "Quick sort handles duplicates fine because of the `>=` split.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[-1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Sort words too",
+              "instructions": "Strings compare alphabetically with `<` and `>=`, so quick_sort works on words straight away.",
+              "starterCode": "def quick_sort(items):\n    if len(items) <= 1:\n        return items\n    pivot = items[0]\n    rest = items[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([\"banana\", \"apple\", \"cherry\", \"date\"]))\n",
+              "expectedOutput": "['apple', 'banana', 'cherry', 'date']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Sort words too",
+              "instructions": "Strings compare alphabetically with `<` and `>=`, so quick_sort works on words straight away.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "['apple', 'banana', 'cherry', 'date']",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "pivot-choice-matters",
+          "title": "Pivot choice matters",
+          "content": "# 🤔 Pivot choice matters\n\nWe always picked **the first element** as the pivot. That's the simplest choice, but it has a problem: if the list is already sorted, the pivot is always the smallest, and quick sort runs slower than bubble sort! 😱\n\nIn real code, pros pick the **middle** element, or a **random** one, to avoid this worst case. Let's try a couple of variations.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Picking the wrong pivot is slow 🐢 — especially on sorted data! Real-world quick sort picks the middle or a random item to stay fast.",
+          "steps": [
+            {
+              "title": "First-pivot on sorted input",
+              "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.",
+              "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([1, 2, 3, 4, 5]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: First-pivot on sorted input",
+              "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Middle pivot — better balance",
+              "instructions": "Picking the middle item splits the list more evenly. Same algorithm, just a different pivot.",
+              "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    pivot = nums[mid]\n    rest = nums[:mid] + nums[mid + 1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Middle pivot — better balance",
+              "instructions": "Picking the middle item splits the list more evenly. Same algorithm, just a different pivot.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 4
+            },
+            {
+              "title": "Random pivot — always fast on average",
+              "instructions": "Pick a random pivot so an attacker can't feed you the worst-case input. Used in real-world quick sorts.",
+              "starterCode": "import random\nrandom.seed(0)   # makes the example reproducible\n\ndef quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    p = random.randrange(len(nums))\n    pivot = nums[p]\n    rest = nums[:p] + nums[p + 1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]))\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Random pivot — always fast on average",
+              "instructions": "Pick a random pivot so an attacker can't feed you the worst-case input. Used in real-world quick sorts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "import random\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 6
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "quick-sort",
+          "title": "Quick Sort",
+          "description": "# Quick Sort\n\nImplement **quick sort**: pick a pivot, partition, and recurse. Return the sorted list.\n\n**Examples:**\n- `quickSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `quickSort([3, 3, 3])` → `[3, 3, 3]`\n- `quickSort([42])` → `[42]`\n\n_Implement the function `quickSort` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def quickSort(nums):\n    # Return nums sorted from smallest to largest.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "quickSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Quick sort",
+            "intro": "The challenge is **quick sort** (ascending). Here's the same pivot-partition-recurse producing **descending** order. 👇",
+            "summary": "**The idea:** **quick sort** = pick a pivot, partition, recurse.\n\n1. Base case: 0/1 item is sorted.\n2. Pick a pivot, then split the rest into the two sides relative to it.\n3. Recurse on each side and join with the pivot in the middle.\n\nThe diagram shows the partition. Which side gets the bigger values decides the sort direction.",
+            "segments": [
+              {
+                "code": "def quickSortDesc(nums):",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "quickSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "    if len(nums) <= 1:\n        return list(nums)",
+                "explanation": "**Base case**: 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "    pivot = nums[0]",
+                "explanation": "Pick the first item as the **pivot**.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "pivot",
+                  "to": "nums[0] = 5",
+                  "label": "pick a pivot"
+                }
+              },
+              {
+                "code": "    bigger = [x for x in nums[1:] if x >= pivot]\n    smaller = [x for x in nums[1:] if x < pivot]",
+                "explanation": "Partition the rest: items **≥ pivot** go left (bigger), items **< pivot** go right.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "rest",
+                  "to": "≥5 | <5",
+                  "label": "partition around pivot"
+                }
+              },
+              {
+                "code": "    return quickSortDesc(bigger) + [pivot] + quickSortDesc(smaller)",
+                "explanation": "Recurse on each side and join: bigger + pivot + smaller.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "bigger + pivot + smaller"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using quick sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    }
+  ],
+  "minAge": 11
+}

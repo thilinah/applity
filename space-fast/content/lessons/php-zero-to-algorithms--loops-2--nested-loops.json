@@ -1,0 +1,351 @@
+{
+  "uid": "zr_78d8d5a1617f26c73018",
+  "moduleId": "zr_ea8257796b9e5a650797",
+  "title": "Nested Loops",
+  "slug": "php-zero-to-algorithms/loops-2/nested-loops",
+  "content": "# 🪆 Nested Loops — A loop inside a loop\n\n## 🗓️ The grid pattern\n\nA nested loop is exactly that: a loop inside another. Perfect for grids — chessboards, calendars, multiplication tables.\n\n```php\nfor ($row = 1; $row <= 3; $row++) {\n    for ($col = 1; $col <= 3; $col++) {\n        echo \"$row $col\\n\";\n    }\n}\n```\n\nOutput:\n```\n1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n3 1\n3 2\n3 3\n```\n\n3 rows × 3 cols = **9 lines**.\n\n---\n\n## 🧮 Multiplication table\n\n```php\nfor ($a = 1; $a <= 5; $a++) {\n    for ($b = 1; $b <= 5; $b++) {\n        echo str_pad($a * $b, 4);\n    }\n    echo \"\\n\";\n}\n```\n\nThat prints a tidy 5×5 multiplication table. `str_pad` adds spaces so the columns line up. The lone `echo \"\\n\";` after the inner loop ends each row.\n\n---\n\n## 🏗️ A triangle\n\n```php\nfor ($i = 1; $i <= 5; $i++) {\n    for ($j = 0; $j < $i; $j++) {\n        echo \"*\";\n    }\n    echo \"\\n\";\n}\n```\n\nOutput:\n```\n*\n**\n***\n****\n*****\n```\n\nThe inner loop's range depends on the outer loop's counter — that's where nested loops shine.\n\n---\n\n## ⚠️ Watch the cost — they multiply\n\nOuter 100 × inner 100 = **10,000 rounds**. Outer 1,000,000 × inner 1,000,000 = a **trillion** rounds. 😬\n\n**Rule of thumb:** nested loops are fine for small grids. Be careful with huge data.\n\n---\n\n## 🐛 Classic bug — reusing variable names\n\n```php\n// 🚫 Bug: outer and inner both called $i\nfor ($i = 0; $i < 3; $i++) {\n    for ($i = 0; $i < 2; $i++) {     // overwrites outer $i!\n        echo \"$i\\n\";\n    }\n    echo \"outer i = $i\\n\";\n}\n```\n\nThe inner loop overwrites the outer `$i`. **Fix:** use `$i` outer and `$j` inner — that's a tradition.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪆 Build small grids.\n- ✖️ Make a multiplication table.\n- 🔺 Draw shapes with stars.\n- 🚀 Final step: count pairs that satisfy a rule. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "A loop inside a loop = grids 🪆. Outer picks rows, inner picks columns. Use different counter names (`i` outer, `j` inner) to avoid silly bugs.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pairs",
+      "instructions": "Nested loops: `$i` from 1 to 2, `$j` from 1 to 2, echo `$i $j`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1 1\n1 2\n2 1\n2 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Put one for loop inside another."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Block of stars",
+      "instructions": "Echo 3 rows of 4 stars using `str_repeat(\"*\", 4)` in a loop.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "****\n****\n****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "str_repeat"
+        ],
+        "message": "Loop 3 times printing 4 stars."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Triangle",
+      "instructions": "For `$i` from 1 to 4, echo `str_repeat(\"#\", $i)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "#\n##\n###\n####",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "str_repeat"
+        ],
+        "message": "Use str_repeat(\"#\", $i)."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count inner runs",
+      "instructions": "Nested loops over 3 and 2, adding 1 to `$count` (start 0) each inner pass. Echo count.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "3 * 2 inner passes."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Grid of sums",
+      "instructions": "For `$i` 0..1, `$j` 0..1, echo `$i + $j`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "0\n1\n1\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Echo $i + $j."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Square of X",
+      "instructions": "Nested loops to echo a 4x4 block of `X`. Build each row, then echo it.",
+      "starterCode": "// print a 4x4 block of X\n",
+      "expectedOutput": "XXXX\nXXXX\nXXXX\nXXXX",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "line"
+        ],
+        "message": "Inner loop builds the row."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Coordinates",
+      "instructions": "For `$x` 1..2, `$y` 1..2, echo `$x,$y` like `1,1`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1,1\n1,2\n2,1\n2,2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Interpolate \"$x,$y\"."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Product pairs",
+      "instructions": "For `$i` 1..2, `$j` 1..2, echo `$i * $j`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n2\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo $i * $j."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Rows of 123",
+      "instructions": "For `$i` 1..3, build a row of `123` in an inner loop, then echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "123\n123\n123",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "row"
+        ],
+        "message": "Inner loop builds \"123\"."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Diagonal",
+      "instructions": "For `$i` 1..3, echo `str_repeat(\" \", $i - 1) . \"*\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "*\n *\n  *",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "str_repeat"
+        ],
+        "message": "Add leading spaces before the star."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Products grid",
+      "instructions": "For `$i` 1..3, echo `$i*1`, `$i*2`, `$i*3` separated by spaces.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1 2 3\n2 4 6\n3 6 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "One echo per row."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Count i<j pairs",
+      "instructions": "Nested loops over 0..2; count pairs where i<j; echo the count.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "<"
+        ],
+        "message": "Count pairs with i < j."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Sum of a grid",
+      "instructions": "Nested loops `$i` 1..2, `$j` 1..2; add `$i * $j` to `$total` (start 0); echo total.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total",
+          "*"
+        ],
+        "message": "Accumulate $i * $j."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Repeat a word",
+      "instructions": "For `$i` 0..1, `$j` 0..2, echo `hi` (6 times total).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hi\nhi\nhi\nhi\nhi\nhi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "2 * 3 = 6 echos."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: 4x4 square",
+      "instructions": "Nested loops to echo a 4x4 square of `X`. Build each row, then echo it.",
+      "starterCode": "// 4x4 block of X\n",
+      "expectedOutput": "XXXX\nXXXX\nXXXX\nXXXX",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "line"
+        ],
+        "message": "Inner loop builds each row."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: number triangle",
+      "instructions": "For `$i` 1..5, build a row of `1..i` separated by spaces (trim the trailing space) and echo it.",
+      "starterCode": "for ($i = 1; $i <= 5; $i++) {\n    $row = \"\";\n    \n}\n",
+      "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "trim"
+        ],
+        "message": "Inner loop runs 1..i."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: products grid",
+      "instructions": "For `$i` 1..3, echo `$i*1`, `$i*2`, `$i*3` separated by spaces.",
+      "starterCode": "// 3x3 products grid\n",
+      "expectedOutput": "1 2 3\n2 4 6\n3 6 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "One echo per row."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: star triangle",
+      "instructions": "For `$i` 1..4, echo `str_repeat(\"*\", $i)`.",
+      "starterCode": "// growing star triangle\n",
+      "expectedOutput": "*\n**\n***\n****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "str_repeat"
+        ],
+        "message": "Use str_repeat."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: count combos",
+      "instructions": "Nested loops over 2 and 3 to count all combinations, then echo the count.",
+      "starterCode": "$count = 0;\n// count all combinations\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "2 * 3 combinations."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: addition grid",
+      "instructions": "For `$i` 1..3, `$j` 1..3, echo `$i + $j` (each on its own line).",
+      "starterCode": "// print i + j for all pairs\n",
+      "expectedOutput": "2\n3\n4\n3\n4\n5\n4\n5\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Echo $i + $j in the inner loop."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

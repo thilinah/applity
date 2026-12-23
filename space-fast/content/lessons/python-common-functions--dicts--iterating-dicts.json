@@ -1,0 +1,140 @@
+{
+  "uid": "zr_b8594c20b34b76dd18a1",
+  "moduleId": "zr_1ebbb2f2453c70b4b992",
+  "title": "Iterating dictionaries",
+  "slug": "python-common-functions/dicts/iterating-dicts",
+  "content": "# Looping over a dict\n\nIterate keys, values, or both.",
+  "starterCode": "",
+  "coachTip": "`for k, v in d.items()` gives the key and value together.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop keys",
+      "instructions": "Loop over `prices` and print each key on its own line.\n\n**Expected output:**\n```\ntea\ncoffee\n```",
+      "starterCode": "prices = {\"tea\": 2, \"coffee\": 3}\n# Write your code here\n",
+      "expectedOutput": "tea\ncoffee",
+      "hint": "Looping a dict directly gives its keys.",
+      "codeCheck": {
+        "include": [
+          "for "
+        ],
+        "message": "Make sure your code actually uses `for` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Loop items",
+      "instructions": "Loop `for name, cost in prices.items()` and print `name cost`.\n\n**Expected output:**\n```\ntea 2\ncoffee 3\n```",
+      "starterCode": "prices = {\"tea\": 2, \"coffee\": 3}\n# Write your code here\n",
+      "expectedOutput": "tea 2\ncoffee 3",
+      "hint": ".items() yields (key, value) pairs.",
+      "codeCheck": {
+        "include": [
+          ".items("
+        ],
+        "message": "Make sure your code actually uses `items` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sum the values",
+      "instructions": "Print the total of all values in `cart`.\n\n**Expected output:**\n```\n35\n```",
+      "starterCode": "cart = {\"a\": 10, \"b\": 25}\n# Write your code here\n",
+      "expectedOutput": "35",
+      "hint": "sum(cart.values())",
+      "codeCheck": {
+        "include": [
+          ".values("
+        ],
+        "message": "Make sure your code actually uses `values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Largest value",
+      "instructions": "Print the maximum of `scores`' values.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "scores = {\"a\": 4, \"b\": 9, \"c\": 1}\n# Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "max(scores.values())",
+      "codeCheck": {
+        "include": [
+          ".values("
+        ],
+        "message": "Make sure your code actually uses `values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Key with the largest value",
+      "instructions": "Print the key with the highest value using `max(scores, key=scores.get)`.\n\n**Expected output:**\n```\nb\n```",
+      "starterCode": "scores = {\"a\": 4, \"b\": 9, \"c\": 1}\n# Write your code here\n",
+      "expectedOutput": "b",
+      "hint": "max(scores, key=scores.get)",
+      "codeCheck": {
+        "include": [
+          "key=scores.get"
+        ],
+        "message": "Make sure your code actually uses `key=scores.get` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Sorted items",
+      "instructions": "Print `inv`'s items sorted, as a list of pairs.\n\n**Expected output:**\n```\n[('apple', 3), ('pear', 5)]\n```",
+      "starterCode": "inv = {\"pear\": 5, \"apple\": 3}\n# Write your code here\n",
+      "expectedOutput": "[('apple', 3), ('pear', 5)]",
+      "hint": "sorted(inv.items())",
+      "codeCheck": {
+        "include": [
+          ".items("
+        ],
+        "message": "Make sure your code actually uses `items` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Values to a list",
+      "instructions": "Print the values of `inv` as a list.\n\n**Expected output:**\n```\n[3, 5]\n```",
+      "starterCode": "inv = {\"apple\": 3, \"pear\": 5}\n# Write your code here\n",
+      "expectedOutput": "[3, 5]",
+      "hint": "list(inv.values())",
+      "codeCheck": {
+        "include": [
+          ".values("
+        ],
+        "message": "Make sure your code actually uses `values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Tally with a dict",
+      "instructions": "Count each letter in `letters` into a dict and print it.\n\n**Expected output:**\n```\n{'a': 3, 'b': 1}\n```",
+      "starterCode": "letters = [\"a\", \"b\", \"a\", \"a\"]\n# Write your code here\n",
+      "expectedOutput": "{'a': 3, 'b': 1}",
+      "hint": "counts[c] = counts.get(c, 0) + 1",
+      "codeCheck": {
+        "include": [
+          ".get("
+        ],
+        "message": "Make sure your code actually uses `get` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

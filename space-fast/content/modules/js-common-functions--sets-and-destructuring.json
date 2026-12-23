@@ -1,0 +1,9 @@
+{
+  "uid": "zr_f0fe7f739b558b7f3512",
+  "courseId": "zr_42cdec295fd6e931a608",
+  "title": "Module 5: Sets and destructuring",
+  "slug": "js-common-functions/sets-and-destructuring",
+  "description": "Sets for uniqueness and fast membership; destructuring for pulling values out cleanly.",
+  "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```javascript\nnew Set(arr), s.add(x), s.has(x), s.size, s.delete(x)\n[...new Set(arr)]                          // dedup\n[...new Set([...a, ...b])]                 // union\n[...a].filter(x => b.has(x))               // intersection\nconst [x, y] = arr, const { name } = obj\n[a, b] = [b, a], function f(){ return [1, 2]; }\n```",
+  "sortOrder": 5
+}

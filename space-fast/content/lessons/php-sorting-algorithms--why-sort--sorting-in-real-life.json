@@ -1,0 +1,56 @@
+{
+  "uid": "zr_6aae9c7ddf5526a2d7d9",
+  "moduleId": "zr_be1de36131d698a4dc05",
+  "title": "Sorting in real life",
+  "slug": "php-sorting-algorithms/why-sort/sorting-in-real-life",
+  "content": "# 📦 Sorting in real life\n\n## 🌟 Why bother?\n\nImagine your music app showed songs in a random order. Or your phone listed contacts not by name but by who-knows-what. You'd never find anything! 🤯\n\n**Sorting** is just putting things in order — alphabetical, numerical, biggest first, smallest first. Once a list is in order, you can scan it, find things, count things, and **make sense** of it.\n\nIn this lesson we'll just *look* at sorted vs unsorted data and meet PHP's quickest sort tool: `sort()`.\n",
+  "starterCode": "",
+  "coachTip": "Sorting puts things in order so you can find stuff fast 🔎. We're warming up — soon you'll write the algorithms yourself!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A messy shopping list",
+      "instructions": "Run this — see how scattered the items look. Use `implode` to print them nicely.",
+      "starterCode": "$items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\necho implode(\", \", $items);\n",
+      "expectedOutput": "milk, apples, bread, cheese, biscuits",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sort the list alphabetically",
+      "instructions": "Call `sort($items)` to put them in alphabetical order (it mutates in place), then `echo implode(\", \", $items);`.",
+      "starterCode": "$items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\n// call sort($items) then echo implode(\", \", $items)\n",
+      "expectedOutput": "apples, biscuits, bread, cheese, milk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort numbers",
+      "instructions": "Numbers sort smallest → biggest by default. Sort and print.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n// sort then echo implode(\", \", $nums)\n",
+      "expectedOutput": "1, 2, 3, 5, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Biggest first",
+      "instructions": "Use `rsort($nums)` to sort in reverse (biggest first).",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n// rsort, then echo implode(\", \", $nums)\n",
+      "expectedOutput": "9, 8, 5, 3, 2, 1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

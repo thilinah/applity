@@ -1,0 +1,71 @@
+{
+  "uid": "zr_12fd8ecdcd053883551b",
+  "challengeId": "zr_48488f7bcbea6fa0ea91",
+  "title": "Every other character",
+  "slug": "js-zero-to-algorithms/strings-in-depth/reverse-string/training",
+  "language": "javascript",
+  "description": "Return the characters of `s` at every second position (0, 2, 4 …). e.g. `everyOther(\"hello\")` → `\"hlo\"`.",
+  "intro": "The challenge reverses a string. Here's a sibling — keeping **every 2nd character** — so you learn to step through indices. 👇",
+  "summary": "**The idea:** keep the characters at every second position (0, 2, 4 …).\n\n1. Walk those positions — a stepped slice, or a loop that jumps by 2.\n2. Collect each character you land on.\n3. Return the result.\n\nThe diagram shows which indices are kept. The same stepping idea, run backwards, walks the string in reverse.",
+  "segments": [
+    {
+      "code": "function everyOther(s) {",
+      "explanation": "Defines `everyOther`, taking a string `s`.",
+      "visual": {
+        "kind": "function",
+        "name": "everyOther",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "every 2nd char"
+      }
+    },
+    {
+      "code": "  let result = \"\";",
+      "explanation": "Start with an empty string to build into.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"\"",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "  for (let i = 0; i < s.length; i += 2) {",
+      "explanation": "`i += 2` makes the index jump by two each time — 0, 2, 4 …",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "s[0]",
+          "s[2]",
+          "s[4]"
+        ],
+        "label": "indices 0, 2, 4 …"
+      }
+    },
+    {
+      "code": "    result += s[i];\n  }",
+      "explanation": "Add the character at each stepped index onto the result.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hello\"",
+        "to": "\"hlo\"",
+        "label": "keep every 2nd"
+      }
+    },
+    {
+      "code": "  return result;\n}",
+      "explanation": "Return the built-up string.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"hlo\""
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_17f84aee67d987486b44",
+  "moduleId": "zr_2ed4c61bd83d06041e33",
+  "title": "Adding and overriding methods",
+  "slug": "python-object-oriented/inheritance/overriding",
+  "content": "# 🎭 Override the parent\n\nA child class can:\n\n- **Add** new methods the parent doesn't have (`bark()` on Dog).\n- **Override** a parent method — replace it with its own version.\n\nOverriding is super useful when each kind of child should behave a little differently for the *same* method. Every animal has a `speak()` method, but a Dog's speak is \"Woof!\" and a Cat's speak is \"Meow!\".\n\nThis is the seed of **polymorphism** — same method name, different behaviour. We'll meet that whole topic in Module 5.\n",
+  "starterCode": "",
+  "coachTip": "Override 🎭: child class redefines a method to behave its own way. Animal.speak says 'sound', Dog.speak says 'Woof!', Cat.speak says 'Meow!'.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Parent has a default speak()",
+      "instructions": "Animal.speak returns 'some animal sound'.",
+      "starterCode": "class Animal:\n    def speak(self):\n        return \"some animal sound\"\n\nprint(Animal().speak())\n",
+      "expectedOutput": "some animal sound",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Parent has a default speak()",
+      "instructions": "Animal.speak returns 'some animal sound'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "some animal sound",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Dog overrides speak()",
+      "instructions": "Dog defines its own `speak` — Python uses Dog's version when you call it on a Dog.",
+      "starterCode": "class Animal:\n    def speak(self): return \"some animal sound\"\n\nclass Dog(Animal):\n    def speak(self): return \"Woof!\"\n\nprint(Animal().speak())\nprint(Dog().speak())\n",
+      "expectedOutput": "some animal sound\nWoof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Dog overrides speak()",
+      "instructions": "Dog defines its own `speak` — Python uses Dog's version when you call it on a Dog.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "some animal sound\nWoof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Cat overrides too",
+      "instructions": "Two siblings, two different speak()s.",
+      "starterCode": "class Animal:\n    def speak(self): return \"some animal sound\"\nclass Dog(Animal):\n    def speak(self): return \"Woof!\"\nclass Cat(Animal):\n    def speak(self): return \"Meow!\"\n\nfor a in [Animal(), Dog(), Cat()]:\n    print(a.speak())\n",
+      "expectedOutput": "some animal sound\nWoof!\nMeow!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Cat overrides too",
+      "instructions": "Two siblings, two different speak()s.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "some animal sound\nWoof!\nMeow!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Inherited attributes too",
+      "instructions": "Attributes work the same way. Animal has a `name`; Dog inherits the attribute, adds bark.",
+      "starterCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def bark(self):\n        print(self.name + \" says Woof!\")\n\nrex = Dog(\"Rex\")\nprint(rex.name)\nrex.bark()\n",
+      "expectedOutput": "Rex\nRex says Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Inherited attributes too",
+      "instructions": "Attributes work the same way. Animal has a `name`; Dog inherits the attribute, adds bark.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex\nRex says Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

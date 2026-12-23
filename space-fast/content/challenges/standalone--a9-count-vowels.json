@@ -1,0 +1,48 @@
+{
+  "uid": "zr_2ec1217d7bb1741ca67b",
+  "moduleId": null,
+  "title": "Count vowels",
+  "slug": "standalone/a9-count-vowels",
+  "description": "Return how many vowels (a, e, i, o, u — lower or upper case) are in `s`.\n\n**Examples:**\n- `count_vowels(\"Hello\") → 2`\n\n_Implement the function `count_vowels` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def count_vowels(s):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "Hello"
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        "xyz"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "AEIOU"
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "programming"
+      ],
+      "expected": 3
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 25,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "count_vowels",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

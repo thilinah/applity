@@ -1,0 +1,346 @@
+{
+  "uid": "zr_85291d354ad6246e5783",
+  "moduleId": "zr_5b5a1cd42d73b6f2c01e",
+  "title": "Queues (FIFO)",
+  "slug": "php-zero-to-algorithms/data-structures/queues",
+  "content": "# 🚂 Queues (FIFO) — Lining up in order\n\n## 🚏 The \"first in line\" idea\n\nAt a shop, the person at the **front** gets served first. New people go to the **back**.\n\nA **queue** works the same. Nickname: **FIFO** — *First In, First Out*. The first thing in is the first out.\n\n---\n\n## 🔄 Stack vs Queue\n\n| | Stack (LIFO) 🥞 | Queue (FIFO) 🚂 |\n|---|---|---|\n| Add to | top | back |\n| Take from | top | front |\n| Real-life example | undo history | print jobs |\n| Newest item is… | first out | last out |\n\n---\n\n## 🐌 Array as a queue (slow)\n\n```php\n$queue = [];\n$queue[] = \"A\";              // enqueue\n$queue[] = \"B\";\n$queue[] = \"C\";\n$front = array_shift($queue);   // dequeue\necho $front;                 // A\nprint_r($queue);             // [B, C]\n```\n\nIt works. **But `array_shift` is slow** — PHP has to renumber every key. For a small queue, fine. For a huge one, problematic.\n\n---\n\n## 🐇 SplQueue — the proper queue\n\nPHP has a built-in fast queue class called `SplQueue`:\n\n```php\n$queue = new SplQueue();\n$queue->enqueue(\"A\");\n$queue->enqueue(\"B\");\n$queue->enqueue(\"C\");\n\necho $queue->dequeue();      // A\necho $queue->count();        // 2\n```\n\n| Operation | Array | SplQueue |\n|---|---|---|\n| add to back | fast | fast |\n| remove from front | **slow** 🐢 | **fast** 🐇 |\n\nFor real queue work, `SplQueue` (or another deque-like structure) is the right pick.\n\n---\n\n## 🪞 Real-life queues\n\n- 🖨️ **Print queue** — pages waiting, oldest first.\n- 🎫 **Customer tickets** — first in, first answered.\n- 🎮 **Animation frames** — drawn in the order they arrive.\n- 🧮 **Search algorithms** — explore a maze level-by-level using a queue.\n\n---\n\n## 🧠 The \"hot potato\" puzzle\n\nKids stand in a circle, pass a potato. Every `n` passes, the kid holding it is out. Last one standing wins.\n\n```php\nfunction hot_potato($names, $n) {\n    $queue = new SplQueue();\n    foreach ($names as $name) {\n        $queue->enqueue($name);\n    }\n    while ($queue->count() > 1) {\n        for ($i = 0; $i < $n; $i++) {\n            $queue->enqueue($queue->dequeue());   // pass the potato\n        }\n        $out = $queue->dequeue();\n        echo \"$out is out 🥔\\n\";\n    }\n    return $queue->dequeue();\n}\n\n$winner = hot_potato([\"Sam\", \"Lila\", \"Theo\", \"Mia\"], 3);\necho \"Winner: $winner\\n\";\n```\n\nEach \"pass\" takes the front kid and moves them to the back. After `n` passes, the new front kid is out.\n\n---\n\n## 🪂 Quick checklist\n\n| Need… | Use |\n|---|---|\n| \"newest matters most\" | stack |\n| \"oldest matters most\" | queue |\n| fair-order processing | queue |\n| undo / back button | stack |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🚏 Build a queue with `SplQueue`.\n- ⏯️ Enqueue and dequeue.\n- 🪞 Simulate a print queue or a checkout line.\n- 🥔 Solve the \"hot potato\" puzzle.\n- 🚀 Final step: build a \"ticket processor\" that handles items in order. Finishing it completes Module 12 — congratulations, you've reached the end of the PHP journey! 🏆\n",
+  "starterCode": "",
+  "coachTip": "Queues = lining up at the shop 🚂. **F**irst **I**n, **F**irst **O**ut. Enqueue at the back, dequeue from the front. Last lesson — you made it! 🏆",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Enqueue and dequeue",
+      "instructions": "Create `$queue = [];`. Add `\"a\"`, `\"b\"`, `\"c\"` with `$queue[] = ...`. Echo `array_shift($queue)`, then echo the queue joined by `, `.",
+      "starterCode": "$queue = [];\n// add a,b,c then dequeue and echo\n",
+      "expectedOutput": "a\nb, c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_shift"
+        ],
+        "message": "array_shift removes the front, \"a\"."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Front of the line",
+      "instructions": "Create `$queue = [\"x\", \"y\", \"z\"];`. Echo the front item (`$queue[0]`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "x",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Front is $queue[0]."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "FIFO order",
+      "instructions": "Create `$q = [];`. Add 1 then 2. Dequeue twice with `array_shift`, echoing each (1, then 2).",
+      "starterCode": "$q = [];\n// add 1,2; dequeue twice\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift"
+        ],
+        "message": "First in, first out."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Process all",
+      "instructions": "Create `$queue = [\"job1\", \"job2\", \"job3\"];`. While not empty, dequeue and echo each.",
+      "starterCode": "$queue = [\"job1\", \"job2\", \"job3\"];\n// process the whole queue\n",
+      "expectedOutput": "job1\njob2\njob3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift"
+        ],
+        "message": "In arrival order."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Queue size",
+      "instructions": "Create `$queue = [1, 2, 3, 4];`. Echo its size.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use count($queue)."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Build a queue",
+      "instructions": "Start `$queue = [];`. Enqueue 1, 2, 3 in a loop. Echo it joined by `, `.",
+      "starterCode": "$queue = [];\n// enqueue 1,2,3 in a loop\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "for"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Dequeue one",
+      "instructions": "Create `$queue = [\"a\", \"b\", \"c\"];`. Dequeue once, then echo the queue joined by `, `.",
+      "starterCode": "$queue = [\"a\", \"b\", \"c\"];\n// dequeue once, echo queue\n",
+      "expectedOutput": "b, c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift"
+        ],
+        "message": "b, c remain."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Empty after dequeue",
+      "instructions": "Create `$queue = [\"a\"];`. Dequeue, then show whether the queue is empty.",
+      "starterCode": "$queue = [\"a\"];\n// dequeue, then show whether empty\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift",
+          "count"
+        ],
+        "message": "true."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Print jobs",
+      "instructions": "Create `$queue = [\"A\", \"B\", \"C\"];`. While not empty, dequeue a job and echo `Printing ` + job.",
+      "starterCode": "$queue = [\"A\", \"B\", \"C\"];\n// echo \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Front and back",
+      "instructions": "Create `$queue = [\"x\", \"y\", \"z\"];`. Echo the front (`$queue[0]`) then the back (`end($queue)`).",
+      "starterCode": "$queue = [\"x\", \"y\", \"z\"];\n// echo front then back\n",
+      "expectedOutput": "x\nz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "end"
+        ],
+        "message": "x then z."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sum a queue",
+      "instructions": "Create `$queue = [];`. Enqueue 1, 2, 3, 4 in a loop. Echo `array_sum($queue)`.",
+      "starterCode": "$queue = [];\n// enqueue 1..4 then echo the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_sum"
+        ],
+        "message": "10."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Serve the first",
+      "instructions": "Create `$q = [\"p1\", \"p2\", \"p3\"];`. Dequeue the first person and echo them.",
+      "starterCode": "$q = [\"p1\", \"p2\", \"p3\"];\n// serve (dequeue) the first\n",
+      "expectedOutput": "p1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift"
+        ],
+        "message": "p1."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Size after ops",
+      "instructions": "Create `$q = [1, 2, 3];`. Dequeue one, enqueue 4, then echo the size.",
+      "starterCode": "$q = [1, 2, 3];\n// dequeue one, enqueue 4, echo size\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift",
+          "[]"
+        ],
+        "message": "Still 3."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Drain and total",
+      "instructions": "Create `$q = [10, 20, 30];` and `$total = 0;`. While not empty, dequeue and add to total. Echo total.",
+      "starterCode": "$q = [10, 20, 30];\n$total = 0;\n// dequeue all, summing into total\n",
+      "expectedOutput": "60",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift",
+          "total"
+        ],
+        "message": "60."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: ticket queue",
+      "instructions": "People `[\"A\", \"B\", \"C\"]` line up. Serve them in order, echoing `Serving ` + person.",
+      "starterCode": "$queue = [\"A\", \"B\", \"C\"];\n// serve each in order\n",
+      "expectedOutput": "Serving A\nServing B\nServing C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift"
+        ],
+        "message": "Serving A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: print queue",
+      "instructions": "Jobs `[\"A\", \"B\", \"C\"]`. Process the queue (FIFO) and echo `Printing X` for each.",
+      "starterCode": "$queue = [\"A\", \"B\", \"C\"];\n// echo \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: count until stop",
+      "instructions": "Queue `[\"go\", \"go\", \"stop\", \"go\"]`. Dequeue and count until you reach `\"stop\"` (including it), then stop. Echo the count.",
+      "starterCode": "$q = [\"go\", \"go\", \"stop\", \"go\"];\n$count = 0;\n// dequeue counting until \"stop\"\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift",
+          "break"
+        ],
+        "message": "3."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: dequeue two",
+      "instructions": "Create `$q = [\"a\", \"b\", \"c\", \"d\"];`. Dequeue two items, then echo the queue joined by `, `.",
+      "starterCode": "$q = [\"a\", \"b\", \"c\", \"d\"];\n// dequeue two, echo the rest\n",
+      "expectedOutput": "c, d",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift"
+        ],
+        "message": "c, d remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: serve and total",
+      "instructions": "Create `$q = [\"t1\", \"t2\", \"t3\", \"t4\"];`. Serve all in order, echoing `Done ` + task.",
+      "starterCode": "$q = [\"t1\", \"t2\", \"t3\", \"t4\"];\n// echo \"Done X\" for each\n",
+      "expectedOutput": "Done t1\nDone t2\nDone t3\nDone t4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_shift"
+        ],
+        "message": "Done t1..t4."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: remaining after serving",
+      "instructions": "Create `$queue = [\"A\", \"B\", \"C\", \"D\"];`. Dequeue two, then echo the remaining queue joined by `, `.",
+      "starterCode": "$queue = [\"A\", \"B\", \"C\", \"D\"];\n// dequeue two, echo the rest\n",
+      "expectedOutput": "C, D",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_shift"
+        ],
+        "message": "C, D."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

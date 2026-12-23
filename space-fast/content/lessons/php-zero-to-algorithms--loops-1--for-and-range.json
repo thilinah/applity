@@ -1,0 +1,346 @@
+{
+  "uid": "zr_9ef3c955beac8079b7f2",
+  "moduleId": "zr_4ba659813824e376d420",
+  "title": "for loops",
+  "slug": "php-zero-to-algorithms/loops-1/for-and-range",
+  "content": "# 🔁 for loops — Doing things many times\n\n## 🎯 The problem with copy-paste\n\nSuppose you want to print \"Hello\" five times. You *could* write five `echo` lines. Boring. 😴 And what about 1000 times?\n\nA **`for` loop** does the repeating:\n\n```php\nfor ($i = 0; $i < 5; $i++) {\n    echo \"Hello\\n\";\n}\n```\n\nOutput:\n```\nHello\nHello\nHello\nHello\nHello\n```\n\nPHP's `for` has three parts inside the brackets, separated by semicolons:\n\n```\nfor ( start ;  keep going while this is true ;  do at end of each round ) {\n```\n\nLet's read our example:\n\n| Part | What | What it does |\n|---|---|---|\n| `$i = 0` | start | begin with i = 0 |\n| `$i < 5` | keep going while | run while i is less than 5 |\n| `$i++` | end of round | add 1 to i |\n\nSo `$i` will be 0, 1, 2, 3, 4. That's 5 rounds. When `$i` reaches 5, the condition `5 < 5` is false → stop.\n\n> 🪪 `$i` stands for \"index\" or \"iteration\" — it's the loop counter. You can use any name (`$count`, `$step`, `$n`), but `$i` is tradition.\n\n---\n\n## 🔢 Using the counter\n\n```php\nfor ($i = 1; $i <= 5; $i++) {\n    echo $i * 2;\n    echo \"\\n\";\n}\n```\n\nThat prints the 2-times table: 2, 4, 6, 8, 10.\n\n| Loop says | i | Prints |\n|---|---|---|\n| start | 1 | 2 |\n| next | 2 | 4 |\n| next | 3 | 6 |\n| next | 4 | 8 |\n| next | 5 | 10 |\n| 6 ≤ 5? no | stop | — |\n\n---\n\n## ↩️ Count down\n\n```php\nfor ($i = 10; $i > 0; $i--) {\n    echo $i . \"\\n\";\n}\necho \"Lift off! 🚀\\n\";\n```\n\n`$i--` is the opposite of `$i++` — subtract 1. So this counts `10, 9, 8, …, 1` then prints \"Lift off! 🚀\".\n\n---\n\n## 🪜 The \"step by 2\" version\n\n```php\nfor ($i = 0; $i <= 20; $i += 2) {\n    echo $i . \" \";\n}\n// prints: 0 2 4 6 8 10 12 14 16 18 20\n```\n\nAny change you can write in the third part works — `$i += 5`, `$i *= 2`, anything.\n\n---\n\n## 🚪 What's inside vs outside\n\n```php\nfor ($i = 0; $i < 3; $i++) {\n    echo \"inside\\n\";     // runs 3 times\n}\necho \"outside\\n\";        // runs once at the end\n```\n\nOutput:\n```\ninside\ninside\ninside\noutside\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔁 Print things multiple times.\n- 🔢 Use the counter for math and patterns.\n- ↩️ Count down for a launch.\n- 🚀 Final step: print a multiplication table. Solving it unlocks the next lesson!\n\n> 💡 If your loop runs forever, check the **third part** — you probably forgot to update `$i`.\n",
+  "starterCode": "",
+  "coachTip": "Stop copy-pasting 🔁. A `for` loop repeats your code as many times as you want. Counting usually starts at 0 — that's totally normal in code.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Repeat three times",
+      "instructions": "Use a C-style `for` loop to echo `hi` three times.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "hi\nhi\nhi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "for ($i = 0; $i < 3; $i++)."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Count 0 to 4",
+      "instructions": "Loop to echo 0, 1, 2, 3, 4 (each on its own line).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "0\n1\n2\n3\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Echo $i each pass."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count 1 to 5",
+      "instructions": "Loop to echo 1, 2, 3, 4, 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Start at 1, condition <= 5."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count by twos",
+      "instructions": "Use `$i += 2` to echo 0, 2, 4, 6, 8.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "0\n2\n4\n6\n8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Step by 2 with += 2."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Cheer four times",
+      "instructions": "Loop 4 times, echoing `Go!` each time.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Go!\nGo!\nGo!\nGo!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Loop 4 times."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Squares",
+      "instructions": "For `$i` from 1 to 4, echo the square (`$i * $i`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n4\n9\n16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo $i * $i."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Three times table",
+      "instructions": "For `$i` from 1 to 5, echo `3 * $i`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3\n6\n9\n12\n15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo 3 * $i."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Countdown",
+      "instructions": "Use `$i--` to echo 5, 4, 3, 2, 1.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5\n4\n3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "--"
+        ],
+        "message": "Count down with $i--."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Odd numbers",
+      "instructions": "Echo 1, 3, 5, 7, 9 using a step of 2.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n3\n5\n7\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Start at 1, step 2."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Repeat a name",
+      "instructions": "Loop 3 times, echoing `Sam` each time.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam\nSam\nSam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Loop 3 times."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Double each",
+      "instructions": "For `$i` from 1 to 3, echo `$i * 2`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2\n4\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo $i * 2."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Growing stars",
+      "instructions": "For `$i` from 1 to 4, echo `str_repeat(\"*\", $i)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "*\n**\n***\n****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "str_repeat"
+        ],
+        "message": "Use str_repeat."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Add ten",
+      "instructions": "For `$i` from 1 to 3, echo `$i + 10`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "11\n12\n13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Echo $i + 10."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Evens in a loop",
+      "instructions": "For `$i` from 1 to 5, echo `$i` only when even.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "%"
+        ],
+        "message": "Combine a loop with an if."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: 1 to 10",
+      "instructions": "Echo the numbers 1 to 10, each on its own line.",
+      "starterCode": "// loop 1 to 10\n",
+      "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Condition <= 10."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: 7 times table",
+      "instructions": "Echo the 7 times table from 1 to 12 as `7 x N = result`.",
+      "starterCode": "for ($i = 1; $i <= 12; $i++) {\n    \n}\n",
+      "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n7 x 11 = 77\n7 x 12 = 84",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Interpolate $i and compute 7 * $i."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: countdown to launch",
+      "instructions": "Count down from 3 to 1, then echo `Blast off!`.",
+      "starterCode": "// count down then launch\n",
+      "expectedOutput": "3\n2\n1\nBlast off!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Echo \"Blast off!\" after the loop."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: even numbers",
+      "instructions": "Echo the even numbers from 2 to 10 using a step of 2.",
+      "starterCode": "// echo 2,4,6,8,10\n",
+      "expectedOutput": "2\n4\n6\n8\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Step by 2."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: multiples of 5",
+      "instructions": "Echo 5, 10, 15, 20, 25 (use `$i * 5`).",
+      "starterCode": "// echo 5,10,15,20,25\n",
+      "expectedOutput": "5\n10\n15\n20\n25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo $i * 5."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: squares",
+      "instructions": "Echo the squares of 1 to 5 (1, 4, 9, 16, 25).",
+      "starterCode": "// echo squares 1..5\n",
+      "expectedOutput": "1\n4\n9\n16\n25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Echo $i * $i."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

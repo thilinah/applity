@@ -1,0 +1,100 @@
+{
+  "uid": "zr_66145799c88c79d3b980",
+  "moduleId": "zr_adc97be105052142e8ce",
+  "title": "Give objects state with __init__",
+  "slug": "python-object-oriented/classes-and-objects/init-and-attributes",
+  "content": "# ✨ `__init__` — the setup function\n\nAn empty class isn't very useful. We want each cookie to **remember its flavour**, each dog to **know its name**.\n\nWhen you make an object, Python calls the class's special `__init__` method (the **constructor**). That's where you set up the object's starting **attributes** (its data).\n\n```python\nclass Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour     # remember the flavour\n```\n\n`self` is *\"this specific object I'm setting up.\"* Each cookie has its own `self`, so each one can have a different flavour.\n",
+  "starterCode": "",
+  "coachTip": "`__init__` runs when you make an object ✨. It sets up the starting attributes — like giving each cookie a flavour or each dog a name.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add __init__ for flavour",
+      "instructions": "Add an `__init__` that takes a `flavour` parameter and stores it on `self.flavour`.",
+      "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\nchoc = Cookie(\"chocolate chip\")\nprint(choc.flavour)\n",
+      "expectedOutput": "chocolate chip",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Add __init__ for flavour",
+      "instructions": "Add an `__init__` that takes a `flavour` parameter and stores it on `self.flavour`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "chocolate chip",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Two different cookies",
+      "instructions": "Make two cookies with different flavours. Print both.",
+      "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\nchoc = Cookie(\"chocolate chip\")\noat  = Cookie(\"oatmeal raisin\")\nprint(choc.flavour)\nprint(oat.flavour)\n",
+      "expectedOutput": "chocolate chip\noatmeal raisin",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Two different cookies",
+      "instructions": "Make two cookies with different flavours. Print both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "chocolate chip\noatmeal raisin",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Many cookies, many flavours",
+      "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.",
+      "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\ntray = [Cookie(\"choc\"), Cookie(\"oat\"), Cookie(\"sugar\")]\nfor c in tray:\n    print(c.flavour)\n",
+      "expectedOutput": "choc\noat\nsugar",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Many cookies, many flavours",
+      "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "choc\noat\nsugar",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Two attributes",
+      "instructions": "Cookies have a flavour AND a size. Store both.",
+      "starterCode": "class Cookie:\n    def __init__(self, flavour, size):\n        self.flavour = flavour\n        self.size = size\n\nc = Cookie(\"choc\", \"large\")\nprint(c.flavour, c.size)\n",
+      "expectedOutput": "choc large",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Two attributes",
+      "instructions": "Cookies have a flavour AND a size. Store both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "choc large",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

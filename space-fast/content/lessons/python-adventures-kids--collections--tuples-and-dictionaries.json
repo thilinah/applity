@@ -1,0 +1,344 @@
+{
+  "uid": "zr_da3b5a65f148b2c11ae9",
+  "moduleId": "zr_700d43396593cc135c6f",
+  "title": "Tuples & Dictionaries",
+  "slug": "python-adventures-kids/collections/tuples-and-dictionaries",
+  "content": "# 🗂️ Tuples & Dictionaries — More ways to organise data\n\n## 🔒 Tuples — like a list, but locked\n\nA **tuple** is just like a list, except you **can't change** it once it's made. Tuples use **round brackets** instead of square ones:\n\n```python\npoint = (3, 4)\nprint(point)         # (3, 4)\nprint(point[0])      # 3\nprint(point[1])      # 4\n```\n\nTry to change a tuple and Python complains:\n\n```python\npoint[0] = 5     # 💥 TypeError: 'tuple' object does not support item assignment\n```\n\nWhy use a tuple at all? Because *immutable* values are **safer**. If you have a thing that shouldn't change (a coordinate pair, RGB colour, a date), use a tuple. The fact that it can't be edited is a feature.\n\n| List `[...]` | Tuple `(...)` |\n|---|---|\n| changeable | locked |\n| add/remove items | size never changes |\n| use when \"this grows over time\" | use when \"this is a fixed snapshot\" |\n\n### Tuple unpacking — the cool trick\n\n```python\npoint = (3, 4)\nx, y = point\nprint(x)    # 3\nprint(y)    # 4\n```\n\nThat `x, y = point` line splits the tuple's items into separate variables. Coders use this *all the time*.\n\n---\n\n## 🗺️ Dictionaries — labelled boxes\n\nA **dictionary** (or just *dict*) stores values under labels you choose. Like a real dictionary: word → definition.\n\n```python\nperson = {\n    \"name\": \"Sam\",\n    \"age\": 12,\n    \"favourite_colour\": \"purple\"\n}\n\nprint(person[\"name\"])             # Sam\nprint(person[\"age\"])              # 12\nprint(person[\"favourite_colour\"]) # purple\n```\n\nThe labels are called **keys** and the things they point to are **values**. You look up a value using square brackets and the key: `person[\"name\"]`.\n\n> 📓 **Think of a dict like a phonebook.** You don't search by position — you search by name (the key) and get the phone number (the value).\n\n---\n\n## ✏️ Adding and changing\n\nDicts are mutable like lists:\n\n```python\nperson = {\"name\": \"Sam\", \"age\": 12}\nperson[\"age\"] = 13              # change a value\nperson[\"pet\"] = \"cat 🐱\"        # add a new key\nprint(person)\n# {'name': 'Sam', 'age': 13, 'pet': 'cat 🐱'}\n```\n\nWant to delete a key? Use `del`:\n\n```python\ndel person[\"pet\"]\n```\n\n---\n\n## 🚫 Missing keys — careful!\n\nIf you ask for a key that doesn't exist, Python crashes:\n\n```python\nprint(person[\"hobby\"])    # 💥 KeyError\n```\n\nThe safe way is `.get(key, default)`:\n\n```python\nprint(person.get(\"hobby\", \"none yet\"))    # none yet\n```\n\nIt gives the default if the key is missing — no crash.\n\n---\n\n## 🔁 Looping over a dict\n\nBy default, looping gives you the **keys**:\n\n```python\nfor key in person:\n    print(key, \"→\", person[key])\n```\n\nOr use `.items()` to get both at once:\n\n```python\nfor key, value in person.items():\n    print(key, \"→\", value)\n```\n\nOutput:\n```\nname → Sam\nage → 13\n```\n\n---\n\n## 🧪 When to pick what\n\n| You have… | Use |\n|---|---|\n| A list of similar things | list |\n| A fixed pair/triple that shouldn't change | tuple |\n| Labelled fields (\"name\", \"age\", …) | dict |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔒 Make and unpack tuples.\n- 🗺️ Build a dictionary with several keys.\n- ✏️ Add, change, and read values safely with `.get`.\n- 🔁 Loop with `.items()`.\n- 🚀 Final step: build a tiny \"student card\" and print its fields nicely. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Two organising tools 🗂️: small fixed pairs (unpack with destructuring) and *dictionaries* with labelled keys. Real-world data lives here.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Tuple access",
+      "instructions": "Create `point = (3, 4)`. Print `point[0]` then `point[1]` (two lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[1]"
+        ],
+        "message": "Index the tuple."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Unpack a tuple",
+      "instructions": "Unpack `(\"Sam\", 90)` into `name, score`. Print name then score.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Sam\n90",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "name",
+          "score"
+        ],
+        "message": "Use name, score = (...)."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Dictionary lookup",
+      "instructions": "Create `ages = {\"Sam\": 15, \"Ana\": 16}`. Print Ana's age.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "ages",
+          "Ana"
+        ],
+        "message": "Look up ages[\"Ana\"]."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Key membership",
+      "instructions": "Create `d = {\"a\": 1, \"b\": 2}`. Print whether `\"a\" in d`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a key",
+      "instructions": "Create `d = {\"x\": 1}`. Add `d[\"y\"] = 2`, then print the dictionary.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "{'x': 1, 'y': 2}",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "y"
+        ],
+        "message": "Assign d[\"y\"] = 2."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Iterate keys",
+      "instructions": "Create `scores = {\"math\": 90, \"sci\": 85}`. Loop the keys and print each key with its value.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "math 90\nsci 85",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "scores"
+        ],
+        "message": "Loop and print key + value."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Value via get",
+      "instructions": "Create `prices = {\"pen\": 3}`. Print `prices.get(\"pen\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "get"
+        ],
+        "message": "Use .get(\"pen\")."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Length of a dict",
+      "instructions": "Create `d = {\"a\": 1, \"b\": 2, \"c\": 3}`. Print `len(d)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Use len(d)."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Tuple inside a list",
+      "instructions": "Create `pairs = [(\"a\", 1), (\"b\", 2)]`. Print `pairs[1][0]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pairs"
+        ],
+        "message": "Index twice: [1][0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Update a value",
+      "instructions": "Create `stock = {\"apples\": 5}`. Set `stock[\"apples\"] = 10`, then print stock.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "{'apples': 10}",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "stock"
+        ],
+        "message": "Reassign the key."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Swap with a tuple",
+      "instructions": "Create `a = 1` and `b = 2`. Swap them in one line with `a, b = b, a`. Print a then b.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "b, a"
+        ],
+        "message": "Use a, b = b, a."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum dict values",
+      "instructions": "Create `d = {\"a\": 1, \"b\": 2, \"c\": 3}`. Print the sum of its values with `sum(d.values())`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "values"
+        ],
+        "message": "Use d.values()."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Check then print",
+      "instructions": "Create `caps = {\"France\": \"Paris\"}`. If `\"France\" in caps`, print its capital.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Paris",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "in"
+        ],
+        "message": "Guard the lookup with an if."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Tuple length",
+      "instructions": "Create `t = (5, 6, 7, 8)`. Print `len(t)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Use len(t)."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: phone book",
+      "instructions": "Create `book = {\"Sam\": \"123\", \"Ana\": \"456\"}`. Print Sam's number, then Ana's number (two lines).",
+      "starterCode": "book = {\"Sam\": \"123\", \"Ana\": \"456\"}\n# print Sam then Ana\n",
+      "expectedOutput": "123\n456",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "book"
+        ],
+        "message": "Look up each name."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: word count dict",
+      "instructions": "Given `words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"]`, build a counts dict and print `key count` for each key in alphabetical order.",
+      "starterCode": "words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"]\ncounts = {}\n# count, then print sorted by key\n",
+      "expectedOutput": "blue 2\ngreen 1\nred 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "counts",
+          "sorted"
+        ],
+        "message": "Build a dict, then loop sorted(counts)."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: total inventory",
+      "instructions": "Given `stock = {\"pen\": 4, \"book\": 2, \"bag\": 1}`, print the total number of items (sum of values).",
+      "starterCode": "stock = {\"pen\": 4, \"book\": 2, \"bag\": 1}\n# print total items\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "values"
+        ],
+        "message": "Sum stock.values()."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: unpack pairs",
+      "instructions": "Given `pairs = [(\"Sam\", 90), (\"Ana\", 80)]`, loop and print `name scored score` for each (use unpacking).",
+      "starterCode": "pairs = [(\"Sam\", 90), (\"Ana\", 80)]\n# print \"<name> scored <score>\"\n",
+      "expectedOutput": "Sam scored 90\nAna scored 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "name",
+          "score"
+        ],
+        "message": "Unpack each pair in the loop."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: build a dict",
+      "instructions": "Start `d = {}`. Add `\"a\"` -> 1, `\"b\"` -> 2, `\"c\"` -> 3. Print the dictionary.",
+      "starterCode": "d = {}\n# add a, b, c then print\n",
+      "expectedOutput": "{'a': 1, 'b': 2, 'c': 3}",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "d["
+        ],
+        "message": "Assign three keys."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: lookup with default",
+      "instructions": "Create `prices = {\"pen\": 3}`. Print `prices.get(\"eraser\", 0)` (a missing key returns the default 0).",
+      "starterCode": "prices = {\"pen\": 3}\n# get \"eraser\" with default 0\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "get"
+        ],
+        "message": "Use .get(key, 0)."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

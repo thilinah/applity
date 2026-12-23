@@ -1,0 +1,67 @@
+{
+  "uid": "zr_c2833689fa8a5df60a12",
+  "moduleId": null,
+  "title": "Average",
+  "slug": "standalone/a9-average",
+  "description": "Return the average (mean) of the numbers in `nums`. The list will never be empty.\n\n**Examples:**\n- `average([2,4,6]) → 4.0`\n\n_Implement the function `average` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def average(nums):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          10,
+          20
+        ]
+      ],
+      "expected": 15
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 27,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "average",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

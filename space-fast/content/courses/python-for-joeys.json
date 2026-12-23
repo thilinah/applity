@@ -1,0 +1,13 @@
+{
+  "uid": "zr_61833a0e5d195502ec65",
+  "title": "Python for Joeys 🦘",
+  "slug": "python-for-joeys",
+  "description": "A super-gentle first taste of Python for little coders (ages 6-7). Hop along with Joey the kangaroo: make the computer talk, count, play with words, and draw pictures — one tiny step at a time.",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 6,
+  "sortOrder": 1,
+  "difficulty": "BEGINNER"
+}

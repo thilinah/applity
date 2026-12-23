@@ -1,0 +1,67 @@
+{
+  "uid": "zr_eaa5a211f5ae853b7363",
+  "moduleId": "zr_e51366b83948d45c2d63",
+  "title": "Shopping Total",
+  "slug": "python-maths-y3-5/fractions-decimals-money/bill-total",
+  "description": "# Shopping Total\n\nAdd up a list of prices and return the total **rounded to 2 decimal places**.\n\n**Examples:**\n- `billTotal([1.5, 2.25, 0.5])` → `4.25`\n- `billTotal([10.0, 5.5])` → `15.5`\n- `billTotal([0.99, 0.01])` → `1.0`\n\n_Implement the function `billTotal` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def billTotal(prices):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1.5,
+          2.25,
+          0.5
+        ]
+      ],
+      "expected": 4.25,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          10,
+          5.5
+        ]
+      ],
+      "expected": 15.5,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          0.99,
+          0.01
+        ]
+      ],
+      "expected": 1,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          3.33,
+          3.33,
+          3.34
+        ]
+      ],
+      "expected": 10,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 8,
+  "functionName": "billTotal",
+  "visibleTestCount": 3,
+  "topic": "money"
+}

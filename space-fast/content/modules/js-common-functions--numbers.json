@@ -1,0 +1,9 @@
+{
+  "uid": "zr_bef74031b47af5bbcb20",
+  "courseId": "zr_42cdec295fd6e931a608",
+  "title": "Module 4: Numbers and Math",
+  "slug": "js-common-functions/numbers",
+  "description": "Arithmetic operators and the global `Math` object.",
+  "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```javascript\n+ - * /  Math.floor(a/b)  %  **\nNumber(x), parseInt(x), parseFloat(x), (x).toFixed(2)\nMath.abs, Math.round, Math.ceil, Math.floor, Math.trunc\nMath.min(...xs), Math.max(...xs), Math.sqrt, Math.pow, Math.PI\n```",
+  "sortOrder": 4
+}

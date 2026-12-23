@@ -1,0 +1,100 @@
+{
+  "uid": "zr_6322e104ce1c85f31129",
+  "moduleId": "zr_4d68a6a7c8a08611f8f0",
+  "title": "Methods that change the object",
+  "slug": "js-object-oriented/attributes-and-methods/methods-change-state",
+  "content": "# 🔄 Methods can change the object\n\nMost methods don't just print things — they **update the object's state**. Think of:\n\n- 📥 `account.deposit(50)` — changes the balance.\n- 🎮 `player.gainXp(20)` — changes the XP property.\n- 🍪 `cookie.eat()` — flags it as eaten.\n\nInside the method we just do `this.property = something` to change it. The change sticks because each object remembers its own state.\n",
+  "starterCode": "",
+  "coachTip": "Methods can CHANGE the object's data 🔄: `this.x = something`. That's how a dog earns treats or a player gains XP.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A counter property",
+      "instructions": "Add a `treats` property starting at 0, and a `giveTreat()` method that adds 1.",
+      "starterCode": "class Dog {\n  constructor(name) {\n    this.name = name;\n    this.treats = 0;\n  }\n  giveTreat() {\n    this.treats += 1;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.giveTreat();\nconsole.log(rex.treats);\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A counter property",
+      "instructions": "Add a `treats` property starting at 0, and a `giveTreat()` method that adds 1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Call it several times",
+      "instructions": "Give Rex 3 treats. Print the total.",
+      "starterCode": "class Dog {\n  constructor(name) {\n    this.name = name;\n    this.treats = 0;\n  }\n  giveTreat() {\n    this.treats += 1;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.giveTreat();\nrex.giveTreat();\nrex.giveTreat();\nconsole.log(rex.name, \"has\", rex.treats, \"treats\");\n",
+      "expectedOutput": "Rex has 3 treats",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Call it several times",
+      "instructions": "Give Rex 3 treats. Print the total.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex has 3 treats",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A method that returns a boolean",
+      "instructions": "`isHappy()` returns true if treats > 0.",
+      "starterCode": "class Dog {\n  constructor(name) { this.name = name; this.treats = 0; }\n  giveTreat() { this.treats += 1; }\n  isHappy() {\n    return this.treats > 0;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nconsole.log(rex.isHappy());\nrex.giveTreat();\nconsole.log(rex.isHappy());\n",
+      "expectedOutput": "false\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A method that returns a boolean",
+      "instructions": "`isHappy()` returns true if treats > 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "false\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Two dogs, independent state",
+      "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.",
+      "starterCode": "class Dog {\n  constructor(name) { this.name = name; this.treats = 0; }\n  giveTreat() { this.treats += 1; }\n}\n\nconst rex = new Dog(\"Rex\");\nconst bella = new Dog(\"Bella\");\nfor (let i = 0; i < 2; i++) rex.giveTreat();\nfor (let i = 0; i < 5; i++) bella.giveTreat();\nconsole.log(rex.treats, bella.treats);\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Two dogs, independent state",
+      "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

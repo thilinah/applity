@@ -1,0 +1,56 @@
+{
+  "uid": "zr_e4efd194df90fd320030",
+  "moduleId": "zr_62a5ebb334a8235b5b9e",
+  "title": "Angles & turns",
+  "slug": "python-maths-y3-5/shapes-patterns-angles/angles-and-turns",
+  "content": "# 📐 Angles & turns\n\nWhen you turn, you turn by an **angle**.\n\n- A **right angle** is 90° (a quarter turn).\n- A **half turn** is 180°.\n- A **full turn** is 360°.\n\nCool maths fact: walking around the edge of a regular shape, every turn at a corner is **the same**. For a regular shape with `n` sides, each turn is:\n\n```\n360 ÷ n\n```\n\nA square has 4 sides → 360 / 4 = **90°** per turn (right angle, makes sense!).\nA pentagon has 5 sides → 360 / 5 = **72°** per turn.\n",
+  "starterCode": "",
+  "coachTip": "Angles in code 📐! A full turn = 360°. Walk a regular shape with n sides — each turn is 360/n. Try a few!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Right angle, half turn, full turn",
+      "instructions": "Print 90 180 360 on one line.",
+      "starterCode": "right_angle = 90\nhalf_turn = 180\nfull_turn = 360\n# print right_angle, half_turn, full_turn\n",
+      "expectedOutput": "90 180 360",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "How many right angles in a full turn?",
+      "instructions": "Divide 360 by 90 with `//`.",
+      "starterCode": "# print 360 // 90\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Turn angle for a pentagon",
+      "instructions": "A pentagon has 5 sides. Print the exterior angle (360 / 5).",
+      "starterCode": "sides = 5\n# print 360 // sides\n",
+      "expectedOutput": "72",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Turn angles for shapes with 3 to 8 sides",
+      "instructions": "Loop through 3, 4, 5, 6, 7, 8 sides and print each one's turn angle.",
+      "starterCode": "# for sides in range(3, 9):\n#     print(sides, \"sides:\", 360 // sides, \"degrees turn\")\n",
+      "expectedOutput": "3 sides: 120 degrees turn\n4 sides: 90 degrees turn\n5 sides: 72 degrees turn\n6 sides: 60 degrees turn\n7 sides: 51 degrees turn\n8 sides: 45 degrees turn",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

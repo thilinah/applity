@@ -1,0 +1,56 @@
+{
+  "uid": "zr_7a6db8a7e6d3c874b9af",
+  "moduleId": "zr_2752e52c74be7b7fffc0",
+  "title": "When arrays shine (and when they don't)",
+  "slug": "php-data-structures/lists/when-lists-shine",
+  "content": "# ⚖️ Fast at the back, slow at the front\n\nArrays in PHP (just like in most languages) are stored as a continuous block of data. That makes them:\n\n- ✅ **Instant** for adding to the END (`$arr[] = $x`) or reading by index (`$arr[100]`)\n- ❌ **Slow** for adding to the START (everything has to shift over)\n- ❌ **Slow** for searching by value (you have to scan)\n\nWhen you need fast front-add or fast lookup, you reach for **other structures** — which is exactly what the rest of this course is about!\n",
+  "starterCode": "",
+  "coachTip": "Arrays are fast at the END but slow at the FRONT 🐢. That's exactly why other data structures exist — they make different jobs fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a big array with push",
+      "instructions": "Build an array of 10 numbers using `$nums[] = $i` in a loop and print its length.",
+      "starterCode": "<?php\n$nums = [];\nfor ($i = 0; $i < 10; $i++) {\n    $nums[] = $i;\n}\necho count($nums);\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Inserting at the front is slower",
+      "instructions": "Build the same 10 numbers using `array_unshift` instead. Same result, much more work behind the scenes for big arrays!",
+      "starterCode": "<?php\n$nums = [];\nfor ($i = 0; $i < 10; $i++) {\n    array_unshift($nums, $i);\n}\necho json_encode($nums);\n",
+      "expectedOutput": "[9,8,7,6,5,4,3,2,1,0]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Search with 'in_array'",
+      "instructions": "Check whether a value is in the array with `in_array(9, $nums)`. Print true/false.",
+      "starterCode": "<?php\n$nums = [3, 7, 9, 12, 5];\n// echo whether 9 is in $nums as \"true\" or \"false\"\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Highest score",
+      "instructions": "Use `max($scores)` to print the highest score in an array.",
+      "starterCode": "<?php\n$scores = [82, 95, 67, 88, 91];\n// echo max($scores)\n",
+      "expectedOutput": "95",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

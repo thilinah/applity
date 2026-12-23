@@ -1,0 +1,359 @@
+{
+  "uid": "zr_da58025f161176e30df8",
+  "moduleId": "zr_64290343be5647786f7d",
+  "title": "Boolean Logic",
+  "slug": "php-zero-to-algorithms/conditionals-2/boolean-logic",
+  "content": "# 🔗 Boolean Logic — `&&`, `||`, `!`\n\n## 🚪 Two doors at once\n\nPHP glues booleans with three little operators:\n\n| Symbol | Word | Means |\n|---|---|---|\n| `&&` | and | both sides must be true |\n| `||` | or  | at least one side must be true |\n| `!`  | not | flip true ↔ false |\n\nPHP also accepts the words `and`, `or`, `not`, but they have **slightly different priority** than the symbols. **Stick to `&&`, `||`, `!`** — pros do.\n\n---\n\n## 🤝 `&&` — both must be true\n\n```php\n$sunny = true;\n$homework_done = false;\nif ($sunny && $homework_done) {\n    echo \"Pool time! 🏊\\n\";\n} else {\n    echo \"Maybe later.\\n\";\n}\n```\n\nOutput: `Maybe later.` — because `$homework_done` is false.\n\n| Left  | Right | `&&` |\n|---|---|---|\n| true  | true  | true  |\n| true  | false | false |\n| false | true  | false |\n| false | false | false |\n\n---\n\n## 🤷 `||` — at least one must be true\n\n```php\n$cold = false;\n$raining = true;\nif ($cold || $raining) {\n    echo \"Grab a jacket 🧥\\n\";\n}\n```\n\nOutput: `Grab a jacket 🧥`. `||` is *inclusive* — if both are true, the result is still true.\n\n| Left  | Right | `||` |\n|---|---|---|\n| true  | true  | true  |\n| true  | false | true  |\n| false | true  | true  |\n| false | false | false |\n\n---\n\n## 🪞 `!` — flip it\n\n```php\nvar_dump(!true);            // bool(false)\nvar_dump(!false);           // bool(true)\nvar_dump(!(5 === 5));       // bool(false)\n```\n\nUse `!` to write conditions naturally:\n\n```php\nif (!$raining) {\n    echo \"Go outside 🌞\\n\";\n}\n```\n\nReads as: *\"if NOT raining.\"*\n\n---\n\n## 🧠 Number ranges\n\n```php\n$n = 7;\nif ($n >= 1 && $n <= 10) {\n    echo \"in range ✅\\n\";\n} else {\n    echo \"out of range ❌\\n\";\n}\n```\n\nUnlike Python, PHP doesn't allow `1 <= $n <= 10`. Write it out with `&&`.\n\n---\n\n## 📐 Operator order\n\nWhen combining `!`, `&&`, `||`:\n\n1. `!` runs first\n2. then `&&`\n3. then `||`\n\nSo `true || false && false` is `true || (false && false)` = `true`. When unsure, **add brackets**.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔗 Combine conditions with `&&` and `||`.\n- 🪞 Flip with `!`.\n- 📐 Check if a number is in a range.\n- 🚀 Final step: a \"can this person ride the rollercoaster?\" check. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Glue conditions together 🔗 with `and`/`&&` (both true) and `or`/`||` (at least one). `not`/`!` flips a boolean. Brackets help when you mix them.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "and: both true",
+      "instructions": "`$age = 16;`. If age>=13 AND age<=19, echo `teen`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if"
+        ],
+        "message": "Use &&."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "or: one true",
+      "instructions": "`$day = \"Sun\";`. If day is Sat OR Sun, echo `weekend`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "weekend",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if"
+        ],
+        "message": "Use ||."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "not: flip a flag",
+      "instructions": "`$logged_in = false;`. Using `!`, if not logged in echo `please log in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          "if"
+        ],
+        "message": "Use !."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "and truth table",
+      "instructions": "Show `true && false` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "var_export"
+        ],
+        "message": "Show the && expression."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "or truth table",
+      "instructions": "Show `true || false` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "var_export"
+        ],
+        "message": "Show the || expression."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "not truth table",
+      "instructions": "Show `!true` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          "var_export"
+        ],
+        "message": "Show !true."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Combined and",
+      "instructions": "`$temp = 30;` and `$sunny = true;`. If temp>25 AND sunny echo `beach day`, else `stay in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "beach day",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Combine with &&."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Either qualifies",
+      "instructions": "`$score = 45;` and `$bonus = true;`. If score>=50 OR bonus echo `pass`, else `fail`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if",
+          "else"
+        ],
+        "message": "Combine with ||."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Single digit",
+      "instructions": "`$n = 7;`. If n>0 AND n<10, echo `single digit`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "single digit",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&"
+        ],
+        "message": "Combine two comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "not equal via not",
+      "instructions": "`$x = 5;`. If not (x == 3), echo `not three`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "not three",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!"
+        ],
+        "message": "Use !($x == 3)."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Increasing order",
+      "instructions": "`$a = 2;`, `$b = 4;`, `$c = 6;`. If a<b AND b<c, echo `increasing`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "increasing",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "<"
+        ],
+        "message": "Chain comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Day off",
+      "instructions": "`$is_weekend = false;` and `$is_holiday = true;`. If either is true, echo `day off`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "day off",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if"
+        ],
+        "message": "Use ||."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Both false",
+      "instructions": "Show `false || false` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "var_export"
+        ],
+        "message": "Show the || expression."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "not of a compare",
+      "instructions": "`$n = 10;`. Show `!($n > 100)` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          ">"
+        ],
+        "message": "Show !($n > 100)."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: entry check",
+      "instructions": "`$age = 20;` and `$has_ticket = true;`. Echo `Allowed` if age>=18 AND has_ticket, else `Denied`.",
+      "starterCode": "$age = 20;\n$has_ticket = true;\n// Allowed or Denied\n",
+      "expectedOutput": "Allowed",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Combine with &&."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: discount rule",
+      "instructions": "`$member = false;` and `$total = 150;`. Echo `discount` if member OR total>100, else `full price`.",
+      "starterCode": "$member = false;\n$total = 150;\n// discount or full price\n",
+      "expectedOutput": "discount",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if",
+          "else"
+        ],
+        "message": "Combine with ||."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen check",
+      "instructions": "`$age = 25;`. Echo `teen` if between 13 and 19 inclusive, else `not teen` (use &&).",
+      "starterCode": "$age = 25;\n// teen range check\n",
+      "expectedOutput": "not teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Use && for the range."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: leap year",
+      "instructions": "`$year = 2024;`. Show `true` if divisible by 4 AND (not by 100 OR by 400), else `false`.",
+      "starterCode": "$year = 2024;\n// var_export the leap-year rule\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "||",
+          "%"
+        ],
+        "message": "Combine the rules with && / ||."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: safe to drive",
+      "instructions": "`$has_license = true;` and `$had_drink = false;`. Echo `OK to drive` if has_license AND not had_drink, else `do not drive`.",
+      "starterCode": "$has_license = true;\n$had_drink = false;\n// echo the verdict\n",
+      "expectedOutput": "OK to drive",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "!",
+          "if"
+        ],
+        "message": "Combine && and !."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: FizzBuzz with and",
+      "instructions": "`$n = 30;`. Using `&&` to test divisible by 3 AND 5, echo `FizzBuzz` if so, else the number.",
+      "starterCode": "$n = 30;\n// FizzBuzz using &&\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "%",
+          "if",
+          "else"
+        ],
+        "message": "Test both with &&."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

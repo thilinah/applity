@@ -1,0 +1,140 @@
+{
+  "uid": "zr_c1c6fdca2af732031155",
+  "moduleId": "zr_d83897843407fbc27d2f",
+  "title": "Arithmetic operators",
+  "slug": "python-common-functions/numbers/arithmetic",
+  "content": "# Numbers\n\nThe everyday operators. `/` gives a float; `//` floor-divides.",
+  "starterCode": "",
+  "coachTip": "Type the calculation as code — don't print the answer directly.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add",
+      "instructions": "Print the result of `45 + 27`.\n\n**Expected output:**\n```\n72\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "72",
+      "hint": "print(45 + 27)",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Make sure your code actually uses `+` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Subtract",
+      "instructions": "Print the result of `100 - 37`.\n\n**Expected output:**\n```\n63\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "63",
+      "hint": "print(100 - 37)",
+      "codeCheck": {
+        "include": [
+          "-"
+        ],
+        "message": "Make sure your code actually uses `-` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Multiply",
+      "instructions": "Print the result of `12 * 8`.\n\n**Expected output:**\n```\n96\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "96",
+      "hint": "print(12 * 8)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Make sure your code actually uses `*` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Divide",
+      "instructions": "Print the result of `9 / 4` (a float).\n\n**Expected output:**\n```\n2.25\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2.25",
+      "hint": "print(9 / 4)",
+      "codeCheck": {
+        "include": [
+          "/"
+        ],
+        "message": "Make sure your code actually uses `/` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Floor divide",
+      "instructions": "Print `17 // 5` — whole groups only.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "// drops the fractional part.",
+      "codeCheck": {
+        "include": [
+          "//"
+        ],
+        "message": "Make sure your code actually uses `//` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Remainder",
+      "instructions": "Print `17 % 5` — the remainder.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "% gives what is left over.",
+      "codeCheck": {
+        "include": [
+          "%"
+        ],
+        "message": "Make sure your code actually uses `%` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Power",
+      "instructions": "Print `2 ** 10`.\n\n**Expected output:**\n```\n1024\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1024",
+      "hint": "** raises to a power.",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "message": "Make sure your code actually uses `**` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Order of operations",
+      "instructions": "Print `(2 + 3) * 4` — use parentheses so the addition happens first.\n\n**Expected output:**\n```\n20\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "Parentheses force the + before the *.",
+      "codeCheck": {
+        "include": [
+          "(2 + 3)"
+        ],
+        "message": "Make sure your code actually uses `(2 + 3)` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

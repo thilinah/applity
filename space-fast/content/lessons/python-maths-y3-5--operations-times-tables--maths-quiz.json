@@ -1,0 +1,56 @@
+{
+  "uid": "zr_1008cacf3acf0a968d20",
+  "moduleId": "zr_cb84802c03ffee1516b1",
+  "title": "Build a maths quiz",
+  "slug": "python-maths-y3-5/operations-times-tables/maths-quiz",
+  "content": "# 🧠 Build a maths quiz\n\nA computer can mark your answers instantly. Here's the idea:\n\n1. Write down the question and the **correct** answer.\n2. Write down YOUR answer.\n3. Use `==` to compare. Get `True` if you're right, `False` if you're not.\n\n```python\ncorrect = 7\nmy_answer = 7\nprint(correct == my_answer)     # True\n```\n\nThen for a real quiz, we keep a **score** that goes up by 1 every time we're right.\n",
+  "starterCode": "",
+  "coachTip": "Build a self-marking maths quiz! 🧠 The computer checks your answer in one line: `correct == my_answer`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Check one answer",
+      "instructions": "Question: 4 + 3 = ? Correct = 7, my answer = 7. Print whether they match.",
+      "starterCode": "correct = 7\nmy_answer = 7\n# print correct == my_answer\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A wrong answer",
+      "instructions": "Question: 5 × 5 = ? Correct = 25, my answer = 20. Print the comparison.",
+      "starterCode": "correct = 25\nmy_answer = 20\n# print correct == my_answer\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Mark three questions",
+      "instructions": "Loop through 3 questions and print each result.",
+      "starterCode": "questions = [(\"3+4\", 7), (\"9-5\", 4), (\"6*2\", 12)]\nmy_answers = [7, 4, 11]\n# for i in range(len(questions)):\n#     q, correct = questions[i]\n#     print(q, \"=\", my_answers[i], \"→\", correct == my_answers[i])\n",
+      "expectedOutput": "3+4 = 7 → True\n9-5 = 4 → True\n6*2 = 11 → False",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count the correct ones",
+      "instructions": "Same questions, count how many you got right. Print `Score: 2 / 3`.",
+      "starterCode": "questions = [(\"3+4\", 7), (\"9-5\", 4), (\"6*2\", 12)]\nmy_answers = [7, 4, 11]\nscore = 0\n# for i in range(len(questions)):\n#     q, correct = questions[i]\n#     if correct == my_answers[i]:\n#         score += 1\n# print(\"Score:\", score, \"/\", len(questions))\n",
+      "expectedOutput": "Score: 2 / 3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

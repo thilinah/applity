@@ -1,0 +1,48 @@
+{
+  "uid": "zr_dcb1180a98744325438b",
+  "moduleId": null,
+  "title": "Say hello",
+  "slug": "standalone/a7-say-hello",
+  "description": "Return a greeting like \"Hello, NAME!\" (with the exclamation).\n\n**Examples:**\n- `greet(\"Sam\") → \"Hello, Sam!\"`\n\n_Implement the function `greet` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def greet(name):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "Sam"
+      ],
+      "expected": "Hello, Sam!"
+    },
+    {
+      "args": [
+        "Lila"
+      ],
+      "expected": "Hello, Lila!"
+    },
+    {
+      "args": [
+        "Theo"
+      ],
+      "expected": "Hello, Theo!"
+    },
+    {
+      "args": [
+        "Rex"
+      ],
+      "expected": "Hello, Rex!"
+    },
+    {
+      "args": [
+        "Applity"
+      ],
+      "expected": "Hello, Applity!"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 6,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "greet",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

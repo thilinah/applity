@@ -1,0 +1,61 @@
+{
+  "uid": "zr_659365679391d40698b0",
+  "challengeId": "zr_0cd1818502628db12609",
+  "title": "First of each row",
+  "slug": "standalone/a11-flatten/training",
+  "language": "python",
+  "description": "Given a list of rows, return the first item of each. e.g. `firstEach([[1,2],[3]])` → `[1, 3]`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** iterate a **list of lists**.\n\n1. For each sub-list, take its first item.\n2. Collect them.\n3. Return the flat list.\n\nThe diagram shows the firsts being pulled out. To truly **flatten**, push *every* item of each sub-list, not just the first.",
+  "segments": [
+    {
+      "code": "def firstEach(rows):",
+      "explanation": "Defines the function, taking a list of lists.",
+      "visual": {
+        "kind": "function",
+        "name": "firstEach",
+        "inputs": [
+          {
+            "name": "rows",
+            "shape": "[[1,2],[3]]",
+            "type": "list"
+          }
+        ],
+        "output": "flat list"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty list"
+      }
+    },
+    {
+      "code": "    for row in rows:\n        if row:\n            result.append(row[0])",
+      "explanation": "Take the first item of each non-empty sub-list.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "[1,2]→1",
+          "[3]→3"
+        ],
+        "label": "first of each"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the flat list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[1, 3]",
+        "title": "firsts"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

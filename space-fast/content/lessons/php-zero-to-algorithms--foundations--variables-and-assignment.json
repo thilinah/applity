@@ -1,0 +1,369 @@
+{
+  "uid": "zr_bc1b1936f5e951cb5f4e",
+  "moduleId": "zr_b81262fd8fd98b547239",
+  "title": "Variables & Assignment",
+  "slug": "php-zero-to-algorithms/foundations/variables-and-assignment",
+  "content": "# 📦 Variables & Assignment — Boxes that remember stuff\n\n## 🎒 The \"lunchbox\" idea\n\nA **variable** is a labeled box. The label is the variable's name, what's inside is its value, and the **=** sign is how you put something in.\n\nIn PHP, every variable name starts with **`$`**. That dollar sign is how PHP knows, *\"this thing is a variable, look up what's inside.\"*\n\n```php\n<?php\n$score = 10;\necho $score;       // 10\n$score = 25;\necho $score;       // 25\n```\n\nRead out loud: *\"score gets 10. Show score. Score gets 25. Show score.\"*\n\n> ⚠️ **`=` doesn't mean \"is equal to\" in code!** In maths it does. In PHP, `=` means *\"take what's on the right and put it into the box on the left.\"* That's why `$score = $score + 1;` is allowed — it means *\"open the box, add 1, put it back.\"*\n\n> 💲 **The `$` is required.** `score = 10` is a SyntaxError. PHP needs the `$` to spot variables.\n\n---\n\n## 🪄 Updating a variable using itself\n\n```php\n$score = 10;\n$score = $score + 5;\necho $score;       // 15\n```\n\nStep-by-step:\n\n1. `$score` starts at **10**.\n2. `$score = $score + 5;` computes `10 + 5 = 15` and puts it back in the box.\n\nShorter forms (these are everywhere in real PHP):\n\n| Long way | Short way |\n|---|---|\n| `$score = $score + 1;` | `$score += 1;` |\n| `$score = $score - 2;` | `$score -= 2;` |\n| `$score = $score * 3;` | `$score *= 3;` |\n| `$score = $score / 2;` | `$score /= 2;` |\n| `$score = $score + 1;` (just +1) | `$score++;` |\n\nThat last one is **so** common: `$count++;` means \"add 1 to count.\"\n\n---\n\n## 🎯 Naming rules\n\n- ✅ Variables start with `$` and then a letter or underscore.\n- ✅ Use letters, digits, and underscores after that.\n- ❌ No spaces, no dashes (`$my-score` is invalid).\n- ❌ Can't start with a digit (`$2nd_player` is invalid; `$player_2` is fine).\n- ⚠️ **Case matters!** `$score` and `$Score` are different variables.\n\nPick names that explain themselves:\n\n| Mystery 🤔 | Helpful 🎉 |\n|---|---|\n| `$x = 10;` | `$age = 10;` |\n| `$a = \"Sam\";` | `$name = \"Sam\";` |\n| `$q = 50;` | `$coins = 50;` |\n\n---\n\n## 📸 Snapshot, not a link\n\nCopying a variable into another copies the **value at that moment** — not a link.\n\n```php\n$a = 7;\n$b = $a;\n$a = 100;\necho $a;     // 100\necho $b;     // 7\n```\n\nWhen `$b = $a;` ran, `$a` was 7, so `$b` got the snapshot 7. After that, `$b` doesn't care what happens to `$a`.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🧮 Make a variable, change it, echo it.\n- 🎮 Track a score that goes up and down.\n- 🛒 Calculate a total from a few numbers.\n- 🚀 Final step: combine these ideas. Finishing it unlocks the next lesson!\n\n> 💡 Mixing up `=` (assign) and `==` (compare — coming next module) is the **#1 mistake every coder makes**. Just check, fix, run again.\n",
+  "starterCode": "",
+  "coachTip": "A variable is a labelled box 📦. Remember: `=` means *put this in the box*, NOT *is equal to*. Pick names that explain what they hold (`score`, not `x`).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Store and show",
+      "instructions": "Create `$score = 10;` then echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$score",
+          "echo"
+        ],
+        "message": "PHP variables start with $."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Change it",
+      "instructions": "Create `$x = 5;`, then change it to **12**, then echo `$x`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$x"
+        ],
+        "message": "Reassign $x to 12."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Area from variables",
+      "instructions": "Create `$width = 5;` and `$height = 3;`, then echo their product.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$width",
+          "$height",
+          "*"
+        ],
+        "message": "echo $width * $height;"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add to a variable",
+      "instructions": "Create `$coins = 100;`, then add 50 with `$coins = $coins + 50;`, then echo it.",
+      "starterCode": "$coins = 100;\n// add 50, then echo\n",
+      "expectedOutput": "150",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$coins",
+          "+"
+        ],
+        "exclude": [
+          "150"
+        ],
+        "message": "Update $coins with +."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Take damage",
+      "instructions": "Create `$hp = 20;`, subtract 8, then echo `$hp`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$hp",
+          "-"
+        ],
+        "exclude": [
+          "12"
+        ],
+        "message": "Subtract from $hp."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Double it",
+      "instructions": "Create `$n = 7;`, double it with `$n = $n * 2;`, then echo `$n`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$n",
+          "*"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Double $n."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Add two variables",
+      "instructions": "Create `$a = 3;` and `$b = 4;`, then echo their sum.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$a",
+          "$b",
+          "+"
+        ],
+        "exclude": [
+          "7"
+        ],
+        "message": "echo $a + $b;"
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "The snapshot puzzle",
+      "instructions": "Create `$a = 3;`, then `$b = $a;`, then change `$a` to 10. Echo `$b`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$a",
+          "$b"
+        ],
+        "message": "$b copied the value 3."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Swap two values",
+      "instructions": "`$x = 1;` and `$y = 2;`. Swap them with a temp variable, then echo `$x` and `$y` on one line.",
+      "starterCode": "$x = 1;\n$y = 2;\n// swap with a temp, then echo\n",
+      "expectedOutput": "2 1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$temp"
+        ],
+        "message": "Use a temp variable."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Add-and-assign (+=)",
+      "instructions": "Create `$count = 0;`, use `+=` to add **5**, then echo `$count`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "message": "Use the += operator."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Multiply-and-assign (*=)",
+      "instructions": "Create `$total = 3;`, use `*=` to multiply by **4**, then echo `$total`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*="
+        ],
+        "message": "Use the *= operator."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Store text",
+      "instructions": "Create `$name = \"Sam\";` then echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$name"
+        ],
+        "message": "Store the string in $name."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Three updates",
+      "instructions": "Create `$x = 2;`. Add 3, then multiply by 2, then echo `$x`.",
+      "starterCode": "$x = 2;\n// add 3, then multiply by 2, then echo\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$x",
+          "+",
+          "*"
+        ],
+        "message": "2 -> 5 -> 10."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a total",
+      "instructions": "Create `$total = 0;`. Add 4, then add 6, then echo `$total`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$total",
+          "+"
+        ],
+        "message": "Expected: 10."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Warm it up",
+      "instructions": "Create `$temp = 25;`. Echo it. Then raise it by 5 and echo again (two lines).",
+      "starterCode": "$temp = 25;\n// echo temp, raise by 5, echo again\n",
+      "expectedOutput": "25\n30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$temp",
+          "+"
+        ],
+        "message": "Expected: 25 then 30."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Rectangle area",
+      "instructions": "Create `$width = 8;` and `$height = 6;`, then echo the area.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "48",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$width",
+          "$height",
+          "*"
+        ],
+        "exclude": [
+          "48"
+        ],
+        "message": "echo $width * $height;"
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Bank update",
+      "instructions": "Create `$balance = 50;`, add 30, then echo it.",
+      "starterCode": "$balance = 50;\n// add 30, then echo\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$balance",
+          "+"
+        ],
+        "exclude": [
+          "80"
+        ],
+        "message": "Update $balance with +."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Swap, two lines",
+      "instructions": "`$a = 7;` and `$b = 2;`. Swap with a temp, then echo `$a` then `$b` (two lines).",
+      "starterCode": "$a = 7;\n$b = 2;\n// swap, then echo a then b\n",
+      "expectedOutput": "2\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$temp"
+        ],
+        "message": "Use a temp variable."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Counter with +=",
+      "instructions": "Create `$score = 0;`. Use `+=` to add 10 three times, then echo `$score`.",
+      "starterCode": "$score = 0;\n// add 10 three times with +=\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "message": "Expected: 30."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Total then discount",
+      "instructions": "`$price = 12;` and `$qty = 4;`. Echo the total, then on the next line the total minus a 5 discount.",
+      "starterCode": "$price = 12;\n$qty = 4;\n// total, then total - 5\n",
+      "expectedOutput": "48\n43",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$price",
+          "$qty",
+          "*",
+          "-"
+        ],
+        "message": "Expected: 48 then 43."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

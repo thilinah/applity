@@ -1,0 +1,124 @@
+{
+  "uid": "zr_ed34dc76ba55baedcbdf",
+  "moduleId": null,
+  "title": "Transpose a matrix",
+  "slug": "standalone/a12-transpose",
+  "description": "Given a rectangular matrix as a list of lists (R rows × C cols), return the transposed C × R matrix.\n\n**Examples:**\n- `transpose([[1,2,3],[4,5,6]]) → [[1,4],[2,5],[3,6]]`\n\n_Implement the function `transpose` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def transpose(m):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 83,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "transpose",
+  "visibleTestCount": 3,
+  "topic": "matrices"
+}

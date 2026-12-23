@@ -1,0 +1,140 @@
+{
+  "uid": "zr_c8f9371090ee723fcc24",
+  "moduleId": "zr_20a3c130baea34f21b69",
+  "title": "Modifying objects",
+  "slug": "js-common-functions/objects/modifying-objects",
+  "content": "# Updating an object\n\nAssign to add or overwrite; spread to merge; `delete` to remove.",
+  "starterCode": "",
+  "coachTip": "A new key inserts; an existing key overwrites.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add a key",
+      "instructions": "Set `scores.jo = 5`, then print `JSON.stringify(scores)`.\n\n**Expected output:**\n```\n{\"sam\":1,\"jo\":5}\n```",
+      "starterCode": "const scores = { sam: 1 };\n// Write your code here\n",
+      "expectedOutput": "{\"sam\":1,\"jo\":5}",
+      "hint": "scores.jo = 5",
+      "codeCheck": {
+        "include": [
+          "scores.jo"
+        ],
+        "message": "Make sure your code actually uses `scores.jo` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Overwrite a key",
+      "instructions": "Set `scores.sam = 2`, then print `JSON.stringify(scores)`.\n\n**Expected output:**\n```\n{\"sam\":2}\n```",
+      "starterCode": "const scores = { sam: 1 };\n// Write your code here\n",
+      "expectedOutput": "{\"sam\":2}",
+      "hint": "scores.sam = 2",
+      "codeCheck": {
+        "include": [
+          "scores.sam"
+        ],
+        "message": "Make sure your code actually uses `scores.sam` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Merge with spread",
+      "instructions": "Print `JSON.stringify({ ...base, b: 2 })`.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+      "starterCode": "const base = { a: 1 };\n// Write your code here\n",
+      "expectedOutput": "{\"a\":1,\"b\":2}",
+      "hint": "{ ...base, b: 2 }",
+      "codeCheck": {
+        "include": [
+          "...base"
+        ],
+        "message": "Make sure your code actually uses `base` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Delete a key",
+      "instructions": "Delete `d.y`, then print `JSON.stringify(d)`.\n\n**Expected output:**\n```\n{\"x\":1}\n```",
+      "starterCode": "const d = { x: 1, y: 2 };\n// Write your code here\n",
+      "expectedOutput": "{\"x\":1}",
+      "hint": "delete d.y",
+      "codeCheck": {
+        "include": [
+          "delete "
+        ],
+        "message": "Make sure your code actually uses `delete` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Object.assign",
+      "instructions": "Use `Object.assign(base, { b: 2 })`, then print `JSON.stringify(base)`.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+      "starterCode": "const base = { a: 1 };\n// Write your code here\n",
+      "expectedOutput": "{\"a\":1,\"b\":2}",
+      "hint": "Object.assign(base, { b: 2 })",
+      "codeCheck": {
+        "include": [
+          "Object.assign("
+        ],
+        "message": "Make sure your code actually uses `Object.assign` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Dynamic key",
+      "instructions": "Set `obj[key]` to `99`, then print `JSON.stringify(obj)`.\n\n**Expected output:**\n```\n{\"score\":99}\n```",
+      "starterCode": "const obj = {};\nconst key = \"score\";\n// Write your code here\n",
+      "expectedOutput": "{\"score\":99}",
+      "hint": "obj[key] uses the variable as the key.",
+      "codeCheck": {
+        "include": [
+          "obj[key]"
+        ],
+        "message": "Make sure your code actually uses `obj[key]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Tally with ||",
+      "instructions": "Increment `counts[\"a\"]` twice using `(counts[\"a\"] || 0) + 1`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":2}\n```",
+      "starterCode": "const counts = {};\n// Write your code here\n",
+      "expectedOutput": "{\"a\":2}",
+      "hint": "(counts[\"a\"] || 0) + 1",
+      "codeCheck": {
+        "include": [
+          "|| 0"
+        ],
+        "message": "Make sure your code actually uses `|| 0` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Count entries",
+      "instructions": "Print how many key-value pairs `o` has using `Object.entries`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "const o = { a: 1, b: 2, c: 3 };\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "Object.entries(o).length",
+      "codeCheck": {
+        "include": [
+          "Object.entries("
+        ],
+        "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

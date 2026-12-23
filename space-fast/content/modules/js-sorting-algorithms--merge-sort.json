@@ -1,0 +1,9 @@
+{
+  "uid": "zr_7dfa26f4798e654e816d",
+  "courseId": "zr_9156c82bf07efe5f738e",
+  "title": "Module 5: Merge Sort",
+  "slug": "js-sorting-algorithms/merge-sort",
+  "description": "🪓 Divide and conquer. Split the array in half, sort each half, then merge them. Much faster than bubble sort on big arrays!",
+  "quickReference": "",
+  "sortOrder": 5
+}

@@ -1,0 +1,1 @@
+-- Forward-only schema metadata migration (20261223214005_gbysdn_update); no SQL DDL required.

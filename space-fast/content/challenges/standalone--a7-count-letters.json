@@ -1,0 +1,48 @@
+{
+  "uid": "zr_eb7b73743c27b06d67d2",
+  "moduleId": null,
+  "title": "Count the letters",
+  "slug": "standalone/a7-count-letters",
+  "description": "Return the number of characters in `word`.\n\n**Examples:**\n- `letter_count(\"cat\") → 3`\n\n_Implement the function `letter_count` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def letter_count(word):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "cat"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "dog"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "Applity"
+      ],
+      "expected": 7
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 7,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "letter_count",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

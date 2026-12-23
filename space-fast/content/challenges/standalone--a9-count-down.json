@@ -1,0 +1,71 @@
+{
+  "uid": "zr_c02be547ac418d205ba5",
+  "moduleId": null,
+  "title": "Count down",
+  "slug": "standalone/a9-count-down",
+  "description": "Return a list counting down from `n` to 1.\n\n**Examples:**\n- `countdown(3) → [3, 2, 1]`\n\n_Implement the function `countdown` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def countdown(n):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 29,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "countdown",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

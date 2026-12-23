@@ -1,0 +1,56 @@
+{
+  "uid": "zr_454f0b47029a2e86be61",
+  "moduleId": "zr_2752e52c74be7b7fffc0",
+  "title": "Why data structures? Meet the array",
+  "slug": "php-data-structures/lists/why-data-structures",
+  "content": "# 📦 Why data structures?\n\nEvery program ever written needs to **store and organise data**. But not all data is the same shape — a shopping list, a phone's photo album, a Snapchat friend network, and a Google Maps route are all \"data,\" but they need totally different containers.\n\nThat's what **data structures** are: different ways to store data, each great at one kind of job.\n\n| Real-world thing | Best data structure | We'll meet it in… |\n|---|---|---|\n| 🎵 Spotify playlist | Array | Module 1 (today!) |\n| ⏪ Browser Back button | Stack | Module 2 |\n| 🍦 Line at the ice-cream shop | Queue | Module 3 |\n| 📂 Computer folders & files | Tree | Module 4 |\n| 🏆 Tournament brackets | Binary tree | Module 5 |\n| 👥 Instagram follower network | Graph | Module 6 |\n\nThe simplest and most-used data structure is the **array** (Python calls it a *list*). Let's start there.\n",
+  "starterCode": "",
+  "coachTip": "An array is the simplest container in PHP 📋. Think shopping list, playlist, photo album — anything ordered. We'll meet 5 other structures across the course.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a playlist",
+      "instructions": "Make an array of your favourite songs and print it as JSON so the brackets show up.",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// echo the playlist using json_encode\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "First and last song",
+      "instructions": "Print the first song (index 0) and the last (`end($playlist)`).",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// echo the first song with a newline\n// echo the last song\n",
+      "expectedOutput": "Espresso\nAs It Was",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "How many songs?",
+      "instructions": "Use `count()` to print the length of the playlist.",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// echo count($playlist)\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add a song",
+      "instructions": "Use `$playlist[] = ...` to add `\"Anti-Hero\"` to the end. Print the new playlist as JSON.",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// add \"Anti-Hero\", then echo json_encode($playlist)\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\",\"Anti-Hero\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

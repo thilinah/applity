@@ -1,0 +1,42 @@
+{
+  "uid": "zr_76bee5a19db6599c6af1",
+  "moduleId": "zr_38907a376564133cd6c3",
+  "title": "Stick Words",
+  "slug": "python-for-joeys/joeys-words/joeys-words/stick",
+  "description": "# 🏆 Joey's Challenge: Stick Words\n\nGlue two words together with a space in the middle. Return `a` then a space then `b`.\n\n**Examples:**\n- `stick(\"Joey\", \"hops\")` → `\"Joey hops\"`\n- `stick(\"I\", \"code\")` → `\"I code\"`\n- `stick(\"good\", \"day\")` → `\"good day\"`\n\n_Fill in the function `stick` and **return** the answer (don't print it)._",
+  "difficulty": "EASY",
+  "starterCode": "def stick(a, b):\n    # Return a, a space, then b\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "Joey",
+        "hops"
+      ],
+      "expected": "Joey hops",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "I",
+        "code"
+      ],
+      "expected": "I code",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "good",
+        "day"
+      ],
+      "expected": "good day",
+      "label": "example 3"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 6,
+  "functionName": "stick",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

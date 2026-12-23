@@ -1,0 +1,48 @@
+{
+  "uid": "zr_865f8592532a18c1e10a",
+  "moduleId": null,
+  "title": "Word count",
+  "slug": "standalone/a11-word-count",
+  "description": "Return how many words are in `s`. Words are runs of non-whitespace. Empty/whitespace-only string → 0.\n\n**Examples:**\n- `word_count(\"the quick fox\") → 3`\n\n_Implement the function `word_count` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def word_count(s):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "the quick fox"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "   "
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "a  b\tc\nd"
+      ],
+      "expected": 4
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 64,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "word_count",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

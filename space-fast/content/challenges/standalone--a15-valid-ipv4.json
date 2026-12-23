@@ -1,0 +1,60 @@
+{
+  "uid": "zr_6f9276f1dee8aa647373",
+  "moduleId": null,
+  "title": "Validate IPv4",
+  "slug": "standalone/a15-valid-ipv4",
+  "description": "Return `True` if `s` is a valid dotted-quad IPv4 address. Each octet is a decimal integer 0–255 with no leading zeros (except \"0\" itself).\n\n**Examples:**\n- `is_ipv4(\"192.168.0.1\") → True`\n- `is_ipv4(\"256.0.0.0\") → False`\n\n_Implement the function `is_ipv4` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def is_ipv4(s):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "192.168.0.1"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "256.0.0.0"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "1.2.3.4"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "01.1.1.1"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "1.1.1"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "0.0.0.0"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "255.255.255.255"
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 85,
+  "sortOrder": 95,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "is_ipv4",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,45 @@
+{
+  "uid": "zr_283e4a70a878d1da3a97",
+  "moduleId": "zr_c0a5678903d8b7ff79dc",
+  "title": "Queues in action — Hot Potato",
+  "slug": "js-data-structures/queues/queues-in-action",
+  "content": "# 🥔 Hot Potato!\n\nTime for a classic queue puzzle. Kids stand in a circle and pass a hot potato. Every **N** passes, whoever is holding it is **out**. Last one standing wins!\n\nIn code: the kids are a queue. Each \"pass\" means take the front kid and put them at the back. After N passes, dequeue someone — they're out.\n",
+  "starterCode": "",
+  "coachTip": "Hot potato 🥔 — pass N times, eliminate the kid holding it, repeat. The queue is the circle of kids; passing is move-from-front-to-back!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pass once",
+      "instructions": "Move the front person to the back of the queue (one \"pass\").",
+      "starterCode": "const kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\nkids.push(kids.shift());      // one pass\nconsole.log(JSON.stringify(kids));\n",
+      "expectedOutput": "[\"Sam\",\"Theo\",\"Mia\",\"Alex\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Pass N times, then eliminate",
+      "instructions": "After N passes, the kid at the front is OUT. Try N=3 on 4 kids.",
+      "starterCode": "const kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\nconst N = 3;\nfor (let i = 0; i < N; i++) {\n  kids.push(kids.shift());\n}\nconst out = kids.shift();\nconsole.log(\"Out:\", out);\nconsole.log(\"Remaining:\", JSON.stringify(kids));\n",
+      "expectedOutput": "Out: Alex\nRemaining: [\"Sam\",\"Theo\",\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Play the whole game",
+      "instructions": "Keep going until only one kid is left.",
+      "starterCode": "function hotPotato(names, n) {\n  const q = [...names];\n  while (q.length > 1) {\n    for (let i = 0; i < n; i++) {\n      q.push(q.shift());\n    }\n    q.shift();  // eliminate\n  }\n  return q[0];\n}\n\nconsole.log(\"Winner:\", hotPotato([\"Alex\", \"Sam\", \"Theo\", \"Mia\"], 3));\n",
+      "expectedOutput": "Winner: Mia",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

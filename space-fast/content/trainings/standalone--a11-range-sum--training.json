@@ -1,0 +1,69 @@
+{
+  "uid": "zr_eccea919c82824df573f",
+  "challengeId": "zr_65e48959a37d8d969e25",
+  "title": "Count a range",
+  "slug": "standalone/a11-range-sum/training",
+  "language": "python",
+  "description": "Return how many integers there are from `start` to `end` (inclusive). e.g. `countRange(1, 5)` → `5`.",
+  "intro": "The challenge **sums** the integers in a range. Here's **counting** them. 👇",
+  "summary": "**The idea:** loop across a range and tally.\n\n1. Count each integer from start to end.\n\nAdd each value instead of counting to sum the range.",
+  "segments": [
+    {
+      "code": "def countRange(start, end):",
+      "explanation": "Defines the function, taking start and end.",
+      "visual": {
+        "kind": "function",
+        "name": "countRange",
+        "inputs": [
+          {
+            "name": "start",
+            "shape": "1",
+            "type": "number"
+          },
+          {
+            "name": "end",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "    count = 0",
+      "explanation": "A counter from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for i in range(start, end + 1):\n        count += 1",
+      "explanation": "Step through start..end (inclusive) and count.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "each integer in range"
+      }
+    },
+    {
+      "code": "    return count",
+      "explanation": "Return the count.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "5",
+        "title": "how many"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

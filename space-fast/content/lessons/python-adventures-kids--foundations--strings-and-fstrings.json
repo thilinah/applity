@@ -1,0 +1,388 @@
+{
+  "uid": "zr_fcc75b66c9744ea2f2dc",
+  "moduleId": "zr_52f15a93679971603a4b",
+  "title": "Strings & f-strings",
+  "slug": "python-adventures-kids/foundations/strings-and-fstrings",
+  "content": "# 🧵 Strings & f-strings — Working with words\n\n## ✏️ A \"string\" is just text\n\nIn coding, anything in quotes is called a **string**. The word \"string\" makes sense if you imagine the letters threaded together like beads on a piece of string. 🧵\n\n```python\nname = \"Sam\"\ngreeting = \"Hello\"\nprint(greeting)\nprint(name)\n```\n\nTwo strings, two lines on the screen:\n\n```\nHello\nSam\n```\n\nSingle quotes work too: `'Sam'` is the same as `\"Sam\"`. Just pick one and stay with it.\n\n---\n\n## 🧮 Strings can do math (kind of)\n\nStrings have their own little operators that *look* like math but do something different:\n\n| You write | What it does | Answer |\n|---|---|---|\n| `\"ha\" + \"ha\"` | sticks two strings together | `\"haha\"` |\n| `\"hi\" * 3` | repeats a string | `\"hihihi\"` |\n| `\"applity\"` length: `len(\"applity\")` | counts letters | `7` |\n\n```python\nprint(\"ha\" + \"ha\" + \"!\")    # haha!\nprint(\"=\" * 20)             # ====================\nprint(len(\"hello\"))         # 5\n```\n\n> ⚠️ **Numbers and strings don't mix without a translator.**\n> `\"5\" + \"3\"` is `\"53\"` (sticks together — they're text, not numbers).\n> `5 + 3` is `8` (numbers actually add).\n> If you try `\"5\" + 3` Python complains. We'll learn how to translate between them in a later lesson.\n\n---\n\n## 🪄 f-strings — squeeze a value into text\n\nImagine you want to print *\"Hi Sam, you have 5 coins.\"* You could try gluing strings together with `+`:\n\n```python\nname = \"Sam\"\ncoins = 5\nprint(\"Hi \" + name + \", you have \" + str(coins) + \" coins.\")\n```\n\nIt works, but yuck — too many `+` signs and you had to convert the number with `str(...)` first. There's a much nicer way called an **f-string**:\n\n```python\nname = \"Sam\"\ncoins = 5\nprint(f\"Hi {name}, you have {coins} coins.\")\n```\n\nThe little `f` before the quote says, *\"this is an f-string — anything inside curly braces `{ }` is a value to drop in.\"* The result is the same:\n\n```\nHi Sam, you have 5 coins.\n```\n\nYou can put **any expression** inside the `{ }`, including math:\n\n```python\nscore = 7\nprint(f\"Double the score is {score * 2}.\")    # Double the score is 14.\n```\n\n> 🪅 **f-strings are your new best friend.** Once you try them, you won't go back to `+`. Pros use f-strings all day.\n\n---\n\n## 🔠 Letter case + repeats\n\nA few tiny tricks you'll see in the steps:\n\n| You write | What it does | Answer |\n|---|---|---|\n| `\"hello\".upper()` | shouts the string | `\"HELLO\"` |\n| `\"HELLO\".lower()` | whispers it | `\"hello\"` |\n| `\"applity\".title()` | Title-case the words | `\"Applity\"` |\n| `\"-=\" * 10` | repeat a pattern | `\"-=-=-=-=-=-=-=-=-=-=\"` |\n\nDots `.` after a string mean *\"do this thing to me.\"* We'll see lots more in Module 8.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- ➕ Glue strings together with `+`.\n- 🔁 Repeat a string with `*` to draw a border.\n- 🪄 Use **f-strings** to mix values into a sentence.\n- 🚀 The final step asks you to print a small \"scoreboard\" — finishing it unlocks the next lesson!\n\n> 💡 If you get *SyntaxError: unterminated string literal*, you forgot a closing quote. Look at your line and add the missing `\"` or `'`. Happens to everyone.\n",
+  "starterCode": "",
+  "coachTip": "Strings are just text in quotes 🧵. You can glue them together, repeat them, or drop variables straight inside with template strings.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Join words",
+      "instructions": "Use `+` to join `\"Code\"` and `\"Quest\"` into one word and print it (output: **CodeQuest**).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "CodeQuest",
+      "hint": "print(\"Code\" + \"Quest\")",
+      "codeCheck": {
+        "include": [
+          "+",
+          "Code",
+          "Quest"
+        ],
+        "exclude": [
+          "CodeQuest"
+        ],
+        "message": "Join the two words with + — do not type CodeQuest directly."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Join with a space",
+      "instructions": "Using `+`, print `\"Hello\"` and `\"World\"` with a single space between them, so the output is **Hello World**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hello World",
+      "hint": "Add \" \" between the two words.",
+      "codeCheck": {
+        "include": [
+          "+",
+          "Hello",
+          "World"
+        ],
+        "exclude": [
+          "Hello World"
+        ],
+        "message": "Join with + and a space — do not type \"Hello World\" directly."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Repeat a string",
+      "instructions": "Using `*`, print the text `\"ab\"` repeated **3** times, so the output is **ababab**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ababab",
+      "hint": "print(\"ab\" * 3)",
+      "codeCheck": {
+        "include": [
+          "ab",
+          "*",
+          "3"
+        ],
+        "exclude": [
+          "ababab"
+        ],
+        "message": "Use \"ab\" * 3 — do not type ababab directly."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count the letters",
+      "instructions": "Using `len()`, print the number of characters in the word `\"Python\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "print(len(\"Python\")) -> 6",
+      "codeCheck": {
+        "include": [
+          "len",
+          "Python"
+        ],
+        "exclude": [
+          "6"
+        ],
+        "message": "Use len(\"Python\") — do not just print 6."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Length counts spaces",
+      "instructions": "Using `len()`, print the number of characters in `\"hi there\"` (the space counts!).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "Expected: 8.",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "exclude": [
+          "8"
+        ],
+        "message": "Use len(...) — do not just print 8."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Greet with an f-string",
+      "instructions": "Create `name = \"Sam\"`. Use an f-string to print **Hi Sam**.",
+      "starterCode": "name = \"Sam\"\n# use an f-string: f\"Hi {name}\"\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "print(f\"Hi {name}\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "name"
+        ],
+        "message": "Use an f-string with {name}."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Label with an f-string",
+      "instructions": "Create `age = 16`. Use an f-string to print **Age: 16**.",
+      "starterCode": "age = 16\n# f\"Age: {age}\"\n",
+      "expectedOutput": "Age: 16",
+      "hint": "print(f\"Age: {age}\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "age"
+        ],
+        "message": "Use an f-string with {age}."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Math inside an f-string",
+      "instructions": "Use an f-string with `{2 + 3}` to print **5 apples**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5 apples",
+      "hint": "print(f\"{2 + 3} apples\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "2",
+          "3",
+          "+"
+        ],
+        "message": "Put the calculation {2 + 3} inside the f-string — do not type 5."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Full name",
+      "instructions": "Create `a = \"Ada\"` and `b = \"Lovelace\"`. Use an f-string to print **Ada Lovelace**.",
+      "starterCode": "a = \"Ada\"\nb = \"Lovelace\"\n# f\"{a} {b}\"\n",
+      "expectedOutput": "Ada Lovelace",
+      "hint": "print(f\"{a} {b}\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "a",
+          "b"
+        ],
+        "message": "Use an f-string with {a} and {b}."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Make a line",
+      "instructions": "Using `*`, print a line of **5 dashes**: -----",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "-----",
+      "hint": "print(\"-\" * 5)",
+      "codeCheck": {
+        "include": [
+          "*",
+          "5"
+        ],
+        "exclude": [
+          "-----"
+        ],
+        "message": "Use \"-\" * 5 — do not type the dashes directly."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Number into text",
+      "instructions": "Using `str()`, print **Score: 99** by joining the text `\"Score: \"` with the number `99`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "You must convert 99 with str() before using +.",
+      "codeCheck": {
+        "include": [
+          "str",
+          "99",
+          "+"
+        ],
+        "message": "Use str(99) and + — do not type \"Score: 99\" directly."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Repeat then add",
+      "instructions": "Print `\"ha\"` twice and then a `\"!\"`, so the output is **haha!**",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "haha!",
+      "hint": "print(\"ha\" * 2 + \"!\")",
+      "codeCheck": {
+        "include": [
+          "ha",
+          "*",
+          "+"
+        ],
+        "exclude": [
+          "haha!"
+        ],
+        "message": "Use \"ha\" * 2 + \"!\" — do not type haha! directly."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "New line inside a string",
+      "instructions": "Using a single string with `\\n` in it, print `a` and `b` on two separate lines.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a\nb",
+      "hint": "print(\"a\\nb\") -- \\n starts a new line.",
+      "codeCheck": {},
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a divider",
+      "instructions": "Print a divider of **10 equals signs**: ==========",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "==========",
+      "hint": "print(\"=\" * 10)",
+      "codeCheck": {
+        "include": [
+          "*",
+          "10"
+        ],
+        "exclude": [
+          "=========="
+        ],
+        "message": "Use \"=\" * 10 — do not type the equals signs directly."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Personal greeting",
+      "instructions": "Create `name = \"Maya\"`. Use an f-string to print exactly **Hi, Maya!**",
+      "starterCode": "name = \"Maya\"\n# print \"Hi, Maya!\"\n",
+      "expectedOutput": "Hi, Maya!",
+      "hint": "print(f\"Hi, {name}!\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "name"
+        ],
+        "message": "Use an f-string with {name}."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Cheer",
+      "instructions": "Print the word `go` three times with no spaces, so the output is **gogogo**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "gogogo",
+      "hint": "print(\"go\" * 3)",
+      "codeCheck": {
+        "include": [
+          "go",
+          "*",
+          "3"
+        ],
+        "exclude": [
+          "gogogo"
+        ],
+        "message": "Use \"go\" * 3 — do not type gogogo directly."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Long word",
+      "instructions": "Using `len()`, print the number of characters in `\"watermelon\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "Expected: 10.",
+      "codeCheck": {
+        "include": [
+          "len",
+          "watermelon"
+        ],
+        "exclude": [
+          "10)"
+        ],
+        "message": "Use len(\"watermelon\") — do not just print 10."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Name and age",
+      "instructions": "Create `name = \"Sam\"` and `age = 15`. Use an f-string to print exactly **Sam is 15**.",
+      "starterCode": "name = \"Sam\"\nage = 15\n# print \"Sam is 15\"\n",
+      "expectedOutput": "Sam is 15",
+      "hint": "print(f\"{name} is {age}\")",
+      "codeCheck": {
+        "include": [
+          "{",
+          "name",
+          "age"
+        ],
+        "message": "Use an f-string with {name} and {age}."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Menu banner",
+      "instructions": "Print a line of **8 stars**, then `MENU`, then another line of **8 stars** (three lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "********\nMENU\n********",
+      "hint": "Use \"*\" * 8 for the star lines.",
+      "codeCheck": {
+        "include": [
+          "*",
+          "8"
+        ],
+        "message": "Build the star lines with \"*\" * 8."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Initials",
+      "instructions": "You have `first = \"Ada\"` and `last = \"Lovelace\"`. Using `[0]` to grab the first letter of each, print the initials joined together: **AL**",
+      "starterCode": "first = \"Ada\"\nlast = \"Lovelace\"\n# print first[0] + last[0]\n",
+      "expectedOutput": "AL",
+      "hint": "print(first[0] + last[0])",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "+"
+        ],
+        "exclude": [
+          "AL"
+        ],
+        "message": "Use first[0] + last[0] — do not type AL directly."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

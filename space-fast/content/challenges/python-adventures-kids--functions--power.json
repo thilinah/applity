@@ -1,0 +1,58 @@
+{
+  "uid": "zr_892be65f5339873bc20c",
+  "moduleId": "zr_e2f63cfd8ad72b9044ad",
+  "title": "Power",
+  "slug": "python-adventures-kids/functions/power",
+  "description": "# Power\n\nReturn `base` raised to the power `exp` (with `exp` a non-negative whole number). Do it with a loop — don't use the built-in power operator.\n\n**Examples:**\n- `power(2, 3)` → `8`\n- `power(5, 0)` → `1`\n- `power(3, 2)` → `9`\n\n_Implement the function `power` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def power(base, exp):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "expected": 8,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        5,
+        0
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        3,
+        2
+      ],
+      "expected": 9,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        10,
+        1
+      ],
+      "expected": 10,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        2,
+        10
+      ],
+      "expected": 1024,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "power",
+  "visibleTestCount": 3,
+  "topic": "functions"
+}

@@ -1,0 +1,77 @@
+{
+  "uid": "zr_d8dd55afe4a9fb0d7322",
+  "moduleId": null,
+  "title": "Binary search",
+  "slug": "standalone/a12-binary-search",
+  "description": "Given a SORTED list `items` and a `target`, return the index where target is found, or -1.\n\n**Examples:**\n- `binary_search([1,3,5,7,9], 7) → 3`\n\n_Implement the function `binary_search` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def binary_search(items, target):\n    return -1\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        7
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        9
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        4
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "expected": -1
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 73,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "binary_search",
+  "visibleTestCount": 3,
+  "topic": "algorithms"
+}

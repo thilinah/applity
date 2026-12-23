@@ -1,0 +1,346 @@
+{
+  "uid": "zr_5e239d91da2596da0bd6",
+  "moduleId": "zr_9f3ddb0d47bcb378ac78",
+  "title": "Unique values & Nested Data",
+  "slug": "php-zero-to-algorithms/collections/sets-and-nested-data",
+  "content": "# 🎯 Unique values & Nested Data\n\n## 🟢 PHP doesn't have a true \"set\", but…\n\nPHP has no built-in *set* type. To get unique values from an array, use **`array_unique`**:\n\n```php\n$numbers = [1, 2, 2, 3, 3, 3, 4];\n$unique = array_unique($numbers);\nprint_r($unique);\n// Array ( [0] => 1 [1] => 2 [3] => 3 [6] => 4 )\n```\n\nNotice the keys are gappy. To re-number them, use `array_values`:\n\n```php\n$clean = array_values(array_unique($numbers));\nprint_r($clean);\n// Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 4 )\n```\n\nOr use an **associative array** as a fake set (keys are unique by definition):\n\n```php\n$set = [];\nforeach ([1, 2, 2, 3, 3] as $n) {\n    $set[$n] = true;\n}\nprint_r(array_keys($set));    // [1, 2, 3]\n```\n\nLooking up a key is fast — useful when you check \"is X in the set?\" many times.\n\n---\n\n## ➕ Set math — `array_intersect`, `array_diff`, `array_merge`\n\n```php\n$a = [1, 2, 3];\n$b = [3, 4, 5];\n\nprint_r(array_intersect($a, $b));    // [3]  (in both)\nprint_r(array_diff($a, $b));         // [1, 2]  (in a, not b)\nprint_r(array_unique(array_merge($a, $b)));    // [1, 2, 3, 4, 5]  (union)\n```\n\nCoding-class example: find names that show up in *both* a \"did homework\" and \"did the bonus\" list.\n\n---\n\n## 🏰 Nested data — building bigger structures\n\nThe real power: put arrays **inside** arrays.\n\n### Array of associative arrays (most common!)\n\n```php\n$students = [\n    [\"name\" => \"Sam\",  \"score\" => 85],\n    [\"name\" => \"Lila\", \"score\" => 92],\n    [\"name\" => \"Theo\", \"score\" => 71],\n];\n```\n\nEach item is a student record. Loop and pull values:\n\n```php\nforeach ($students as $s) {\n    echo $s[\"name\"] . \" got \" . $s[\"score\"] . \"\\n\";\n}\n```\n\nOutput:\n```\nSam got 85\nLila got 92\nTheo got 71\n```\n\n> 🪆 **Read it as English:** \"for each student in the students list, print their name and score.\"\n\n### Associative array of arrays\n\n```php\n$classes = [\n    \"math\"    => [\"Sam\", \"Lila\"],\n    \"science\" => [\"Theo\", \"Sam\"],\n];\nprint_r($classes[\"math\"]);       // [Sam, Lila]\necho $classes[\"math\"][0];        // Sam\n```\n\n### Nested associative arrays\n\n```php\n$scores = [\n    \"Sam\"  => [\"math\" => 85, \"science\" => 90],\n    \"Lila\" => [\"math\" => 92, \"science\" => 88],\n];\necho $scores[\"Sam\"][\"math\"];    // 85\n```\n\n---\n\n## 🧠 Reading nested data — the key skill\n\nRead **left to right** and ask, *\"what do I have now?\"*\n\nFor `$scores[\"Sam\"][\"math\"]`:\n\n1. `$scores` → an associative array\n2. `$scores[\"Sam\"]` → `[\"math\" => 85, \"science\" => 90]`\n3. `$scores[\"Sam\"][\"math\"]` → `85`\n\nPause at each step. Identify. Then take the next.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🟢 Use `array_unique` to remove duplicates.\n- ➕ Use `array_intersect`, `array_diff`, `array_merge` for set math.\n- 🏰 Build arrays of associative arrays and read values out of them.\n- 🚀 Final step: build a list of student records and report the top scorer. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "PHP has no Set type — use `array_unique` or an associative array (keys are unique) 🟢. Nested data is arrays of arrays; read it left to right.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Unique count",
+      "instructions": "Create `$nums = [1, 2, 2, 3, 3, 3];`. Echo `count(array_unique($nums))`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_unique",
+          "count"
+        ],
+        "message": "Use count(array_unique(...))."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sorted values",
+      "instructions": "Create `$s = [3, 1, 2];`. `sort($s)`, then echo joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "Use sort."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Intersection",
+      "instructions": "`$a = [1, 2, 3];` and `$b = [2, 3, 4];`. Echo the sorted common values with `array_intersect`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_intersect"
+        ],
+        "message": "Use array_intersect."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Union",
+      "instructions": "`$a = [1, 2];` and `$b = [2, 3];`. Echo the sorted unique merge with `array_merge` + `array_unique`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_merge"
+        ],
+        "message": "Merge then unique."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Membership",
+      "instructions": "Create `$s = [\"a\", \"b\", \"c\"];`. Show `in_array(\"b\", $s)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in_array"
+        ],
+        "message": "Use in_array."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Unique names",
+      "instructions": "Create `$names = [\"Sam\", \"Ana\", \"Sam\"];`. Echo the number of unique names.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_unique",
+          "count"
+        ],
+        "message": "Use count(array_unique(...))."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Difference",
+      "instructions": "`$a = [1, 2, 3, 4];` and `$b = [2, 4];`. Echo the sorted `array_diff($a, $b)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_diff"
+        ],
+        "message": "Use array_diff."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "List of records",
+      "instructions": "`$students = [[\"name\" => \"Sam\", \"grade\" => 90], [\"name\" => \"Ana\", \"grade\" => 80]];`. Loop and echo each name and grade.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam 90\nAna 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "name",
+          "grade"
+        ],
+        "message": "Index each record by key."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Average a list",
+      "instructions": "Create `$grades = [80, 90, 100];`. Echo `array_sum($grades) / count($grades)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "90",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_sum",
+          "count",
+          "/"
+        ],
+        "message": "Sum / count."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Dict of lists",
+      "instructions": "Create `$teams = [\"red\" => [\"a\", \"b\"], \"blue\" => [\"c\"]];`. Echo the red team joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a, b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "teams"
+        ],
+        "message": "Look up $teams[\"red\"]."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Nested index",
+      "instructions": "Create `$grid = [[1, 2], [3, 4]];`. Echo `$grid[1][0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "grid"
+        ],
+        "message": "Index twice: [1][0]."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Unique letters",
+      "instructions": "Echo the number of unique letters in `\"banana\"` (use `str_split` + `array_unique`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_unique",
+          "str_split"
+        ],
+        "message": "Split, then unique, then count."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Common letters",
+      "instructions": "`$a = \"abcd\";` and `$b = \"bcef\";`. Echo the sorted common letters.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "b, c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_intersect",
+          "str_split"
+        ],
+        "message": "Intersect the two letter arrays."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Sum a grid",
+      "instructions": "`$rows = [[1, 2], [3, 4]];` and `$total = 0;`. Add every number with nested loops. Echo total.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "total"
+        ],
+        "message": "Nested foreach over rows."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: common elements",
+      "instructions": "`$a = [1, 2, 3, 4];` and `$b = [3, 4, 5, 6];`. Echo the sorted values in both.",
+      "starterCode": "$a = [1, 2, 3, 4];\n$b = [3, 4, 5, 6];\n// echo sorted common elements\n",
+      "expectedOutput": "3, 4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_intersect"
+        ],
+        "message": "Use array_intersect then sort."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: unique words",
+      "instructions": "`$words = [\"a\", \"b\", \"a\", \"c\", \"b\"];`. Echo how many unique words there are.",
+      "starterCode": "$words = [\"a\", \"b\", \"a\", \"c\", \"b\"];\n// echo the unique count\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_unique",
+          "count"
+        ],
+        "message": "count(array_unique(...))."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: student averages",
+      "instructions": "`$students = [[\"name\" => \"Sam\", \"grades\" => [80, 100]], [\"name\" => \"Ana\", \"grades\" => [70, 90]]];`. Echo each name and average grade.",
+      "starterCode": "$students = [[\"name\" => \"Sam\", \"grades\" => [80, 100]], [\"name\" => \"Ana\", \"grades\" => [70, 90]]];\n// echo name and average\n",
+      "expectedOutput": "Sam 90\nAna 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "array_sum"
+        ],
+        "message": "Average each student's grades."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: total of a grid",
+      "instructions": "`$grid = [[1, 2, 3], [4, 5, 6]];`. Add every number with nested loops and echo the total.",
+      "starterCode": "$grid = [[1, 2, 3], [4, 5, 6]];\n$total = 0;\n// sum every number\n",
+      "expectedOutput": "21",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "total"
+        ],
+        "message": "Nested loop, accumulate."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: unique sorted",
+      "instructions": "`$nums = [4, 2, 4, 1, 2, 3];`. Echo the unique values in sorted order.",
+      "starterCode": "$nums = [4, 2, 4, 1, 2, 3];\n// echo sorted unique values\n",
+      "expectedOutput": "1, 2, 3, 4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_unique",
+          "sort"
+        ],
+        "message": "Unique, then sort."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: menu lookup",
+      "instructions": "`$menu = [\"coffee\" => 3, \"tea\" => 2, \"cake\" => 5];`. Echo the price of `\"cake\"`, then the total of all prices (two lines).",
+      "starterCode": "$menu = [\"coffee\" => 3, \"tea\" => 2, \"cake\" => 5];\n// echo cake price, then total\n",
+      "expectedOutput": "5\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "menu",
+          "array_sum"
+        ],
+        "message": "Look up cake, then sum values."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

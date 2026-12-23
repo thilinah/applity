@@ -1,0 +1,49 @@
+{
+  "uid": "zr_589298c311e3c8593b98",
+  "challengeId": "zr_55ca248c41c96f2b07dd",
+  "title": "Powers of two (recursive)",
+  "slug": "standalone/a12-recursive-power/training",
+  "language": "python",
+  "description": "Return 2 to the power `n` using recursion. e.g. `powerOfTwoRec(5)` → `32`.",
+  "intro": "Here's a **similar** problem that uses the same recursion. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** **recursion** — build a big case from a smaller one.\n\n1. Base case: anything to the power 0 is 1.\n2. Otherwise multiply by the result of the next-smaller exponent.\n\nEach call drops the exponent by 1 until it reaches 0. A general power does the same, but multiplies by the chosen `base` (carrying `base` through the calls).",
+  "segments": [
+    {
+      "code": "def powerOfTwoRec(n):",
+      "explanation": "Defines the function, taking an exponent `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "powerOfTwoRec",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "2 ^ n"
+      }
+    },
+    {
+      "code": "    if n == 0:\n        return 1",
+      "explanation": "Base case: anything to the power 0 is 1.",
+      "visual": {
+        "kind": "transform",
+        "from": "powerOfTwoRec(0)",
+        "to": "1",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "    return 2 * powerOfTwoRec(n - 1)",
+      "explanation": "Multiply by the result of the next-smaller exponent.",
+      "visual": {
+        "kind": "recursion",
+        "expansion": "2 × 2 × 2 × 2 × 2",
+        "result": 32,
+        "base": "drop the exponent until 0"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

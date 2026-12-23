@@ -1,0 +1,13 @@
+{
+  "uid": "zr_e42fe8b717f03badbb41",
+  "title": "Python: Sorting Algorithms",
+  "slug": "python-sorting-algorithms",
+  "description": "Learn how computers put things in order. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 11,
+  "sortOrder": 10,
+  "difficulty": "ADVANCED"
+}

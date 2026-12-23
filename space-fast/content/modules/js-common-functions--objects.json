@@ -1,0 +1,9 @@
+{
+  "uid": "zr_20a3c130baea34f21b69",
+  "courseId": "zr_42cdec295fd6e931a608",
+  "title": "Module 3: Objects",
+  "slug": "js-common-functions/objects",
+  "description": "Objects map keys to values — the JS way to model named fields.",
+  "quickReference": "# 🗂️ Objects — Quick Reference\n\n```javascript\no.key, o[\"key\"], o.key ?? def, \"key\" in o\no.k = v, { ...a, b }, delete o.k\nObject.keys(o), Object.values(o), Object.entries(o)\nObject.fromEntries(pairs)\nfor (const [k, v] of Object.entries(o)) { ... }\n```",
+  "sortOrder": 3
+}

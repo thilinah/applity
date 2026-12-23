@@ -1,0 +1,100 @@
+{
+  "uid": "zr_b3eaad3c2bbdbfef1827",
+  "moduleId": "zr_2e8d032c6512918bd340",
+  "title": "Family trees for classes",
+  "slug": "js-object-oriented/inheritance/family-trees",
+  "content": "# 🧬 Inheritance — classes can have parents\n\nWhen you adopt a dog, the dog already knows how to **eat, sleep, breathe** — those are *general animal* skills. Different breeds add their *own* extra skills on top.\n\nThat's exactly how **inheritance** works in code:\n\n```js\nclass Animal {                 // parent\n  eat() { console.log(\"munch\"); }\n}\n\nclass Dog extends Animal {}    // child — gets eat() automatically\n```\n\nA `Dog` is an `Animal` (is-a relationship). It gets all of `Animal`'s methods for free. Then we can add Dog-specific things like `bark()`.\n\nYou'll see the same pattern in real code:\n\n- 🚗 `Vehicle` → `Car`, `Motorbike`, `Truck`\n- 🎮 `Character` → `Player`, `NPC`, `Boss`\n- 📱 `Widget` → `Button`, `Slider`, `TextField`\n",
+  "starterCode": "",
+  "coachTip": "Inheritance 🧬: a child class gets all the parent's methods for free. `class Dog extends Animal` — Dog is-an Animal and can eat, sleep, breathe automatically.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Parent class with one method",
+      "instructions": "`Animal` has `eat()`. Create an Animal and call eat.",
+      "starterCode": "class Animal {\n  eat() {\n    console.log(\"munch munch\");\n  }\n}\n\nconst a = new Animal();\na.eat();\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Parent class with one method",
+      "instructions": "`Animal` has `eat()`. Create an Animal and call eat.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Child class — Dog inherits",
+      "instructions": "Dog extends Animal. It can eat() without writing the method itself.",
+      "starterCode": "class Animal {\n  eat() { console.log(\"munch munch\"); }\n}\n\nclass Dog extends Animal {}\n\nconst rex = new Dog();\nrex.eat();\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Child class — Dog inherits",
+      "instructions": "Dog extends Animal. It can eat() without writing the method itself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add Dog-specific behaviour",
+      "instructions": "Add a `bark()` method to Dog. Cat won't have it.",
+      "starterCode": "class Animal {\n  eat() { console.log(\"munch\"); }\n}\n\nclass Dog extends Animal {\n  bark() { console.log(\"Woof!\"); }\n}\n\nclass Cat extends Animal {}\n\nnew Dog().eat();\nnew Dog().bark();\nnew Cat().eat();\n",
+      "expectedOutput": "munch\nWoof!\nmunch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add Dog-specific behaviour",
+      "instructions": "Add a `bark()` method to Dog. Cat won't have it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch\nWoof!\nmunch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "instanceof check",
+      "instructions": "JavaScript lets you ask 'is this object a Dog?' or 'is this object an Animal?'.",
+      "starterCode": "class Animal {}\nclass Dog extends Animal {}\n\nconst rex = new Dog();\nconsole.log(rex instanceof Dog);\nconsole.log(rex instanceof Animal);\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: instanceof check",
+      "instructions": "JavaScript lets you ask 'is this object a Dog?' or 'is this object an Animal?'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

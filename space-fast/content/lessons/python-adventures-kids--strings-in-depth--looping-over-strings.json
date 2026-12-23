@@ -1,0 +1,364 @@
+{
+  "uid": "zr_eacd4fb8aa7aeeceb7a5",
+  "moduleId": "zr_a91cb934ea9fdcbc78b3",
+  "title": "Looping Over Strings",
+  "slug": "python-adventures-kids/strings-in-depth/looping-over-strings",
+  "content": "# 🔁 Looping Over Strings — Letter by letter\n\n## 🧵 A string is a sequence\n\nA string is a sequence of characters. That means you can **loop over it**, one letter at a time, just like you'd loop over numbers from `range`.\n\n```python\nfor letter in \"hello\":\n    print(letter)\n```\n\nOutput:\n```\nh\ne\nl\nl\no\n```\n\nRead it as: *\"for each letter in the string `\"hello\"`, print it.\"* The loop variable `letter` holds each character in turn.\n\n---\n\n## 🔢 Counting things\n\nThe accumulator pattern from Module 3 works perfectly here. Want to count vowels?\n\n```python\ntext = \"apply the magic\"\ncount = 0\nfor ch in text:\n    if ch in \"aeiou\":\n        count += 1\nprint(count)     # 5\n```\n\nThe trick is `ch in \"aeiou\"` — that's True if `ch` is any of the letters in the string `\"aeiou\"`.\n\n> 🧠 The word **`in`** here is a built-in checker: *\"is this thing inside that thing?\"* Returns True or False.\n\n---\n\n## 🔠 Build a new string\n\nYou can build up a new string character by character:\n\n```python\ntext = \"applity\"\nupper = \"\"\nfor ch in text:\n    upper += ch.upper()\nprint(upper)     # APPLITY\n```\n\nOf course `text.upper()` is easier — but this pattern is useful when you want to skip or transform some characters along the way:\n\n```python\ntext = \"Applity Rocks!\"\nletters_only = \"\"\nfor ch in text:\n    if ch.isalpha():       # is it A–Z or a–z?\n        letters_only += ch\nprint(letters_only)        # ApplityRocks\n```\n\n`.isalpha()` is a tiny method that asks, *\"are you a letter?\"*\n\n---\n\n## 🧪 Useful \"is-this-a-…?\" methods\n\n| Method | Asks | True for |\n|---|---|---|\n| `.isalpha()` | letter? | `\"a\"`, `\"Z\"` |\n| `.isdigit()` | digit? | `\"3\"`, `\"9\"` |\n| `.isspace()` | whitespace? | `\" \"`, `\"\\t\"`, `\"\\n\"` |\n| `.isupper()` | UPPERCASE? | `\"H\"`, `\"HELLO\"` |\n| `.islower()` | lowercase? | `\"h\"`, `\"hello\"` |\n\nEach returns `True` or `False` — so they fit naturally in `if`.\n\n---\n\n## 🪜 Index loop — when you need the position\n\nSometimes you need both the character **and** its position. Use `range(len(text))`:\n\n```python\ntext = \"hello\"\nfor i in range(len(text)):\n    print(i, text[i])\n```\n\nOutput:\n```\n0 h\n1 e\n2 l\n3 l\n4 o\n```\n\n(Later you'll see `enumerate`, which is cleaner — but this pattern works perfectly fine.)\n\n---\n\n## ⏪ Reverse loop\n\nQuick way to print a string backwards:\n\n```python\nfor ch in \"applity\"[::-1]:\n    print(ch, end=\"\")\nprint()\n```\n\nOr use `range` going down:\n\n```python\ntext = \"applity\"\nfor i in range(len(text) - 1, -1, -1):\n    print(text[i], end=\"\")\nprint()\n```\n\n(`range(6, -1, -1)` gives `6, 5, 4, 3, 2, 1, 0`.)\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔁 Loop through every letter of a string.\n- 🧮 Count vowels, digits, capital letters.\n- 🪞 Build new strings character by character.\n- 🚀 Final step: write a small \"rate this username\" program (counts allowed and forbidden characters). Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "A string is a sequence — loop through it letter by letter 🔁. Great for counting vowels, building new strings, or filtering characters.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print each character",
+      "instructions": "Loop over `\"abc\"` and print each character.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "for c in \"abc\"."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Build uppercase",
+      "instructions": "Create `word = \"hello\"` and `result = \"\"`. For each char, add its upper version to result. Print result.",
+      "starterCode": "word = \"hello\"\nresult = \"\"\n# build the uppercase version\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "upper"
+        ],
+        "message": "Append c.upper() each pass."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count the a's",
+      "instructions": "Create `text = \"banana\"` and `count = 0`. Count the `\"a\"` letters. Print count.",
+      "starterCode": "text = \"banana\"\ncount = 0\n# count the a letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when c == \"a\"."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length via loop",
+      "instructions": "Count the characters in `\"python\"` by looping and adding 1 to `count` (start 0). Print count.",
+      "starterCode": "count = 0\n# count characters with a loop\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "exclude": [
+          "len"
+        ],
+        "message": "Count in a loop — no len()."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Index loop",
+      "instructions": "Loop `i` over `range(len(\"cat\"))` and print `\"cat\"[i]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "c\na\nt",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "range",
+          "len"
+        ],
+        "message": "Loop the indexes with range(len(...))."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reverse build",
+      "instructions": "Create `word = \"code\"` and `rev = \"\"`. For each char, put it at the FRONT of rev. Print rev.",
+      "starterCode": "word = \"code\"\nrev = \"\"\n# build the reversed string\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "rev = c + rev each pass."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count vowels",
+      "instructions": "Count the vowels in `\"education\"` and print the count.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Count vowels in a loop."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Keep consonants",
+      "instructions": "Create `word = \"apple\"` and `result = \"\"`. Add each char to result UNLESS it is a vowel. Print result.",
+      "starterCode": "word = \"apple\"\nresult = \"\"\n# keep only consonants\n",
+      "expectedOutput": "ppl",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "not in"
+        ],
+        "message": "Skip vowels with not in."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Double each char",
+      "instructions": "Create `word = \"ab\"` and `result = \"\"`. For each char, add it twice to result. Print result.",
+      "starterCode": "word = \"ab\"\nresult = \"\"\n# double each character\n",
+      "expectedOutput": "aabb",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Add c twice each pass."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Count uppercase",
+      "instructions": "Create `s = \"PyThOn\"` and `count = 0`. Count the uppercase letters using `c.isupper()`. Print count.",
+      "starterCode": "s = \"PyThOn\"\ncount = 0\n# count uppercase letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "isupper"
+        ],
+        "message": "Use c.isupper()."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Join with dashes",
+      "instructions": "Create `word = \"abc\"` and `result = \"\"`. Add each char followed by `\"-\"`. Print `result.strip(\"-\")`.",
+      "starterCode": "word = \"abc\"\nresult = \"\"\n# build \"a-b-c\"\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Append c and a dash, then strip."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum the digits",
+      "instructions": "Create `s = \"1234\"` and `total = 0`. For each char, add `int(c)` to total. Print total.",
+      "starterCode": "s = \"1234\"\ntotal = 0\n# add up the digits\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "int",
+          "+"
+        ],
+        "message": "Convert each char with int()."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "First vowel",
+      "instructions": "Create `word = \"crystal\"`. Loop; print the first vowel you find then break.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "if"
+        ],
+        "message": "Break at the first vowel."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Dots to spaces",
+      "instructions": "Create `s = \"a.b.c\"` and `result = \"\"`. For each char, add it but turn `\".\"` into `\" \"`. Print result.",
+      "starterCode": "s = \"a.b.c\"\nresult = \"\"\n# turn dots into spaces\n",
+      "expectedOutput": "a b c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "else"
+        ],
+        "message": "Replace dots while building the string."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: reverse with a loop",
+      "instructions": "Reverse `word = \"python\"` WITHOUT slicing by building the reversed string in a loop. Print it.",
+      "starterCode": "word = \"python\"\nrev = \"\"\n# reverse using a loop (no [::-1])\n",
+      "expectedOutput": "nohtyp",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "exclude": [
+          "[::-1]"
+        ],
+        "message": "Build it in a loop — no [::-1]."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: count a letter",
+      "instructions": "Count how many times `\"s\"` appears in `\"mississippi\"` using a loop. Print the count.",
+      "starterCode": "word = \"mississippi\"\ncount = 0\n# count the s letters\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when c == \"s\"."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: uppercase it",
+      "instructions": "Build the uppercase version of `word = \"robot\"` by looping and adding `c.upper()`. Print it.",
+      "starterCode": "word = \"robot\"\nresult = \"\"\n# build the uppercase version\n",
+      "expectedOutput": "ROBOT",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "upper"
+        ],
+        "message": "Append c.upper()."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: sum the digits",
+      "instructions": "Add up the digits in `s = \"54321\"` (convert each with `int`) and print the total.",
+      "starterCode": "s = \"54321\"\ntotal = 0\n# sum the digits\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "int",
+          "+"
+        ],
+        "message": "int(c) each pass."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: keep the digits",
+      "instructions": "Create `s = \"a1b2c3\"` and `digits = \"\"`. Add a char to digits only if it is a digit (use `c.isdigit()`). Print digits.",
+      "starterCode": "s = \"a1b2c3\"\ndigits = \"\"\n# keep only the digits\n",
+      "expectedOutput": "123",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "isdigit"
+        ],
+        "message": "Use c.isdigit()."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: count words",
+      "instructions": "Count the words in `sentence = \"I am learning Python\"` by counting spaces and adding 1 (loop the chars). Print the count.",
+      "starterCode": "sentence = \"I am learning Python\"\nspaces = 0\n# words = spaces + 1\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Words = spaces + 1."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

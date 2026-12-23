@@ -1,0 +1,358 @@
+{
+  "uid": "zr_c6951c90baad9a27997f",
+  "moduleId": "zr_c1602f7dc5fa4f2038d9",
+  "title": "Defining & Calling",
+  "slug": "php-zero-to-algorithms/functions/defining-and-calling",
+  "content": "# 🧰 Defining & Calling — Build your own commands\n\n## 🎁 Why functions exist\n\nSo far you've used built-in helpers like `echo` and `strlen`. They're called **functions**. The brilliant thing: you can **make your own**.\n\nWhen you find yourself writing the same lines again and again, bundle them into a function and **give it a name**. Then call the name whenever you need it.\n\n```php\nfunction greet($name) {\n    echo \"Hi, $name! 👋\\n\";\n}\n\ngreet(\"Sam\");\ngreet(\"Lila\");\ngreet(\"Robo-pal\");\n```\n\nOutput:\n```\nHi, Sam! 👋\nHi, Lila! 👋\nHi, Robo-pal! 👋\n```\n\nThree lines of work, written **once**.\n\n---\n\n## 🛠️ The recipe\n\n```\nfunction   name (   parameters   ) {\n    body\n}\n```\n\n| Piece | What it is | Example |\n|---|---|---|\n| `function` | tells PHP, \"I'm making one\" | `function` |\n| name | what to call it | `greet` |\n| `( ... )` | inputs | `($name)` |\n| `{ ... }` | the body | `echo \"Hi, $name!\";` |\n\n**Calling** is just typing the name + brackets: `greet(\"Sam\");`.\n\n> 🧠 **Defining ≠ Calling.** Writing `function greet(...)` builds the tool. `greet(\"Sam\");` uses it. A function you never call does nothing.\n\n---\n\n## 📨 Inputs (parameters) and outputs (return)\n\nFunctions can take **inputs** and give back an **output** with `return`:\n\n```php\nfunction double($n) {\n    return $n * 2;\n}\n\n$answer = double(7);\necho $answer;          // 14\necho double(5) + 1;    // 11\n```\n\n`return` says, *\"this is the value I hand back.\"* You can store it, do math with it, anything.\n\n| With echo | With return |\n|---|---|\n| `echo double(7);` | works |\n| `$x = double(7);` | only works with `return` |\n| math: `double(7) + 1` | only works with `return` |\n\nIf a function only echoes and doesn't return, you can't combine the result with anything.\n\n---\n\n## 🧪 A \"real\" function — is_even\n\n```php\nfunction is_even($n) {\n    return $n % 2 === 0;\n}\n\nvar_dump(is_even(8));    // bool(true)\nvar_dump(is_even(7));    // bool(false)\n```\n\n`is_even` returns a **boolean**, so it fits straight into an `if`:\n\n```php\nif (is_even(10)) {\n    echo \"10 is even\";\n}\n```\n\n---\n\n## 🧱 Multiple parameters\n\n```php\nfunction add($a, $b) {\n    return $a + $b;\n}\n\necho add(3, 4);      // 7\necho add(100, 22);   // 122\n```\n\nOrder matters: `add(3, 4)` is \"a=3, b=4.\"\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🧰 Define functions with `function`.\n- 📨 Use parameters to pass inputs.\n- ↩️ Use `return` to send a value back.\n- 🚀 Final step: write a function that solves a puzzle, use it twice. Solving it unlocks the next lesson!\n\n> 💡 **A function should do ONE thing well.** If yours is doing three different jobs, split it into three.\n",
+  "starterCode": "",
+  "coachTip": "Build your own commands with `function` 🧰. Parameters are inputs; `return` sends a value back. A good function does ONE thing well.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Define and call",
+      "instructions": "Define a function `greet()` that echoes `Hello!`. Then call it.",
+      "starterCode": "// define greet(), then call it\n",
+      "expectedOutput": "Hello!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Define with function, then call greet()."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A parameter",
+      "instructions": "Define `greet($name)` that echoes `Hi ` + name. Call `greet(\"Sam\")`.",
+      "starterCode": "// define greet($name), then call it\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Use a parameter and call it."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Return a sum",
+      "instructions": "Define `add($a, $b)` returning `$a + $b`. Echo `add(3, 4)`.",
+      "starterCode": "// define add, echo add(3, 4)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Use return."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Double",
+      "instructions": "Define `double($n)` returning `$n * 2`. Echo `double(5)`.",
+      "starterCode": "// define double, echo double(5)\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return $n * 2."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Area",
+      "instructions": "Define `area($w, $h)` returning `$w * $h`. Echo `area(4, 5)`.",
+      "starterCode": "// define area, echo area(4, 5)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return $w * $h."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Call twice",
+      "instructions": "Define `cheer()` that echoes `Go!`. Call it twice.",
+      "starterCode": "// define cheer, call twice\n",
+      "expectedOutput": "Go!\nGo!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call it on two lines."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Greet two people",
+      "instructions": "Define `greet($name)` that echoes `Hi ` + name. Call it for `\"Ann\"` and `\"Ben\"`.",
+      "starterCode": "// define greet, call for Ann and Ben\n",
+      "expectedOutput": "Hi Ann\nHi Ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call greet twice."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Square return",
+      "instructions": "Define `square($n)` returning `$n * $n`. Echo `square(6)`.",
+      "starterCode": "// define square, echo square(6)\n",
+      "expectedOutput": "36",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return $n * $n."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Subtract",
+      "instructions": "Define `sub($a, $b)` returning `$a - $b`. Echo `sub(10, 3)`.",
+      "starterCode": "// define sub, echo sub(10, 3)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "-"
+        ],
+        "message": "Return $a - $b."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Store the result",
+      "instructions": "Define `add($a, $b)` returning the sum. Store `add(2, 5)` in `$result` and echo it.",
+      "starterCode": "// define add, store result, echo it\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "result"
+        ],
+        "message": "Store the returned value."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Two-parameter greeting",
+      "instructions": "Define `greet($greeting, $name)` returning `$greeting . \", \" . $name`. Echo `greet(\"Hi\", \"Sam\")`.",
+      "starterCode": "// two-parameter greeting\n",
+      "expectedOutput": "Hi, Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Join greeting and name."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Triple",
+      "instructions": "Define `triple($n)` returning `$n * 3`. Echo `triple(4)`.",
+      "starterCode": "// define triple, echo triple(4)\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return $n * 3."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Bigger of two",
+      "instructions": "Define `bigger($a, $b)` returning the larger. Echo `bigger(7, 3)`.",
+      "starterCode": "// define bigger($a, $b)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "if"
+        ],
+        "message": "Use an if to compare."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Make a label",
+      "instructions": "Define `make_label($name)` returning `\"Hello \" . $name . \"!\"`. Echo `make_label(\"Maya\")`.",
+      "starterCode": "// define make_label\n",
+      "expectedOutput": "Hello Maya!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Build and return the text."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: is_even",
+      "instructions": "Define `is_even($n)` returning a boolean. Show `is_even(4)` then `is_even(7)` (two lines).",
+      "starterCode": "// define is_even, test 4 and 7\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "%"
+        ],
+        "message": "Return $n % 2 == 0."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: cube",
+      "instructions": "Define `cube($n)` returning `$n * $n * $n`. Echo `cube(3)`.",
+      "starterCode": "// define cube, echo cube(3)\n",
+      "expectedOutput": "27",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return $n * $n * $n."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: greet many",
+      "instructions": "Define `greet($name)` that echoes `Welcome ` + name. Call it for `\"A\"`, `\"B\"`, `\"C\"`.",
+      "starterCode": "// define greet, call for A, B, C\n",
+      "expectedOutput": "Welcome A\nWelcome B\nWelcome C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call greet three times."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: perimeter",
+      "instructions": "Define `perimeter($w, $h)` returning `2 * ($w + $h)`. Echo `perimeter(3, 5)`.",
+      "starterCode": "// define perimeter\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Return 2 * ($w + $h)."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: shout",
+      "instructions": "Define `shout($word)` returning `strtoupper($word)`. Echo `shout(\"hi\")`.",
+      "starterCode": "// define shout\n",
+      "expectedOutput": "HI",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "strtoupper"
+        ],
+        "message": "Return strtoupper($word)."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: add three",
+      "instructions": "Define `add3($a, $b, $c)` returning `$a + $b + $c`. Echo `add3(2, 3, 4)`.",
+      "starterCode": "// define add3\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "+"
+        ],
+        "message": "Return $a + $b + $c."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

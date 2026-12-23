@@ -1,0 +1,100 @@
+{
+  "uid": "zr_1c4117ed91cf789321fb",
+  "moduleId": "zr_ce3baf5d67a2fa076c6b",
+  "title": "The merge step",
+  "slug": "python-sorting-algorithms/merge-sort/the-merge-step",
+  "content": "# 🔗 The merge step\n\nSplitting was easy. The clever part is **merging** two already-sorted lists back into one sorted list.\n\nThe trick: use **two pointers**, one on each list. Compare the items they point at, pick the smaller, advance that pointer. Repeat until one list runs out — then add the leftovers from the other.\n",
+  "starterCode": "",
+  "coachTip": "Merge takes two already-sorted lists and weaves them into one sorted list 🔗. Use two pointers and compare the front of each.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Trying with +",
+      "instructions": "Could we just glue the two halves together with `+`? Let's see — it doesn't actually sort them!",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nprint(left + right)\n",
+      "expectedOutput": "[1, 4, 7, 2, 3, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Trying with +",
+      "instructions": "Could we just glue the two halves together with `+`? Let's see — it doesn't actually sort them!\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 4, 7, 2, 3, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Two-pointer merge",
+      "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i])\n        i += 1\n    else:\n        merged.append(right[j])\n        j += 1\nprint(merged)\n",
+      "expectedOutput": "[1, 2, 3, 4, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Two-pointer merge",
+      "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add the leftovers",
+      "instructions": "One list runs out before the other. Add whatever's left.",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i]); i += 1\n    else:\n        merged.append(right[j]); j += 1\nmerged.extend(left[i:])\nmerged.extend(right[j:])\nprint(merged)\n",
+      "expectedOutput": "[1, 2, 3, 4, 7, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add the leftovers",
+      "instructions": "One list runs out before the other. Add whatever's left.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "left = [1, 4, 7]\nright = [2, 3, 8]\nmerged = []\ni = j = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 7, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Wrap it in merge()",
+      "instructions": "Move it into a function `merge(left, right)` and test.",
+      "starterCode": "def merge(left, right):\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i]); i += 1\n        else:\n            merged.append(right[j]); j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    return merged\n\nprint(merge([1, 5, 9], [2, 4, 6]))\n",
+      "expectedOutput": "[1, 2, 4, 5, 6, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Wrap it in merge()",
+      "instructions": "Move it into a function `merge(left, right)` and test.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 4, 5, 6, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

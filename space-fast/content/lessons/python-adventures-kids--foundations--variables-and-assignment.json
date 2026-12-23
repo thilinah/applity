@@ -1,0 +1,374 @@
+{
+  "uid": "zr_5629e7cf56a3f0a1eb69",
+  "moduleId": "zr_52f15a93679971603a4b",
+  "title": "Variables & Assignment",
+  "slug": "python-adventures-kids/foundations/variables-and-assignment",
+  "content": "# 📦 Variables & Assignment — Boxes that remember stuff\n\n## 🎒 The \"lunchbox\" idea\n\nPretend you've got a lunchbox with a label on it that says **score**. Inside the lunchbox you can put a number — let's say **10**. Later, you can open the lunchbox, throw the 10 out, and put a **25** in instead.\n\nIn Python that lunchbox is called a **variable**. The label is the variable's *name*. The thing inside is the *value*. And the magic word that puts something into the box is the **`=`** sign.\n\n```python\nscore = 10\nprint(score)     # 10\nscore = 25\nprint(score)     # 25\n```\n\nRead that out loud: *\"score gets 10. Show score. Score gets 25. Show score.\"* The robot follows along, and the printed lines will be:\n\n```\n10\n25\n```\n\n> ⚠️ **`=` doesn't mean \"is equal to\" in code!** In maths, `=` means both sides are the same. In Python, `=` means *\"take what's on the right and put it into the box on the left.\"* That's why `score = score + 1` is allowed — it means *\"open the score box, add 1, put it back.\"*\n\n---\n\n## 🪄 Updating a variable using itself\n\nThis is a power move you'll use *every single program*:\n\n```python\nscore = 10\nscore = score + 5\nprint(score)    # 15\n```\n\nStep-by-step:\n1. `score` starts at **10**.\n2. The line `score = score + 5` says: *\"compute `score + 5`, which is 10 + 5 = 15, then put that into the score box.\"*\n3. Now `score` is **15**.\n\nPython gives you shorter ways to do the same thing:\n\n| Long way | Short way | What it does |\n|---|---|---|\n| `score = score + 1` | `score += 1` | add 1 |\n| `score = score - 2` | `score -= 2` | take away 2 |\n| `score = score * 3` | `score *= 3` | triple it |\n| `score = score / 2` | `score /= 2` | halve it |\n\nRead `+=` as *\"add and keep\"*. It does the same thing as the long version — just less typing.\n\n---\n\n## 🎯 Naming rules — be kind to future-you\n\nYou can name a variable almost anything you like, as long as you follow three rules:\n\n- ✅ Start with a letter or underscore (`score`, `_temp`).\n- ✅ Use letters, digits, and underscores after that (`level_2`, `hp1`).\n- ❌ No spaces, no dashes, no symbols (`my score` and `my-score` both crash).\n- ❌ Can't start with a digit (`2nd_player` crashes; `player_2` is fine).\n\nAnd one extra rule that's not about Python but about being a good coder: **give variables names that explain what they hold.** `x` is a mystery. `score` is obvious.\n\n| Mystery 🤔 | Helpful 🎉 |\n|---|---|\n| `x = 10` | `age = 10` |\n| `a = \"Sam\"` | `name = \"Sam\"` |\n| `q = 50` | `coins = 50` |\n\n---\n\n## 📸 Snapshot, not a link\n\nHere's a sneaky thing about variables. When you copy one variable into another, you copy the *value at that moment* — a snapshot. Changing the original later does **not** change the copy.\n\n```python\na = 7\nb = a\na = 100\nprint(a)    # 100\nprint(b)    # 7\n```\n\nWhy? When `b = a` ran, `a` was 7, so `b` got the snapshot 7. After that, `b` doesn't care what happens to `a` — it's its own lunchbox now.\n\n---\n\n## 📋 What you'll do in this lesson\n\nYou'll write programs that:\n\n- 🧮 Make a variable, change it, print it.\n- 🎮 Track a score that goes up and down.\n- 🛒 Calculate a total from a few numbers.\n- 🚀 The last few steps ask you to combine these ideas. Finishing the final one unlocks the next lesson!\n\n> 💡 If you ever mix up `=` (assign) and `==` (compare — we'll meet it next module), don't panic. It's the **#1 mistake every coder makes**, including pros. Just check, fix, and run again.\n",
+  "starterCode": "",
+  "coachTip": "A variable is a labelled box 📦. Remember: `=` means *put this in the box*, NOT *is equal to*. Pick names that explain what they hold (`score`, not `x`).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Store and show",
+      "instructions": "Create a variable `score` set to **10**, then print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "score = 10 then print(score)",
+      "codeCheck": {
+        "include": [
+          "score"
+        ],
+        "message": "Create the variable score and print it (print(score))."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Change it",
+      "instructions": "Create `x` set to 5, then change `x` to **12**, then print `x`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "The second assignment replaces the first.",
+      "codeCheck": {
+        "include": [
+          "x"
+        ],
+        "message": "Use the variable x."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Area from variables",
+      "instructions": "Create `width = 5` and `height = 3`, then print their product (the area).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "15",
+      "hint": "print(width * height) -> 15",
+      "codeCheck": {
+        "include": [
+          "width",
+          "height",
+          "*"
+        ],
+        "message": "Multiply width by height — do not just print 15."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add to a variable",
+      "instructions": "Create `coins = 100`, then add 50 to it using `coins = coins + 50`, then print `coins`.",
+      "starterCode": "coins = 100\n# add 50 to coins, then print it\n",
+      "expectedOutput": "150",
+      "hint": "coins = coins + 50",
+      "codeCheck": {
+        "include": [
+          "coins",
+          "+"
+        ],
+        "exclude": [
+          "150"
+        ],
+        "message": "Update coins with + — do not just print 150."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Take damage",
+      "instructions": "Create `hp = 20`, subtract 8 from it, then print `hp`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "hp = hp - 8 -> 12",
+      "codeCheck": {
+        "include": [
+          "hp",
+          "-"
+        ],
+        "exclude": [
+          "12"
+        ],
+        "message": "Subtract from hp — do not just print 12."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Double it",
+      "instructions": "Create `n = 7`, then double it using `n = n * 2`, then print `n`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "n = n * 2 -> 14",
+      "codeCheck": {
+        "include": [
+          "n",
+          "*"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Double n with * — do not just print 14."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Add two variables",
+      "instructions": "Create `a = 3` and `b = 4`, then print their sum.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "print(a + b) -> 7",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b",
+          "+"
+        ],
+        "exclude": [
+          "7"
+        ],
+        "message": "Add the variables a and b — do not just print 7."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "The snapshot puzzle",
+      "instructions": "Create `a = 3`. Then create `b = a`. Then change `a` to 10. Finally print `b`. (Think: does b change too?)",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "b copied the value 3 and does NOT change when a changes.",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b"
+        ],
+        "message": "Use the variables a and b as described."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Swap two values",
+      "instructions": "You have `x = 1` and `y = 2`. Swap them using a temporary variable, then print `x` and `y` on one line (use `print(x, y)`).",
+      "starterCode": "x = 1\ny = 2\n# swap with a temp, then print(x, y)\n",
+      "expectedOutput": "2 1",
+      "hint": "temp = x; x = y; y = temp -> 2 1",
+      "codeCheck": {
+        "include": [
+          "temp"
+        ],
+        "message": "Swap using a temp variable."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Add-and-assign (+=)",
+      "instructions": "Create `count = 0`, then use `+=` to add **5**, then print `count`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "count += 5 means count = count + 5.",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "message": "Use the += operator."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Multiply-and-assign (*=)",
+      "instructions": "Create `total = 3`, then use `*=` to multiply it by **4**, then print `total`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "total *= 4 -> 12",
+      "codeCheck": {
+        "include": [
+          "*="
+        ],
+        "message": "Use the *= operator."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Store text",
+      "instructions": "Create a variable `name` set to the text `\"Sam\"`, then print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Sam",
+      "hint": "name = \"Sam\"",
+      "codeCheck": {
+        "include": [
+          "name"
+        ],
+        "message": "Create the variable name and print it."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Three updates",
+      "instructions": "Create `x = 2`. Add 3 to it, then multiply the result by 2, then print `x`.",
+      "starterCode": "x = 2\n# add 3, then multiply by 2, then print\n",
+      "expectedOutput": "10",
+      "hint": "2 -> 5 -> 10",
+      "codeCheck": {
+        "include": [
+          "x",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "10)"
+        ],
+        "message": "Update x with + and * — do not just print 10."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a total",
+      "instructions": "Create `total = 0`. Add 4 to it, then add 6 to it, then print `total`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "Expected: 10.",
+      "codeCheck": {
+        "include": [
+          "total",
+          "+"
+        ],
+        "message": "Build up total with + — do not just print 10."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Warm it up",
+      "instructions": "Create `temp = 25`. Print it. Then increase `temp` by 5 and print it again (two lines).",
+      "starterCode": "temp = 25\n# print temp, raise by 5, print again\n",
+      "expectedOutput": "25\n30",
+      "hint": "Expected: 25 then 30.",
+      "codeCheck": {
+        "include": [
+          "temp",
+          "+"
+        ],
+        "message": "Use the temp variable and += / + to raise it."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Rectangle area",
+      "instructions": "Create `width = 8` and `height = 6`, then print the area.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "48",
+      "hint": "Expected: 48.",
+      "codeCheck": {
+        "include": [
+          "width",
+          "height",
+          "*"
+        ],
+        "exclude": [
+          "48"
+        ],
+        "message": "Multiply width by height — do not just print 48."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Bank update",
+      "instructions": "Create `balance = 50`, add 30 to it, then print the balance.",
+      "starterCode": "balance = 50\n# add 30, then print\n",
+      "expectedOutput": "80",
+      "hint": "Expected: 80.",
+      "codeCheck": {
+        "include": [
+          "balance",
+          "+"
+        ],
+        "exclude": [
+          "80"
+        ],
+        "message": "Update balance with + — do not just print 80."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Swap, two lines",
+      "instructions": "You have `a = 7` and `b = 2`. Swap them using a temp variable, then print `a` then `b` (two separate lines).",
+      "starterCode": "a = 7\nb = 2\n# swap, then print a then b\n",
+      "expectedOutput": "2\n7",
+      "hint": "Expected: 2 then 7.",
+      "codeCheck": {
+        "include": [
+          "temp"
+        ],
+        "message": "Swap using a temp variable."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Counter with +=",
+      "instructions": "Create `score = 0`. Use `+=` to add 10 three times, then print `score`.",
+      "starterCode": "score = 0\n# add 10 three times with +=\n",
+      "expectedOutput": "30",
+      "hint": "Expected: 30.",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "exclude": [
+          "30)"
+        ],
+        "message": "Use += three times — do not just print 30."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Total then discount",
+      "instructions": "A product has `price = 12` and `qty = 4`. Print the total cost, then on the next line the total after a 5 discount.",
+      "starterCode": "price = 12\nqty = 4\n# total, then total - 5\n",
+      "expectedOutput": "48\n43",
+      "hint": "Expected: 48 then 43.",
+      "codeCheck": {
+        "include": [
+          "price",
+          "qty",
+          "*",
+          "-"
+        ],
+        "message": "Use price, qty, * and - — do not just print the numbers."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

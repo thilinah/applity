@@ -1,0 +1,345 @@
+{
+  "uid": "zr_f976e4c7ba73648d7423",
+  "moduleId": "zr_13b8765c5e7e49df9300",
+  "title": "Linear Search",
+  "slug": "js-zero-to-algorithms/searching-and-sorting/linear-search",
+  "content": "# 🔎 Linear Search — Looking through, one by one\n\n## 📚 The \"page-by-page\" idea\n\nTo find your friend's name in a list of 100 students with no clever tricks, you look at each one until you find it. That's **linear search**.\n\n```javascript\nfunction find(target, items) {\n    for (const item of items) {\n        if (item === target) {\n            return true;\n        }\n    }\n    return false;\n}\n\nconsole.log(find(\"Lila\", [\"Sam\", \"Theo\", \"Lila\", \"Mia\"]));    // true\nconsole.log(find(\"Max\",  [\"Sam\", \"Theo\", \"Lila\", \"Mia\"]));    // false\n```\n\nFor each item, check if it matches. If yes, return true right away. If we hit the end, return false.\n\n---\n\n## 🎯 Returning the index, not just yes/no\n\n```javascript\nfunction indexOf(target, items) {\n    for (let i = 0; i < items.length; i++) {\n        if (items[i] === target) {\n            return i;\n        }\n    }\n    return -1;       // not found\n}\n\nconsole.log(indexOf(\"Lila\", [\"Sam\", \"Theo\", \"Lila\"]));    // 2\nconsole.log(indexOf(\"Max\",  [\"Sam\", \"Theo\", \"Lila\"]));    // -1\n```\n\n> 🧠 Returning `-1` for \"not found\" is a tradition. The caller checks `if (result === -1)` to know.\n\n---\n\n## 🚪 JS's built-ins — `.includes`, `.indexOf`, `.find`\n\nYou usually don't write linear search from scratch:\n\n```javascript\nconst names = [\"Sam\", \"Theo\", \"Lila\"];\n\nconsole.log(names.includes(\"Lila\"));       // true\nconsole.log(names.indexOf(\"Lila\"));        // 2\nconsole.log(names.indexOf(\"Max\"));         // -1\nconsole.log(names.find(n => n === \"Lila\")); // 'Lila'\n```\n\n`.find` is powerful — it accepts a **function** that checks each item. Useful for finding the first item that matches a rule:\n\n```javascript\nconst ages = [10, 12, 15, 18];\nconst firstAdult = ages.find(a => a >= 18);\nconsole.log(firstAdult);    // 18\n```\n\n---\n\n## ⏱️ How fast (or slow)?\n\nLinear search is **O(n)**: on a list of `n` items, you might check up to `n`.\n\n| List size | Worst-case checks |\n|---|---|\n| 10        | 10 |\n| 100       | 100 |\n| 1,000     | 1,000 |\n| 1,000,000 | 1,000,000 |\n\nFor small lists, instant. For huge ones, too slow — that's why we'll meet **binary search** later.\n\n---\n\n## 🧪 Common tweaks\n\n### Case-insensitive\n\n```javascript\nfunction findCI(target, items) {\n    const t = target.toLowerCase();\n    return items.some(item => item.toLowerCase() === t);\n}\n```\n\n`.some` returns true if at least one item passes the test. Now \"lila\", \"LILA\", \"Lila\" all match.\n\n### Find ALL matches\n\n```javascript\nfunction findAll(target, items) {\n    const result = [];\n    for (let i = 0; i < items.length; i++) {\n        if (items[i] === target) {\n            result.push(i);\n        }\n    }\n    return result;\n}\n```\n\nOr use `.filter` for the values (not indexes):\n\n```javascript\nconst passers = scores.filter(s => s >= 60);\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔎 Write a basic linear search.\n- 🪜 Return the index instead of a boolean.\n- 🔄 Make it case-insensitive.\n- 📊 Use `.filter` to find every match.\n- 🚀 Final step: count how many students passed a test. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Look at every item until you find it — that's *linear search* 🔎. Return the index, or `-1` if missing. Fine for small lists; we'll do better soon.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write linear search",
+      "instructions": "Write `linearSearch(values, target)` returning the index or -1. Log `linearSearch([5, 3, 8, 1], 8)`.",
+      "starterCode": "// write linearSearch, then log linearSearch([5, 3, 8, 1], 8)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for",
+          "return"
+        ],
+        "message": "Loop the indexes; return i on a match, -1 after."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Not found",
+      "instructions": "Use the provided `linearSearch` to search for 9 in `[5, 3, 8, 1]`. Log the result.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// log linearSearch([5, 3, 8, 1], 9)\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Missing values return -1."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "First index",
+      "instructions": "Use `linearSearch` to find 10 in `[10, 20, 30]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// log linearSearch([10, 20, 30], 10)\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "10 is at index 0."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Middle index",
+      "instructions": "Use `linearSearch` to find 3 in `[1, 2, 3, 4]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// log linearSearch([1, 2, 3, 4], 3)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "3 is at index 2."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Search text",
+      "instructions": "Use `linearSearch` to find `\"b\"` in `[\"a\", \"b\", \"c\"]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find \"b\"\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "\"b\" is at index 1."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last index",
+      "instructions": "Use `linearSearch` to find 1 in `[5, 3, 8, 1]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find 1\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "1 is at index 3."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Search a name",
+      "instructions": "Use `linearSearch` to find `\"Lee\"` in `[\"Sam\", \"Ana\", \"Lee\"]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find \"Lee\"\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Longer list",
+      "instructions": "Use `linearSearch` to find 15 in `[4, 8, 15, 16, 23]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find 15\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Not found message",
+      "instructions": "Search for 5 in `[4, 8, 7, 1]`. If the result is -1, log `not found`.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// search 5; if -1, log \"not found\"\n",
+      "expectedOutput": "not found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch",
+          "if"
+        ],
+        "message": "Check for the -1 result."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "First of repeats",
+      "instructions": "Use `linearSearch` to find 7 in `[7, 7, 7]`. Log the index (FIRST match).",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find 7\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "The first match is index 0."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Write: count occurrences",
+      "instructions": "Count how many times 1 appears in `[1, 2, 1, 3, 1]` with a loop, and log the count.",
+      "starterCode": "let nums = [1, 2, 1, 3, 1];\nlet count = 0;\n// count the 1s\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count matches in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Write: index of largest",
+      "instructions": "Find the index of the largest value in `[4, 9, 2, 7]` with a loop and log it.",
+      "starterCode": "let nums = [4, 9, 2, 7];\nlet best = 0;\n// log the index of the largest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Track the index of the biggest so far."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Search a big list",
+      "instructions": "Use `linearSearch` to find 300 in `[100, 200, 300]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find 300\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Empty list",
+      "instructions": "Use `linearSearch` to search for 5 in `[]` (empty). Log the result.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// search an empty list\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Empty list returns -1."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: search with message",
+      "instructions": "Write `linearSearch`. Log the index of 7 in `[4, 8, 7, 1]`, then search 5 and log `not found` if -1.",
+      "starterCode": "// write linearSearch, then run the two searches\n",
+      "expectedOutput": "2\nnot found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for",
+          "return"
+        ],
+        "message": "2, then \"not found\"."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: contains",
+      "instructions": "Without a function, loop over `[3, 9, 1]` and log `true` if 9 is present, else `false`. Use a flag.",
+      "starterCode": "let nums = [3, 9, 1];\nlet found = false;\n// set found, then log it\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "found"
+        ],
+        "message": "Use a boolean flag."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Find in evens",
+      "instructions": "Use `linearSearch` to find 8 in `[2, 4, 6, 8, 10]`. Log the index.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// find 8\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Index 3."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: first negative index",
+      "instructions": "Find the index of the first negative number in `[3, 5, -2, 8]` with a loop, log it, and stop.",
+      "starterCode": "let nums = [3, 5, -2, 8];\n// log the index of the first negative\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "<"
+        ],
+        "message": "Break at the first negative."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Missing name",
+      "instructions": "Use `linearSearch` to find `\"a\"` in `[\"x\", \"y\", \"z\"]`. Log the result.",
+      "starterCode": "function linearSearch(values, target) {\n    for (let i = 0; i < values.length; i++) {\n        if (values[i] === target) {\n            return i;\n        }\n    }\n    return -1;\n}\n\n// search for \"a\"\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linearSearch"
+        ],
+        "message": "Not present, so -1."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: search and report",
+      "instructions": "Write `linearSearch`, then log the index of `\"Cara\"` in `[\"Ann\", \"Ben\", \"Cara\"]`.",
+      "starterCode": "// write linearSearch, then find \"Cara\"\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for",
+          "return"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

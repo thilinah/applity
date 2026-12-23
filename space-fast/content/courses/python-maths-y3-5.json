@@ -1,0 +1,13 @@
+{
+  "uid": "zr_a9ab0c685582c9280df7",
+  "title": "Python: Maths Through Code (Y3–5)",
+  "slug": "python-maths-y3-5",
+  "description": "Learn Year 3–5 maths by writing tiny Python programs. Place value, times tables, fractions, decimals, money, shapes and angles, perimeter and area, time arithmetic, data and chance — every topic backed by code you type yourself. Aligned with the Australian Curriculum (v9).",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": false,
+  "minAge": 8,
+  "sortOrder": 13,
+  "difficulty": "BEGINNER"
+}

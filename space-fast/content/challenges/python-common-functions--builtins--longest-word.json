@@ -1,0 +1,71 @@
+{
+  "uid": "zr_bc2060e2c7af2ffcd320",
+  "moduleId": "zr_6569353617e07e2faa4b",
+  "title": "Longest Word",
+  "slug": "python-common-functions/builtins/longest-word",
+  "description": "# Longest Word\n\nReturn the **longest** word in the list. If several tie, return the first of them.\n\n**Examples:**\n- `longestWord([\"pear\", \"fig\", \"apple\"])` → `\"apple\"`\n- `longestWord([\"a\", \"bb\", \"ccc\"])` → `\"ccc\"`\n- `longestWord([\"one\", \"three\", \"to\"])` → `\"three\"`\n\n_Implement the function `longestWord` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def longestWord(words):\n    # Return the longest word.\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "pear",
+          "fig",
+          "apple"
+        ]
+      ],
+      "expected": "apple",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "bb",
+          "ccc"
+        ]
+      ],
+      "expected": "ccc",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "one",
+          "three",
+          "to"
+        ]
+      ],
+      "expected": "three",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "hello"
+        ]
+      ],
+      "expected": "hello",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          "cat",
+          "dog",
+          "bird"
+        ]
+      ],
+      "expected": "bird",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 14,
+  "functionName": "longestWord",
+  "visibleTestCount": 3,
+  "topic": "builtins"
+}

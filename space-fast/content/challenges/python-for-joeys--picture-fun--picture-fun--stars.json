@@ -1,0 +1,46 @@
+{
+  "uid": "zr_fef102966c24ec14c290",
+  "moduleId": "zr_d41fd366592ac377d6f8",
+  "title": "Make Stars",
+  "slug": "python-for-joeys/picture-fun/picture-fun/stars",
+  "description": "# 🏆 Joey's Challenge: Make Stars\n\nDraw a line of stars! Return a string of `n` stars. For `n = 4` that is `\"****\"`.\n\n**Examples:**\n- `stars(4)` → `\"****\"`\n- `stars(1)` → `\"*\"`\n- `stars(7)` → `\"*******\"`\n\n_Fill in the function `stars` and **return** the answer (don't print it)._",
+  "difficulty": "EASY",
+  "starterCode": "def stars(n):\n    # Return n stars in a row, like \"***\"\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": "****",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": "*",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": "*******",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": "***",
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 6,
+  "functionName": "stars",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

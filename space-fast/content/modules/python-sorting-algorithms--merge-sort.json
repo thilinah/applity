@@ -1,0 +1,9 @@
+{
+  "uid": "zr_ce3baf5d67a2fa076c6b",
+  "courseId": "zr_e42fe8b717f03badbb41",
+  "title": "Module 5: Merge Sort",
+  "slug": "python-sorting-algorithms/merge-sort",
+  "description": "🪓 Divide and conquer. Split the list in half, sort each half, then merge them. Much faster than bubble sort on big lists!",
+  "quickReference": "",
+  "sortOrder": 5
+}

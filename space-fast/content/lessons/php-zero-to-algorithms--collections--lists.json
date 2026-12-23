@@ -1,0 +1,350 @@
+{
+  "uid": "zr_ab6bf48933f867fcd765",
+  "moduleId": "zr_9f3ddb0d47bcb378ac78",
+  "title": "Arrays",
+  "slug": "php-zero-to-algorithms/collections/lists",
+  "content": "# 📋 Arrays — A box that holds many things\n\n## 🎒 A backpack of values\n\nA **list** of things in PHP is called an **array**. One variable, many values, in order:\n\n```php\n$fruits = [\"apple\", \"banana\", \"cherry\"];\nprint_r($fruits);\necho $fruits[0];         // apple\necho $fruits[1];         // banana\necho count($fruits);     // 3\n```\n\nPHP arrays use **square brackets** and commas. Items can be any type:\n\n```php\n$mixed = [\"Sam\", 12, true, 3.14];\n```\n\n---\n\n## 🔢 Index — same as strings\n\n| You write | Result |\n|---|---|\n| `$fruits[0]`  | `\"apple\"` |\n| `$fruits[-1]` | `\"cherry\"` (negative supported in PHP 7.1+) |\n| `count($fruits)` | `3` |\n\n---\n\n## ✍️ Changing items — arrays are mutable\n\n```php\n$fruits = [\"apple\", \"banana\", \"cherry\"];\n$fruits[1] = \"kiwi\";\nprint_r($fruits);\n// Array ( [0] => apple [1] => kiwi [2] => cherry )\n```\n\n---\n\n## ➕ Add and remove\n\n| Operation | Function | Example |\n|---|---|---|\n| add to end | `$arr[] = $x;` | `$fruits[] = \"plum\";` |\n| add to end (function) | `array_push($arr, $x)` | `array_push($fruits, \"plum\")` |\n| add to start | `array_unshift($arr, $x)` | `array_unshift($fruits, \"fig\")` |\n| remove from end | `array_pop($arr)` | `$last = array_pop($fruits)` |\n| remove from start | `array_shift($arr)` | `$first = array_shift($fruits)` |\n| remove a value | `array_splice($arr, $i, 1)` | takes one out at index `$i` |\n\n```php\n$shopping = [];                 // empty array\n$shopping[] = \"bread\";\n$shopping[] = \"milk\";\n$shopping[] = \"eggs\";\nprint_r($shopping);             // [bread, milk, eggs]\narray_pop($shopping);\nprint_r($shopping);             // [bread, milk]\n```\n\n---\n\n## 🔁 Looping — `foreach`\n\n```php\n$fruits = [\"apple\", \"banana\", \"cherry\"];\nforeach ($fruits as $f) {\n    echo \"$f is yummy 🍓\\n\";\n}\n```\n\nOutput:\n```\napple is yummy 🍓\nbanana is yummy 🍓\ncherry is yummy 🍓\n```\n\nCombine with the accumulator pattern:\n\n```php\n$prices = [3, 4, 2, 6, 1];\n$total = 0;\nforeach ($prices as $p) {\n    $total += $p;\n}\necho $total;    // 16\n```\n\n---\n\n## 🧮 Built-in helpers\n\n| Function | What it does | Example |\n|---|---|---|\n| `count($arr)` | how many | `count($prices)` → 5 |\n| `array_sum($arr)` | sum | `array_sum($prices)` → 16 |\n| `max($arr)` | biggest | `max($prices)` → 6 |\n| `min($arr)` | smallest | `min($prices)` → 1 |\n| `sort($arr)` | sort in place | modifies `$arr` |\n| `rsort($arr)` | reverse sort | descending |\n\n> 🛟 `array_sum` saves the accumulator pattern for the simple case.\n\n---\n\n## ⚠️ Copying arrays in PHP makes a real copy\n\nUnlike Python lists (which are references), PHP arrays are **copied by value**:\n\n```php\n$a = [1, 2, 3];\n$b = $a;\n$b[] = 4;\nprint_r($a);    // [1, 2, 3]   (unchanged!)\nprint_r($b);    // [1, 2, 3, 4]\n```\n\nThat's actually nice — fewer surprises.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🎒 Make an array and read items.\n- ➕ Add and remove items.\n- 🔁 Loop with `foreach`.\n- 🏆 Find the highest, lowest, average of a list.\n- 🚀 Final step: process a list of scores. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Arrays are one variable holding many values 📋. `$arr[] = $x;` adds, `array_pop` removes, `foreach` loops, `count($arr)` measures.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Show a list",
+      "instructions": "Create `$nums = [10, 20, 30];` and echo it joined by `, ` using `implode`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10, 20, 30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "implode"
+        ],
+        "message": "Use implode(\", \", $nums)."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "First item",
+      "instructions": "Create `$nums = [10, 20, 30];`. Echo `$nums[0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Use $nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Last item",
+      "instructions": "Create `$nums = [10, 20, 30];`. Echo the last item with `$nums[count($nums) - 1]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Index with count($nums) - 1."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length",
+      "instructions": "Create `$nums = [4, 8, 15, 16];`. Echo `count($nums)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use count($nums)."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Append",
+      "instructions": "Create `$items = [\"a\"];`. Append `\"b\"` with `$items[] = \"b\";`, then echo it joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a, b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]"
+        ],
+        "message": "Use $items[] = \"b\"."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Loop and print",
+      "instructions": "Loop over `[1, 2, 3]` with `foreach` and echo each item.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach"
+        ],
+        "message": "foreach over the list."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Loop and square",
+      "instructions": "Loop over `[1, 2, 3]` and echo each item squared.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n4\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "*"
+        ],
+        "message": "Echo $x * $x."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Membership",
+      "instructions": "Create `$inv = [\"sword\", \"shield\"];`. Show `in_array(\"shield\", $inv)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in_array"
+        ],
+        "message": "Use in_array."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Change an item",
+      "instructions": "Create `$nums = [1, 2, 3];`. Set `$nums[0] = 99;`, then echo it joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "99, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Assign to $nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum builtin",
+      "instructions": "Create `$nums = [3, 7, 2];`. Echo `array_sum($nums)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_sum"
+        ],
+        "message": "Use array_sum."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sort",
+      "instructions": "Create `$nums = [3, 1, 2];`. Use `sort($nums)`, then echo joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "sort sorts in place."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Max and min",
+      "instructions": "Create `$nums = [4, 9, 2];`. Echo `max($nums)` then `min($nums)` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "9\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "max",
+          "min"
+        ],
+        "message": "Use max and min."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Slice a list",
+      "instructions": "Create `$nums = [10, 20, 30, 40];`. Echo `array_slice($nums, 1, 2)` joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "20, 30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_slice"
+        ],
+        "message": "Use array_slice($nums, 1, 2)."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Count the a's",
+      "instructions": "Create `$letters = [\"a\", \"b\", \"a\", \"c\", \"a\"];`. Count the `\"a\"` items with a loop and echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if"
+        ],
+        "message": "Count matches in a loop."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: biggest without max",
+      "instructions": "`$nums = [4, 9, 2, 7];`. Find the biggest with a loop (no `max`) and echo it.",
+      "starterCode": "$nums = [4, 9, 2, 7];\n// echo the largest (no max)\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "max("
+        ],
+        "message": "Track the biggest in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: sum a list",
+      "instructions": "`$nums = [3, 7, 2, 8];`. Add them with a loop (no `array_sum`) and echo the total.",
+      "starterCode": "$nums = [3, 7, 2, 8];\n$total = 0;\n// echo the total (no array_sum)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "+="
+        ],
+        "exclude": [
+          "array_sum"
+        ],
+        "message": "Accumulate in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: build a list",
+      "instructions": "Create `$squares = [];`. Append `$i * $i` for `$i` from 1 to 4. Echo it joined by `, `.",
+      "starterCode": "$squares = [];\n// append squares of 1..4\n",
+      "expectedOutput": "1, 4, 9, 16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "for"
+        ],
+        "message": "Append $i * $i each pass."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: only evens",
+      "instructions": "`$nums = [1, 2, 3, 4, 5, 6];`. Echo each even number on its own line.",
+      "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// print only the evens\n",
+      "expectedOutput": "2\n4\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if",
+          "%"
+        ],
+        "message": "Echo when $n % 2 == 0."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: count big",
+      "instructions": "`$nums = [4, 11, 7, 20, 3];`. Count how many are greater than 5 and echo the count.",
+      "starterCode": "$nums = [4, 11, 7, 20, 3];\n$count = 0;\n// count values > 5\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "if",
+          ">"
+        ],
+        "message": "Count with a loop and an if."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: shopping list",
+      "instructions": "Start `$cart = [\"milk\"];`. Append `\"eggs\"` and `\"bread\"`. Echo the count, then the list joined by `, ` (two lines).",
+      "starterCode": "$cart = [\"milk\"];\n// add eggs and bread, echo count then list\n",
+      "expectedOutput": "3\nmilk, eggs, bread",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "count"
+        ],
+        "message": "Append both, then echo count and the list."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "uid": "zr_29dc3605ac2360faaf02",
+  "challengeId": "zr_76bee5a19db6599c6af1",
+  "title": "Join with a dash",
+  "slug": "python-for-joeys/joeys-words/joeys-words/stick/training",
+  "language": "python",
+  "description": "Join two words with a dash between them. e.g. `joinDash(\"Joey\", \"hops\")` → `\"Joey-hops\"`.",
+  "intro": "Joey's `stick` joins words with a space. Here's the same glue with a **dash**. 👇",
+  "summary": "**The idea:** glue two strings with a separator between them.\n\n1. Put the separator between the two words and return.\n\nChange the separator (a space, comma, …) for any \"stick these together\" task.",
+  "segments": [
+    {
+      "code": "def joinDash(a, b):",
+      "explanation": "Defines `joinDash`, taking two words.",
+      "visual": {
+        "kind": "function",
+        "name": "joinDash",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "\"Joey\"",
+            "type": "text"
+          },
+          {
+            "name": "b",
+            "shape": "\"hops\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"a-b\""
+      }
+    },
+    {
+      "code": "    return a + \"-\" + b",
+      "explanation": "Join them with a dash in the middle and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "a + \"-\" + b",
+        "to": "\"Joey-hops\"",
+        "label": "glue with a dash"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

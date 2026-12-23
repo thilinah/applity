@@ -1,0 +1,48 @@
+{
+  "uid": "zr_518a5628796761c5e840",
+  "moduleId": null,
+  "title": "Reverse a string",
+  "slug": "standalone/a9-reverse-string",
+  "description": "Return the characters of `s` in the opposite order.\n\n**Examples:**\n- `reverse(\"cat\") → \"tac\"`\n\n_Implement the function `reverse` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def reverse(s):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "cat"
+      ],
+      "expected": "tac"
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "olleh"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a"
+    },
+    {
+      "args": [
+        "Applity"
+      ],
+      "expected": "ytilppA"
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 24,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "reverse",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

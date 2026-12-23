@@ -1,0 +1,48 @@
+{
+  "uid": "zr_a253c4c0aabd7fd1c849",
+  "moduleId": null,
+  "title": "Run-length decode",
+  "slug": "standalone/a15-rle-decode",
+  "description": "Decode strings produced by the encode-format `a3b2c1` (a single character followed by its run length, which can be multiple digits). Return the expanded string.\n\n**Examples:**\n- `rle_decode(\"a3b2c1\") → \"aaabbc\"`\n\n_Implement the function `rle_decode` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def rle_decode(s):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "a3b2c1"
+      ],
+      "expected": "aaabbc"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "x7"
+      ],
+      "expected": "xxxxxxx"
+    },
+    {
+      "args": [
+        "a1b1c1"
+      ],
+      "expected": "abc"
+    },
+    {
+      "args": [
+        "a10"
+      ],
+      "expected": "aaaaaaaaaa"
+    }
+  ],
+  "maxScore": 85,
+  "sortOrder": 98,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "rle_decode",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

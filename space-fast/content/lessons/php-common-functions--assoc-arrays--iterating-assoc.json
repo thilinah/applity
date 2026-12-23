@@ -1,0 +1,140 @@
+{
+  "uid": "zr_0c0d5d41cf24330e73db",
+  "moduleId": "zr_5cf52702eedc2e9a87fe",
+  "title": "Iterating associative arrays",
+  "slug": "php-common-functions/assoc-arrays/iterating-assoc",
+  "content": "# Looping over a map\n\n`array_keys`, `array_values`, and `foreach as $k => $v` cover the jobs.",
+  "starterCode": "",
+  "coachTip": "Looping `as $k => $v` gives the key and value at once.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop keys",
+      "instructions": "Loop `$prices` and print each key on its own line (loop `as $k => $v`).\n\n**Expected output:**\n```\ntea\ncoffee\n```",
+      "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+      "expectedOutput": "tea\ncoffee",
+      "hint": "foreach ($prices as $k => $v)",
+      "codeCheck": {
+        "include": [
+          "=> $v"
+        ],
+        "message": "Make sure your code actually uses `=> $v` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Loop entries",
+      "instructions": "Loop `$prices` and print `name cost` per line.\n\n**Expected output:**\n```\ntea 2\ncoffee 3\n```",
+      "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+      "expectedOutput": "tea 2\ncoffee 3",
+      "hint": "foreach ($prices as $name => $cost)",
+      "codeCheck": {
+        "include": [
+          "=> $cost"
+        ],
+        "message": "Make sure your code actually uses `=> $cost` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sum the values",
+      "instructions": "Print the total of `$cart`'s values with `array_sum`.\n\n**Expected output:**\n```\n35\n```",
+      "starterCode": "$cart = [\"a\" => 10, \"b\" => 25];\n// Write your code here\n",
+      "expectedOutput": "35",
+      "hint": "array_sum($cart)",
+      "codeCheck": {
+        "include": [
+          "array_sum("
+        ],
+        "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Largest value",
+      "instructions": "Print the largest value in `$scores` with `max`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "$scores = [\"a\" => 4, \"b\" => 9, \"c\" => 1];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "max($scores) works on the values.",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sort by key",
+      "instructions": "Sort `$inv` by key with `ksort`, then print it as JSON.\n\n**Expected output:**\n```\n{\"apple\":3,\"pear\":5}\n```",
+      "starterCode": "$inv = [\"pear\" => 5, \"apple\" => 3];\n// Write your code here\n",
+      "expectedOutput": "{\"apple\":3,\"pear\":5}",
+      "hint": "ksort sorts by key in place.",
+      "codeCheck": {
+        "include": [
+          "ksort("
+        ],
+        "message": "Make sure your code actually uses `ksort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Find the key for a value",
+      "instructions": "Print the key in `$ages` whose value is `30`, using `array_search`.\n\n**Expected output:**\n```\nmo\n```",
+      "starterCode": "$ages = [\"mo\" => 30, \"jo\" => 25];\n// Write your code here\n",
+      "expectedOutput": "mo",
+      "hint": "array_search(30, $ages)",
+      "codeCheck": {
+        "include": [
+          "array_search("
+        ],
+        "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Values to a list",
+      "instructions": "Print `array_values($inv)` as JSON.\n\n**Expected output:**\n```\n[3,5]\n```",
+      "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+      "expectedOutput": "[3,5]",
+      "hint": "array_values($inv)",
+      "codeCheck": {
+        "include": [
+          "array_values("
+        ],
+        "message": "Make sure your code actually uses `array_values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Tally values",
+      "instructions": "Count each letter in `$letters` with `array_count_values`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+      "starterCode": "$letters = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":3,\"b\":1}",
+      "hint": "array_count_values tallies occurrences.",
+      "codeCheck": {
+        "include": [
+          "array_count_values("
+        ],
+        "message": "Make sure your code actually uses `array_count_values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

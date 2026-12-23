@@ -1,0 +1,92 @@
+{
+  "uid": "zr_7e1273f205aa254de60f",
+  "moduleId": "zr_540b560b2e99ca13a76d",
+  "title": "Numbers 🔢",
+  "slug": "python-for-joeys/counting-hops/numbers",
+  "content": "# 🔢 Numbers!\n\nNumbers don't need quotes. And Python can do maths for you! Try **+** to add. 🦘",
+  "starterCode": "",
+  "coachTip": "Numbers go WITHOUT quotes. print(2 + 3) shows 5! 🦘",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Show a number",
+      "instructions": "Make Python show the number **7** (numbers have no quotes!).\n\n**Python should show:**\n```\n7\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "print(7)",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add them up",
+      "instructions": "Make Python add **2 + 3** and show the answer.\n\n**Python should show:**\n```\n5\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "print(2 + 3)",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Use `+` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Big add",
+      "instructions": "Make Python add **10 + 10**.\n\n**Python should show:**\n```\n20\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "print(10 + 10)",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Use `+` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Take away",
+      "instructions": "Make Python work out **5 - 2** (take away).\n\n**Python should show:**\n```\n3\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "print(5 - 2)",
+      "codeCheck": {
+        "include": [
+          "-"
+        ],
+        "message": "Use `-` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add three",
+      "instructions": "Make Python add **3 + 4 + 5**.\n\n**Python should show:**\n```\n12\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "print(3 + 4 + 5)",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Use `+` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 5
+    }
+  ]
+}

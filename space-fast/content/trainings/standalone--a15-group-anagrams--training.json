@@ -1,0 +1,59 @@
+{
+  "uid": "zr_f9a0f91a1c7bcfd212e8",
+  "challengeId": "zr_3a2a9c49d2b2df4c7e16",
+  "title": "Group by first letter",
+  "slug": "standalone/a15-group-anagrams/training",
+  "language": "python",
+  "description": "Group words by their first letter; return sorted groups. e.g. `[\"ant\",\"bee\",\"ann\",\"bat\"]` → `[[\"ann\",\"ant\"],[\"bat\",\"bee\"]]`.",
+  "intro": "Here's a **simpler, related** problem that uses the same starting idea. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** **group items into a map** by a chosen key.\n\n1. For each word, pick a key (here, its first letter).\n2. Append the word to that key's list.\n3. Sort each group and the overall list.\n\nThe map collects everything that shares a key. **Grouping anagrams** uses each word's **sorted letters** as the key instead — then anagrams naturally land in the same bucket.",
+  "segments": [
+    {
+      "code": "def groupByFirstLetter(words):",
+      "explanation": "Defines the function, taking a list of words.",
+      "visual": {
+        "kind": "function",
+        "name": "groupByFirstLetter",
+        "inputs": [
+          {
+            "name": "words",
+            "shape": "[\"ant\",\"bee\",…]",
+            "type": "list"
+          }
+        ],
+        "output": "list of groups"
+      }
+    },
+    {
+      "code": "    groups = {}\n    for w in words:\n        key = w[0] if w else \"\"\n        groups.setdefault(key, []).append(w)",
+      "explanation": "Bucket each word under its key.",
+      "visual": {
+        "kind": "transform",
+        "from": "key",
+        "to": "w[0]",
+        "title": "group by first letter"
+      }
+    },
+    {
+      "code": "    result = [sorted(g) for g in groups.values()]",
+      "explanation": "Sort within each group.",
+      "visual": {
+        "kind": "transform",
+        "from": "groups",
+        "to": "{a:[…], b:[…]}",
+        "title": "collected"
+      }
+    },
+    {
+      "code": "    return sorted(result)",
+      "explanation": "Sort the groups and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[[…], […]]",
+        "title": "sorted"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

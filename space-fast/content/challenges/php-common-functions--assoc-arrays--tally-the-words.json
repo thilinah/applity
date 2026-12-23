@@ -1,0 +1,87 @@
+{
+  "uid": "zr_7095967d04acbadb7e91",
+  "moduleId": "zr_5cf52702eedc2e9a87fe",
+  "title": "Tally the Words",
+  "slug": "php-common-functions/assoc-arrays/tally-the-words",
+  "description": "# Tally the Words\n\nCount how many times each word appears in `words`. Return a map of word → count.\n\n**Examples:**\n- `tally([\"a\", \"b\", \"a\"])` → `{\"a\": 2, \"b\": 1}`\n- `tally([\"x\"])` → `{\"x\": 1}`\n- `tally([\"red\", \"blue\", \"red\", \"red\"])` → `{\"red\": 3, \"blue\": 1}`\n\n_Implement the function `tally` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function tally($words) {\n  // Return [\"word\" => count].\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": {
+        "a": 2,
+        "b": 1
+      },
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": {
+        "x": 1
+      },
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "red",
+          "blue",
+          "red",
+          "red"
+        ]
+      ],
+      "expected": {
+        "red": 3,
+        "blue": 1
+      },
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "one",
+          "two",
+          "two"
+        ]
+      ],
+      "expected": {
+        "one": 1,
+        "two": 2
+      },
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          "go",
+          "go",
+          "stop",
+          "go"
+        ]
+      ],
+      "expected": {
+        "go": 3,
+        "stop": 1
+      },
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 14,
+  "functionName": "tally",
+  "visibleTestCount": 3,
+  "topic": "dictionaries"
+}

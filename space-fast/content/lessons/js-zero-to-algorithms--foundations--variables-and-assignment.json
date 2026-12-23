@@ -1,0 +1,368 @@
+{
+  "uid": "zr_9fd1bb8dd17aba959bcb",
+  "moduleId": "zr_bcb9656c51389dd3046b",
+  "title": "Variables & Assignment",
+  "slug": "js-zero-to-algorithms/foundations/variables-and-assignment",
+  "content": "# 📦 Variables & Assignment — Boxes that remember stuff\n\n## 🎒 The \"lunchbox\" idea\n\nA **variable** is a labelled box. You write `let` to make one, the name is the label, and `=` puts something inside.\n\n```javascript\nlet score = 10;\nconsole.log(score);    // 10\nscore = 25;\nconsole.log(score);    // 25\n```\n\nRead out loud: *\"let score equal 10. Show score. Score equals 25. Show score.\"*\n\n> ⚠️ **`=` is NOT \"is equal to\" in code!** In maths it is. In JS, `=` means *\"take what's on the right and put it into the box on the left.\"* That's why `score = score + 1;` works — it means *\"open the box, add 1, put it back.\"*\n\n---\n\n## 🔒 `let` vs `const` — change vs lock\n\nJS gives you **two** ways to declare variables:\n\n| Keyword | Behaviour | Use when… |\n|---|---|---|\n| `let` | can be changed later | the value will update (score, count) |\n| `const` | locked — can never be reassigned | the value never changes (PI, NAMES) |\n\n```javascript\nlet score = 10;\nscore = 20;                  // ✅ allowed\n\nconst PI = 3.14159;\nPI = 4;                      // 💥 TypeError: Assignment to constant variable\n```\n\n> 🎯 **Pro habit:** start with `const`. Only switch to `let` when you actually need to change the value. It makes your code easier to trust.\n\n---\n\n## 🪄 Updating a variable using itself\n\n```javascript\nlet score = 10;\nscore = score + 5;\nconsole.log(score);    // 15\n```\n\nStep-by-step:\n\n1. `score` starts at **10**.\n2. `score = score + 5` computes `10 + 5 = 15` and puts it back.\n\nShorter forms (everywhere in real JS):\n\n| Long way | Short way |\n|---|---|\n| `score = score + 1;` | `score += 1;` or `score++;` |\n| `score = score - 2;` | `score -= 2;` |\n| `score = score * 3;` | `score *= 3;` |\n| `score = score / 2;` | `score /= 2;` |\n\n`score++` (just +1) is one of the most-typed lines in all of JavaScript.\n\n---\n\n## 🎯 Naming rules\n\n- ✅ Start with a letter, `_`, or `$`.\n- ✅ Then letters, digits, underscores.\n- ❌ No spaces (`my score` invalid).\n- ❌ Can't start with a digit.\n- ⚠️ **Case matters!** `score` and `Score` are different.\n\nPick names that explain themselves:\n\n| Mystery 🤔 | Helpful 🎉 |\n|---|---|\n| `let x = 10;` | `let age = 10;` |\n| `let a = \"Sam\";` | `let name = \"Sam\";` |\n\n---\n\n## 📸 Snapshot, not a link (for simple values)\n\nCopying a number or string into another variable copies the value:\n\n```javascript\nlet a = 7;\nlet b = a;\na = 100;\nconsole.log(a);   // 100\nconsole.log(b);   // 7\n```\n\nWhen `b = a;` ran, `a` was 7, so `b` got 7. After that, `b` doesn't care what `a` does.\n\n(For arrays and objects, things work differently — we'll see that later.)\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🧮 Make a variable, change it, print it.\n- 🎮 Track a score that goes up and down.\n- 🔒 Practise using `const` for values that shouldn't change.\n- 🚀 Final step: combine these ideas. Finishing it unlocks the next lesson!\n\n> 💡 Mixing up `=` (assign) and `===` (compare — next module) is the **#1 mistake every coder makes**. Just check, fix, run again.\n",
+  "starterCode": "",
+  "coachTip": "A variable is a labelled box 📦. Remember: `=` means *put this in the box*, NOT *is equal to*. Pick names that explain what they hold (`score`, not `x`).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Store and show",
+      "instructions": "Create `let score = 10;` then log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "score",
+          "console.log"
+        ],
+        "message": "let score = 10; then console.log(score)."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Change it",
+      "instructions": "Create `let x = 5;`, then change it to **12**, then log `x`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "x"
+        ],
+        "message": "Reassign x to 12."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Area from variables",
+      "instructions": "Create `let width = 5, height = 3;`, then log their product.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "width",
+          "height",
+          "*"
+        ],
+        "message": "console.log(width * height)."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add to a variable",
+      "instructions": "Create `let coins = 100;`, then `coins = coins + 50;`, then log `coins`.",
+      "starterCode": "let coins = 100;\n// add 50, then log\n",
+      "expectedOutput": "150",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "coins",
+          "+"
+        ],
+        "exclude": [
+          "150"
+        ],
+        "message": "Update coins with +."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Take damage",
+      "instructions": "Create `let hp = 20;`, subtract 8, then log `hp`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "hp",
+          "-"
+        ],
+        "exclude": [
+          "12"
+        ],
+        "message": "Subtract from hp."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Double it",
+      "instructions": "Create `let n = 7;`, double it with `n = n * 2;`, then log `n`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "n",
+          "*"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Double n."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Add two variables",
+      "instructions": "Create `let a = 3, b = 4;`, then log their sum.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b",
+          "+"
+        ],
+        "exclude": [
+          "7"
+        ],
+        "message": "console.log(a + b)."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "The snapshot puzzle",
+      "instructions": "Create `let a = 3;`, then `let b = a;`, then change `a` to 10. Log `b`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b"
+        ],
+        "message": "b copied the value 3."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Swap two values",
+      "instructions": "`let x = 1, y = 2;`. Swap them with a temp variable, then log `x` and `y` on one line (`console.log(x, y)`).",
+      "starterCode": "let x = 1, y = 2;\n// swap with a temp, then console.log(x, y)\n",
+      "expectedOutput": "2 1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "temp"
+        ],
+        "message": "Use a temp variable."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Add-and-assign (+=)",
+      "instructions": "Create `let count = 0;`, use `+=` to add **5**, then log `count`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "message": "Use the += operator."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Multiply-and-assign (*=)",
+      "instructions": "Create `let total = 3;`, use `*=` to multiply by **4**, then log `total`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*="
+        ],
+        "message": "Use the *= operator."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Store text",
+      "instructions": "Create `let name = \"Sam\";` then log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "name"
+        ],
+        "message": "Store the string in name."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Three updates",
+      "instructions": "Create `let x = 2;`. Add 3, then multiply by 2, then log `x`.",
+      "starterCode": "let x = 2;\n// add 3, then multiply by 2, then log\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "x",
+          "+",
+          "*"
+        ],
+        "message": "2 -> 5 -> 10."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a total",
+      "instructions": "Create `let total = 0;`. Add 4, then add 6, then log `total`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "total",
+          "+"
+        ],
+        "message": "Expected: 10."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: make a variable",
+      "instructions": "Create `let age = 16;` and log it.",
+      "starterCode": "// create age and log it\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "age"
+        ],
+        "message": "let age = 16; console.log(age)."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: rectangle area",
+      "instructions": "Create `let width = 8, height = 6;`, then log the area.",
+      "starterCode": "// log the area\n",
+      "expectedOutput": "48",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "width",
+          "height",
+          "*"
+        ],
+        "exclude": [
+          "48"
+        ],
+        "message": "console.log(width * height)."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: bank update",
+      "instructions": "Create `let balance = 50;`, add 30, then log it.",
+      "starterCode": "let balance = 50;\n// add 30, then log\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "balance",
+          "+"
+        ],
+        "exclude": [
+          "80"
+        ],
+        "message": "Update balance with +."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: swap, two lines",
+      "instructions": "`let a = 7, b = 2;`. Swap with a temp, then log `a` then `b` (two lines).",
+      "starterCode": "let a = 7, b = 2;\n// swap, then log a then b\n",
+      "expectedOutput": "2\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "temp"
+        ],
+        "message": "Use a temp variable."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: counter with +=",
+      "instructions": "Create `let score = 0;`. Use `+=` to add 10 three times, then log `score`.",
+      "starterCode": "let score = 0;\n// add 10 three times with +=\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+="
+        ],
+        "message": "Expected: 30."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: total then discount",
+      "instructions": "`let price = 12, qty = 4;`. Log the total, then on the next line the total minus a 5 discount.",
+      "starterCode": "let price = 12, qty = 4;\n// total, then total - 5\n",
+      "expectedOutput": "48\n43",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "price",
+          "qty",
+          "*",
+          "-"
+        ],
+        "message": "Expected: 48 then 43."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

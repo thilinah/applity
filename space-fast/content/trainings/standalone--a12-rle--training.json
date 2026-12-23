@@ -1,0 +1,62 @@
+{
+  "uid": "zr_e98368ece9ebb29b5715",
+  "challengeId": "zr_0d4c49a293a3f95d2e2c",
+  "title": "Count the runs",
+  "slug": "standalone/a12-rle/training",
+  "language": "python",
+  "description": "Return how many runs of consecutive equal characters are in `s`. e.g. `countRuns(\"aaabbc\")` → `3`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** scan for **boundaries** between consecutive equal characters.\n\n1. An empty string has 0 runs.\n2. Start with 1 run; each time a character differs from the one before, a new run begins.\n3. Return the run count.\n\nThe diagram marks where runs change. **Run-length encoding** builds `char + count` for each run instead of just counting them.",
+  "segments": [
+    {
+      "code": "def countRuns(s):",
+      "explanation": "Defines the function, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "countRuns",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"aaabbc\"",
+            "type": "text"
+          }
+        ],
+        "output": "number of runs"
+      }
+    },
+    {
+      "code": "    if s == \"\":\n        return 0",
+      "explanation": "Empty string → 0 runs.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"\"",
+        "to": "0",
+        "title": "empty case"
+      }
+    },
+    {
+      "code": "    runs = 1\n    for i in range(1, len(s)):\n        if s[i] != s[i - 1]:\n            runs += 1",
+      "explanation": "Start at 1; a new run begins whenever a char differs from the previous.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "aaa",
+          "bb",
+          "c"
+        ],
+        "label": "3 runs"
+      }
+    },
+    {
+      "code": "    return runs",
+      "explanation": "Return the run count.",
+      "visual": {
+        "kind": "transform",
+        "from": "runs",
+        "to": "3",
+        "title": "count"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

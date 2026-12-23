@@ -1,0 +1,140 @@
+{
+  "uid": "zr_83413179c4eecb0ff804",
+  "moduleId": "zr_d83897843407fbc27d2f",
+  "title": "Converting and rounding",
+  "slug": "python-common-functions/numbers/converting-numbers",
+  "content": "# Converting numbers\n\nParse text into numbers and round results.",
+  "starterCode": "",
+  "coachTip": "`round(x, n)` rounds to n decimal places.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Text to int",
+      "instructions": "Use `int()` to convert `\"42\"` and print double it.\n\n**Expected output:**\n```\n84\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "84",
+      "hint": "int(\"42\") is the number 42.",
+      "codeCheck": {
+        "include": [
+          "int("
+        ],
+        "message": "Make sure your code actually uses `int` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Text to float",
+      "instructions": "Use `float()` to convert `\"3.14\"` and print it.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "float(\"3.14\")",
+      "codeCheck": {
+        "include": [
+          "float("
+        ],
+        "message": "Make sure your code actually uses `float` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Round to whole",
+      "instructions": "Print `round(3.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "round(3.7) -> 4",
+      "codeCheck": {
+        "include": [
+          "round("
+        ],
+        "message": "Make sure your code actually uses `round` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Round to 2 decimals",
+      "instructions": "Print `round(3.14159, 2)`.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "round(3.14159, 2)",
+      "codeCheck": {
+        "include": [
+          "round("
+        ],
+        "message": "Make sure your code actually uses `round` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Absolute value",
+      "instructions": "Print the absolute value of `-8`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "abs(-8) -> 8",
+      "codeCheck": {
+        "include": [
+          "abs("
+        ],
+        "message": "Make sure your code actually uses `abs` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Number to string",
+      "instructions": "Use `str()` so you can print `\"Score: \" + str(score)`.\n\n**Expected output:**\n```\nScore: 99\n```",
+      "starterCode": "score = 99\n# Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "Concatenation needs a string: str(score).",
+      "codeCheck": {
+        "include": [
+          "str("
+        ],
+        "message": "Make sure your code actually uses `str` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Truncate via int",
+      "instructions": "Print `int(5.9)` — converting a float to int chops the decimals.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "int(5.9) -> 5",
+      "codeCheck": {
+        "include": [
+          "int("
+        ],
+        "message": "Make sure your code actually uses `int` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Divide and remainder at once",
+      "instructions": "Print `divmod(17, 5)` — the quotient and remainder as a pair.\n\n**Expected output:**\n```\n(3, 2)\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "(3, 2)",
+      "hint": "divmod(17, 5) -> (3, 2)",
+      "codeCheck": {
+        "include": [
+          "divmod("
+        ],
+        "message": "Make sure your code actually uses `divmod` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "uid": "zr_ecf36a5a39ab4728aaee",
+  "challengeId": "zr_dcb1180a98744325438b",
+  "title": "Say goodbye",
+  "slug": "standalone/a7-say-hello/training",
+  "language": "python",
+  "description": "Return a goodbye `\"Bye, <name>!\"`. e.g. `farewell(\"Sam\")` → `\"Bye, Sam!\"`.",
+  "intro": "The challenge says **hello**. Here's a **goodbye** — same f-string. 👇",
+  "summary": "**The idea:** *fill in a template* with an f-string.\n\n1. Drop the name into the goodbye phrase and return.\n\nChange the words for a hello, a cheer, or any message.",
+  "segments": [
+    {
+      "code": "def farewell(name):",
+      "explanation": "Defines `farewell`, taking a `name`.",
+      "visual": {
+        "kind": "function",
+        "name": "farewell",
+        "inputs": [
+          {
+            "name": "name",
+            "shape": "\"Sam\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"Bye, Sam!\""
+      }
+    },
+    {
+      "code": "    return f\"Bye, {name}!\"",
+      "explanation": "An f-string slots the name into the text.",
+      "visual": {
+        "kind": "transform",
+        "from": "f\"Bye, {name}!\"",
+        "to": "\"Bye, Sam!\"",
+        "label": "name=\"Sam\""
+      }
+    }
+  ],
+  "sortOrder": 1
+}

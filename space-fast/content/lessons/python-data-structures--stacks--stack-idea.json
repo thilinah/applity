@@ -1,0 +1,100 @@
+{
+  "uid": "zr_ddf3720af608ea792f55",
+  "moduleId": "zr_98f3bfbbb63d14ba8a1b",
+  "title": "The stack idea (LIFO)",
+  "slug": "python-data-structures/stacks/stack-idea",
+  "content": "# 🥞 Stacks — Last In, First Out\n\nImagine a stack of pancakes. You can only **add a pancake to the top**, and you can only **eat the top pancake**. You can't grab one from the middle without making a mess. 🥞\n\nThat's a **stack**. The nickname is **LIFO** — *Last In, First Out*. Whatever you pushed in last is the first thing to come out.\n\nYou use stacks every day without realising:\n\n- ⏪ **Ctrl+Z** in your editor — every action you do gets pushed on a stack; Undo pops the top one off.\n- 🌐 **Browser Back button** — every page you visit is pushed; Back pops you back one.\n- ⚙️ **Function calls in code** — every time a function calls another, the call gets pushed on the \"call stack.\"\n\nIn Python we just use a list — `.append` is push, `.pop` is pop.\n",
+  "starterCode": "",
+  "coachTip": "Stacks = pancakes 🥞. Last In, First Out. Used everywhere: Undo, browser Back, function calls. In Python, a list does the job.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Push three pancakes",
+      "instructions": "Start with an empty list. Append `\"🥞\"`, `\"🥬\"`, `\"🧀\"`. Print the stack.",
+      "starterCode": "stack = []\nstack.append(\"🥞\")\nstack.append(\"🥬\")\nstack.append(\"🧀\")\nprint(stack)\n",
+      "expectedOutput": "['🥞', '🥬', '🧀']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Push three pancakes",
+      "instructions": "Start with an empty list. Append `\"🥞\"`, `\"🥬\"`, `\"🧀\"`. Print the stack.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "stack = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['🥞', '🥬', '🧀']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Peek the top",
+      "instructions": "The top is `stack[-1]` — look but don't take.",
+      "starterCode": "stack = [\"🥞\", \"🥬\", \"🧀\"]\n# print the top of the stack without removing it\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Peek the top",
+      "instructions": "The top is `stack[-1]` — look but don't take.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "stack = [\"🥞\", \"🥬\", \"🧀\"]\n# print the top of the stack without removing it\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Pop the top",
+      "instructions": "Use `.pop()` to remove and return the top. Print what came off, then print the stack.",
+      "starterCode": "stack = [\"🥞\", \"🥬\", \"🧀\"]\ntop = stack.pop()\nprint(top)\nprint(stack)\n",
+      "expectedOutput": "🧀\n['🥞', '🥬']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Pop the top",
+      "instructions": "Use `.pop()` to remove and return the top. Print what came off, then print the stack.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "stack = [\"🥞\", \"🥬\", \"🧀\"]\ntop = stack.pop()\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🧀\n['🥞', '🥬']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Browser Back simulator",
+      "instructions": "Visit three pages by pushing. Then click Back twice (`.pop()` twice). Print which page you're on (the top).",
+      "starterCode": "history = []\nhistory.append(\"home\")\nhistory.append(\"about\")\nhistory.append(\"contact\")\nhistory.pop()        # back\nhistory.pop()        # back\nprint(history[-1])\n",
+      "expectedOutput": "home",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Browser Back simulator",
+      "instructions": "Visit three pages by pushing. Then click Back twice (`.pop()` twice). Print which page you're on (the top).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "history = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "home",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

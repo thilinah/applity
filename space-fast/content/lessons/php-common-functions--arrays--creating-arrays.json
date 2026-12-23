@@ -1,0 +1,140 @@
+{
+  "uid": "zr_ff3453bd477d5cb23425",
+  "moduleId": "zr_3bea93e1d4457903ea77",
+  "title": "Creating and accessing",
+  "slug": "php-common-functions/arrays/creating-arrays",
+  "content": "# Arrays as lists\n\nAn ordered, mutable list, indexed from 0. Use `json_encode` to print arrays.",
+  "starterCode": "",
+  "coachTip": "Append with `$arr[] = $value;`.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Count items",
+      "instructions": "Print how many items are in `$colors`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "count($colors)",
+      "codeCheck": {
+        "include": [
+          "count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Read by index",
+      "instructions": "Print the second item (index 1) of `$colors`.\n\n**Expected output:**\n```\ngreen\n```",
+      "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+      "expectedOutput": "green",
+      "hint": "$colors[1]",
+      "codeCheck": {
+        "include": [
+          "$colors["
+        ],
+        "message": "Make sure your code actually uses `$colors[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Last item",
+      "instructions": "Print the last item of `$queue` using its count.\n\n**Expected output:**\n```\nthird\n```",
+      "starterCode": "$queue = [\"first\", \"second\", \"third\"];\n// Write your code here\n",
+      "expectedOutput": "third",
+      "hint": "$queue[count($queue) - 1]",
+      "codeCheck": {
+        "include": [
+          "count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Slice",
+      "instructions": "Print `array_slice($letters, 1, 2)` as JSON.\n\n**Expected output:**\n```\n[\"b\",\"c\"]\n```",
+      "starterCode": "$letters = [\"a\", \"b\", \"c\", \"d\", \"e\"];\n// Write your code here\n",
+      "expectedOutput": "[\"b\",\"c\"]",
+      "hint": "array_slice($letters, 1, 2)",
+      "codeCheck": {
+        "include": [
+          "array_slice("
+        ],
+        "message": "Make sure your code actually uses `array_slice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Push",
+      "instructions": "Append `4` to `$nums` with `$nums[]`, then print it as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+      "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3,4]",
+      "hint": "$nums[] = 4;",
+      "codeCheck": {
+        "include": [
+          "$nums[]"
+        ],
+        "message": "Make sure your code actually uses `$nums[]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Membership",
+      "instructions": "Print whether `\"green\"` is in `$colors` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "in_array(\"green\", $colors)",
+      "codeCheck": {
+        "include": [
+          "in_array("
+        ],
+        "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Find a position",
+      "instructions": "Print the index of `\"b\"` in `$votes` using `array_search`.\n\n**Expected output:**\n```\n1\n```",
+      "starterCode": "$votes = [\"a\", \"b\", \"a\"];\n// Write your code here\n",
+      "expectedOutput": "1",
+      "hint": "array_search(\"b\", $votes)",
+      "codeCheck": {
+        "include": [
+          "array_search("
+        ],
+        "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Combine",
+      "instructions": "Print `array_merge($a, $b)` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+      "starterCode": "$a = [1, 2];\n$b = [3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3,4]",
+      "hint": "array_merge($a, $b)",
+      "codeCheck": {
+        "include": [
+          "array_merge("
+        ],
+        "message": "Make sure your code actually uses `array_merge` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

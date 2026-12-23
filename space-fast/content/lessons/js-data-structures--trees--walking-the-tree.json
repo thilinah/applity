@@ -1,0 +1,56 @@
+{
+  "uid": "zr_855a81446f01c03eb82c",
+  "moduleId": "zr_1aac80743c63492acaf7",
+  "title": "Walking the tree (recursion!)",
+  "slug": "js-data-structures/trees/walking-the-tree",
+  "content": "# 🚶 Walking a tree\n\nTo do anything useful with a tree — print everything, count everything, find a node — you need to **walk** it: visit every node from the root downwards.\n\nA tree's shape is naturally recursive (\"a tree is a node with children, which are themselves trees\"). So our walk function is recursive too: visit the current node, then ask each child to do the same.\n",
+  "starterCode": "",
+  "coachTip": "Walking a tree = visit a node, then ask each child to do the same 🚶. Recursion 🌀 fits trees perfectly because trees ARE recursive.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print every node",
+      "instructions": "Walk the tree, printing each name. Use recursion.",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction printTree(node) {\n  console.log(node.name);\n  for (const child of node.children) {\n    printTree(child);\n  }\n}\n\nconst root = new Node(\"root\");\nfor (const n of [\"A\", \"B\"]) {\n  const child = new Node(n);\n  child.addChild(new Node(n + \"1\"));\n  root.addChild(child);\n}\nprintTree(root);\n",
+      "expectedOutput": "root\nA\nA1\nB\nB1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Count every node",
+      "instructions": "Return 1 (for me) + count of every child's subtree.",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction count(node) {\n  let total = 1;\n  for (const child of node.children) {\n    total += count(child);\n  }\n  return total;\n}\n\nconst root = new Node(\"root\");\nfor (const n of [\"A\", \"B\", \"C\"]) {\n  root.addChild(new Node(n));\n}\nconsole.log(count(root));\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count leaves only",
+      "instructions": "A leaf is a node with no children. Count them recursively.",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction leaves(node) {\n  if (node.children.length === 0) return 1;\n  let total = 0;\n  for (const c of node.children) total += leaves(c);\n  return total;\n}\n\nconst root = new Node(\"R\");\nfor (const n of [\"A\", \"B\"]) {\n  const child = new Node(n);\n  child.addChild(new Node(n + \"1\"));\n  child.addChild(new Node(n + \"2\"));\n  root.addChild(child);\n}\nconsole.log(leaves(root));\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find a node by name",
+      "instructions": "Search the tree for a name, return true/false.",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nfunction contains(node, target) {\n  if (node.name === target) return true;\n  for (const c of node.children) {\n    if (contains(c, target)) return true;\n  }\n  return false;\n}\n\nconst root = new Node(\"Music\");\nconst pop = new Node(\"Pop\");\npop.addChild(new Node(\"Espresso\"));\nroot.addChild(pop);\nconsole.log(contains(root, \"Espresso\"));\nconsole.log(contains(root, \"Rap\"));\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

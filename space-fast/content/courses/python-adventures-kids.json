@@ -1,0 +1,13 @@
+{
+  "uid": "zr_e37ff23d3b972befc6fc",
+  "title": "Python Programming Basics",
+  "slug": "python-adventures-kids",
+  "description": "A complete first-programming course, no experience needed. Start from output and variables and build, lesson by lesson, all the way to functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 7,
+  "sortOrder": 0,
+  "difficulty": "BEGINNER"
+}

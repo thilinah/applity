@@ -1,0 +1,358 @@
+{
+  "uid": "zr_3a6ff93e1627f1da1b14",
+  "moduleId": "zr_e5bf63f9a1d62ab4ed63",
+  "title": "Defining & Calling",
+  "slug": "js-zero-to-algorithms/functions/defining-and-calling",
+  "content": "# 🧰 Defining & Calling — Build your own commands\n\n## 🎁 Why functions exist\n\nSo far you've used built-in helpers like `console.log`. They're called **functions**. The brilliant thing: you can **make your own**.\n\nWhen you find yourself writing the same lines again and again, bundle them into a function and **give it a name**. Then call the name whenever you need it.\n\n```javascript\nfunction greet(name) {\n    console.log(`Hi, ${name}! 👋`);\n}\n\ngreet(\"Sam\");\ngreet(\"Lila\");\ngreet(\"Robo-pal\");\n```\n\nOutput:\n```\nHi, Sam! 👋\nHi, Lila! 👋\nHi, Robo-pal! 👋\n```\n\nThree lines of work, written **once**.\n\n---\n\n## 🛠️ The recipe\n\n```\nfunction   name (   parameters   ) {\n    body\n}\n```\n\n| Piece | What it is | Example |\n|---|---|---|\n| `function` | tells JS, \"I'm making one\" | `function` |\n| name | what to call it | `greet` |\n| `( ... )` | inputs | `(name)` |\n| `{ ... }` | the body | `console.log(\\`Hi, ${name}!\\`);` |\n\n**Calling** is just typing the name + brackets: `greet(\"Sam\");`.\n\n> 🧠 **Defining ≠ Calling.** Writing `function greet(...)` builds the tool. `greet(\"Sam\");` uses it. A function never called does nothing.\n\n---\n\n## 📨 Inputs (parameters) and outputs (return)\n\nFunctions can take **inputs** and give back an **output** with `return`:\n\n```javascript\nfunction double(n) {\n    return n * 2;\n}\n\nconst answer = double(7);\nconsole.log(answer);          // 14\nconsole.log(double(5) + 1);   // 11\n```\n\n`return` says, *\"this is the value I hand back.\"* You can store it, do math with it, anything.\n\n| With console.log | With return |\n|---|---|\n| `console.log(double(7));` | works |\n| `const x = double(7);` | only works with `return` |\n| math: `double(7) + 1` | only works with `return` |\n\nIf a function only logs and doesn't return, you can't combine the result.\n\n---\n\n## 🏹 Arrow functions — the modern shortcut\n\nJS has a shorter way to write functions called **arrow functions**:\n\n```javascript\nconst double = (n) => n * 2;\nconst greet = (name) => console.log(`Hi, ${name}!`);\n\nconsole.log(double(7));    // 14\ngreet(\"Sam\");              // Hi, Sam!\n```\n\nThe `=>` (the \"arrow\") replaces the word `function` and the curly braces (if there's just one expression).\n\n| Long way | Arrow way |\n|---|---|\n| `function add(a, b) { return a + b; }` | `const add = (a, b) => a + b;` |\n| `function shout(s) { return s.toUpperCase(); }` | `const shout = (s) => s.toUpperCase();` |\n\nArrow functions are used **everywhere** in modern JS. We'll meet them again.\n\n---\n\n## 🧪 A \"real\" function — isEven\n\n```javascript\nfunction isEven(n) {\n    return n % 2 === 0;\n}\n\nconsole.log(isEven(8));    // true\nconsole.log(isEven(7));    // false\n```\n\n`isEven` returns a **boolean**, so it fits straight into an `if`:\n\n```javascript\nif (isEven(10)) {\n    console.log(\"10 is even\");\n}\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🧰 Define functions with `function` and with arrow syntax.\n- 📨 Use parameters to pass inputs.\n- ↩️ Use `return` to send a value back.\n- 🚀 Final step: write a function that solves a small puzzle, use it twice. Solving it unlocks the next lesson!\n\n> 💡 **A function should do ONE thing well.** If yours is doing three different jobs, split it into three.\n",
+  "starterCode": "",
+  "coachTip": "Build your own commands with `function` 🧰. Parameters are inputs; `return` sends a value back. A good function does ONE thing well.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Define and call",
+      "instructions": "Define a function `greet()` that logs `Hello!`. Then call it.",
+      "starterCode": "// define greet(), then call it\n",
+      "expectedOutput": "Hello!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Define with function, then call greet()."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A parameter",
+      "instructions": "Define `greet(name)` that logs `Hi ` + name. Call `greet(\"Sam\")`.",
+      "starterCode": "// define greet(name), then call it\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Use a parameter and call it."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Return a sum",
+      "instructions": "Define `add(a, b)` returning `a + b`. Log `add(3, 4)`.",
+      "starterCode": "// define add, log add(3, 4)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Use return."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Double",
+      "instructions": "Define `double(n)` returning `n * 2`. Log `double(5)`.",
+      "starterCode": "// define double, log double(5)\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return n * 2."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Area",
+      "instructions": "Define `area(w, h)` returning `w * h`. Log `area(4, 5)`.",
+      "starterCode": "// define area, log area(4, 5)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return w * h."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Call twice",
+      "instructions": "Define `cheer()` that logs `Go!`. Call it twice.",
+      "starterCode": "// define cheer, call twice\n",
+      "expectedOutput": "Go!\nGo!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call it on two lines."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Greet two people",
+      "instructions": "Define `greet(name)` that logs `Hi ` + name. Call it for `\"Ann\"` and `\"Ben\"`.",
+      "starterCode": "// define greet, call for Ann and Ben\n",
+      "expectedOutput": "Hi Ann\nHi Ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call greet twice."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Square return",
+      "instructions": "Define `square(n)` returning `n * n`. Log `square(6)`.",
+      "starterCode": "// define square, log square(6)\n",
+      "expectedOutput": "36",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return n * n."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Subtract",
+      "instructions": "Define `sub(a, b)` returning `a - b`. Log `sub(10, 3)`.",
+      "starterCode": "// define sub, log sub(10, 3)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "-"
+        ],
+        "message": "Return a - b."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Store the result",
+      "instructions": "Define `add(a, b)` returning the sum. Store `add(2, 5)` in `result` and log it.",
+      "starterCode": "// define add, store result, log it\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "result"
+        ],
+        "message": "Store the returned value."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Two-parameter greeting",
+      "instructions": "Define `greet(greeting, name)` returning `greeting + \", \" + name`. Log `greet(\"Hi\", \"Sam\")`.",
+      "starterCode": "// two-parameter greeting\n",
+      "expectedOutput": "Hi, Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Join greeting and name."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Triple",
+      "instructions": "Define `triple(n)` returning `n * 3`. Log `triple(4)`.",
+      "starterCode": "// define triple, log triple(4)\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return n * 3."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Bigger of two",
+      "instructions": "Define `bigger(a, b)` returning the larger. Log `bigger(7, 3)`.",
+      "starterCode": "// define bigger(a, b)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "if"
+        ],
+        "message": "Use an if to compare."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Make a label",
+      "instructions": "Define `makeLabel(name)` returning `\"Hello \" + name + \"!\"`. Log `makeLabel(\"Maya\")`.",
+      "starterCode": "// define makeLabel\n",
+      "expectedOutput": "Hello Maya!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Build and return the text."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: isEven",
+      "instructions": "Define `isEven(n)` returning a boolean. Log `isEven(4)` then `isEven(7)` (two lines).",
+      "starterCode": "// define isEven, test 4 and 7\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "%"
+        ],
+        "message": "Return n % 2 === 0."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: cube",
+      "instructions": "Define `cube(n)` returning `n * n * n`. Log `cube(3)`.",
+      "starterCode": "// define cube, log cube(3)\n",
+      "expectedOutput": "27",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "*"
+        ],
+        "message": "Return n * n * n."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: greet many",
+      "instructions": "Define `greet(name)` that logs `Welcome ` + name. Call it for `\"A\"`, `\"B\"`, `\"C\"`.",
+      "starterCode": "// define greet, call for A, B, C\n",
+      "expectedOutput": "Welcome A\nWelcome B\nWelcome C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function"
+        ],
+        "message": "Call greet three times."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: perimeter",
+      "instructions": "Define `perimeter(w, h)` returning `2 * (w + h)`. Log `perimeter(3, 5)`.",
+      "starterCode": "// define perimeter\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return"
+        ],
+        "message": "Return 2 * (w + h)."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: shout",
+      "instructions": "Define `shout(word)` returning `word.toUpperCase()`. Log `shout(\"hi\")`.",
+      "starterCode": "// define shout\n",
+      "expectedOutput": "HI",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "toUpperCase"
+        ],
+        "message": "Return word.toUpperCase()."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: add three",
+      "instructions": "Define `add3(a, b, c)` returning `a + b + c`. Log `add3(2, 3, 4)`.",
+      "starterCode": "// define add3\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "return",
+          "+"
+        ],
+        "message": "Return a + b + c."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

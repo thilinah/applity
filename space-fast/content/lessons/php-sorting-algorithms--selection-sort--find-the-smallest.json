@@ -1,0 +1,56 @@
+{
+  "uid": "zr_1aeaf7c272c33141c82d",
+  "moduleId": "zr_fe7007c36dbc92516021",
+  "title": "Find the smallest",
+  "slug": "php-sorting-algorithms/selection-sort/find-the-smallest",
+  "content": "# 🎯 Find the smallest\n\nSelection sort relies on one move: **find the smallest** and bring it to the front. So before we sort anything, let's learn how to *find* it.\n\nPHP has `min()` built in. But the algorithm needs to do it manually, because that's how real algorithms work under the hood — and because once we know the **position** of the smallest, we can swap it.\n",
+  "starterCode": "",
+  "coachTip": "Selection sort starts with finding the smallest 🎯. PHP has `min()`, but we'll also do it by hand because the algorithm needs the INDEX, not just the value.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Use min()",
+      "instructions": "Print the smallest number in the array using PHP's `min()`.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n// echo the smallest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Find its position",
+      "instructions": "Use `array_search` to print *where* the smallest is.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n// echo the index of the smallest (array_search + min)\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Find smallest by hand",
+      "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$smallestPos = 0;\nfor ($i = 1; $i < count($nums); $i++) {\n    if ($nums[$i] < $nums[$smallestPos]) {\n        $smallestPos = $i;\n    }\n}\necho $smallestPos;\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find smallest in a section",
+      "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.",
+      "starterCode": "$nums = [1, 2, 8, 5, 9, 3];\n$start = 2;\n$smallestPos = $start;\nfor ($i = $start + 1; $i < count($nums); $i++) {\n    if ($nums[$i] < $nums[$smallestPos]) {\n        $smallestPos = $i;\n    }\n}\necho $smallestPos;\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

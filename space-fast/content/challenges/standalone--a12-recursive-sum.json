@@ -1,0 +1,65 @@
+{
+  "uid": "zr_0218ef0b0b1a0cfe2eb8",
+  "moduleId": null,
+  "title": "Recursive sum",
+  "slug": "standalone/a12-recursive-sum",
+  "description": "Sum a list using recursion (no `sum()`, no loops).\n\n**Examples:**\n- `rsum([1,2,3,4]) → 10`\n\n_Implement the function `rsum` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def rsum(nums):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      "expected": -6
+    },
+    {
+      "args": [
+        [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      ],
+      "expected": 150
+    }
+  ],
+  "maxScore": 44,
+  "sortOrder": 80,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "rsum",
+  "visibleTestCount": 3,
+  "topic": "recursion"
+}

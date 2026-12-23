@@ -1,0 +1,375 @@
+{
+  "uid": "zr_2adc9748c5af08f33c24",
+  "moduleId": "zr_64290343be5647786f7d",
+  "title": "elif & Nesting",
+  "slug": "php-zero-to-algorithms/conditionals-2/elif-and-nesting",
+  "content": "# 🪜 elseif & Nesting — More than two roads\n\n## 🛣️ `if` / `else` had 2 roads. We need more.\n\nGrading a test:\n\n- 90+ → A 🏆\n- 80–89 → B 🥈\n- 70–79 → C 🥉\n- below 70 → try again 💪\n\n`if` / `else` alone isn't enough. You need **`elseif`**, which stacks more conditions:\n\n```php\n$score = 82;\nif ($score >= 90) {\n    echo \"A 🏆\\n\";\n} elseif ($score >= 80) {\n    echo \"B 🥈\\n\";\n} elseif ($score >= 70) {\n    echo \"C 🥉\\n\";\n} else {\n    echo \"Try again 💪\\n\";\n}\n```\n\nPHP reads top to bottom, **stops at the first true**, runs that block, and skips the rest. Score 82 → prints `B 🥈`.\n\n> ✏️ **PHP accepts both `elseif` and `else if`** (with a space). Pick one and stay consistent.\n\n---\n\n## 🔁 Why order matters\n\n```php\n// 🚫 BUG: every score ≥ 70 will print \"C\"\nif ($score >= 70) {\n    echo \"C\";\n} elseif ($score >= 80) {\n    echo \"B\";\n} elseif ($score >= 90) {\n    echo \"A\";\n}\n```\n\nA score of 95 is ≥ 70, so PHP prints \"C\" and stops. **Rule:** check from the strictest condition first (highest grade) and work down.\n\n> 🪜 **Mental picture:** elseif is a staircase. Put the tallest step at the top.\n\n---\n\n## 🪆 Nesting — `if` inside `if`\n\nSometimes you need to ask a second question only after the first is answered:\n\n```php\n$age = 14;\n$has_ticket = true;\n\nif ($age >= 13) {\n    if ($has_ticket) {\n        echo \"Enjoy the movie 🍿\\n\";\n    } else {\n        echo \"Sorry, you need a ticket 🎟️\\n\";\n    }\n} else {\n    echo \"Too young for this film 🚫\\n\";\n}\n```\n\nThe inner `if` only runs when the outer one is true. Indent it more so the structure is visible.\n\n---\n\n## ⚖️ When to use `elseif` vs nesting\n\n| Situation | Use |\n|---|---|\n| Many parallel options, only one runs | `elseif` ladder |\n| One question depends on another | nested `if` |\n\nFor grades → `elseif`. For \"do you have a ticket only if you're old enough\" → nested.\n\n---\n\n## 🧪 Read-and-predict\n\n```php\n$n = 0;\nif ($n > 0) {\n    echo \"positive\";\n} elseif ($n < 0) {\n    echo \"negative\";\n} else {\n    echo \"zero\";\n}\n```\n\nAnswer: `zero`. The first two checks are false, so `else` runs.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪜 Use `elseif` for more than two options.\n- 🪆 Nest `if`s to ask follow-up questions.\n- 🎯 Build a grade-band program.\n- 🚀 Final step: a \"did this player win?\" check. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "More than two roads? Stack `else if` (or `elif`) like a ladder 🪜. Check the strictest condition first — the first true branch wins, the rest are skipped.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Three-way grade",
+      "instructions": "`$score = 75;`. Echo `A` if >=90, `B` if >=70, else `C`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "B",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Time of day",
+      "instructions": "`$hour = 14;`. Echo `morning` if <12, `afternoon` if <18, else `evening`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "afternoon",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "<"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sign of a number",
+      "instructions": "`$n = -3;`. Echo `positive` if >0, `zero` if ==0, else `negative`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "negative",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Traffic light",
+      "instructions": "`$light = \"red\";`. Echo `stop` if red, `slow` if amber, else `go`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "stop",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "=="
+        ],
+        "message": "Use if / elseif / else with ==."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Nested check",
+      "instructions": "`$age = 20;` and `$member = true;`. If age>=18, then if member echo `welcome member`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "welcome member",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Nest an if inside an if."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "First true wins",
+      "instructions": "`$n = 5;`. Echo `positive` if >0, else `big` if >3.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "positive",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif"
+        ],
+        "message": "Use if / elseif."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Band of three",
+      "instructions": "`$temp = 5;`. Echo `freezing` if <=0, `cold` if <10, else `warm`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "cold",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Coin value",
+      "instructions": "`$coin = \"dime\";`. Echo `10` if dime, `5` if nickel, else `1`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "=="
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Number size",
+      "instructions": "`$n = 500;`. Echo `small` if <100, `medium` if <1000, else `large`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "medium",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Fizz or number",
+      "instructions": "`$n = 9;`. Echo `Fizz` if divisible by 3, else the number.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Fizz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % to test divisibility."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "FizzBuzz for one",
+      "instructions": "`$n = 15;`. Echo `FizzBuzz` if divisible by 3 and 5, else `Fizz` if by 3, else `Buzz` if by 5, else the number.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "%"
+        ],
+        "message": "Check 15 first."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Full grade scale",
+      "instructions": "`$score = 65;`. Bands: >=90 A, >=80 B, >=70 C, >=60 D, else F. Echo the letter.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "D",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "elseif",
+          ">="
+        ],
+        "message": "Chain several elseif branches."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Nested discount",
+      "instructions": "`$member = true;` and `$total = 120;`. If member, then if total>100 echo `big member discount`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "big member discount",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Nest the second if."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Category by length",
+      "instructions": "`$name = \"Sam\";`. Echo `short` if strlen<4, `medium` if <8, else `long`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "short",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "strlen"
+        ],
+        "message": "Use strlen in the conditions."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: grade bands",
+      "instructions": "Set `$score = 82;`. Echo `A`/`B`/`C`/`D`/`F` using 90/80/70/60.",
+      "starterCode": "$score = 82;\n// echo the letter grade\n",
+      "expectedOutput": "B",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "message": "Chain elseif branches."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: FizzBuzz number",
+      "instructions": "Set `$n = 12;`. Echo `FizzBuzz`/`Fizz`/`Buzz`/number.",
+      "starterCode": "$n = 12;\n// FizzBuzz logic\n",
+      "expectedOutput": "Fizz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "%"
+        ],
+        "message": "Check 15 first."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: ticket price",
+      "instructions": "Set `$age = 65;`. Echo `Child` if <13, `Adult` if <65, else `Senior`.",
+      "starterCode": "$age = 65;\n// echo the category\n",
+      "expectedOutput": "Senior",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "<"
+        ],
+        "message": "Use if / elseif / else."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: number bands",
+      "instructions": "Set `$n = 25;`. Echo `low` if <18, `normal` if <25, else `high`.",
+      "starterCode": "$n = 25;\n// echo the band\n",
+      "expectedOutput": "high",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "else",
+          "<"
+        ],
+        "message": "25 is not < 25."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: nested login",
+      "instructions": "`$user = \"admin\";` and `$password = \"1234\";`. If user is admin, then if password is 1234 echo `granted`, else `wrong password`.",
+      "starterCode": "$user = \"admin\";\n$password = \"1234\";\n// nested check\n",
+      "expectedOutput": "granted",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "=="
+        ],
+        "message": "Nest the password check."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: who wins",
+      "instructions": "`$a = \"rock\";` and `$b = \"scissors\";`. If a is rock AND b is scissors echo `A wins`, else `other`.",
+      "starterCode": "$a = \"rock\";\n$b = \"scissors\";\n// echo the result\n",
+      "expectedOutput": "A wins",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "&&"
+        ],
+        "message": "Combine with &&."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

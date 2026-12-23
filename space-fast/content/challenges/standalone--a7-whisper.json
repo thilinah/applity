@@ -1,0 +1,48 @@
+{
+  "uid": "zr_a52aecd1b2a232bdfb05",
+  "moduleId": null,
+  "title": "whisper",
+  "slug": "standalone/a7-whisper",
+  "description": "Return the word in lower case.\n\n**Examples:**\n- `whisper(\"HI\") → \"hi\"`\n\n_Implement the function `whisper` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def whisper(word):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "HI"
+      ],
+      "expected": "hi"
+    },
+    {
+      "args": [
+        "Hello"
+      ],
+      "expected": "hello"
+    },
+    {
+      "args": [
+        "cAT"
+      ],
+      "expected": "cat"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "APPLITY"
+      ],
+      "expected": "applity"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 12,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "whisper",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

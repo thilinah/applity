@@ -1,0 +1,345 @@
+{
+  "uid": "zr_c35b7096167e7b2f0cf3",
+  "moduleId": "zr_602f3b292e4ba93f18c3",
+  "title": "Pairs & Objects",
+  "slug": "js-zero-to-algorithms/collections/tuples-and-dictionaries",
+  "content": "# 🗂️ Pairs & Objects — Organising data\n\n## 🔒 \"Tuples\" in JS\n\nJS doesn't have true *tuples* — but you can use small fixed-size **arrays** the same way. The classic example: a coordinate pair.\n\n```javascript\nconst point = [3, 4];\nconsole.log(point[0]);    // 3\nconsole.log(point[1]);    // 4\n```\n\nYou can **destructure** (unpack) an array into separate variables:\n\n```javascript\nconst [x, y] = [3, 4];\nconsole.log(x);    // 3\nconsole.log(y);    // 4\n```\n\nThat's perfect for returning multiple values from a function:\n\n```javascript\nfunction minMax(a, b) {\n    return [Math.min(a, b), Math.max(a, b)];\n}\nconst [small, big] = minMax(7, 3);\nconsole.log(small);    // 3\nconsole.log(big);      // 7\n```\n\n---\n\n## 🗺️ Objects — labelled boxes\n\nJS's equivalent of Python's \"dict\" is an **object** — values stored under **labels** (called **keys**) you pick:\n\n```javascript\nconst person = {\n    name: \"Sam\",\n    age: 12,\n    favouriteColour: \"purple\",\n};\n\nconsole.log(person.name);              // Sam\nconsole.log(person.age);               // 12\nconsole.log(person.favouriteColour);   // purple\n```\n\nObjects use **curly braces** `{ }` with `key: value` pairs. You read values with a **dot** `.` (or with `[\"...\"]` if the key has spaces or is dynamic):\n\n```javascript\nconsole.log(person[\"name\"]);    // same as person.name\n```\n\n> 📓 **Think of an object like a phonebook.** Look up by **name** (the key), get the **phone number** (the value).\n\n---\n\n## ✏️ Adding and changing\n\n```javascript\nconst person = { name: \"Sam\", age: 12 };\nperson.age = 13;             // change a value\nperson.pet = \"cat 🐱\";       // add a new key\nconsole.log(person);\n// { name: 'Sam', age: 13, pet: 'cat 🐱' }\n```\n\n> 🤔 We used `const` and still changed it — same rule as arrays. `const` locks the *variable*, not the contents.\n\nDelete a key:\n\n```javascript\ndelete person.pet;\n```\n\n---\n\n## 🚫 Missing keys\n\nAsking for a missing key gives `undefined` (not a crash):\n\n```javascript\nconsole.log(person.hobby);    // undefined\n```\n\nUse `??` (nullish coalescing) for a default:\n\n```javascript\nconst hobby = person.hobby ?? \"none yet\";\nconsole.log(hobby);    // none yet\n```\n\n---\n\n## 🔁 Looping over an object\n\nTo loop the keys:\n\n```javascript\nfor (const key in person) {\n    console.log(`${key} → ${person[key]}`);\n}\n```\n\nOr use `Object.entries` for both at once:\n\n```javascript\nfor (const [key, value] of Object.entries(person)) {\n    console.log(`${key} → ${value}`);\n}\n```\n\nOutput:\n```\nname → Sam\nage → 13\n```\n\n---\n\n## 🧪 When to pick what\n\n| You have… | Use |\n|---|---|\n| A list of similar things | array |\n| A fixed pair/triple | array (treat as fixed) |\n| Labelled fields (\"name\", \"age\", …) | object |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔒 Destructure arrays to unpack values.\n- 🗺️ Build an object with several keys.\n- ✏️ Add, change, safely read with `??`.\n- 🔁 Loop with `Object.entries`.\n- 🚀 Final step: build a \"student card\" and print its fields. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Two tools 🗂️: small fixed pairs (destructure with `[a, b] = pair`) and *objects* `{ name: \"Sam\" }`. Use `??` for a default when a key is missing.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pair access",
+      "instructions": "Create `let point = [3, 4];`. Log `point[0]` then `point[1]` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[1]"
+        ],
+        "message": "Index the array."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Unpack a pair",
+      "instructions": "Destructure `[\"Sam\", 90]` into `name, score`. Log name then score.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam\n90",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "name",
+          "score"
+        ],
+        "message": "Use let [name, score] = [...]."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Object lookup",
+      "instructions": "Create `let ages = {Sam: 15, Ana: 16};`. Log Ana's age.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "ages",
+          "Ana"
+        ],
+        "message": "Look up ages[\"Ana\"]."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Key exists",
+      "instructions": "Create `let d = {a: 1, b: 2};`. Log `\"a\" in d`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a key",
+      "instructions": "Create `let d = {x: 1};`. Add `d[\"y\"] = 2;`, then log `d[\"y\"]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "d"
+        ],
+        "message": "Assign d[\"y\"] = 2."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Iterate keys",
+      "instructions": "Create `let scores = {math: 90, sci: 85};`. Loop with `for...in` and log `key value`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "math 90\nsci 85",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "in"
+        ],
+        "message": "for (const k in scores)."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Value lookup",
+      "instructions": "Create `let prices = {pen: 3};`. Log `prices[\"pen\"]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "prices"
+        ],
+        "message": "Look up the key."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number of keys",
+      "instructions": "Create `let d = {a: 1, b: 2, c: 3};`. Log `Object.keys(d).length`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Object.keys"
+        ],
+        "message": "Use Object.keys(d).length."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Nested array",
+      "instructions": "Create `let pairs = [[\"a\", 1], [\"b\", 2]];`. Log `pairs[1][0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pairs"
+        ],
+        "message": "Index twice: [1][0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Update a value",
+      "instructions": "Create `let stock = {apples: 5};`. Set `stock[\"apples\"] = 10;`, then log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "stock"
+        ],
+        "message": "Reassign the key."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Swap with a pair",
+      "instructions": "Create `let a = 1, b = 2;`. Swap with `[a, b] = [b, a];`. Log a then b.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[b, a]"
+        ],
+        "message": "Use [a, b] = [b, a]."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum object values",
+      "instructions": "Create `let d = {a: 1, b: 2, c: 3};`. Log the sum of values with a loop over `Object.values(d)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Object.values"
+        ],
+        "message": "Loop Object.values(d)."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Check then log",
+      "instructions": "Create `let caps = {France: \"Paris\"};`. If `\"France\" in caps`, log its capital.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Paris",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "in"
+        ],
+        "message": "Guard the lookup with an if."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Pair length",
+      "instructions": "Create `let t = [5, 6, 7, 8];`. Log `t.length`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "message": "Use t.length."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: phone book",
+      "instructions": "Create `let book = {Sam: \"123\", Ana: \"456\"};`. Log Sam's number then Ana's (two lines).",
+      "starterCode": "let book = {Sam: \"123\", Ana: \"456\"};\n// log Sam then Ana\n",
+      "expectedOutput": "123\n456",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "book"
+        ],
+        "message": "Look up each name."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: word count",
+      "instructions": "`let words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"];`. Build a counts object, then log `key count` for each key in alphabetical order (`Object.keys(counts).sort()`).",
+      "starterCode": "let words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"];\nlet counts = {};\n// count, then log sorted by key\n",
+      "expectedOutput": "blue 2\ngreen 1\nred 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "counts",
+          "sort"
+        ],
+        "message": "Build a counts object, then loop sorted keys."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: total inventory",
+      "instructions": "`let stock = {pen: 4, book: 2, bag: 1};`. Log the total of all values.",
+      "starterCode": "let stock = {pen: 4, book: 2, bag: 1};\n// log total items\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Object.values"
+        ],
+        "message": "Sum Object.values(stock)."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: unpack pairs",
+      "instructions": "`let pairs = [[\"Sam\", 90], [\"Ana\", 80]];`. Loop and log `name scored score` (destructure in the loop).",
+      "starterCode": "let pairs = [[\"Sam\", 90], [\"Ana\", 80]];\n// log \"<name> scored <score>\"\n",
+      "expectedOutput": "Sam scored 90\nAna scored 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "name",
+          "score"
+        ],
+        "message": "Destructure each pair in the loop."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: build an object",
+      "instructions": "Start `let d = {};`. Add `a: 1`, `b: 2`, `c: 3`. Log `key=value` for each (loop `for...in`).",
+      "starterCode": "let d = {};\n// add a, b, c then log each \"key=value\"\n",
+      "expectedOutput": "a=1\nb=2\nc=3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "in"
+        ],
+        "message": "Assign keys, then loop for...in."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: lookup with default",
+      "instructions": "Create `let prices = {pen: 3};`. Log `prices[\"eraser\"] ?? 0` (missing key returns the default).",
+      "starterCode": "let prices = {pen: 3};\n// log \"eraser\" price with default 0\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "??"
+        ],
+        "message": "Use the ?? operator."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "uid": "zr_177d963b02d8341f267d",
+  "moduleId": "zr_1df280a908e857fc6517",
+  "title": "Repeat with a loop 🔁",
+  "slug": "python-for-joeys/again-and-again/repeat-loop",
+  "content": "# 🔁 Loops repeat for you!\n\nInstead of writing print lots of times, a **loop** does it again and again.\n\n```python\nfor i in range(3):\n    print(\"HOP\")\n```\n\n(The spaces at the start of the print line are important! 🦘)",
+  "starterCode": "",
+  "coachTip": "for i in range(3): repeats 3 times. Don't forget the spaces before print! 🦘",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Hop three times",
+      "instructions": "Use a loop to print **HOP** three times.\n\n```python\nfor i in range(3):\n    print(\"HOP\")\n```\n\n**Python should show:**\n```\nHOP\nHOP\nHOP\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "HOP\nHOP\nHOP",
+      "hint": "for i in range(3):  then an indented  print(\"HOP\")",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Five stars",
+      "instructions": "Use a loop to print **⭐** five times.\n\n**Python should show:**\n```\n⭐\n⭐\n⭐\n⭐\n⭐\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "⭐\n⭐\n⭐\n⭐\n⭐",
+      "hint": "for i in range(5):  then  print(\"⭐\")",
+      "codeCheck": {
+        "include": [
+          "range"
+        ],
+        "message": "Use `range` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Two kangaroos",
+      "instructions": "Use a loop to print **🦘** two times.\n\n**Python should show:**\n```\n🦘\n🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘\n🦘",
+      "hint": "for i in range(2):  then  print(\"🦘\")",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Cheer four times",
+      "instructions": "Use a loop to print **Yay!** four times.\n\n**Python should show:**\n```\nYay!\nYay!\nYay!\nYay!\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Yay!\nYay!\nYay!\nYay!",
+      "hint": "for i in range(4):  then  print(\"Yay!\")",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

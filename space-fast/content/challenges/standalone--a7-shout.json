@@ -1,0 +1,48 @@
+{
+  "uid": "zr_2a2dc8467f9e3be6f002",
+  "moduleId": null,
+  "title": "SHOUT",
+  "slug": "standalone/a7-shout",
+  "description": "Return the word in UPPER CASE.\n\n**Examples:**\n- `shout(\"hi\") → \"HI\"`\n\n_Implement the function `shout` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def shout(word):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "hi"
+      ],
+      "expected": "HI"
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "HELLO"
+    },
+    {
+      "args": [
+        "CaT"
+      ],
+      "expected": "CAT"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "applity"
+      ],
+      "expected": "APPLITY"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 11,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "shout",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

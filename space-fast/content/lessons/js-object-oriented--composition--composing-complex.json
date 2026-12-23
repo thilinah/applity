@@ -1,0 +1,100 @@
+{
+  "uid": "zr_e92b3a561792ad090681",
+  "moduleId": "zr_d6c29bdb842ca6ba29e7",
+  "title": "Composing complex objects — a Computer",
+  "slug": "js-object-oriented/composition/composing-complex",
+  "content": "# 💻 Build a Computer from parts\n\nA computer isn't just one thing — it's a CPU, RAM, a Disk, all working together. **Composition** is the natural way to model it: a `Computer` HAS a CPU, HAS RAM, HAS a Disk.\n\nThis is exactly how object code in real apps grows: small focused classes plugged together. Each part can be developed, tested, and improved on its own.\n",
+  "starterCode": "",
+  "coachTip": "A computer 💻 HAS a CPU, RAM and Disk — natural composition. Small classes plugged together, each easy to change on its own.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Three small classes",
+      "instructions": "CPU, RAM, Disk — each knows one thing.",
+      "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nconsole.log(new CPU(3.2).ghz, new RAM(16).gb, new Disk(512).gb);\n",
+      "expectedOutput": "3.2 16 512",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Three small classes",
+      "instructions": "CPU, RAM, Disk — each knows one thing.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3.2 16 512",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A Computer holds them all",
+      "instructions": "Computer composes CPU + RAM + Disk.",
+      "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n}\n\nconst pc = new Computer(new CPU(3.2), new RAM(16), new Disk(512));\nconsole.log(pc.cpu.ghz, pc.ram.gb, pc.disk.gb);\n",
+      "expectedOutput": "3.2 16 512",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A Computer holds them all",
+      "instructions": "Computer composes CPU + RAM + Disk.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3.2 16 512",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A method that uses all parts",
+      "instructions": "`describe()` builds a string from all the parts.",
+      "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n  describe() {\n    return `${this.cpu.ghz}GHz, ${this.ram.gb}GB RAM, ${this.disk.gb}GB disk`;\n  }\n}\n\nconsole.log(new Computer(new CPU(3.2), new RAM(16), new Disk(512)).describe());\n",
+      "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A method that uses all parts",
+      "instructions": "`describe()` builds a string from all the parts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Build two configs from the same parts",
+      "instructions": "Same classes, different configurations. That's the power of composition.",
+      "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n  describe() {\n    return `${this.cpu.ghz}GHz / ${this.ram.gb}GB / ${this.disk.gb}GB`;\n  }\n}\n\nconst budget = new Computer(new CPU(2.5), new RAM(8), new Disk(256));\nconst gaming = new Computer(new CPU(4.5), new RAM(32), new Disk(2048));\nconsole.log(budget.describe());\nconsole.log(gaming.describe());\n",
+      "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Build two configs from the same parts",
+      "instructions": "Same classes, different configurations. That's the power of composition.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_1df064a8395dbb9fbc27",
+  "courseId": "zr_a7bb5711e3196b5f7228",
+  "title": "Module 5: Binary Trees & BSTs",
+  "slug": "js-data-structures/binary-trees",
+  "description": "🏆 Every node has at most 2 children. The Binary Search Tree (BST) lets you find any value in ~20 steps among a million.",
+  "quickReference": "",
+  "sortOrder": 5
+}

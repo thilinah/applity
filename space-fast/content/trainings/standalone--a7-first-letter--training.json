@@ -1,0 +1,39 @@
+{
+  "uid": "zr_e2c8e7be7f1143d4b2ac",
+  "challengeId": "zr_e8d4087f7a1af32660df",
+  "title": "The second letter",
+  "slug": "standalone/a7-first-letter/training",
+  "language": "python",
+  "description": "Return the second character of `word`. e.g. `secondLetter(\"dog\")` → `\"o\"`.",
+  "intro": "The challenge returns the **first** letter (`[0]`). Here's the **second** (`[1]`). 👇",
+  "summary": "**The idea:** **index** into a string (positions start at 0).\n\n1. Return the character at index 1.\n\nIndex 0 is the first letter; negative indexes count from the end.",
+  "segments": [
+    {
+      "code": "def secondLetter(word):",
+      "explanation": "Defines `secondLetter`, taking a word.",
+      "visual": {
+        "kind": "function",
+        "name": "secondLetter",
+        "inputs": [
+          {
+            "name": "word",
+            "shape": "\"dog\"",
+            "type": "text"
+          }
+        ],
+        "output": "2nd char"
+      }
+    },
+    {
+      "code": "    return word[1]",
+      "explanation": "Index `1` is the second character (counting from 0).",
+      "visual": {
+        "kind": "transform",
+        "from": "\"dog\"[1]",
+        "to": "\"o\"",
+        "label": "index 1"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

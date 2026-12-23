@@ -1,0 +1,406 @@
+{
+  "uid": "zr_c04f85523b0a18376b91",
+  "moduleId": "zr_b81262fd8fd98b547239",
+  "title": "Output & Expressions",
+  "slug": "php-zero-to-algorithms/foundations/output-and-expressions",
+  "content": "# 🎯 Output & Expressions — Tell the computer what to show\n\n## 🌟 Welcome, future coder!\n\nPretend you have a tiny robot friend who lives inside your computer. 🤖 You can ask that robot to do *anything* — print messages, do math, build websites. But only if you speak its language.\n\nThat language is called **PHP**, and today you'll learn its very first magic word:\n\n> **echo**\n\nSay it out loud: *\"echo.\"* That single word is how you tell the robot, *\"Hey — show this on the screen!\"*\n\n---\n\n## 🖨️ `echo` — your robot's voice\n\n```php\n<?php\necho \"Hello, world!\\n\";\necho 2 + 3;\n```\n\nBefore you run that, take a guess. **What will the screen show?**\n\nIt shows two pieces:\n\n```\nHello, world!\n5\n```\n\nThe robot reads from top to bottom, one line at a time. The `<?php` at the top is how PHP says, *\"start listening — this is PHP code now.\"* You'll see it at the top of every PHP file.\n\nEvery statement in PHP ends with a **semicolon** `;` — that's the period of the language. Forget one and PHP complains. 🙃\n\n> 🍰 **Recipe rule:** Code runs top to bottom, never skipping. Like a cake recipe: crack the eggs, then add flour. PHP won't get those out of order — it reads in the order you wrote.\n\nThe `\\n` is a special code that means \"newline.\" Without it, two echos run together on the same line.\n\n---\n\n## 🧮 PHP is a calculator — with super-powers\n\nPHP has all the calculator buttons you know: `+`, `-`, `*`, `/`, plus a few extras.\n\n| Math word | PHP | Example | Answer |\n|---|---|---|---|\n| plus      | `+` | `3 + 4` | `7` |\n| minus     | `-` | `10 - 6` | `4` |\n| times     | `*` | `5 * 6` | `30` |\n| divide    | `/` | `20 / 4` | `5` |\n| power     | `**` | `2 ** 10` | `1024` |\n| leftover  | `%` | `17 % 5` | `2` |\n\n---\n\n## 🦸 The \"leftover\" operator — `%`\n\nPicture **17 cookies** 🍪 shared between **5 friends**. Each gets 3 (that's 15 cookies), and **2 are left over**.\n\n```php\necho 17 % 5;    // 2\n```\n\nThat `%` (called *modulo*, but you can just call it \"the leftovers\") tells you what's left.\n\n| You write | Means | Answer |\n|---|---|---|\n| `17 % 5` | leftover after 17 split into 5 | `2` |\n| `12 % 4` | 12 splits perfectly | `0` |\n| `11 % 3` | 11 = 3×3 + 2 | `2` |\n\n> 🤯 **Secret odd/even detector!**\n> - Any even number `% 2` is `0`.\n> - Any odd number `% 2` is `1`.\n>\n> Try these in your head:\n> - `8 % 2` → `0`\n> - `9 % 2` → `1`\n> - `100 % 2` → `0`\n\n---\n\n## 💥 The power operator — `**`\n\n`2 × 2 = 4`. `2 × 2 × 2 = 8`. `2 × 2 × 2 × 2 = 16`. Writing those out gets boring. **`**` is the shortcut.\n\n```php\necho 2 ** 10;    // 1024\n```\n\n| You write | Means | Answer |\n|---|---|---|\n| `3 ** 2` | 3 × 3 | `9` |\n| `5 ** 3` | 5 × 5 × 5 | `125` |\n| `2 ** 8` | 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 | `256` |\n\n> 🧠 **Did you know?** A chessboard has 64 squares. Put 1 grain of rice on the first, 2 on the second, 4 on the third (doubling), and the last needs `2 ** 63` grains — more than all the rice in the world.\n\n---\n\n## ➗ Whole-number division — `intdiv`\n\nPHP's `/` always gives a normal number, even if it could be whole. To get **just the whole-number** part of a division, use `intdiv`:\n\n| You write | Result |\n|---|---|\n| `20 / 4`           | `5` |\n| `17 / 5`           | `3.4` |\n| `intdiv(17, 5)`    | `3` (throws away the .4) |\n| `intdiv(20, 4)`    | `5` |\n\n---\n\n## 📋 What you'll do in this lesson\n\nYou'll work through **20 small steps**:\n\n1. ▶️ Read a tiny program and guess what it prints.\n2. 🏃 Run it.\n3. ✍️ Modify it to print something different.\n4. 🚀 The last steps ask you to write a program from scratch. Finishing the final one unlocks the next lesson!\n\n## 💡 Three things to remember\n\n- 🖨️ `echo something;` shows it on the screen.\n- 🧮 `+` `-` `*` `/` work like a calculator. `%` is leftover, `**` is power.\n- ⚠️ Every statement ends with a **semicolon** `;`.\n\nIt's totally fine to forget some of this — that's what the next 20 steps are for. Let's go! 💪\n",
+  "starterCode": "",
+  "coachTip": "This lesson is all about showing things on the screen 🖨️. Words go in quotes, numbers don't — and the computer does maths too. Try `2 + 3` and see!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Say hello",
+      "instructions": "Use `echo` to display this exact message:\n\n**Hello, world!**\n\n(Add `\"\\n\"` for a new line.)",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello, world!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "echo"
+        ],
+        "message": "Use echo \"Hello, world!\\n\";"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Print a number",
+      "instructions": "Numbers do not need quotes. `echo` the number **42**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "echo",
+          "42"
+        ],
+        "message": "echo 42;"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add",
+      "instructions": "Using `+`, echo the result of adding **8** and **5**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "8",
+          "5",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "echo 8 + 5;"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Let PHP decide the order",
+      "instructions": "Using `*` and `-`, echo the result of **10 minus 3 times 2** (normal order of operations).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "10",
+          "3",
+          "2",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "4"
+        ],
+        "message": "Write the expression 10 - 3 * 2."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Make 17",
+      "instructions": "Using **7**, **5** and **2** with `+` and `*` (no parentheses), echo **17**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "17",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "7",
+          "5",
+          "2",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "Build it from 7, 5, 2 — do not just echo 17."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Make 24 with parentheses",
+      "instructions": "Use **7**, **5** and **2** with parentheses `( )`, `+` and `*` to echo **24**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "7",
+          "5",
+          "2",
+          "(",
+          ")",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "24"
+        ],
+        "message": "Force the addition first: (7 + 5) * 2."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Divide",
+      "instructions": "Using `/`, echo **10 divided by 4** (PHP gives a decimal here).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2.5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "10",
+          "4",
+          "/"
+        ],
+        "exclude": [
+          "2.5"
+        ],
+        "message": "echo 10 / 4;"
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Whole-number division",
+      "instructions": "PHP uses `intdiv()` for whole-number division. Echo how many whole 5s fit in 17 with `intdiv(17, 5)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "17",
+          "5"
+        ],
+        "exclude": [
+          "3"
+        ],
+        "message": "Use intdiv(17, 5)."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "The remainder",
+      "instructions": "Using `%`, echo the remainder when 17 is divided by 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "17",
+          "5",
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "echo 17 % 5;"
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Power",
+      "instructions": "Using `**`, echo **2 to the power of 10**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1024",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "2",
+          "10",
+          "**"
+        ],
+        "exclude": [
+          "1024"
+        ],
+        "message": "echo 2 ** 10;"
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Label a value",
+      "instructions": "Echo the text `Sum: ` joined (with `.`) to the result of `2 + 3`, so the output is **Sum: 5**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sum: 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Sum",
+          ".",
+          "+"
+        ],
+        "message": "Join with the . operator and compute 2 + 3."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Join with dashes",
+      "instructions": "Using the `.` operator, echo `a`, `b`, `c` joined with dashes: **a-b-c**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ".",
+          "a",
+          "b",
+          "c"
+        ],
+        "message": "Concatenate with the . operator."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Stay on one line",
+      "instructions": "Echo `Loading...` then `done` so the output reads **Loading...done** (echo does not add a newline).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Loading...done",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "echo"
+        ],
+        "exclude": [
+          "Loading...done"
+        ],
+        "message": "Use two echo statements."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Bigger calculation",
+      "instructions": "Echo the result of **100 minus 6 times 7**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "58",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "100",
+          "6",
+          "7",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "58"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Two lines",
+      "instructions": "Echo two lines exactly:\n```\nLine one\nLine two\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Line one\nLine two",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "echo"
+        ],
+        "message": "Add \\n after each line."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Average of three",
+      "instructions": "Echo the average of **6, 10 and 8** (add them in parentheses, then divide by 3).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "6",
+          "10",
+          "8",
+          "(",
+          ")",
+          "+",
+          "/"
+        ],
+        "message": "Use (6 + 10 + 8) / 3."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Minutes and seconds",
+      "instructions": "`$seconds = 200`. Echo the whole **minutes** with `intdiv`, then the leftover **seconds** with `%` (two lines).",
+      "starterCode": "$seconds = 200;\n// minutes then leftover seconds\n",
+      "expectedOutput": "3\n20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "%"
+        ],
+        "message": "Use intdiv and %."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Cartons of eggs",
+      "instructions": "`$eggs = 30`, `$per = 12`. Echo full cartons with `intdiv`, then leftover eggs with `%` (two lines).",
+      "starterCode": "$eggs = 30;\n$per = 12;\n// full cartons, then leftover\n",
+      "expectedOutput": "2\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "%"
+        ],
+        "message": "Use intdiv and %."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Stationery bill",
+      "instructions": "3 pens at 4 each, 2 books at 9 each. Echo the pen cost, the book cost, then the total (three lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12\n18\n30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Calculate with * and +."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Shop totals",
+      "instructions": "7 pens at 3 each, 4 erasers at 2 each. Echo the pen cost, the eraser cost, then the grand total (three lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "21\n8\n29",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Expected: 21, 8, 29."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

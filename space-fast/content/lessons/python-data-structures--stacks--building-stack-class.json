@@ -1,0 +1,100 @@
+{
+  "uid": "zr_baed4901ed12e34735d2",
+  "moduleId": "zr_98f3bfbbb63d14ba8a1b",
+  "title": "Build a Stack class",
+  "slug": "python-data-structures/stacks/building-stack-class",
+  "content": "# 🏗️ Wrap it in a class\n\nUsing a list directly works, but real codebases wrap data structures in **classes** so the operations have proper names — `push`, `pop`, `peek`, `is_empty`.\n\nThis way nobody using your Stack can accidentally do weird list things like `stack[5]` or `stack.insert(0, x)` that break the LIFO rule.\n",
+  "starterCode": "",
+  "coachTip": "Wrap the list in a class 🏗️ so the API is clean: push, pop, peek, is_empty. No funny business with random indexes.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Stack class",
+      "instructions": "Make a class with an empty `items` list and a method `is_empty()` that returns whether the stack is empty.",
+      "starterCode": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def is_empty(self):\n        return len(self.items) == 0\n\ns = Stack()\nprint(s.is_empty())\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Empty Stack class",
+      "instructions": "Make a class with an empty `items` list and a method `is_empty()` that returns whether the stack is empty.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add push() and peek()",
+      "instructions": "Add methods to push a value to the top and peek at the top without removing.",
+      "starterCode": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def push(self, x):\n        self.items.append(x)\n\n    def peek(self):\n        return self.items[-1]\n\ns = Stack()\ns.push(\"🥞\"); s.push(\"🧀\")\nprint(s.peek())\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Add push() and peek()",
+      "instructions": "Add methods to push a value to the top and peek at the top without removing.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add pop()",
+      "instructions": "Add a `pop()` method that removes and returns the top item.",
+      "starterCode": "class Stack:\n    def __init__(self): self.items = []\n    def push(self, x): self.items.append(x)\n    def peek(self): return self.items[-1]\n    def pop(self): return self.items.pop()\n    def is_empty(self): return len(self.items) == 0\n\ns = Stack()\ns.push(1); s.push(2); s.push(3)\nprint(s.pop())\nprint(s.pop())\n",
+      "expectedOutput": "3\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add pop()",
+      "instructions": "Add a `pop()` method that removes and returns the top item.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Use it as an Undo stack",
+      "instructions": "Use the Stack to record edits, then \"undo\" twice.",
+      "starterCode": "class Stack:\n    def __init__(self): self.items = []\n    def push(self, x): self.items.append(x)\n    def pop(self): return self.items.pop()\n\nundo = Stack()\nundo.push(\"typed 'hello'\")\nundo.push(\"typed ' world'\")\nundo.push(\"typed '!'\")\nprint(\"Undo:\", undo.pop())\nprint(\"Undo:\", undo.pop())\n",
+      "expectedOutput": "Undo: typed '!'\nUndo: typed ' world'",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Use it as an Undo stack",
+      "instructions": "Use the Stack to record edits, then \"undo\" twice.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Undo: typed '!'\nUndo: typed ' world'",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

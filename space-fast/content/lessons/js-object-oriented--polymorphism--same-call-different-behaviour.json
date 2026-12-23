@@ -1,0 +1,100 @@
+{
+  "uid": "zr_333a1d3b3120c26838f2",
+  "moduleId": "zr_67d673f49617cd738746",
+  "title": "Same call, different behaviour",
+  "slug": "js-object-oriented/polymorphism/same-call-different-behaviour",
+  "content": "# 🎭 Polymorphism — \"many forms\"\n\nImagine an array of mixed shapes — circles, squares, triangles — and you want to print each one's area. With polymorphism, you don't care what each shape *is*. You just call `.area()` on each and the right code runs.\n\n```js\nfor (const shape of shapes) {\n  console.log(shape.area());   // works for circles, squares, triangles…\n}\n```\n\nThis is huge. You can add a new shape (Hexagon!) without changing any code that uses shapes — as long as it has an `area()` method, it slots straight in. That's the **open/closed principle** at work.\n",
+  "starterCode": "",
+  "coachTip": "Polymorphism 🎭: same method call works on many types. Loop over mixed shapes calling .area() and each runs its own code. Magic!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Two shapes with area()",
+      "instructions": "Circle and Square — each has an `area()` method.",
+      "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\n\nclass Square {\n  constructor(side) { this.side = side; }\n  area() { return this.side * this.side; }\n}\n\nconsole.log(new Circle(5).area());\nconsole.log(new Square(4).area());\n",
+      "expectedOutput": "78.54\n16",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Two shapes with area()",
+      "instructions": "Circle and Square — each has an `area()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "78.54\n16",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Loop over a mixed array",
+      "instructions": "Call `.area()` on each. JS figures out which class's method to use.",
+      "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(side) { this.side = side; }\n  area() { return this.side * this.side; }\n}\n\nconst shapes = [new Circle(2), new Square(3), new Circle(1)];\nfor (const s of shapes) {\n  console.log(s.area());\n}\n",
+      "expectedOutput": "12.57\n9\n3.14",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Loop over a mixed array",
+      "instructions": "Call `.area()` on each. JS figures out which class's method to use.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "12.57\n9\n3.14",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a new shape — it just works",
+      "instructions": "Drop in a Triangle. Nothing else changes.",
+      "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(s) { this.s = s; }\n  area() { return this.s * this.s; }\n}\nclass Triangle {\n  constructor(base, height) { this.base = base; this.height = height; }\n  area() { return 0.5 * this.base * this.height; }\n}\n\nconst shapes = [new Circle(2), new Square(3), new Triangle(4, 6)];\nfor (const s of shapes) {\n  console.log(s.area());\n}\n",
+      "expectedOutput": "12.57\n9\n12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add a new shape — it just works",
+      "instructions": "Drop in a Triangle. Nothing else changes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "12.57\n9\n12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Total area of mixed shapes",
+      "instructions": "Sum all the areas using `reduce`.",
+      "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(s) { this.s = s; }\n  area() { return this.s * this.s; }\n}\n\nconst shapes = [new Circle(1), new Square(2), new Square(3), new Circle(2)];\nconst total = shapes.reduce((sum, s) => sum + s.area(), 0);\nconsole.log(total.toFixed(2));\n",
+      "expectedOutput": "28.71",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Total area of mixed shapes",
+      "instructions": "Sum all the areas using `reduce`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "28.71",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

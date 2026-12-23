@@ -1,0 +1,66 @@
+{
+  "uid": "zr_233a6bbe7d5b6010bee5",
+  "challengeId": "zr_533e970ebce01b2272ee",
+  "title": "Sum the positives",
+  "slug": "standalone/a9-sum-list/training",
+  "language": "python",
+  "description": "Return the sum of just the positive numbers in `numbers`. e.g. `sumPositives([1, -2, 3])` → `4`.",
+  "intro": "The challenge sums **all** numbers. Here's the sum of just the **positive** ones. 👇",
+  "summary": "**The idea:** *accumulate with a filter*.\n\n1. Start a total at 0.\n2. Add each number, but only the positive ones.\n3. Return the total.\n\nThe highlighted cells in the diagram were added. Drop the filter to sum everything.",
+  "segments": [
+    {
+      "code": "def sumPositives(numbers):",
+      "explanation": "Defines the function, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "sumPositives",
+        "inputs": [
+          {
+            "name": "numbers",
+            "shape": "[1, -2, 3]",
+            "type": "list"
+          }
+        ],
+        "output": "sum of positives"
+      }
+    },
+    {
+      "code": "    total = 0",
+      "explanation": "An accumulator starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for n in numbers:\n        if n > 0:\n            total += n",
+      "explanation": "Add each number, but only if it's positive.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "1",
+          "-2",
+          "3"
+        ],
+        "highlight": [
+          0,
+          2
+        ],
+        "counter": "keep positives"
+      }
+    },
+    {
+      "code": "    return total",
+      "explanation": "Return the running total.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "4",
+        "title": "sum of positives"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

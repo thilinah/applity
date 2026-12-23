@@ -1,0 +1,40 @@
+{
+  "uid": "zr_7fda759e5c3310283986",
+  "challengeId": "zr_0fbcd464c8c4de2f3179",
+  "title": "Every other character",
+  "slug": "python-adventures-kids/strings-in-depth/reverse-string/training",
+  "language": "python",
+  "description": "Return the characters of `s` at every second position (0, 2, 4 …). e.g. `everyOther(\"hello\")` → `\"hlo\"`.",
+  "intro": "The challenge reverses a string. Here's a sibling **slice** trick — taking every 2nd character — so you learn how slice steps work. 👇",
+  "summary": "**The idea:** keep the characters at every second position (0, 2, 4 …).\n\n1. Walk those positions — a stepped slice, or a loop that jumps by 2.\n2. Collect each character you land on.\n3. Return the result.\n\nThe diagram shows which indices are kept. The same stepping idea, run backwards, walks the string in reverse.",
+  "segments": [
+    {
+      "code": "def everyOther(s):",
+      "explanation": "Defines `everyOther`, taking a string `s`.",
+      "visual": {
+        "kind": "function",
+        "name": "everyOther",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "every 2nd char"
+      }
+    },
+    {
+      "code": "    return s[::2]",
+      "explanation": "A **slice** `s[start:stop:step]`. Empty start/stop means 'the whole string'; a step of `2` keeps every second character.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hello\"",
+        "to": "\"hlo\"",
+        "label": "step by 2",
+        "title": "slice s[::2]"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

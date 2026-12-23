@@ -1,0 +1,50 @@
+{
+  "uid": "zr_ff3bd580106cbe626e7f",
+  "moduleId": "zr_540b560b2e99ca13a76d",
+  "title": "Add Them Up",
+  "slug": "python-for-joeys/counting-hops/counting-hops/add-up",
+  "description": "# 🏆 Joey's Challenge: Add Them Up\n\nJoey counts two piles of hops. Return the total of `a` and `b` added together.\n\n**Examples:**\n- `addUp(2, 3)` → `5`\n- `addUp(10, 4)` → `14`\n- `addUp(0, 0)` → `0`\n\n_Fill in the function `addUp` and **return** the answer (don't print it)._",
+  "difficulty": "EASY",
+  "starterCode": "def addUp(a, b):\n    # Return a plus b\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "expected": 5,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        10,
+        4
+      ],
+      "expected": 14,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        7,
+        8
+      ],
+      "expected": 15,
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 6,
+  "functionName": "addUp",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_8d1b9083cf4ce7b4dfe5",
+  "courseId": "zr_a2dfa9c12c0424aea592",
+  "title": "Module 6: Quick Sort",
+  "slug": "php-sorting-algorithms/quick-sort",
+  "description": "⚡ Pick a pivot, split smaller/bigger, recurse. The fastest of the classic sorts on average.",
+  "quickReference": "",
+  "sortOrder": 6
+}

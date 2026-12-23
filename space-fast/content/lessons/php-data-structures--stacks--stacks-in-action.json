@@ -1,0 +1,45 @@
+{
+  "uid": "zr_8bfe6ef661090add66c7",
+  "moduleId": "zr_e073de7114c42e08874a",
+  "title": "Stacks in action",
+  "slug": "php-data-structures/stacks/stacks-in-action",
+  "content": "# 🎬 Stacks in action\n\nTwo famous things stacks are perfect for:\n\n1. **Reverse a string** — push every letter, then pop them off (LIFO gives you the reverse).\n2. **Check matched brackets** like `((()))` vs `((())` — push every `(`, pop on every `)`. If you ever try to pop empty, or end with stuff left, it's unbalanced.\n\nThe bracket checker is the classic stack interview question. You're going to write it!\n",
+  "starterCode": "",
+  "coachTip": "Famous stack tricks: reverse a string with push/pop 🔁 and check matching brackets 🧩. Once you see them you spot stacks everywhere.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Reverse a string with a stack",
+      "instructions": "Push every letter, then pop them off and join into the reversed string.",
+      "starterCode": "<?php\n$stack = [];\n$text = \"applity\";\nfor ($i = 0; $i < strlen($text); $i++) {\n    $stack[] = $text[$i];\n}\n\n$reversed = \"\";\nwhile (count($stack) > 0) {\n    $reversed .= array_pop($stack);\n}\necho $reversed;\n",
+      "expectedOutput": "ytilppa",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Are these brackets balanced?",
+      "instructions": "Push every `(`. On every `)`, pop one off. If you try to pop an empty stack or end with stuff left, unbalanced.",
+      "starterCode": "<?php\nfunction balanced(string $s): bool {\n    $stack = [];\n    for ($i = 0; $i < strlen($s); $i++) {\n        $ch = $s[$i];\n        if ($ch === \"(\") {\n            $stack[] = $ch;\n        } elseif ($ch === \")\") {\n            if (count($stack) === 0) return false;\n            array_pop($stack);\n        }\n    }\n    return count($stack) === 0;\n}\n\necho (balanced(\"((()))\") ? \"true\" : \"false\") . \"\\n\";\necho balanced(\"(()))\") ? \"true\" : \"false\";\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Try the bracket checker on tricky inputs",
+      "instructions": "Test it on a few cases.",
+      "starterCode": "<?php\nfunction balanced(string $s): bool {\n    $stack = [];\n    for ($i = 0; $i < strlen($s); $i++) {\n        $ch = $s[$i];\n        if ($ch === \"(\") { $stack[] = $ch; }\n        elseif ($ch === \")\") {\n            if (count($stack) === 0) return false;\n            array_pop($stack);\n        }\n    }\n    return count($stack) === 0;\n}\n\necho (balanced(\"()()()\") ? \"true\" : \"false\") . \"\\n\";\necho (balanced(\")(\") ? \"true\" : \"false\") . \"\\n\";\necho balanced(\"\") ? \"true\" : \"false\";\n",
+      "expectedOutput": "true\nfalse\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

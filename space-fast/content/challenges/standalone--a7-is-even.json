@@ -1,0 +1,48 @@
+{
+  "uid": "zr_05fc3960f3d40a07d177",
+  "moduleId": null,
+  "title": "Is it even?",
+  "slug": "standalone/a7-is-even",
+  "description": "Return `True` if `n` is even, otherwise `False`.\n\n**Examples:**\n- `is_even(4) → True`\n- `is_even(7) → False`\n\n_Implement the function `is_even` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def is_even(n):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        99
+      ],
+      "expected": false
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 5,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "is_even",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "zr_bfd8c917e2270b173325",
+  "moduleId": null,
+  "title": "Multiply",
+  "slug": "standalone/a7-multiply",
+  "description": "Return `a` multiplied by `b`.\n\n**Examples:**\n- `multiply(3, 4) → 12`\n\n_Implement the function `multiply` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def multiply(a, b):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        3,
+        4
+      ],
+      "expected": 12
+    },
+    {
+      "args": [
+        0,
+        99
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1,
+        7
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        -2,
+        5
+      ],
+      "expected": -10
+    },
+    {
+      "args": [
+        10,
+        10
+      ],
+      "expected": 100
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 18,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "multiply",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

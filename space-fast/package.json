@@ -1,0 +1,19 @@
+{
+  "name": "applity-space",
+  "version": "1.0.0",
+  "description": "Applity on Spacefast: the course platform as a full-stack app.",
+  "scripts": {
+    "import-courses": "node scripts/build-content.mjs",
+    "build:frontend": "npm --prefix frontend run build",
+    "check": "spacefast check && spacepress check",
+    "dev": "spacepress dev",
+    "deploy": "npm run import-courses && npm run build:frontend && spacefast publish --source-type direct-upload"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "spacefast": "^0.19.0",
+    "spacepress": "^1.0.1",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

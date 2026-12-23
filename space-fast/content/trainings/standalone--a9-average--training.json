@@ -1,0 +1,39 @@
+{
+  "uid": "zr_7838f478c49d4357b0ea",
+  "challengeId": "zr_c2833689fa8a5df60a12",
+  "title": "Half the total",
+  "slug": "standalone/a9-average/training",
+  "language": "python",
+  "description": "Return half the sum of `nums` (whole-number division). e.g. `halfSum([2, 4, 6])` → `6`.",
+  "intro": "The challenge finds the **average**. Here's a cousin — **half** the total. 👇",
+  "summary": "**The idea:** *reduce then divide*.\n\n1. Sum the list.\n2. Halve it.\n\nDivide by the list's length instead of 2 to get the average.",
+  "segments": [
+    {
+      "code": "def halfSum(nums):",
+      "explanation": "Defines `halfSum`, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "halfSum",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[2, 4, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "total ÷ 2"
+      }
+    },
+    {
+      "code": "    return sum(nums) // 2",
+      "explanation": "Sum the list, then divide by 2.",
+      "visual": {
+        "kind": "transform",
+        "from": "sum(nums) // 2",
+        "to": "6",
+        "label": "total then ÷2"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

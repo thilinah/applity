@@ -1,0 +1,44 @@
+{
+  "uid": "zr_7ad0aaf61bae5378f314",
+  "challengeId": "zr_ccfcc15301f0201474f1",
+  "title": "Split a bill",
+  "slug": "python-maths-y3-5/data-and-chance/average/training",
+  "language": "python",
+  "description": "Split a `total` evenly among `people`, rounded to 2 decimals. e.g. `splitBill(100, 4)` → `25.0`.",
+  "intro": "The challenge finds the **average** of a list. Here's the same divide-and-round, splitting a bill. 👇",
+  "summary": "**The idea:** *divide and round*.\n\n1. Divide the total by the number of people.\n2. Round to 2 decimals.\n\nWhenever you need an even share or a mean it is divide-then-round — for an average you would sum a list first, then divide by its length.",
+  "segments": [
+    {
+      "code": "def splitBill(total, people):",
+      "explanation": "Defines `splitBill`, taking a `total` and number of `people`.",
+      "visual": {
+        "kind": "function",
+        "name": "splitBill",
+        "inputs": [
+          {
+            "name": "total",
+            "shape": "100",
+            "type": "number"
+          },
+          {
+            "name": "people",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "each pays"
+      }
+    },
+    {
+      "code": "    return round(total / people, 2)",
+      "explanation": "Divide and round to 2 decimals for each person's share.",
+      "visual": {
+        "kind": "transform",
+        "from": "round(total / people, 2)",
+        "to": "25.0",
+        "label": "divide & round"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

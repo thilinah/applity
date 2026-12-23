@@ -1,0 +1,100 @@
+{
+  "uid": "zr_6325a594d457ab3cf3c1",
+  "moduleId": "zr_7beb3966504f80c7651a",
+  "title": "Classes are blueprints, objects are the real things",
+  "slug": "php-object-oriented/classes-and-objects/classes-as-blueprints",
+  "content": "# 🍪 Classes & objects\n\nA **class** is a *blueprint*. An **object** is a real thing made from that blueprint.\n\nReal-world examples you already know:\n\n| Blueprint (class) | Real thing (object) |\n|---|---|\n| 🍪 Cookie cutter | the individual cookies you stamp out |\n| 🏠 House plans | the houses built from them |\n| 🐕 The idea of \"Dog\" | your actual pet dog, Rex |\n| 🎮 Game character template | every NPC you meet in the game |\n\nThe cookie cutter doesn't *eat* anything — it just *describes the shape*. The actual cookies are different objects: chocolate-chip, oatmeal, sugar. Same blueprint, many different objects.\n",
+  "starterCode": "",
+  "coachTip": "A class is a blueprint 🧱. An object is a real thing made from it. One cookie cutter → many cookies. One Dog class → many dogs.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Define an empty class",
+      "instructions": "Use the `class` keyword with empty braces — that's a complete (if empty) blueprint.",
+      "starterCode": "class Cookie {}\n\necho \"Cookie class defined!\";\n",
+      "expectedOutput": "Cookie class defined!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Define an empty class",
+      "instructions": "Use the `class` keyword with empty braces — that's a complete (if empty) blueprint.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Cookie class defined!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Make a cookie object",
+      "instructions": "Use `new` to create an object. `get_class($obj)` gives you the class name.",
+      "starterCode": "class Cookie {}\n\n$firstCookie = new Cookie();\necho get_class($firstCookie);\n",
+      "expectedOutput": "Cookie",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Make a cookie object",
+      "instructions": "Use `new` to create an object. `get_class($obj)` gives you the class name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Cookie",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Make many cookies",
+      "instructions": "Make 3 separate cookie objects in an array. `count()` tells you how many.",
+      "starterCode": "class Cookie {}\n\n$cookies = [new Cookie(), new Cookie(), new Cookie()];\necho count($cookies);\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Make many cookies",
+      "instructions": "Make 3 separate cookie objects in an array. `count()` tells you how many.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Each one is its own thing",
+      "instructions": "Compare two cookies with `===`. They came from the same blueprint but they're separate objects.",
+      "starterCode": "class Cookie {}\n\n$a = new Cookie();\n$b = new Cookie();\necho $a === $b ? \"true\" : \"false\";\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Each one is its own thing",
+      "instructions": "Compare two cookies with `===`. They came from the same blueprint but they're separate objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_56e9aaba7113f5fe7121",
+  "moduleId": "zr_ce1a4c96c5e8d6499f2b",
+  "title": "One pass through the list",
+  "slug": "python-sorting-algorithms/bubble-sort/one-pass-bubble",
+  "content": "# 🚶 One pass through the list\n\nTime to walk through the list. We'll compare every neighbour pair and swap the out-of-order ones.\n\nAfter **one full pass** something cool happens: the **biggest number ends up at the very end**, like a big bubble rising to the top. After another pass, the second-biggest settles. And so on.\n\nThis lesson does one pass and then notices what one pass *doesn't* do.\n",
+  "starterCode": "",
+  "coachTip": "One pass through the list bubbles the biggest number to the end 🎈. But it takes more than one pass to sort everything — let's see why.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Just the first pair",
+      "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the list.",
+      "starterCode": "nums = [3, 1, 4, 2]\nif nums[0] > nums[1]:\n    nums[0], nums[1] = nums[1], nums[0]\nprint(nums)\n",
+      "expectedOutput": "[1, 3, 4, 2]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Just the first pair",
+      "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 3, 4, 2]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Walk every pair",
+      "instructions": "Loop `i` from 0 up to (but not including) `len(nums) - 1` and swap each out-of-order pair. The biggest should land at the end.",
+      "starterCode": "nums = [3, 1, 4, 2]\nfor i in range(len(nums) - 1):\n    if nums[i] > nums[i + 1]:\n        nums[i], nums[i + 1] = nums[i + 1], nums[i]\nprint(nums)\n",
+      "expectedOutput": "[1, 3, 2, 4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Walk every pair",
+      "instructions": "Loop `i` from 0 up to (but not including) `len(nums) - 1` and swap each out-of-order pair. The biggest should land at the end.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 3, 2, 4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Is the list sorted yet?",
+      "instructions": "Look at the previous output: `[1, 3, 2, 4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!",
+      "starterCode": "print(\"After one pass:\", [1, 3, 2, 4])\nprint(\"Sorted?\", [1, 3, 2, 4] == sorted([1, 3, 2, 4]))\n",
+      "expectedOutput": "After one pass: [1, 3, 2, 4]\nSorted? False",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Is the list sorted yet?",
+      "instructions": "Look at the previous output: `[1, 3, 2, 4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "After one pass: [1, 3, 2, 4]\nSorted? False",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Two passes",
+      "instructions": "Run two passes back-to-back. Print after each pass.",
+      "starterCode": "nums = [3, 1, 4, 2]\nfor _ in range(2):                       # two passes\n    for i in range(len(nums) - 1):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    print(nums)\n",
+      "expectedOutput": "[1, 3, 2, 4]\n[1, 2, 3, 4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Two passes",
+      "instructions": "Run two passes back-to-back. Print after each pass.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [3, 1, 4, 2]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 3, 2, 4]\n[1, 2, 3, 4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

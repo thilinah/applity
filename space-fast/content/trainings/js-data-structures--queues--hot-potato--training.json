@@ -1,0 +1,67 @@
+{
+  "uid": "zr_f0e5e36c923eba162510",
+  "challengeId": "zr_b6a5bb323b3929a5394b",
+  "title": "First one out (queue)",
+  "slug": "js-data-structures/queues/hot-potato/training",
+  "language": "javascript",
+  "description": "Pass the potato `k` times (front → back), then remove the front person; return who's out. e.g. `firstOut([\"a\",\"b\",\"c\",\"d\",\"e\"], 3)` → `\"d\"`.",
+  "intro": "The challenge plays Hot Potato to the end. Here's a **single round** — who's out first — using the same queue. 👇",
+  "summary": "**The idea:** a **queue** models passing or rotating — take from the front, add to the back.\n\n1. Copy the names into a queue.\n2. Move the front to the back k times.\n3. Remove the new front — that is who is out.\n\nThe diagram shows the rotation. Wrap this in an \"until one remains\" loop to run a full elimination game.",
+  "segments": [
+    {
+      "code": "function firstOut(names, k) {",
+      "explanation": "Defines the function, taking `names` and a count `k`.",
+      "visual": {
+        "kind": "function",
+        "name": "firstOut",
+        "inputs": [
+          {
+            "name": "names",
+            "shape": "[\"a\",\"b\",…]",
+            "type": "list"
+          },
+          {
+            "name": "k",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "who is out"
+      }
+    },
+    {
+      "code": "  const queue = [...names];",
+      "explanation": "Copy the names into a **queue** — take from the front, add to the back.",
+      "visual": {
+        "kind": "transform",
+        "from": "names",
+        "to": "queue",
+        "label": "copy into a queue"
+      }
+    },
+    {
+      "code": "  for (let i = 0; i < k; i++) {\n    queue.push(queue.shift());\n  }",
+      "explanation": "Pass the potato `k` times: move the front person to the back.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "a",
+          "b",
+          "c"
+        ],
+        "label": "move front → back, k times"
+      }
+    },
+    {
+      "code": "  return queue.shift();\n}",
+      "explanation": "The person now at the front is out — remove and return them.",
+      "visual": {
+        "kind": "transform",
+        "from": "front of queue",
+        "to": "\"d\"",
+        "label": "remove & return"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

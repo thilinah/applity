@@ -1,0 +1,64 @@
+{
+  "uid": "zr_821439804d8abee7c507",
+  "challengeId": "zr_4d378fd1a09d863557b0",
+  "title": "First five multiples",
+  "slug": "python-maths-y3-5/operations-times-tables/times-table/training",
+  "language": "python",
+  "description": "Return the first five multiples of `n` as a list. e.g. `firstFive(3)` → `[3, 6, 9, 12, 15]`.",
+  "intro": "The challenge builds a full **times table** (1–12). Here's the first **five** multiples — same loop. 👇",
+  "summary": "**The idea:** build a list of multiples with a counting loop.\n\n1. Start an empty list.\n2. Loop a counter from 1 to 5.\n3. Append the number times the counter.\n4. Return the list.\n\nThe diagram lists the multiples. Widen the loop's range to make a longer table.",
+  "segments": [
+    {
+      "code": "def firstFive(n):",
+      "explanation": "Defines `firstFive`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "firstFive",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "[3, 6, 9, 12, 15]"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "    for i in range(1, 6):\n        result.append(n * i)",
+      "explanation": "For 1 through 5, add `n` times that number.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "n×1",
+          "n×2",
+          "n×3",
+          "n×4",
+          "n×5"
+        ],
+        "label": "multiples 1–5"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the list of multiples.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[3, 6, 9, 12, 15]",
+        "title": "first five multiples"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_db5bad0224a5f4a0ba48",
+  "moduleId": "zr_7dfa26f4798e654e816d",
+  "title": "Divide and conquer",
+  "slug": "js-sorting-algorithms/merge-sort/divide-and-conquer",
+  "content": "# ⚔️ Divide and conquer\n\nBubble, selection, insertion — they all compare next-door items. Merge sort uses a completely different idea: **break the problem in half, sort each half, then merge them back together.**\n\nThis trick is called **divide and conquer** and it's *much* faster on big lists. The first step is just splitting. Sounds easy — and it is!\n",
+  "starterCode": "",
+  "coachTip": "Merge sort splits the list in half, sorts each half, then merges them back ⚔️. Step 1: just split.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split in half",
+      "instructions": "Use `Math.floor` and `slice` to find the midpoint. Print left then right on separate lines.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst mid = Math.floor(nums.length / 2);\nconst left = nums.slice(0, mid);\nconst right = nums.slice(mid);\nconsole.log(JSON.stringify(left));\nconsole.log(JSON.stringify(right));\n",
+      "expectedOutput": "[5,2,8]\n[1,9,3]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Split an odd-length list",
+      "instructions": "What happens with 7 items? `Math.floor` rounds down, so right is one bigger.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3, 7];\nconst mid = Math.floor(nums.length / 2);\nconsole.log(JSON.stringify(nums.slice(0, mid)));\nconsole.log(JSON.stringify(nums.slice(mid)));\n",
+      "expectedOutput": "[5,2,8]\n[1,9,3,7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Split again — and again",
+      "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.",
+      "starterCode": "const nums = [5, 2, 8, 1];\nconst mid = Math.floor(nums.length / 2);\nconst left = nums.slice(0, mid);\nconst right = nums.slice(mid);\nconsole.log(JSON.stringify(left.slice(0, 1)), JSON.stringify(left.slice(1)), JSON.stringify(right.slice(0, 1)), JSON.stringify(right.slice(1)));\n",
+      "expectedOutput": "[5] [2] [8] [1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "When can we stop splitting?",
+      "instructions": "An array of length 1 is *already sorted*! That's where the splitting stops. Print which arrays in `[[5], [2], [8], [1]]` are already sorted.",
+      "starterCode": "const pieces = [[5], [2], [8], [1]];\nfor (const p of pieces) {\n  console.log(JSON.stringify(p), \"sorted?\", p.length <= 1);\n}\n",
+      "expectedOutput": "[5] sorted? true\n[2] sorted? true\n[8] sorted? true\n[1] sorted? true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "uid": "zr_5ed895f2b5fcd5bb6570",
+  "challengeId": "zr_827799b354857a4a6349",
+  "title": "Multiple of three?",
+  "slug": "python-adventures-kids/data-types-operators/is-even/training",
+  "language": "python",
+  "description": "Return `True` if `n` is a multiple of 3. e.g. `isMultipleOf3(9)` → `True`.",
+  "intro": "The challenge checks *even*. Here's the same **modulo** idea for a different divisor — is a number a multiple of 3? 👇",
+  "summary": "**The idea:** the **remainder** tells you about divisibility.\n\n1. Divide and look at the remainder (`n % 3`).\n2. A remainder of 0 means it divides evenly.\n\nThe dots in the diagram group into threes with nothing left over. Swap the divisor for any \"is it a multiple of …?\" test.",
+  "segments": [
+    {
+      "code": "def isMultipleOf3(n):",
+      "explanation": "Defines `isMultipleOf3`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "isMultipleOf3",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "9",
+            "type": "number"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return n % 3 == 0",
+      "explanation": "`n % 3` is the remainder after dividing by 3 — `0` means it divides evenly. `== 0` gives the True/False answer.",
+      "visual": {
+        "kind": "remainder",
+        "n": 9,
+        "by": 3
+      }
+    }
+  ],
+  "sortOrder": 1
+}

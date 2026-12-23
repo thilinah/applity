@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b796d8c9d0bb287516cf",
+  "moduleId": "zr_6b8a7470fa0648e7623c",
+  "title": "Time arithmetic",
+  "slug": "python-maths-y3-5/measurement-time/time-arithmetic",
+  "content": "# ⏰ Time\n\nTime has two common formats:\n\n- **12-hour** (3:00 PM) — the way you usually say it\n- **24-hour** (15:00) — the way clocks and timetables show it\n\nTo go from 12h PM to 24h, **add 12**. To go from 24h back to 12h, subtract 12 (when bigger than 12).\n\nFor finding how long between two times, the trick is to **turn each time into total minutes** first, then subtract:\n\n```\n9:15  →  9 × 60 + 15 = 555 minutes since midnight\n10:30 → 10 × 60 + 30 = 630 minutes since midnight\ndiff = 630 - 555 = 75 minutes\n```\n",
+  "starterCode": "",
+  "coachTip": "Time problems are easy with `//` and `%` ⏰. Convert everything to minutes first, then subtract.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "3 PM in 24-hour time",
+      "instructions": "3 PM = 3 + 12 = 15:00. Print 15.",
+      "starterCode": "hour_12 = 3\nis_pm = True\n# hour_24 = hour_12 + 12 if is_pm else hour_12\n# print hour_24\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "15:00 back to 12-hour",
+      "instructions": "If the 24-hour time is bigger than 12, subtract 12 and add PM.",
+      "starterCode": "hour_24 = 15\n# if hour_24 > 12:\n#     print(hour_24 - 12, \"PM\")\n",
+      "expectedOutput": "3 PM",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Minutes between 9:15 and 10:30",
+      "instructions": "Convert each time to total minutes since midnight, then subtract.",
+      "starterCode": "start = 9 * 60 + 15\nend = 10 * 60 + 30\n# print end - start, \"minutes\"\n",
+      "expectedOutput": "75 minutes",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "145 minutes is how many hours and minutes?",
+      "instructions": "Use `//` for whole hours and `%` for the leftover minutes.",
+      "starterCode": "total_minutes = 145\nhours = total_minutes // 60\nminutes = total_minutes % 60\n# print hours, \"hours and\", minutes, \"minutes\"\n",
+      "expectedOutput": "2 hours and 25 minutes",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

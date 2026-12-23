@@ -1,0 +1,349 @@
+{
+  "uid": "zr_a96da97373b33999599c",
+  "moduleId": "zr_b34b978d97747af04f96",
+  "title": "Tracing & Debugging",
+  "slug": "php-zero-to-algorithms/reading-code-recursion/tracing-and-debugging",
+  "content": "# 🔍 Tracing & Debugging — Reading code like a detective\n\n## 🕵️ Programs go wrong. That's normal.\n\nEvery coder writes broken code. **Most of programming is finding out why your code doesn't work, not writing new lines.** The skill is called **debugging**, and its secret weapon is **tracing** — walking through code by hand, line by line, writing down what every variable holds.\n\n---\n\n## 🪞 A trace example\n\n```php\n$x = 5;\n$y = 10;\n$x = $x + $y;\n$y = $x - $y;\n$x = $x - $y;\necho \"$x $y\\n\";\n```\n\nDon't run it. Trace it.\n\n| Line | x | y | Notes |\n|---|---|---|---|\n| `$x = 5` | 5 | — | |\n| `$y = 10` | 5 | 10 | |\n| `$x = $x + $y` | 15 | 10 | (5 + 10) |\n| `$y = $x - $y` | 15 | 5  | (15 - 10) |\n| `$x = $x - $y` | 10 | 5  | (15 - 5) |\n\nPrints `10 5`. `$x` and `$y` **swapped** without a temp variable! Cool trick.\n\n> 🧠 Write variables across the top. Walk down lines. Update one box at a time.\n\n---\n\n## 🪤 Common PHP bugs\n\n### 1. Off-by-one\n\n```php\nfor ($i = 1; $i < 10; $i++) {\n    echo $i . \" \";\n}\n```\n\nHow many numbers? **9** (1 to 9), not 10. `< 10` means *up to but not including* 10. If you wanted 10, use `<= 10`.\n\n### 2. `=` vs `==` vs `===`\n\n```php\nif ($score === 100) { ... }       // ✅ strict compare\nif ($score = 100) { ... }         // 💥 BUG: assigns 100 to $score, condition always true\n```\n\n### 3. Missing semicolon\n\n```php\n$x = 5     // 💥 syntax error — missing ;\necho $x;\n```\n\n### 4. Type confusion (PHP is lenient!)\n\n```php\nif (\"0\" == false) {  ... }     // true! (loose comparison)\nif (\"0\" === false) { ... }     // false (strict — different types)\n```\n\nUse `===` to avoid these surprises.\n\n### 5. Forgetting `$` on variables\n\n```php\nscore = 10;        // 💥 PHP thinks \"score\" is a constant — error\n$score = 10;       // ✅\n```\n\n---\n\n## 🖨️ The \"print debugger\"\n\n`echo` and `var_dump` are your best friends:\n\n```php\nfunction double_each($numbers) {\n    $result = [];\n    foreach ($numbers as $n) {\n        echo \"processing $n\\n\";          // 👀 debug\n        $result[] = $n * 2;\n        var_dump($result);                // 👀 debug\n    }\n    return $result;\n}\n```\n\n`var_dump` is great for arrays and booleans because it shows types and structure.\n\n> 🪛 **Print debugging isn't fancy, but it works.** Most pros use it for 80% of bug-hunting. Don't feel bad about it.\n\nOnce it works, delete the debug lines.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪞 Trace short programs by hand.\n- 🔍 Find bugs in code that's *almost* right.\n- 🖨️ Add `echo` / `var_dump` to figure out what's happening.\n- 🚀 Final step: spot and fix a bug. Solving it unlocks the next lesson!\n\n> 💡 The best programmers aren't the ones who never make mistakes. They're the ones who find them the fastest.\n",
+  "starterCode": "",
+  "coachTip": "Bugs are normal — every coder gets them 🔍. Trace by hand, print *everything*, watch for `=` vs `==`/`===` and off-by-one. Finding bugs fast IS real coding skill.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Trace two variables",
+      "instructions": "Set `$x = 5;`, then `$y = $x + 2;`, then `$x = $x * 2;`. Echo `$x` then `$y`. Trace it first!",
+      "starterCode": "// $x = 5, then $y = $x + 2, then $x = $x * 2, then echo both\n",
+      "expectedOutput": "10\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$x",
+          "$y"
+        ],
+        "message": "$y is set before $x changes."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Fix the range",
+      "instructions": "This loop should echo 1 to 5 but stops early. Fix the condition.",
+      "starterCode": "for ($i = 1; $i < 5; $i++) {\n    echo $i, \"\n\";\n}\n",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use <= 5 (or < 6)."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Trace a list sum",
+      "instructions": "Start `$total = 0;`, add each value in `[3, 1, 4, 1, 5]`, then echo total.",
+      "starterCode": "// total = 0, add each of [3, 1, 4, 1, 5], echo total\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "+="
+        ],
+        "message": "3+1+4+1+5 = 14."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Fix the accumulator start",
+      "instructions": "This should sum 1 to 10 but the total starts wrong. Fix it.",
+      "starterCode": "$total = 1;\nfor ($i = 1; $i <= 10; $i++) {\n    $total += $i;\n}\necho $total, \"\n\";\n",
+      "expectedOutput": "55",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total"
+        ],
+        "message": "The total should start at 0."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Trace a product",
+      "instructions": "Start `$result = 1;`, multiply by 1..3, echo result.",
+      "starterCode": "// result = 1, multiply by 1..3, echo\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*="
+        ],
+        "message": "1*1*2*3 = 6."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Fix the loop count",
+      "instructions": "This should double `$x` three times (2 -> 4 -> 8 -> 16) but only doubles twice. Fix it.",
+      "starterCode": "$x = 2;\nfor ($i = 0; $i < 2; $i++) {\n    $x *= 2;\n}\necho $x, \"\n\";\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*="
+        ],
+        "message": "Loop three times."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Trace subtraction",
+      "instructions": "Start `$a = 10;`, subtract 3 twice, then echo a.",
+      "starterCode": "// a = 10, subtract 3 twice, echo a\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$a",
+          "-"
+        ],
+        "message": "10 - 3 - 3 = 4."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Fix: only evens",
+      "instructions": "This echoes all numbers 1 to 6, but should echo only the even ones. Add a condition.",
+      "starterCode": "for ($i = 1; $i <= 6; $i++) {\n    echo $i, \"\n\";\n}\n",
+      "expectedOutput": "2\n4\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "%"
+        ],
+        "message": "Only echo when $i % 2 == 0."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Trace nested count",
+      "instructions": "Nested loops over 3 and 2 adding 1 to `$count` (start 0). Echo count.",
+      "starterCode": "// nested loops, count the inner runs\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "3 * 2 = 6."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Fix the star count",
+      "instructions": "This echoes 4 stars but should echo 5. Fix the loop.",
+      "starterCode": "for ($i = 0; $i < 4; $i++) {\n    echo \"*\n\";\n}\n",
+      "expectedOutput": "*\n*\n*\n*\n*",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Loop 5 times."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Trace string build",
+      "instructions": "Start `$s = \"\";`. For each char in `\"ab\"`, append it twice to s. Echo s.",
+      "starterCode": "// build s by doubling each char of \"ab\"\n",
+      "expectedOutput": "aabb",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "."
+        ],
+        "message": "a -> aa, b -> bb gives aabb."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Fix the comparison",
+      "instructions": "A score of 50 should pass, but this echoes `fail`. Fix the comparison.",
+      "starterCode": "$score = 50;\nif ($score > 50) {\n    echo \"pass\n\";\n} else {\n    echo \"fail\n\";\n}\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Use >= so 50 passes."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Trace chained updates",
+      "instructions": "Start `$x = 1;`, add 1, then multiply by 3, then echo x.",
+      "starterCode": "// x = 1, add 1, multiply by 3, echo\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$x"
+        ],
+        "message": "(1+1)*3 = 6."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Fix the divisor",
+      "instructions": "This should echo the average of 10, 20, 30 but divides by the wrong number. Fix it.",
+      "starterCode": "echo array_sum([10, 20, 30]) / 2, \"\n\";\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "/"
+        ],
+        "message": "Divide by 3 for three numbers."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: double three times",
+      "instructions": "Start `$x = 2;`. Double it three times using a loop, then echo x.",
+      "starterCode": "$x = 2;\n// double x three times, then echo\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "2 -> 4 -> 8 -> 16."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: fix to 1..10",
+      "instructions": "This echoes 1 to 9. Fix it to echo 1 to 10.",
+      "starterCode": "for ($i = 1; $i < 10; $i++) {\n    echo $i, \"\n\";\n}\n",
+      "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use <= 10 (or < 11)."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: fix accumulator init",
+      "instructions": "This should sum 1, 2, 3 (answer 6) but starts wrong. Fix the starting value.",
+      "starterCode": "$total = 5;\nfor ($i = 1; $i <= 3; $i++) {\n    $total += $i;\n}\necho $total, \"\n\";\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total"
+        ],
+        "message": "Start total at 0."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: fix the age check",
+      "instructions": "An age of 18 should be `adult`, but this echoes `minor`. Fix the comparison.",
+      "starterCode": "$age = 18;\nif ($age > 18) {\n    echo \"adult\n\";\n} else {\n    echo \"minor\n\";\n}\n",
+      "expectedOutput": "adult",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "18 should count as adult."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: trace a swap",
+      "instructions": "`$a = 3;` and `$b = 7;`. Swap them, then echo a then b (two lines).",
+      "starterCode": "$a = 3;\n$b = 7;\n// swap, then echo a then b\n",
+      "expectedOutput": "7\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$a",
+          "$b"
+        ],
+        "message": "Use a temp to swap."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: fix FizzBuzz order",
+      "instructions": "For `$n = 15` this echoes `Fizz`, but 15 is divisible by both 3 and 5 so it should echo `FizzBuzz`. Fix the order.",
+      "starterCode": "$n = 15;\nif ($n % 3 == 0) {\n    echo \"Fizz\n\";\n} elseif ($n % 5 == 0) {\n    echo \"Buzz\n\";\n} elseif ($n % 15 == 0) {\n    echo \"FizzBuzz\n\";\n} else {\n    echo $n, \"\n\";\n}\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elseif",
+          "%"
+        ],
+        "message": "Check divisible by 15 first."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

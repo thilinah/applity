@@ -1,0 +1,48 @@
+{
+  "uid": "zr_399e23a45e12f584fc3b",
+  "moduleId": null,
+  "title": "Sum of digits",
+  "slug": "standalone/a11-sum-digits",
+  "description": "Return the sum of the decimal digits of the non-negative integer `n`.\n\n**Examples:**\n- `sum_digits(123) → 6`\n\n_Implement the function `sum_digits` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def sum_digits(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        123
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        99999
+      ],
+      "expected": 45
+    },
+    {
+      "args": [
+        1024
+      ],
+      "expected": 7
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 50,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "sum_digits",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

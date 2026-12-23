@@ -1,0 +1,345 @@
+{
+  "uid": "zr_695f51a9580330031665",
+  "moduleId": "zr_1e58420e7b7e9f0c4d73",
+  "title": "Linear Search",
+  "slug": "python-adventures-kids/searching-and-sorting/linear-search",
+  "content": "# 🔎 Linear Search — Looking through, one by one\n\n## 📚 The \"page-by-page\" idea\n\nYou want to find your friend's name in a list of 100 students. With no clever tricks, the only way is to **look at each name in turn until you find it**. That's a **linear search** — also called *sequential search*.\n\n```python\ndef find(target, items):\n    for item in items:\n        if item == target:\n            return True\n    return False\n\nprint(find(\"Lila\", [\"Sam\", \"Theo\", \"Lila\", \"Mia\"]))   # True\nprint(find(\"Max\",  [\"Sam\", \"Theo\", \"Lila\", \"Mia\"]))   # False\n```\n\nRead it: *\"for each item, check if it matches. If yes, return True right away. If we get to the end with no match, return False.\"*\n\n---\n\n## 🎯 Returning the index, not just True/False\n\nOften you want **where** the item is, not just whether it exists.\n\n```python\ndef index_of(target, items):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1                # not found\n```\n\n```python\nprint(index_of(\"Lila\", [\"Sam\", \"Theo\", \"Lila\"]))    # 2\nprint(index_of(\"Max\",  [\"Sam\", \"Theo\", \"Lila\"]))    # -1\n```\n\n> 🧠 Returning `-1` for \"not found\" is a common convention. The user of your function checks `if result == -1` to know whether to handle the \"not found\" case.\n\n---\n\n## 🚪 `in` — Python's tiny linear search\n\nYou don't actually have to write linear search from scratch most of the time. Python's `in` keyword does it for you:\n\n```python\nnames = [\"Sam\", \"Theo\", \"Lila\"]\nif \"Lila\" in names:\n    print(\"Found Lila!\")\n```\n\nBehind the scenes, `in` is doing the same one-by-one check you wrote above.\n\n---\n\n## ⏱️ How fast (or slow) is it?\n\nLinear search has a name for its speed: **O(n)** (\"oh of n\"). That means: if the list has `n` items, you might check up to `n` items.\n\n| List size | Worst-case checks |\n|---|---|\n| 10        | 10 |\n| 100       | 100 |\n| 1,000     | 1,000 |\n| 1,000,000 | 1,000,000 |\n\nIf the item is **at the end** (or missing), you check everything. If it's near the start, you finish early. **Average** case: about half the list.\n\nFor small lists this is instant. For huge ones (a million users in a database), it's too slow — and that's exactly why we'll meet **binary search** in a later lesson, which is dramatically faster.\n\n---\n\n## 🧪 Tweaks you'll often need\n\n### Case-insensitive search\n\n```python\ndef find_ci(target, items):\n    t = target.lower()\n    for item in items:\n        if item.lower() == t:\n            return True\n    return False\n```\n\nSo `\"lila\"`, `\"LILA\"`, and `\"Lila\"` all match.\n\n### Find all matches\n\n```python\ndef find_all(target, items):\n    result = []\n    for i in range(len(items)):\n        if items[i] == target:\n            result.append(i)\n    return result\n```\n\nThat returns a list of *every* position where `target` appears. Useful for counting.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔎 Write a basic linear search.\n- 🪜 Return the index instead of a boolean.\n- 🔄 Make it case-insensitive.\n- 📊 Find every match, not just the first.\n- 🚀 Final step: count how many students passed a test. Solving it unlocks the next lesson!\n\n> 💡 **When in doubt, use `in`.** Reserve writing your own search for when you need the *position* or a *custom rule*.\n",
+  "starterCode": "",
+  "coachTip": "Look at every item until you find it — that's *linear search* 🔎. Return the index, or `-1` if missing. Fine for small lists; we'll do better soon.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write linear search",
+      "instructions": "Write `linear_search(values, target)` that returns the index of target or -1. Print `linear_search([5, 3, 8, 1], 8)`.",
+      "starterCode": "# write linear_search, then print linear_search([5, 3, 8, 1], 8)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for",
+          "return"
+        ],
+        "message": "Loop the indexes; return i on a match, -1 after."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Not found",
+      "instructions": "Use the provided `linear_search` to search for 9 in `[5, 3, 8, 1]`. Print the result.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# print linear_search([5, 3, 8, 1], 9)\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Missing values return -1."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "First index",
+      "instructions": "Use `linear_search` to find 10 in `[10, 20, 30]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# print linear_search([10, 20, 30], 10)\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "10 is at index 0."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Middle index",
+      "instructions": "Use `linear_search` to find 3 in `[1, 2, 3, 4]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# print linear_search([1, 2, 3, 4], 3)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "3 is at index 2."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Search text",
+      "instructions": "Use `linear_search` to find `\"b\"` in `[\"a\", \"b\", \"c\"]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# print linear_search([\"a\", \"b\", \"c\"], \"b\")\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "\"b\" is at index 1."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last index",
+      "instructions": "Use `linear_search` to find 1 in `[5, 3, 8, 1]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# print linear_search([5, 3, 8, 1], 1)\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "1 is at index 3."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Search a name",
+      "instructions": "Use `linear_search` to find `\"Lee\"` in `[\"Sam\", \"Ana\", \"Lee\"]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# find \"Lee\"\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Longer list",
+      "instructions": "Use `linear_search` to find 15 in `[4, 8, 15, 16, 23]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# find 15\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Not found message",
+      "instructions": "Use `linear_search` to search for 5 in `[4, 8, 7, 1]`. If the result is -1, print `not found`.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# search 5; if -1, print \"not found\"\n",
+      "expectedOutput": "not found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search",
+          "if"
+        ],
+        "message": "Check for the -1 result."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "First of repeats",
+      "instructions": "Use `linear_search` to find 7 in `[7, 7, 7]`. Print the index (it returns the FIRST match).",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# find 7\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "The first match is index 0."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Write: count occurrences",
+      "instructions": "Count how many times 1 appears in `[1, 2, 1, 3, 1]` with a loop, and print the count.",
+      "starterCode": "nums = [1, 2, 1, 3, 1]\ncount = 0\n# count the 1s\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count matches in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Write: index of largest",
+      "instructions": "Find the index of the largest value in `[4, 9, 2, 7]` with a loop and print it.",
+      "starterCode": "nums = [4, 9, 2, 7]\nbest = 0\n# print the index of the largest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Track the index of the biggest so far."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Search a big list",
+      "instructions": "Use `linear_search` to find 300 in `[100, 200, 300]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# find 300\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Empty list",
+      "instructions": "Use `linear_search` to search for 5 in `[]` (empty). Print the result.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# search an empty list\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Empty list returns -1."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: search with message",
+      "instructions": "Write `linear_search`. Print the index of 7 in `[4, 8, 7, 1]`, then search 5 and print `not found` if it returns -1.",
+      "starterCode": "# write linear_search, then run the two searches\n",
+      "expectedOutput": "2\nnot found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for",
+          "return"
+        ],
+        "message": "2, then \"not found\"."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: contains",
+      "instructions": "Without a function, loop over `[3, 9, 1]` and print `True` if 9 is present, else `False`. Use a flag.",
+      "starterCode": "nums = [3, 9, 1]\nfound = False\n# set found, then print it\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "found"
+        ],
+        "message": "Use a boolean flag."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Find in evens",
+      "instructions": "Use `linear_search` to find 8 in `[2, 4, 6, 8, 10]`. Print the index.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# find 8\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Index 3."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: first negative index",
+      "instructions": "Find the index of the first negative number in `[3, 5, -2, 8]` with a loop, print it, and stop.",
+      "starterCode": "nums = [3, 5, -2, 8]\n# print the index of the first negative\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "<"
+        ],
+        "message": "Break at the first negative."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Missing name",
+      "instructions": "Use `linear_search` to find `\"a\"` in `[\"x\", \"y\", \"z\"]`. Print the result.",
+      "starterCode": "def linear_search(values, target):\n    for i in range(len(values)):\n        if values[i] == target:\n            return i\n    return -1\n\n# search for \"a\"\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "linear_search"
+        ],
+        "message": "Not present, so -1."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: search and report",
+      "instructions": "Write `linear_search`, then print the index of `\"Cara\"` in `[\"Ann\", \"Ben\", \"Cara\"]`.",
+      "starterCode": "# write linear_search, then find \"Cara\"\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for",
+          "return"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

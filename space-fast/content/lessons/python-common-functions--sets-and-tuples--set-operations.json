@@ -1,0 +1,140 @@
+{
+  "uid": "zr_21471bb583c573b87402",
+  "moduleId": "zr_b233038d27f6618bb8bf",
+  "title": "More set operations",
+  "slug": "python-common-functions/sets-and-tuples/set-operations",
+  "content": "# Comparing sets\n\nSets answer \"shared, combined, different, contained\" questions cleanly.",
+  "starterCode": "",
+  "coachTip": "`^` is symmetric difference; `<=` tests subset.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Symmetric difference",
+      "instructions": "Print the sorted symmetric difference `a ^ b` (items in exactly one set).\n\n**Expected output:**\n```\n[1, 3]\n```",
+      "starterCode": "a = {1, 2}\nb = {2, 3}\n# Write your code here\n",
+      "expectedOutput": "[1, 3]",
+      "hint": "a ^ b: in one set but not both.",
+      "codeCheck": {
+        "include": [
+          "^"
+        ],
+        "message": "Make sure your code actually uses `^` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Subset test",
+      "instructions": "Print whether `a` is a subset of `b` using `<=`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "a = {1, 2}\nb = {1, 2, 3}\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "a <= b is True if every item of a is in b.",
+      "codeCheck": {
+        "include": [
+          "<="
+        ],
+        "message": "Make sure your code actually uses `<=` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Superset test",
+      "instructions": "Print whether `b` is a superset of `a` using `>=`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "a = {1, 2}\nb = {1, 2, 3}\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "b >= a",
+      "codeCheck": {
+        "include": [
+          ">="
+        ],
+        "message": "Make sure your code actually uses `>=` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Disjoint?",
+      "instructions": "Print whether `a` and `b` share nothing using `isdisjoint`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "a = {1, 2}\nb = {3, 4}\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "isdisjoint is True when there is no overlap.",
+      "codeCheck": {
+        "include": [
+          ".isdisjoint("
+        ],
+        "message": "Make sure your code actually uses `isdisjoint` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Update with union",
+      "instructions": "Update `a` in place with `b` using `|=`, then print it sorted.\n\n**Expected output:**\n```\n[1, 2, 3]\n```",
+      "starterCode": "a = {1, 2}\nb = {2, 3}\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "a |= b adds all of b into a.",
+      "codeCheck": {
+        "include": [
+          "|="
+        ],
+        "message": "Make sure your code actually uses `|=` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Set from a string",
+      "instructions": "Print the sorted set of unique characters in `word`.\n\n**Expected output:**\n```\n['i', 'm', 'p', 's']\n```",
+      "starterCode": "word = \"mississippi\"\n# Write your code here\n",
+      "expectedOutput": "['i', 'm', 'p', 's']",
+      "hint": "set(word) gives unique letters.",
+      "codeCheck": {
+        "include": [
+          "set("
+        ],
+        "message": "Make sure your code actually uses `set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Common to both lists",
+      "instructions": "Print the sorted values present in both `x` and `y` using sets.\n\n**Expected output:**\n```\n[2, 3]\n```",
+      "starterCode": "x = [1, 2, 3]\ny = [2, 3, 4]\n# Write your code here\n",
+      "expectedOutput": "[2, 3]",
+      "hint": "set(x) & set(y)",
+      "codeCheck": {
+        "include": [
+          "&"
+        ],
+        "message": "Make sure your code actually uses `&` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Only in the first list",
+      "instructions": "Print the sorted values in `x` but not in `y` using sets.\n\n**Expected output:**\n```\n[1]\n```",
+      "starterCode": "x = [1, 2, 3]\ny = [2, 3, 4]\n# Write your code here\n",
+      "expectedOutput": "[1]",
+      "hint": "set(x) - set(y)",
+      "codeCheck": {
+        "include": [
+          "-"
+        ],
+        "message": "Make sure your code actually uses `-` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

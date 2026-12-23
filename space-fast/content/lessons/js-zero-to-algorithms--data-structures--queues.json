@@ -1,0 +1,346 @@
+{
+  "uid": "zr_2fee0064849c70ef306e",
+  "moduleId": "zr_824f19d50a0a4c2dd2b0",
+  "title": "Queues (FIFO)",
+  "slug": "js-zero-to-algorithms/data-structures/queues",
+  "content": "# 🚂 Queues (FIFO) — Lining up in order\n\n## 🚏 The \"first in line\" idea\n\nAt a shop, the person at the **front** gets served first. New people go to the **back**.\n\nA **queue** works the same. Nickname **FIFO** — *First In, First Out*. First thing in is the first out.\n\n---\n\n## 🔄 Stack vs Queue\n\n| | Stack (LIFO) 🥞 | Queue (FIFO) 🚂 |\n|---|---|---|\n| Add to | top | back |\n| Take from | top | front |\n| Real-life example | undo history | print jobs |\n| Newest item is… | first out | last out |\n\n---\n\n## 🐌 An array as a queue (slow)\n\n```javascript\nconst queue = [];\nqueue.push(\"A\");           // enqueue (add to back)\nqueue.push(\"B\");\nqueue.push(\"C\");\nconst front = queue.shift();    // dequeue (remove from front)\nconsole.log(front);        // A\nconsole.log(queue);        // ['B', 'C']\n```\n\nIt works. **But `.shift()` is slow** — JS has to renumber every other index. For a small queue, fine. For a huge one, problematic.\n\n---\n\n## 🐇 A proper queue — class with two pointers\n\nFor real queue work, write a small class that tracks \"front\" and \"back\" so neither end is slow. The simplest version uses an object as a sparse array:\n\n```javascript\nclass Queue {\n    constructor() {\n        this.items = {};\n        this.front = 0;\n        this.back = 0;\n    }\n    enqueue(x) {\n        this.items[this.back] = x;\n        this.back++;\n    }\n    dequeue() {\n        if (this.front === this.back) return undefined;\n        const x = this.items[this.front];\n        delete this.items[this.front];\n        this.front++;\n        return x;\n    }\n    get size() {\n        return this.back - this.front;\n    }\n}\n\nconst q = new Queue();\nq.enqueue(\"A\"); q.enqueue(\"B\"); q.enqueue(\"C\");\nconsole.log(q.dequeue());    // A\nconsole.log(q.size);         // 2\n```\n\n| Operation | Array | Custom Queue |\n|---|---|---|\n| add to back | fast | fast |\n| remove from front | **slow** 🐢 | **fast** 🐇 |\n\n---\n\n## 🪞 Real-life queues\n\n- 🖨️ **Print queue** — pages oldest-first.\n- 🎫 **Customer tickets** — first in, first answered.\n- 🎮 **Animation frames** — drawn in order.\n- 🧮 **BFS in algorithms** — explore a maze level-by-level using a queue.\n\n---\n\n## 🧠 The \"hot potato\" puzzle\n\nKids stand in a circle, pass a potato. Every `n` passes, the kid holding it is out. Last one standing wins.\n\n```javascript\nfunction hotPotato(names, n) {\n    const queue = [...names];\n    while (queue.length > 1) {\n        for (let i = 0; i < n; i++) {\n            queue.push(queue.shift());   // pass the potato\n        }\n        const out = queue.shift();\n        console.log(`${out} is out 🥔`);\n    }\n    return queue[0];\n}\n\nconst winner = hotPotato([\"Sam\", \"Lila\", \"Theo\", \"Mia\"], 3);\nconsole.log(\"Winner:\", winner);\n```\n\nEach \"pass\" takes the front kid and moves them to the back. After `n` passes, the new front kid is out.\n\n---\n\n## 🪂 Quick checklist\n\n| Need… | Use |\n|---|---|\n| \"newest matters most\" | stack |\n| \"oldest matters most\" | queue |\n| fair-order processing | queue |\n| undo / back button | stack |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🚏 Build a simple queue.\n- ⏯️ Enqueue and dequeue.\n- 🪞 Simulate a print queue or a checkout line.\n- 🥔 Solve the \"hot potato\" puzzle.\n- 🚀 Final step: build a \"ticket processor\" that handles items in order. Finishing it completes Module 12 — congratulations, you've reached the end of the JavaScript journey! 🏆\n",
+  "starterCode": "",
+  "coachTip": "Queues = lining up at the shop 🚂. **F**irst **I**n, **F**irst **O**ut. Enqueue at the back, dequeue from the front. Last lesson — you made it! 🏆",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Enqueue and dequeue",
+      "instructions": "Create `let queue = [];`. Add `\"a\"`, `\"b\"`, `\"c\"` with `.push()`. Log `queue.shift()`, then log the queue joined by `, `.",
+      "starterCode": "let queue = [];\n// add a,b,c then dequeue and log\n",
+      "expectedOutput": "a\nb, c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "shift"
+        ],
+        "message": "shift removes the front, \"a\"."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Front of the line",
+      "instructions": "Create `let queue = [\"x\", \"y\", \"z\"];`. Log the front item (`queue[0]`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "x",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Front is queue[0]."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "FIFO order",
+      "instructions": "Create `let q = [];`. Add 1 then 2. Dequeue twice with `.shift()`, logging each (1, then 2).",
+      "starterCode": "let q = [];\n// add 1,2; dequeue twice\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift"
+        ],
+        "message": "First in, first out."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Process all",
+      "instructions": "Create `let queue = [\"job1\", \"job2\", \"job3\"];`. While not empty, dequeue and log each.",
+      "starterCode": "let queue = [\"job1\", \"job2\", \"job3\"];\n// process the whole queue\n",
+      "expectedOutput": "job1\njob2\njob3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift"
+        ],
+        "message": "In arrival order."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Queue size",
+      "instructions": "Create `let queue = [1, 2, 3, 4];`. Log its size.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "message": "Use queue.length."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Build a queue",
+      "instructions": "Start `let queue = [];`. Enqueue 1, 2, 3 in a loop. Log it joined by `, `.",
+      "starterCode": "let queue = [];\n// enqueue 1,2,3 in a loop\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "for"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Dequeue one",
+      "instructions": "Create `let queue = [\"a\", \"b\", \"c\"];`. Dequeue once, then log the queue joined by `, `.",
+      "starterCode": "let queue = [\"a\", \"b\", \"c\"];\n// dequeue once, log queue\n",
+      "expectedOutput": "b, c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift"
+        ],
+        "message": "b, c remain."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Empty after dequeue",
+      "instructions": "Create `let queue = [\"a\"];`. Dequeue, then log whether the queue is empty.",
+      "starterCode": "let queue = [\"a\"];\n// dequeue, then log whether empty\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift",
+          "length"
+        ],
+        "message": "true."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Print jobs",
+      "instructions": "Create `let queue = [\"A\", \"B\", \"C\"];`. While not empty, dequeue a job and log `Printing ` + job.",
+      "starterCode": "let queue = [\"A\", \"B\", \"C\"];\n// log \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Front and back",
+      "instructions": "Create `let queue = [\"x\", \"y\", \"z\"];`. Log the front (`queue[0]`) then the back (`queue.at(-1)`).",
+      "starterCode": "let queue = [\"x\", \"y\", \"z\"];\n// log front then back\n",
+      "expectedOutput": "x\nz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "at(-1)"
+        ],
+        "message": "x then z."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sum a queue",
+      "instructions": "Create `let queue = [];`. Enqueue 1, 2, 3, 4 in a loop. Sum it and log the total.",
+      "starterCode": "let queue = [];\n// enqueue 1..4 then log the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "+="
+        ],
+        "message": "10."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Serve the first",
+      "instructions": "Create `let q = [\"p1\", \"p2\", \"p3\"];`. Dequeue the first person and log them.",
+      "starterCode": "let q = [\"p1\", \"p2\", \"p3\"];\n// serve (dequeue) the first\n",
+      "expectedOutput": "p1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift"
+        ],
+        "message": "p1."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Size after ops",
+      "instructions": "Create `let q = [1, 2, 3];`. Dequeue one, enqueue 4, then log the size.",
+      "starterCode": "let q = [1, 2, 3];\n// dequeue one, enqueue 4, log size\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift",
+          "push"
+        ],
+        "message": "Still 3."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Drain and total",
+      "instructions": "Create `let q = [10, 20, 30], total = 0;`. While not empty, dequeue and add to total. Log total.",
+      "starterCode": "let q = [10, 20, 30];\nlet total = 0;\n// dequeue all, summing into total\n",
+      "expectedOutput": "60",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift",
+          "total"
+        ],
+        "message": "60."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: ticket queue",
+      "instructions": "People `[\"A\", \"B\", \"C\"]` line up. Serve them in order, logging `Serving ` + person.",
+      "starterCode": "let queue = [\"A\", \"B\", \"C\"];\n// serve each in order\n",
+      "expectedOutput": "Serving A\nServing B\nServing C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift"
+        ],
+        "message": "Serving A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: print queue",
+      "instructions": "Jobs `[\"A\", \"B\", \"C\"]`. Process the queue (FIFO) and log `Printing X` for each.",
+      "starterCode": "let queue = [\"A\", \"B\", \"C\"];\n// log \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: count until stop",
+      "instructions": "Queue `[\"go\", \"go\", \"stop\", \"go\"]`. Dequeue and count until you reach `\"stop\"` (including it), then stop. Log the count.",
+      "starterCode": "let q = [\"go\", \"go\", \"stop\", \"go\"];\nlet count = 0;\n// dequeue counting until \"stop\"\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift",
+          "break"
+        ],
+        "message": "3."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: dequeue two",
+      "instructions": "Create `let q = [\"a\", \"b\", \"c\", \"d\"];`. Dequeue two items, then log the queue joined by `, `.",
+      "starterCode": "let q = [\"a\", \"b\", \"c\", \"d\"];\n// dequeue two, log the rest\n",
+      "expectedOutput": "c, d",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift"
+        ],
+        "message": "c, d remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: serve and total",
+      "instructions": "Create `let q = [\"t1\", \"t2\", \"t3\", \"t4\"];`. Serve all in order, logging `Done ` + task.",
+      "starterCode": "let q = [\"t1\", \"t2\", \"t3\", \"t4\"];\n// log \"Done X\" for each\n",
+      "expectedOutput": "Done t1\nDone t2\nDone t3\nDone t4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "shift"
+        ],
+        "message": "Done t1..t4."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: remaining after serving",
+      "instructions": "Create `let queue = [\"A\", \"B\", \"C\", \"D\"];`. Dequeue two, then log the remaining queue joined by `, `.",
+      "starterCode": "let queue = [\"A\", \"B\", \"C\", \"D\"];\n// dequeue two, log the rest\n",
+      "expectedOutput": "C, D",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "shift"
+        ],
+        "message": "C, D."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

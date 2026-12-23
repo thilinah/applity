@@ -1,0 +1,39 @@
+{
+  "uid": "zr_26dc666f2ce2d544f386",
+  "challengeId": "zr_18fec0d931bad6c033cc",
+  "title": "Force negative",
+  "slug": "standalone/a7-abs-value/training",
+  "language": "python",
+  "description": "Return the negative version of `n`. e.g. `makeNegative(5)` → `-5`.",
+  "intro": "The challenge makes a number **positive** (`abs`). Here's the opposite — force it **negative**. 👇",
+  "summary": "**The idea:** drop the sign, then put one back.\n\n1. Take the absolute value and negate it.\n\nReturn the absolute value alone to force positive.",
+  "segments": [
+    {
+      "code": "def makeNegative(n):",
+      "explanation": "Defines `makeNegative`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "makeNegative",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "≤ 0"
+      }
+    },
+    {
+      "code": "    return -abs(n)",
+      "explanation": "`abs(n)` drops the sign; the `-` then forces it negative.",
+      "visual": {
+        "kind": "transform",
+        "from": "-abs(n)",
+        "to": "-5",
+        "label": "force negative"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

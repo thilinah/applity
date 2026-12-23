@@ -1,0 +1,53 @@
+{
+  "uid": "zr_0e923543e8e65282259b",
+  "moduleId": null,
+  "title": "Which is bigger?",
+  "slug": "standalone/a7-bigger",
+  "description": "Return the larger of `a` and `b`. If they are equal, return either.\n\n**Examples:**\n- `bigger(3, 7) → 7`\n\n_Implement the function `bigger` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def bigger(a, b):\n    return a\n",
+  "testCases": [
+    {
+      "args": [
+        3,
+        7
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        10,
+        2
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        -1,
+        -5
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        0,
+        9
+      ],
+      "expected": 9
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 4,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "bigger",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_d41fd366592ac377d6f8",
+  "courseId": "zr_61833a0e5d195502ec65",
+  "title": "Module 5: Picture Fun 🎨",
+  "slug": "python-for-joeys/picture-fun",
+  "description": "Use print and loops to draw pictures with letters and emojis!",
+  "quickReference": "# 🎨 Quick Reference\n\n```python\nprint(\"*****\")        # a row of stars\nprint(\"*\" * 5)         # the same row, with *\nfor i in range(1, 4):\n    print(\"*\" * i)      # a growing triangle\n```",
+  "sortOrder": 5
+}

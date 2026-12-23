@@ -1,0 +1,53 @@
+{
+  "uid": "zr_22bb6414161b2e753647",
+  "moduleId": null,
+  "title": "Power",
+  "slug": "standalone/a11-power",
+  "description": "Return `base` raised to `exp` (non-negative integer `exp`). power(2,10) → 1024.\n\n**Examples:**\n- `power(3, 4) → 81`\n\n_Implement the function `power` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def power(base, exp):\n    return 1\n",
+  "testCases": [
+    {
+      "args": [
+        3,
+        4
+      ],
+      "expected": 81
+    },
+    {
+      "args": [
+        2,
+        10
+      ],
+      "expected": 1024
+    },
+    {
+      "args": [
+        5,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        10,
+        3
+      ],
+      "expected": 1000
+    },
+    {
+      "args": [
+        1,
+        99
+      ],
+      "expected": 1
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 68,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "power",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

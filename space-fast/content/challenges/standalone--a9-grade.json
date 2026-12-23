@@ -1,0 +1,48 @@
+{
+  "uid": "zr_27545557322d61a855e4",
+  "moduleId": null,
+  "title": "Letter grade",
+  "slug": "standalone/a9-grade",
+  "description": "Convert a percentage score (0–100) to a letter grade. Bands: 90+ = \"A\", 80+ = \"B\", 70+ = \"C\", 60+ = \"D\", otherwise \"F\".\n\n**Examples:**\n- `grade(82) → \"B\"`\n\n_Implement the function `grade` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def grade(score):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        82
+      ],
+      "expected": "B"
+    },
+    {
+      "args": [
+        95
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        70
+      ],
+      "expected": "C"
+    },
+    {
+      "args": [
+        59
+      ],
+      "expected": "F"
+    },
+    {
+      "args": [
+        60
+      ],
+      "expected": "D"
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 38,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "grade",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

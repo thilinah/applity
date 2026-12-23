@@ -1,0 +1,133 @@
+{
+  "uid": "zr_a0162fde6a4bcd26ce98",
+  "challengeId": "zr_89a27ecfdfac69a0fc8c",
+  "title": "Size label",
+  "slug": "php-zero-to-algorithms/conditionals-2/grade/training",
+  "language": "php",
+  "description": "Given a length `cm`, return a size word: 100+ → `\"huge\"`, 50+ → `\"large\"`, 20+ → `\"medium\"`, else `\"small\"`. e.g. `sizeLabel(60)` → `\"large\"`.",
+  "intro": "The challenge maps a score to a letter. Here's the same **if/elseif ladder** mapping a length to a size word. 👇",
+  "summary": "**The idea:** map a number to a label with an **ordered if/else ladder**.\n\n1. Check the thresholds from highest to lowest.\n2. The first match wins and returns — so you never need an upper bound.\n3. A final else catches everything left.\n\nThe highlighted row in the diagram is the band a value falls into. Order matters: checking low-to-high would mis-label.",
+  "segments": [
+    {
+      "code": "function sizeLabel($cm) {",
+      "explanation": "Defines `sizeLabel`, taking a length `$cm`.",
+      "visual": {
+        "kind": "function",
+        "name": "sizeLabel",
+        "inputs": [
+          {
+            "name": "cm",
+            "shape": "60",
+            "type": "number"
+          }
+        ],
+        "output": "a size word"
+      }
+    },
+    {
+      "code": "  if ($cm >= 100) {\n    return \"huge\";\n  }",
+      "explanation": "100 or more → \"huge\", returned right away.",
+      "visual": {
+        "kind": "branches",
+        "rows": [
+          {
+            "cond": "cm >= 100",
+            "result": "huge"
+          },
+          {
+            "cond": "cm >= 50",
+            "result": "large"
+          },
+          {
+            "cond": "cm >= 20",
+            "result": "medium"
+          },
+          {
+            "cond": "else",
+            "result": "small"
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "code": "  elseif ($cm >= 50) {\n    return \"large\";\n  }",
+      "explanation": "Below 100 but 50+ → \"large\".",
+      "visual": {
+        "kind": "branches",
+        "rows": [
+          {
+            "cond": "cm >= 100",
+            "result": "huge"
+          },
+          {
+            "cond": "cm >= 50",
+            "result": "large"
+          },
+          {
+            "cond": "cm >= 20",
+            "result": "medium"
+          },
+          {
+            "cond": "else",
+            "result": "small"
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "code": "  elseif ($cm >= 20) {\n    return \"medium\";\n  }",
+      "explanation": "Below 50 but 20+ → \"medium\".",
+      "visual": {
+        "kind": "branches",
+        "rows": [
+          {
+            "cond": "cm >= 100",
+            "result": "huge"
+          },
+          {
+            "cond": "cm >= 50",
+            "result": "large"
+          },
+          {
+            "cond": "cm >= 20",
+            "result": "medium"
+          },
+          {
+            "cond": "else",
+            "result": "small"
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "code": "  else {\n    return \"small\";\n  }\n}",
+      "explanation": "Everything below 20 → \"small\".",
+      "visual": {
+        "kind": "branches",
+        "rows": [
+          {
+            "cond": "cm >= 100",
+            "result": "huge"
+          },
+          {
+            "cond": "cm >= 50",
+            "result": "large"
+          },
+          {
+            "cond": "cm >= 20",
+            "result": "medium"
+          },
+          {
+            "cond": "else",
+            "result": "small"
+          }
+        ],
+        "highlight": 3
+      }
+    }
+  ],
+  "sortOrder": 1
+}

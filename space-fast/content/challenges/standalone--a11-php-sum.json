@@ -1,0 +1,64 @@
+{
+  "uid": "zr_84da2f6f4377e7643ce1",
+  "moduleId": null,
+  "title": "Sum a list (PHP)",
+  "slug": "standalone/a11-php-sum",
+  "description": "Return the sum of every number in the array `$numbers`. Empty array → 0.\n\n**Examples:**\n- `sumList([1,2,3]) → 6`\n\n_Implement the function `sumList` in **PHP**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function sumList(array $numbers): int|float {\n    return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          5,
+          -5,
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 5
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 54,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "sumList",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

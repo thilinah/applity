@@ -1,0 +1,140 @@
+{
+  "uid": "zr_426bd778594c421a61a3",
+  "moduleId": "zr_6f2953894b6d248d04e6",
+  "title": "Building and measuring strings",
+  "slug": "js-common-functions/strings/building-strings",
+  "content": "# Strings\n\nBuild strings, measure them, pull pieces out by position.",
+  "starterCode": "",
+  "coachTip": "`.length` is a property (no parentheses); `s.at(-1)` is the last character.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Length",
+      "instructions": "Print the number of characters in `name`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "const name = \"Ada Lovelace\";\n// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "name.length",
+      "codeCheck": {
+        "include": [
+          ".length"
+        ],
+        "message": "Make sure your code actually uses `length` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Template literal",
+      "instructions": "Use a template literal to print `sam scored 42 points`.\n\n**Expected output:**\n```\nsam scored 42 points\n```",
+      "starterCode": "const user = \"sam\";\nconst score = 42;\n// Write your code here\n",
+      "expectedOutput": "sam scored 42 points",
+      "hint": "`${user} scored ${score} points`",
+      "codeCheck": {
+        "include": [
+          "`"
+        ],
+        "message": "Make sure your code actually uses ``` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Concatenate",
+      "instructions": "Join `first` and `last` with a space and print it.\n\n**Expected output:**\n```\nGrace Hopper\n```",
+      "starterCode": "const first = \"Grace\";\nconst last = \"Hopper\";\n// Write your code here\n",
+      "expectedOutput": "Grace Hopper",
+      "hint": "first + \" \" + last",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Make sure your code actually uses `+` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Repeat",
+      "instructions": "Print `\"ab\"` repeated 5 times.\n\n**Expected output:**\n```\nababababab\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ababababab",
+      "hint": "\"ab\".repeat(5)",
+      "codeCheck": {
+        "include": [
+          ".repeat("
+        ],
+        "message": "Make sure your code actually uses `repeat` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "First character",
+      "instructions": "Print the first character of `word`.\n\n**Expected output:**\n```\nJ\n```",
+      "starterCode": "const word = \"JavaScript\";\n// Write your code here\n",
+      "expectedOutput": "J",
+      "hint": "word[0]",
+      "codeCheck": {
+        "include": [
+          "word["
+        ],
+        "message": "Make sure your code actually uses `word[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last character",
+      "instructions": "Print the last character of `word` using `.at(-1)`.\n\n**Expected output:**\n```\nt\n```",
+      "starterCode": "const word = \"JavaScript\";\n// Write your code here\n",
+      "expectedOutput": "t",
+      "hint": "word.at(-1)",
+      "codeCheck": {
+        "include": [
+          ".at(-1)"
+        ],
+        "message": "Make sure your code actually uses `at(-1)` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Slice a substring",
+      "instructions": "Print characters 0 up to (not including) 4 of `code`.\n\n**Expected output:**\n```\n2026\n```",
+      "starterCode": "const code = \"2026-05-31\";\n// Write your code here\n",
+      "expectedOutput": "2026",
+      "hint": "code.slice(0, 4)",
+      "codeCheck": {
+        "include": [
+          ".slice("
+        ],
+        "message": "Make sure your code actually uses `slice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number to string",
+      "instructions": "Print `\"Level \" + String(n)`.\n\n**Expected output:**\n```\nLevel 7\n```",
+      "starterCode": "const n = 7;\n// Write your code here\n",
+      "expectedOutput": "Level 7",
+      "hint": "String(n) converts the number to text.",
+      "codeCheck": {
+        "include": [
+          "String("
+        ],
+        "message": "Make sure your code actually uses `String` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

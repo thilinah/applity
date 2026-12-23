@@ -1,0 +1,10 @@
+{
+  "uid": "zr_af9a41190d326a50dbf6",
+  "name": "Getting Started",
+  "description": "Complete 5 lessons",
+  "icon": "star",
+  "criteria": {
+    "type": "lessons_completed",
+    "count": 5
+  }
+}

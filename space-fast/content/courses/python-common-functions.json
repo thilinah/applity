@@ -1,0 +1,13 @@
+{
+  "uid": "zr_d9efe371b780b9383050",
+  "title": "Python: Common Functions",
+  "slug": "python-common-functions",
+  "description": "A practical tour of the Python functions you use every day — for strings, lists, dictionaries, numbers, sets, tuples, and the essential built-ins. Every step is a hands-on task: read the goal, write the code, run it.",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 14,
+  "sortOrder": 5,
+  "difficulty": "BEGINNER"
+}

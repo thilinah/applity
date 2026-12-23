@@ -1,0 +1,62 @@
+{
+  "uid": "zr_aa5dcf471bfd2b50c309",
+  "challengeId": "zr_4db12a9930799497948a",
+  "title": "Count down to 1",
+  "slug": "python-for-joeys/again-and-again/again-and-again/count-up/training",
+  "language": "python",
+  "description": "Return a list counting down from `n` to 1. e.g. `countDown(3)` → `[3, 2, 1]`.",
+  "intro": "Joey's `countTo` counts **up**. Here's the same list-building counting **down**. 👇",
+  "summary": "**The idea:** build a list with a loop that runs **backwards**.\n\n1. Start an empty list.\n2. Loop from n down to 1.\n3. Append each number.\n4. Return the list.\n\nThe diagram shows the descending values. Run the loop upward instead to count up.",
+  "segments": [
+    {
+      "code": "def countDown(n):",
+      "explanation": "Defines `countDown`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "countDown",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "[3, 2, 1]"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "    for i in range(n, 0, -1):\n        result.append(i)",
+      "explanation": "Count from `n` down to 1, adding each number.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          3,
+          2,
+          1
+        ],
+        "label": "count DOWN from n"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[3, 2, 1]",
+        "title": "the list"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

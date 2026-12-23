@@ -1,0 +1,140 @@
+{
+  "uid": "zr_33dc1ba5841558edf5d3",
+  "moduleId": "zr_b997ecf08409581957ff",
+  "title": "Transforming strings",
+  "slug": "python-common-functions/strings/transforming-strings",
+  "content": "# Cleaning and changing text\n\nThese methods return a **new** string — the original is untouched.",
+  "starterCode": "",
+  "coachTip": "String methods never mutate; they return a new value.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Lowercase",
+      "instructions": "Print `text` in all lowercase.\n\n**Expected output:**\n```\nhello world\n```",
+      "starterCode": "text = \"HELLO World\"\n# Write your code here\n",
+      "expectedOutput": "hello world",
+      "hint": "text.lower()",
+      "codeCheck": {
+        "include": [
+          ".lower("
+        ],
+        "message": "Make sure your code actually uses `lower` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Uppercase",
+      "instructions": "Print `text` in all uppercase.\n\n**Expected output:**\n```\nHELLO WORLD\n```",
+      "starterCode": "text = \"hello world\"\n# Write your code here\n",
+      "expectedOutput": "HELLO WORLD",
+      "hint": "text.upper()",
+      "codeCheck": {
+        "include": [
+          ".upper("
+        ],
+        "message": "Make sure your code actually uses `upper` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Title case",
+      "instructions": "Print `text` with each word capitalised using `.title()`.\n\n**Expected output:**\n```\nAda Lovelace\n```",
+      "starterCode": "text = \"ada lovelace\"\n# Write your code here\n",
+      "expectedOutput": "Ada Lovelace",
+      "hint": "text.title() capitalises each word.",
+      "codeCheck": {
+        "include": [
+          ".title("
+        ],
+        "message": "Make sure your code actually uses `title` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Trim whitespace",
+      "instructions": "Print `raw` with surrounding spaces removed.\n\n**Expected output:**\n```\nhello@example.com\n```",
+      "starterCode": "raw = \"   hello@example.com  \"\n# Write your code here\n",
+      "expectedOutput": "hello@example.com",
+      "hint": "raw.strip()",
+      "codeCheck": {
+        "include": [
+          ".strip("
+        ],
+        "message": "Make sure your code actually uses `strip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Replace text",
+      "instructions": "Replace every `/` in `path` with `.` and print it.\n\n**Expected output:**\n```\na.b.c.d\n```",
+      "starterCode": "path = \"a/b/c/d\"\n# Write your code here\n",
+      "expectedOutput": "a.b.c.d",
+      "hint": "path.replace(\"/\", \".\")",
+      "codeCheck": {
+        "include": [
+          ".replace("
+        ],
+        "message": "Make sure your code actually uses `replace` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count occurrences",
+      "instructions": "Print how many times `\"a\"` appears in `word`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "word = \"banana\"\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "word.count(\"a\")",
+      "codeCheck": {
+        "include": [
+          ".count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Does it contain?",
+      "instructions": "Print whether `\"cat\"` is in `sentence` using `in`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "sentence = \"the cat sat\"\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "\"cat\" in sentence gives True/False.",
+      "codeCheck": {
+        "include": [
+          " in "
+        ],
+        "message": "Make sure your code actually uses `in` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Find a position",
+      "instructions": "Print the index where `\"sat\"` starts in `sentence`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "sentence = \"the cat sat\"\n# Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "sentence.find(\"sat\")",
+      "codeCheck": {
+        "include": [
+          ".find("
+        ],
+        "message": "Make sure your code actually uses `find` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

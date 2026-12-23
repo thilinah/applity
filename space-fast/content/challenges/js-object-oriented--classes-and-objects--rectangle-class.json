@@ -1,0 +1,73 @@
+{
+  "uid": "zr_8c6efb305400a2b83402",
+  "moduleId": "zr_234111bcd7f269cb993b",
+  "title": "Rectangle",
+  "slug": "js-object-oriented/classes-and-objects/rectangle-class",
+  "description": "# Rectangle\n\nModel a rectangle (a class is a great way to do this). Return `[area, perimeter]` for width `w` and height `h`.\n\n**Examples:**\n- `rectangle(3, 4)` → `[12, 14]`\n- `rectangle(5, 5)` → `[25, 20]`\n- `rectangle(2, 10)` → `[20, 24]`\n\n_Implement the function `rectangle` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function rectangle(w, h) {\n  // Return [area, perimeter].\n  return [0, 0];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        3,
+        4
+      ],
+      "expected": [
+        12,
+        14
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "expected": [
+        25,
+        20
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        2,
+        10
+      ],
+      "expected": [
+        20,
+        24
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        4
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        6,
+        3
+      ],
+      "expected": [
+        18,
+        18
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "rectangle",
+  "visibleTestCount": 3,
+  "topic": "classes"
+}

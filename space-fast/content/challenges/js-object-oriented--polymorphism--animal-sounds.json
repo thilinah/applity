@@ -1,0 +1,79 @@
+{
+  "uid": "zr_7b3a20be8cf66987dc49",
+  "moduleId": "zr_67d673f49617cd738746",
+  "title": "Animal Sounds",
+  "slug": "js-object-oriented/polymorphism/animal-sounds",
+  "description": "# Animal Sounds\n\nSame call, different behaviour. For each animal name, return its sound: dog→`Woof`, cat→`Meow`, cow→`Moo`, duck→`Quack`. Anything else→`...`. Return the list of sounds.\n\n**Examples:**\n- `makeSounds([\"dog\", \"cat\", \"cow\"])` → `[\"Woof\", \"Meow\", \"Moo\"]`\n- `makeSounds([\"duck\", \"dog\"])` → `[\"Quack\", \"Woof\"]`\n- `makeSounds([\"fox\"])` → `[\"...\"]`\n\n_Implement the function `makeSounds` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function makeSounds(animals) {\n  // Map each animal to its sound.\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "dog",
+          "cat",
+          "cow"
+        ]
+      ],
+      "expected": [
+        "Woof",
+        "Meow",
+        "Moo"
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "duck",
+          "dog"
+        ]
+      ],
+      "expected": [
+        "Quack",
+        "Woof"
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "fox"
+        ]
+      ],
+      "expected": [
+        "..."
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "cow",
+          "cow",
+          "duck"
+        ]
+      ],
+      "expected": [
+        "Moo",
+        "Moo",
+        "Quack"
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "makeSounds",
+  "visibleTestCount": 3,
+  "topic": "polymorphism"
+}

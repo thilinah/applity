@@ -1,0 +1,53 @@
+{
+  "uid": "zr_e58e2c68d4b828392079",
+  "moduleId": "zr_b95fd7a525ea453f2480",
+  "title": "Count the Vowels",
+  "slug": "python-adventures-kids/loops-2/count-vowels",
+  "description": "# Count the Vowels\n\nReturn how many vowels (`a e i o u`, any case) are in the string `s`.\n\n**Examples:**\n- `countVowels(\"hello\")` → `2`\n- `countVowels(\"RHYTHM\")` → `0`\n- `countVowels(\"AEIOU\")` → `5`\n\n_Implement the function `countVowels` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def countVowels(s):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": 2,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "RHYTHM"
+      ],
+      "expected": 0,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "AEIOU"
+      ],
+      "expected": 5,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "programming"
+      ],
+      "expected": 3,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "countVowels",
+  "visibleTestCount": 3,
+  "topic": "loops"
+}

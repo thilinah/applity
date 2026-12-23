@@ -1,0 +1,56 @@
+{
+  "uid": "zr_f9e066a4981e792e9107",
+  "moduleId": "zr_3b6281a4902c41e03d94",
+  "title": "The graph idea",
+  "slug": "php-data-structures/graphs/graph-idea",
+  "content": "# 🌐 Graphs — connections everywhere\n\nA graph is the most general data structure of all. It's just **nodes connected by edges** — no root, no parent/child rules, any node can connect to any other.\n\nReal-world graphs are *everywhere*:\n\n- 📱 **Instagram/TikTok followers** — each person is a node; \"follows\" is an edge.\n- 🗺️ **Google Maps** — each junction is a node; each road is an edge.\n- 🌐 **The web** — each page is a node; each link is an edge.\n- 👫 **Friendships** — you and your friends form a graph.\n\nThe simplest way to store a graph in PHP is an **associative array of arrays**: each key is a person, each value is the array of their friends.\n",
+  "starterCode": "",
+  "coachTip": "Graphs are nodes connected by edges 🌐. Instagram, Google Maps, the web — all graphs! Simplest PHP form: assoc array of arrays.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a friend graph",
+      "instructions": "An associative array where each name maps to a list of friends.",
+      "starterCode": "<?php\n$friends = [\n    \"Alex\" => [\"Sam\", \"Mia\"],\n    \"Sam\" => [\"Alex\", \"Theo\"],\n    \"Mia\" => [\"Alex\"],\n    \"Theo\" => [\"Sam\"]\n];\necho json_encode($friends[\"Alex\"]);\n",
+      "expectedOutput": "[\"Sam\",\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "How many friends?",
+      "instructions": "Print how many friends Sam has.",
+      "starterCode": "<?php\n$friends = [\"Alex\" => [\"Sam\", \"Mia\"], \"Sam\" => [\"Alex\", \"Theo\"], \"Mia\" => [\"Alex\"], \"Theo\" => [\"Sam\"]];\n// echo the number of Sam's friends\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Is X a friend of Y?",
+      "instructions": "Check whether Mia is in Alex's friends array.",
+      "starterCode": "<?php\n$friends = [\"Alex\" => [\"Sam\", \"Mia\"], \"Sam\" => [\"Alex\", \"Theo\"], \"Mia\" => [\"Alex\"], \"Theo\" => [\"Sam\"]];\n// echo whether \"Mia\" is in $friends[\"Alex\"] as \"true\" or \"false\"\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add a new friend (both directions!)",
+      "instructions": "Friendship is mutual — add Mia and Theo to each other's arrays.",
+      "starterCode": "<?php\n$friends = [\"Alex\" => [\"Sam\", \"Mia\"], \"Sam\" => [\"Alex\", \"Theo\"], \"Mia\" => [\"Alex\"], \"Theo\" => [\"Sam\"]];\n$friends[\"Mia\"][] = \"Theo\";\n$friends[\"Theo\"][] = \"Mia\";\necho json_encode($friends[\"Mia\"]) . \"\\n\";\necho json_encode($friends[\"Theo\"]);\n",
+      "expectedOutput": "[\"Alex\",\"Theo\"]\n[\"Sam\",\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

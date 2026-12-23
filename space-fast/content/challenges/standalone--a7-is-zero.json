@@ -1,0 +1,48 @@
+{
+  "uid": "zr_1e4735f13ab3f1707e41",
+  "moduleId": null,
+  "title": "Is it zero?",
+  "slug": "standalone/a7-is-zero",
+  "description": "Return `True` if `n` equals 0.\n\n**Examples:**\n- `is_zero(0) → True`\n- `is_zero(7) → False`\n\n_Implement the function `is_zero` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def is_zero(n):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        -1
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 19,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "is_zero",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

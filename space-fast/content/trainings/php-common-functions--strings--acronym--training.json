@@ -1,0 +1,71 @@
+{
+  "uid": "zr_63fd8ed5273a88c35097",
+  "challengeId": "zr_d5fc4e8e42dbc6013a26",
+  "title": "Title-case each word",
+  "slug": "php-common-functions/strings/acronym/training",
+  "language": "php",
+  "description": "Return the phrase with the first letter of each word capitalised. e.g. `capitalizeWords(\"hi there\")` → `\"Hi There\"`.",
+  "intro": "The challenge makes an **acronym** (first letter of each word). Here's a cousin that also splits and rebuilds words — **Title Case**. 👇",
+  "summary": "**The idea:** *split → transform each piece → join*.\n\n1. Split the phrase into words.\n2. Capitalise each word.\n3. Join them back with spaces.\n\nThe diagram shows the split-and-rebuild. Take just the first letter of each word instead, and you have built an acronym.",
+  "segments": [
+    {
+      "code": "function capitalizeWords($phrase) {",
+      "explanation": "Defines the function, taking a `phrase`.",
+      "visual": {
+        "kind": "function",
+        "name": "capitalizeWords",
+        "inputs": [
+          {
+            "name": "phrase",
+            "shape": "\"hi there\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"Hi There\""
+      }
+    },
+    {
+      "code": "  $words = explode(\" \", $phrase);",
+      "explanation": "Split the phrase into a list of words.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hi there\"",
+        "to": "[\"hi\",\"there\"]",
+        "label": "split on spaces"
+      }
+    },
+    {
+      "code": "  $result = [];",
+      "explanation": "Start an empty list to collect the changed words.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty list to build"
+      }
+    },
+    {
+      "code": "  foreach ($words as $w) {\n    $result[] = strtoupper($w[0]) . substr($w, 1);\n  }",
+      "explanation": "For each word, uppercase its first letter and keep the rest, then add it.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "Hi",
+          "There"
+        ],
+        "label": "capitalize each word"
+      }
+    },
+    {
+      "code": "  return implode(\" \", $result);\n}",
+      "explanation": "Join the words back with spaces and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "[\"Hi\",\"There\"]",
+        "to": "\"Hi There\"",
+        "title": "join with spaces"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

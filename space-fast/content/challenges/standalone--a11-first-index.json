@@ -1,0 +1,69 @@
+{
+  "uid": "zr_42dc4cac86ee7179cdc8",
+  "moduleId": null,
+  "title": "Find first index",
+  "slug": "standalone/a11-first-index",
+  "description": "Return the index of the first occurrence of `target` in `items`. If not found, return -1.\n\n**Examples:**\n- `find_index([10,20,30], 20) → 1`\n\n_Implement the function `find_index` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def find_index(items, target):\n    return -1\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          10,
+          20,
+          30
+        ],
+        20
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        99
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [],
+        1
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ],
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        "c"
+      ],
+      "expected": 2
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 70,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "find_index",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "zr_68ed8eaf356802483ad3",
+  "challengeId": "zr_eb3447542bc24ec8e032",
+  "title": "Count the long words",
+  "slug": "standalone/a9-count-word/training",
+  "language": "python",
+  "description": "Return how many words in the sentence are longer than 3 letters. e.g. `countLongWords(\"the quick brown fox\")` → `2`.",
+  "intro": "The challenge counts a specific **word**. Here's counting the **long** words (4+ letters). 👇",
+  "summary": "**The idea:** *split, then count by a condition*.\n\n1. Split the sentence into words.\n2. Count the ones longer than 3 letters.\n\nThe highlighted words in the diagram were counted. Match a specific word instead to count its occurrences.",
+  "segments": [
+    {
+      "code": "def countLongWords(sentence):",
+      "explanation": "Defines the function, taking a sentence.",
+      "visual": {
+        "kind": "function",
+        "name": "countLongWords",
+        "inputs": [
+          {
+            "name": "sentence",
+            "shape": "\"the quick brown fox\"",
+            "type": "text"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "    count = 0",
+      "explanation": "A counter starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for w in sentence.split():\n        if len(w) > 3:\n            count += 1",
+      "explanation": "Split into words; count those longer than 3 letters.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "the",
+          "quick",
+          "brown",
+          "fox"
+        ],
+        "highlight": [
+          1,
+          2
+        ],
+        "counter": "long words: 2"
+      }
+    },
+    {
+      "code": "    return count",
+      "explanation": "Return the count.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "2",
+        "title": "4+ letter words"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

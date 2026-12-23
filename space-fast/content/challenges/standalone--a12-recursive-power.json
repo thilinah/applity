@@ -1,0 +1,53 @@
+{
+  "uid": "zr_55ca248c41c96f2b07dd",
+  "moduleId": null,
+  "title": "Recursive power",
+  "slug": "standalone/a12-recursive-power",
+  "description": "Compute `base` to the power `exp` using RECURSION (no loops, no **).\n\n**Examples:**\n- `power(2, 5) → 32`\n\n_Implement the function `power` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def power(base, exp):\n    return 1\n",
+  "testCases": [
+    {
+      "args": [
+        2,
+        5
+      ],
+      "expected": 32
+    },
+    {
+      "args": [
+        3,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        10,
+        3
+      ],
+      "expected": 1000
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        2,
+        10
+      ],
+      "expected": 1024
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 79,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "power",
+  "visibleTestCount": 3,
+  "topic": "recursion"
+}

@@ -1,0 +1,61 @@
+{
+  "uid": "zr_ff48ba163c6f1c3dd3e3",
+  "challengeId": "zr_0b66ee327ec1d2b85c83",
+  "title": "Pair with index",
+  "slug": "standalone/a12-js-zip/training",
+  "language": "javascript",
+  "description": "Return `[index, item]` pairs for each item. e.g. `pairWithIndex([\"a\",\"b\"])` → `[[0,\"a\"],[1,\"b\"]]`.",
+  "intro": "The challenge **zips two arrays** into pairs. Here's a one-array cousin — pair each item with its **index**. 👇",
+  "summary": "**The idea:** walk by **index** to build pairs.\n\n1. For each position, pair the index with its item.\n\nPair two arrays' items by the same index to zip them — stop at the shorter.",
+  "segments": [
+    {
+      "code": "function pairWithIndex(items) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "pairWithIndex",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[\"a\",\"b\"]",
+            "type": "list"
+          }
+        ],
+        "output": "array of pairs"
+      }
+    },
+    {
+      "code": "  const result = [];",
+      "explanation": "Start an empty array.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty array"
+      }
+    },
+    {
+      "code": "  for (let i = 0; i < items.length; i++) {\n    result.push([i, items[i]]);\n  }",
+      "explanation": "Pair each index with its item.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "[0,\"a\"]",
+          "[1,\"b\"]"
+        ],
+        "label": "index + item"
+      }
+    },
+    {
+      "code": "  return result;\n}",
+      "explanation": "Return the pairs.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[[0,\"a\"],[1,\"b\"]]",
+        "title": "indexed"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

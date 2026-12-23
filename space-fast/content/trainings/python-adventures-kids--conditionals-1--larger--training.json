@@ -1,0 +1,58 @@
+{
+  "uid": "zr_7a0d0657c1382e9235b5",
+  "challengeId": "zr_d7ac4010d0ef33856a1c",
+  "title": "Smaller of two",
+  "slug": "python-adventures-kids/conditionals-1/larger/training",
+  "language": "python",
+  "description": "Return the smaller of two numbers `a` and `b`. e.g. `smaller(3, 7)` → `3`.",
+  "intro": "The challenge asks for the *larger* number. Here's the **opposite** worked out — finding the *smaller* one — so you learn the compare-and-pick trick. 👇",
+  "summary": "**The idea:** *compare two values and pick one*.\n\n1. Pick a rule that names the winner (here `a <= b` → `a`).\n2. If it holds, return that one right away.\n3. Otherwise return the other.\n\nExactly one value comes back. Every \"which of the two?\" question has this shape — only the comparison changes.",
+  "segments": [
+    {
+      "code": "def smaller(a, b):",
+      "explanation": "Defines `smaller`, taking two numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "smaller",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "7",
+            "type": "number"
+          }
+        ],
+        "output": "the smaller"
+      }
+    },
+    {
+      "code": "    if a <= b:\n        return a",
+      "explanation": "If `a` is less than or equal to `b`, then `a` is the smaller one — return it.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": "≤",
+        "win": "left",
+        "result": "a ≤ b  →  return a"
+      }
+    },
+    {
+      "code": "    return b",
+      "explanation": "Otherwise `b` is smaller, so we return `b`.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": ">",
+        "win": "right",
+        "result": "otherwise  →  return b"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,357 @@
+{
+  "uid": "zr_558308f1e669ed7c76f1",
+  "moduleId": "zr_da35c41556817e4372ca",
+  "title": "Booleans & Comparisons",
+  "slug": "php-zero-to-algorithms/conditionals-1/booleans-and-comparisons",
+  "content": "# ✅ Booleans & Comparisons — Yes / No values\n\n## 🔘 Meet `true` and `false`\n\nPHP has a special little type called a **boolean**. Exactly two values:\n\n- `true` — yes / on / correct ✅\n- `false` — no / off / wrong ❌\n\n```php\n$is_raining = true;\n$is_sunny = false;\nvar_dump($is_raining);    // bool(true)\nvar_dump($is_sunny);      // bool(false)\n```\n\nIn PHP, `echo true` prints `1` and `echo false` prints **nothing** (yes, really). That's why we use `var_dump` here — it shows the exact value and type.\n\n> 🅻 `true` and `false` are lowercase in PHP (unlike Python, where they're capitalised). Stick to lowercase: `true`, not `True`.\n\n---\n\n## 🤔 Where do booleans come from?\n\nEvery comparison produces a boolean:\n\n```php\nvar_dump(5 > 3);       // bool(true)\nvar_dump(10 === 9);    // bool(false)\nvar_dump(\"a\" === \"A\"); // bool(false)\n```\n\n| You write | Question | Answer |\n|---|---|---|\n| `7 < 9` | \"is 7 less than 9?\" | `true` |\n| `7 < 7` | \"is 7 less than 7?\" | `false` |\n| `7 <= 7` | \"is 7 ≤ 7?\" | `true` |\n| `\"cat\" === \"dog\"` | \"same word?\" | `false` |\n\n---\n\n## 📦 Storing the answer for later\n\nBecause booleans are values, you can put them in a variable:\n\n```php\n$score = 85;\n$passed = $score >= 60;\nvar_dump($passed);     // bool(true)\n```\n\nThen use that variable in an `if`:\n\n```php\nif ($passed) {\n    echo \"Nice work! 🎉\\n\";\n} else {\n    echo \"Try again 💪\\n\";\n}\n```\n\n`if ($passed)` is enough — no need to write `if ($passed === true)`. The variable already IS a boolean.\n\n---\n\n## 🪞 Flipping with `!`\n\nIn PHP, **`!`** flips a boolean (a bit like saying \"not\"):\n\n| You write | Answer |\n|---|---|\n| `!true` | `false` |\n| `!false` | `true` |\n| `!(5 === 5)` | `false` |\n\n```php\n$is_raining = false;\nif (!$is_raining) {\n    echo \"Go outside! 🌳\\n\";\n}\n```\n\nReads as: *\"if NOT raining.\"*\n\n---\n\n## 🧠 \"Truthy\" and \"falsy\" — a tiny preview\n\nPHP, like many languages, treats some **non-boolean** values as if they were true or false:\n\n- `0` and `\"0\"` are falsy.\n- `\"\"` (empty string) is falsy.\n- `null` is falsy.\n- `[]` (empty array) is falsy.\n- Everything else is truthy.\n\nSo `if (0)` skips. `if (5)` runs. `if (\"\")` skips. `if (\"hi\")` runs.\n\nThis is super useful for \"is the variable set and not empty?\" checks — but it can be confusing. Don't worry about all the rules now.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🟢 Print `true` and `false` with `var_dump`.\n- ❓ Make comparisons and store the answer.\n- 🪞 Flip booleans with `!`.\n- 🚀 Final step: write a small \"is this number even?\" checker. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Booleans have just two values: `true` and `false` ✅. Every comparison gives you one, and `!` flips it. Keep them lowercase!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Is it bigger?",
+      "instructions": "Use `var_export()` to show the result of `5 > 3` (prints `true`/`false`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          ">"
+        ],
+        "message": "var_export shows true/false."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Are they equal?",
+      "instructions": "Use `var_export()` to show `10 == 10`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "=="
+        ],
+        "message": "Show the comparison with var_export."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Not equal",
+      "instructions": "Use `var_export()` to show `10 != 5`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "!="
+        ],
+        "message": "Use !=."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Less than",
+      "instructions": "Use `var_export()` to show `2 < 1`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "<"
+        ],
+        "message": "Show false."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "At least",
+      "instructions": "Use `var_export()` to show `3 >= 3`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          ">="
+        ],
+        "message": "Use >=."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Compare variables",
+      "instructions": "`$a = 7;` and `$b = 4;`. Show `$a > $b` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          ">"
+        ],
+        "message": "Compare the variables."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Compare strings",
+      "instructions": "Use `var_export()` to show `\"cat\" == \"dog\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "=="
+        ],
+        "message": "Show false."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Store a boolean",
+      "instructions": "Create `$is_open = true;` and show it with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$is_open"
+        ],
+        "message": "Create and show the variable."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Boolean from a compare",
+      "instructions": "`$score = 80;`. Show `$score >= 50` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          ">="
+        ],
+        "message": "Show the comparison on $score."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Use a flag",
+      "instructions": "Create `$is_raining = false;`. If true echo `umbrella`, otherwise `no umbrella`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "no umbrella",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else"
+        ],
+        "message": "Test the flag in an if."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Negate a flag",
+      "instructions": "Create `$logged_in = false;`. Using `!`, if not logged in echo `please log in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          "if"
+        ],
+        "message": "Use the ! operator."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Compare lengths",
+      "instructions": "Show `strlen(\"apple\") > strlen(\"kiwi\")` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strlen",
+          ">"
+        ],
+        "message": "Compare two strlen results."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Even is a boolean",
+      "instructions": "`$n = 10;`. Show `$n % 2 == 0` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "%"
+        ],
+        "message": "Show the even-test expression."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Two checks",
+      "instructions": "`$x = 5;`. Show `$x > 0` on one line and `$x < 10` on the next (use var_export and `echo \"\\n\"`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export"
+        ],
+        "message": "Two var_export lines."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: largest of three",
+      "instructions": "`$a = 4;`, `$b = 9;`, `$c = 7;`. Without `max()`, echo the largest.",
+      "starterCode": "$a = 4;\n$b = 9;\n$c = 7;\n// find and echo the largest\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "max"
+        ],
+        "message": "Use if comparisons — no max()."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: smallest of three",
+      "instructions": "`$a = 12;`, `$b = 3;`, `$c = 8;`. Echo the smallest (no `min()`).",
+      "starterCode": "$a = 12;\n$b = 3;\n$c = 8;\n// echo the smallest\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "<"
+        ],
+        "exclude": [
+          "min"
+        ],
+        "message": "Use if comparisons — no min()."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen range",
+      "instructions": "`$age = 15;`. Show `true` if between 13 and 19 inclusive, else `false` (use `&&`).",
+      "starterCode": "$age = 15;\n// var_export the teen-range test\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "var_export"
+        ],
+        "message": "Combine two comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: password match",
+      "instructions": "`$actual = \"py123\";` and `$entered = \"py123\";`. Show `true` if they match.",
+      "starterCode": "$actual = \"py123\";\n$entered = \"py123\";\n// var_export the match\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "=="
+        ],
+        "message": "Show the == comparison."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it even?",
+      "instructions": "`$n = 14;`. Show `true` if even, else `false`, using `% 2 == 0`.",
+      "starterCode": "$n = 14;\n// var_export whether n is even\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "var_export",
+          "%"
+        ],
+        "message": "Show the even-test."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: who is older",
+      "instructions": "`$ann = 17;` and `$ben = 21;`. Echo `ben` if older, otherwise `ann`.",
+      "starterCode": "$ann = 17;\n$ben = 21;\n// echo the older name\n",
+      "expectedOutput": "ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Compare the ages."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

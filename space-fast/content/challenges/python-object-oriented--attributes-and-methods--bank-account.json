@@ -1,0 +1,93 @@
+{
+  "uid": "zr_c2a59c73df256096be1d",
+  "moduleId": "zr_699083a1ee3317b7bd80",
+  "title": "Bank Account",
+  "slug": "python-object-oriented/attributes-and-methods/bank-account",
+  "description": "# Bank Account\n\nModel a bank account starting at 0. Apply each operation `[\"deposit\", n]` or `[\"withdraw\", n]` in order. A withdrawal that would overdraw is **ignored**. Return the final balance.\n\n**Examples:**\n- `accountBalance([[\"deposit\", 100], [\"withdraw\", 30]])` → `70`\n- `accountBalance([[\"deposit\", 50], [\"withdraw\", 80]])` → `50`\n- `accountBalance([[\"deposit\", 20], [\"deposit\", 5]])` → `25`\n\n_Implement the function `accountBalance` in **Python**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def accountBalance(ops):\n    # Apply deposits/withdrawals; ignore overdrawing withdrawals.\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            100
+          ],
+          [
+            "withdraw",
+            30
+          ]
+        ]
+      ],
+      "expected": 70,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            50
+          ],
+          [
+            "withdraw",
+            80
+          ]
+        ]
+      ],
+      "expected": 50,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            20
+          ],
+          [
+            "deposit",
+            5
+          ]
+        ]
+      ],
+      "expected": 25,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          [
+            "withdraw",
+            10
+          ],
+          [
+            "deposit",
+            40
+          ],
+          [
+            "withdraw",
+            15
+          ]
+        ]
+      ],
+      "expected": 25,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "accountBalance",
+  "visibleTestCount": 3,
+  "topic": "methods"
+}

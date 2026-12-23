@@ -1,0 +1,56 @@
+{
+  "uid": "zr_bca953b817e0962211a5",
+  "moduleId": "zr_c3f07bb87f98b90e897b",
+  "title": "The recursive sort",
+  "slug": "js-sorting-algorithms/quick-sort/quick-sort-recursive",
+  "content": "# 🪞 The recursive sort\n\nThe two groups (`smaller` and `bigger`) aren't sorted yet — but we have a tool for sorting any array: **`quickSort` itself!** Just call it on each group.\n\nBase case (the part that stops the recursion): an empty array or an array with one item is already sorted. Done!\n",
+  "starterCode": "",
+  "coachTip": "The smaller and bigger groups need sorting — just call quickSort on each 🪞. Base case: empty/single-item arrays are already sorted.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add the base case",
+      "instructions": "If the array has 0 or 1 items, return it.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  return nums;  // we'll add the recursion next\n}\n\nconsole.log(JSON.stringify(quickSort([7])));\nconsole.log(JSON.stringify(quickSort([])));\n",
+      "expectedOutput": "[7]\n[]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Recursive call on both halves",
+      "instructions": "Glue: `[...quickSort(smaller), pivot, ...quickSort(bigger)]`.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  const smaller = rest.filter(x => x < pivot);\n  const bigger  = rest.filter(x => x >= pivot);\n  return [...quickSort(smaller), pivot, ...quickSort(bigger)];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3])));\n",
+      "expectedOutput": "[1,2,3,5,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Tricky list with duplicates and a negative",
+      "instructions": "Quick sort handles duplicates fine because of the `>=` split.",
+      "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([3, -1, 4, 1, 5, 9, 2, 6, 5, 3, 5])));\n",
+      "expectedOutput": "[-1,1,2,3,3,4,5,5,5,6,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sort words too",
+      "instructions": "Strings compare alphabetically with `<` and `>=`, so quickSort works on words straight away.",
+      "starterCode": "function quickSort(items) {\n  if (items.length <= 1) return items;\n  const pivot = items[0];\n  const rest = items.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([\"banana\", \"apple\", \"cherry\", \"date\"])));\n",
+      "expectedOutput": "[\"apple\",\"banana\",\"cherry\",\"date\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

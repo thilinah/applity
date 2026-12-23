@@ -1,0 +1,53 @@
+{
+  "uid": "zr_dd375d9575021ccf0c32",
+  "moduleId": "zr_824f19d50a0a4c2dd2b0",
+  "title": "Balanced Brackets",
+  "slug": "js-zero-to-algorithms/data-structures/balanced-brackets",
+  "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced (`()`, `[]`, `{}`). Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function isBalanced(s) {\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "()[]{}"
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "([{}])"
+      ],
+      "expected": true,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "(]"
+      ],
+      "expected": false,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "(("
+      ],
+      "expected": false,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "isBalanced",
+  "visibleTestCount": 3,
+  "topic": "stacks"
+}

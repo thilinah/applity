@@ -1,0 +1,140 @@
+{
+  "uid": "zr_f9d23ef87083f45fe307",
+  "moduleId": "zr_c893f796b0398c3151dc",
+  "title": "Modifying arrays",
+  "slug": "js-common-functions/arrays/modifying-arrays",
+  "content": "# Changing an array\n\n`splice` inserts and removes at a position; other methods work on the ends.",
+  "starterCode": "",
+  "coachTip": "`unshift`/`shift` work the front; `push`/`pop` work the back.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert with splice",
+      "instructions": "Insert `\"coffee\"` at index 1 of `plan`, then print `JSON.stringify(plan)`.\n\n**Expected output:**\n```\n[\"wake\",\"coffee\",\"work\",\"sleep\"]\n```",
+      "starterCode": "const plan = [\"wake\", \"work\", \"sleep\"];\n// Write your code here\n",
+      "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
+      "hint": "plan.splice(1, 0, \"coffee\")",
+      "codeCheck": {
+        "include": [
+          ".splice("
+        ],
+        "message": "Make sure your code actually uses `splice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remove with splice",
+      "instructions": "Remove 1 item at index 1 of `nums`, then print `JSON.stringify(nums)`.\n\n**Expected output:**\n```\n[10,30]\n```",
+      "starterCode": "const nums = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "[10,30]",
+      "hint": "nums.splice(1, 1)",
+      "codeCheck": {
+        "include": [
+          ".splice("
+        ],
+        "message": "Make sure your code actually uses `splice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Pop the last",
+      "instructions": "Pop the last item off `stack` and print it.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "const stack = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "stack.pop()",
+      "codeCheck": {
+        "include": [
+          ".pop("
+        ],
+        "message": "Make sure your code actually uses `pop` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add to the front",
+      "instructions": "Unshift `0` onto `nums`, then print `JSON.stringify(nums)`.\n\n**Expected output:**\n```\n[0,1,2,3]\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[0,1,2,3]",
+      "hint": "nums.unshift(0)",
+      "codeCheck": {
+        "include": [
+          ".unshift("
+        ],
+        "message": "Make sure your code actually uses `unshift` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Remove from the front",
+      "instructions": "Shift the first item off `nums` and print it.\n\n**Expected output:**\n```\n1\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "1",
+      "hint": "nums.shift()",
+      "codeCheck": {
+        "include": [
+          ".shift("
+        ],
+        "message": "Make sure your code actually uses `shift` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Sort numerically",
+      "instructions": "Print a sorted copy of `data` (ascending) using `[...data].sort((a,b)=>a-b)`.\n\n**Expected output:**\n```\n[2,3,10]\n```",
+      "starterCode": "const data = [3, 10, 2];\n// Write your code here\n",
+      "expectedOutput": "[2,3,10]",
+      "hint": "Default sort is alphabetical; pass (a,b)=>a-b.",
+      "codeCheck": {
+        "include": [
+          ".sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse",
+      "instructions": "Reverse `steps` and print `JSON.stringify(steps)`.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+      "starterCode": "const steps = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[3,2,1]",
+      "hint": "steps.reverse()",
+      "codeCheck": {
+        "include": [
+          ".reverse("
+        ],
+        "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Sort strings",
+      "instructions": "Print a sorted copy of `words` using `[...words].sort()`.\n\n**Expected output:**\n```\n[\"apple\",\"fig\",\"pear\"]\n```",
+      "starterCode": "const words = [\"pear\", \"apple\", \"fig\"];\n// Write your code here\n",
+      "expectedOutput": "[\"apple\",\"fig\",\"pear\"]",
+      "hint": "[...words].sort()",
+      "codeCheck": {
+        "include": [
+          ".sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

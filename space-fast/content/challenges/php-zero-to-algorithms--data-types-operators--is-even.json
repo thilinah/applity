@@ -1,0 +1,53 @@
+{
+  "uid": "zr_7bc34ea9433a77dd1244",
+  "moduleId": "zr_ca18b620b6f787678021",
+  "title": "Even or Odd",
+  "slug": "php-zero-to-algorithms/data-types-operators/is-even",
+  "description": "# Even or Odd\n\nReturn `true` if `n` is even, `false` if it is odd.\n\n**Examples:**\n- `isEven(4)` → `true`\n- `isEven(7)` → `false`\n- `isEven(0)` → `true`\n\n_Implement the function `isEven` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function isEven($n) {\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": true,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        99
+      ],
+      "expected": false,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 10,
+  "functionName": "isEven",
+  "visibleTestCount": 3,
+  "topic": "operators"
+}

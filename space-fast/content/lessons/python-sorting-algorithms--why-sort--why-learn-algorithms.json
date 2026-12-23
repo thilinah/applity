@@ -1,0 +1,78 @@
+{
+  "uid": "zr_17a284533550873ef246",
+  "moduleId": "zr_c230f7d31dd20d38b1e0",
+  "title": "Why learn the algorithms?",
+  "slug": "python-sorting-algorithms/why-sort/why-learn-algorithms",
+  "content": "# 🧠 Why learn the algorithms?\n\nPython already sorts perfectly. So why bother building the algorithms ourselves?\n\n- 🏗️ **They teach you how to think.** Algorithm = recipe. Coding is just writing recipes.\n- 🪜 **They show how computers really work.** Every fast app uses these ideas.\n- 🏆 **They're a coder rite of passage.** Job interviews still ask about them.\n\nIn the next 5 modules you'll write **bubble**, **selection**, **insertion**, **merge** and **quick** sort with your own hands. By the end you'll *get* why \"fast\" really matters when there are a million items to sort.\n",
+  "starterCode": "",
+  "coachTip": "Python sorts for us 🪄 — but soon YOU'LL write each algorithm yourself. It's a coder rite of passage!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A 100-number sort",
+      "instructions": "Run this. Python sorts 100 numbers in a blink — even though we have no idea HOW.",
+      "starterCode": "nums = list(range(100, 0, -1))   # 100 down to 1\nnums.sort()\nprint(nums[:5], \"...\", nums[-5:])\n",
+      "expectedOutput": "[1, 2, 3, 4, 5] ... [96, 97, 98, 99, 100]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A 100-number sort",
+      "instructions": "Run this. Python sorts 100 numbers in a blink — even though we have no idea HOW.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = list(range(100, 0, -1))   # 100 down to 1\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5] ... [96, 97, 98, 99, 100]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A 1000-number sort",
+      "instructions": "Same trick with 1000 numbers. Still instant.",
+      "starterCode": "nums = list(range(1000, 0, -1))\nnums.sort()\nprint(len(nums), \"sorted; first:\", nums[0], \"last:\", nums[-1])\n",
+      "expectedOutput": "1000 sorted; first: 1 last: 1000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A 1000-number sort",
+      "instructions": "Same trick with 1000 numbers. Still instant.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = list(range(1000, 0, -1))\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1000 sorted; first: 1 last: 1000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Preview: how many comparisons?",
+      "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.",
+      "starterCode": "n = 1000\nbubble = n * n\nquick = n * 10                # rough O(n log n) ≈ n × log2(n)\nprint(bubble, \"vs\", quick)\n",
+      "expectedOutput": "1000000 vs 10000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Preview: how many comparisons?",
+      "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "n = 1000\nbubble = n * n\nquick = n * 10                # rough O(n log n) ≈ n × log2(n)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1000000 vs 10000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

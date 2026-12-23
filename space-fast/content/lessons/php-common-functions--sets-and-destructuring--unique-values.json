@@ -1,0 +1,140 @@
+{
+  "uid": "zr_89f30ecfb35c400c5993",
+  "moduleId": "zr_462952ad52296ba784a5",
+  "title": "Unique values and membership",
+  "slug": "php-common-functions/sets-and-destructuring/unique-values",
+  "content": "# Unique values\n\n`array_unique` removes duplicates — PHP's stand-in for a set.",
+  "starterCode": "",
+  "coachTip": "`array_unique` keeps original keys, so wrap it in `array_values` to reindex.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Dedup",
+      "instructions": "Print the unique values of `$tags` (reindexed) as JSON.\n\n**Expected output:**\n```\n[\"a\",\"b\",\"c\"]\n```",
+      "starterCode": "$tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\n// Write your code here\n",
+      "expectedOutput": "[\"a\",\"b\",\"c\"]",
+      "hint": "array_values(array_unique($tags))",
+      "codeCheck": {
+        "include": [
+          "array_unique("
+        ],
+        "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Membership",
+      "instructions": "Print whether `\"admin\"` is in `$allowed` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$allowed = [\"admin\", \"editor\"];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "in_array(\"admin\", $allowed)",
+      "codeCheck": {
+        "include": [
+          "in_array("
+        ],
+        "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count unique",
+      "instructions": "Print how many unique values are in `$nums`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "$nums = [1, 2, 2, 3, 3, 3];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "count(array_unique($nums))",
+      "codeCheck": {
+        "include": [
+          "array_unique("
+        ],
+        "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Tally values",
+      "instructions": "Print `array_count_values($votes)` as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+      "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":3,\"b\":1}",
+      "hint": "array_count_values tallies occurrences.",
+      "codeCheck": {
+        "include": [
+          "array_count_values("
+        ],
+        "message": "Make sure your code actually uses `array_count_values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Unique characters",
+      "instructions": "Print the unique characters of `$word` (reindexed) as JSON.\n\n**Expected output:**\n```\n[\"m\",\"i\",\"s\",\"p\"]\n```",
+      "starterCode": "$word = \"mississippi\";\n// Write your code here\n",
+      "expectedOutput": "[\"m\",\"i\",\"s\",\"p\"]",
+      "hint": "str_split($word) makes an array of characters.",
+      "codeCheck": {
+        "include": [
+          "str_split("
+        ],
+        "message": "Make sure your code actually uses `str_split` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Find the position",
+      "instructions": "Print the index of `\"kim\"` in `$users` using `array_search`.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "$users = [\"sam\", \"jo\", \"kim\"];\n// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "array_search(\"kim\", $users)",
+      "codeCheck": {
+        "include": [
+          "array_search("
+        ],
+        "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sort the unique values",
+      "instructions": "Dedup `$s`, sort it, then print as JSON.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+      "starterCode": "$s = [3, 1, 2, 2, 1];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3]",
+      "hint": "array_unique then sort",
+      "codeCheck": {
+        "include": [
+          "array_unique("
+        ],
+        "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Fast lookup with flip",
+      "instructions": "Use `array_flip($ids)` then `isset` to print whether `42` is present (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$ids = [7, 42, 99];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "array_flip turns values into keys for fast isset lookups.",
+      "codeCheck": {
+        "include": [
+          "array_flip("
+        ],
+        "message": "Make sure your code actually uses `array_flip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "uid": "zr_02f2ca11721592067f8c",
+  "challengeId": "zr_99c64ca7370093462207",
+  "title": "Count the divisors",
+  "slug": "standalone/a11-js-is-prime/training",
+  "language": "javascript",
+  "description": "Return how many numbers from 1..n divide `n` evenly. e.g. `countDivisors(6)` → `4`.",
+  "intro": "The challenge checks **prime**. Here's the building block — counting **divisors**. 👇",
+  "summary": "**The idea:** test divisibility across a range.\n\n1. Count every number from 1..n that divides n evenly.\n\nA number is prime exactly when it has only two divisors — this count is the building block.",
+  "segments": [
+    {
+      "code": "function countDivisors(n) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "countDivisors",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "6",
+            "type": "number"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "  let count = 0;",
+      "explanation": "A counter from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "  for (let i = 1; i <= n; i++) {\n    if (n % i === 0) {\n      count += 1;\n    }\n  }",
+      "explanation": "Count every `i` that divides `n` with no remainder.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "6"
+        ],
+        "label": "divisors of 6"
+      }
+    },
+    {
+      "code": "  return count;\n}",
+      "explanation": "Return how many divisors.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "4",
+        "title": "6 has 4"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

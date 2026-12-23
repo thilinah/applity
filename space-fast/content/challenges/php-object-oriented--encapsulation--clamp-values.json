@@ -1,0 +1,99 @@
+{
+  "uid": "zr_b60e658e7bc261383f6f",
+  "moduleId": "zr_773d7fd5f51f82efe4c7",
+  "title": "Clamp Values",
+  "slug": "php-object-oriented/encapsulation/clamp-values",
+  "description": "# Clamp Values\n\nEncapsulation often means a setter that keeps a value in range. Return a new list where each value in `values` is clamped to the range `[low, high]`.\n\n**Examples:**\n- `clamp([5, -3, 12, 7], 0, 10)` → `[5, 0, 10, 7]`\n- `clamp([1, 2, 3], 0, 10)` → `[1, 2, 3]`\n- `clamp([100, -100], 0, 50)` → `[50, 0]`\n\n_Implement the function `clamp` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function clamp($values, $low, $high) {\n  // Clamp each value into [low, high].\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          -3,
+          12,
+          7
+        ],
+        0,
+        10
+      ],
+      "expected": [
+        5,
+        0,
+        10,
+        7
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        0,
+        10
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          100,
+          -100
+        ],
+        0,
+        50
+      ],
+      "expected": [
+        50,
+        0
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        5,
+        5
+      ],
+      "expected": [
+        5
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          8,
+          8,
+          8
+        ],
+        0,
+        7
+      ],
+      "expected": [
+        7,
+        7,
+        7
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 12,
+  "functionName": "clamp",
+  "visibleTestCount": 3,
+  "topic": "encapsulation"
+}

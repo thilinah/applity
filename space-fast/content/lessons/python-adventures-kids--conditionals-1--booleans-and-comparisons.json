@@ -1,0 +1,398 @@
+{
+  "uid": "zr_9bd911203380ae19f0eb",
+  "moduleId": "zr_80a97ea2c10e813a3560",
+  "title": "Booleans & Comparisons",
+  "slug": "python-adventures-kids/conditionals-1/booleans-and-comparisons",
+  "content": "# ✅ Booleans & Comparisons — Yes / No values\n\n## 🔘 Meet `True` and `False`\n\nIn Python (and most languages), there's a special little value type called a **boolean**. It has exactly **two** possible values:\n\n- `True` — yes / on / correct ✅\n- `False` — no / off / wrong ❌\n\nThat's it. There's no \"maybe.\" Just yes or no.\n\n```python\nis_raining = True\nis_sunny = False\nprint(is_raining)    # True\nprint(is_sunny)      # False\n```\n\n> 🅻 **Capital T and F!** Python is picky: write `True` and `False`, not `true` or `TRUE`. Lowercase `true` is just an unknown variable name to Python — it'll throw an error.\n\n---\n\n## 🤔 Where do booleans come from?\n\nEvery time you use a comparison operator (`==`, `<`, `>`, etc.), the answer is a boolean:\n\n```python\nprint(5 > 3)      # True\nprint(10 == 9)    # False\nprint(\"a\" == \"A\") # False  (capital letters count!)\n```\n\nRun those in your head before you check:\n\n| You write | Question | Answer |\n|---|---|---|\n| `7 < 9` | \"is 7 less than 9?\" | `True` |\n| `7 < 7` | \"is 7 less than 7?\" | `False` |\n| `7 <= 7` | \"is 7 ≤ 7?\" | `True` |\n| `\"cat\" == \"dog\"` | \"same word?\" | `False` |\n\n---\n\n## 📦 Storing the answer for later\n\nBecause booleans are values, you can put them in a variable just like numbers or strings:\n\n```python\nscore = 85\npassed = score >= 60\nprint(passed)        # True\n```\n\nThe line `passed = score >= 60` reads: *\"compute the question `score >= 60`, and put the answer (True or False) into the box called `passed`.\"*\n\nThen you can use that variable in an `if`:\n\n```python\nif passed:\n    print(\"Nice work! 🎉\")\nelse:\n    print(\"Try again 💪\")\n```\n\nNotice `if passed:` has no `==`. Because `passed` is *already* a boolean, you don't need to compare it to anything. Saying `if passed == True:` works but is clunky — coders just write `if passed:`.\n\n---\n\n## 🪞 Flipping a boolean with `not`\n\nThe word **`not`** flips a boolean:\n\n| You write | Answer |\n|---|---|\n| `not True` | `False` |\n| `not False` | `True` |\n| `not (5 == 5)` | `False` |\n\nIt's like saying \"the opposite of.\" Useful for asking *\"if it's NOT raining…\"*:\n\n```python\nis_raining = False\nif not is_raining:\n    print(\"Go outside! 🌳\")\n```\n\nThat prints `Go outside! 🌳` because `not False` is `True`.\n\n---\n\n## 🧠 \"Truthy\" and \"falsy\" — a tiny preview\n\nPython has a sneaky habit: it will treat **some non-boolean values** as if they were True or False when you put them in an `if`.\n\n- `0` is treated as `False`. Every other number is `True`.\n- `\"\"` (an empty string) is `False`. Any non-empty string is `True`.\n\nSo `if 0:` skips. `if 5:` runs. `if \"\":` skips. `if \"hi\":` runs. You'll see this used to check, *\"is the box empty?\"*\n\nDon't worry about memorising this now — you'll meet it again later.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🟢 Print `True` and `False` directly.\n- ❓ Make comparisons and store the answer in a variable.\n- 🪞 Flip booleans with `not`.\n- 🚀 Final step: write a small \"is this number even?\" checker. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Booleans have just two values: `true` and `false` ✅. Every comparison gives you one, and `!` flips it. Keep them lowercase!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Is it bigger?",
+      "instructions": "Print the result of the comparison `5 > 3`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "5",
+          "3",
+          ">"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the comparison itself, not the word True."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Are they equal?",
+      "instructions": "Print the result of `10 == 10`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "=="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the comparison, not True."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Not equal",
+      "instructions": "Print the result of `10 != 5`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use !=."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Less than",
+      "instructions": "Print the result of `2 < 1`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "<"
+        ],
+        "exclude": [
+          "False"
+        ],
+        "message": "Print the comparison, not False."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "At least",
+      "instructions": "Print the result of `3 >= 3`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ">="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use >=."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Compare variables",
+      "instructions": "Create `a = 7` and `b = 4`. Print the result of `a > b`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b",
+          ">"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Compare the variables a and b."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Compare strings",
+      "instructions": "Print the result of comparing `\"cat\" == \"dog\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "=="
+        ],
+        "exclude": [
+          "False"
+        ],
+        "message": "Print the comparison, not False."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Store a boolean",
+      "instructions": "Create `is_open = True` and print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "is_open"
+        ],
+        "message": "Create and print the variable."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Boolean from a compare",
+      "instructions": "Create `score = 80`. Print the result of `score >= 50`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "score",
+          ">="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the comparison on score."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Use a flag",
+      "instructions": "Create `is_raining = False`. If it is True print `umbrella`, otherwise `no umbrella`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "no umbrella",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "is_raining"
+        ],
+        "message": "Test the flag in an if."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Negate a flag",
+      "instructions": "Create `logged_in = False`. Using `not`, if not logged in print `please log in`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "not",
+          "if"
+        ],
+        "message": "Use the not keyword."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Compare lengths",
+      "instructions": "Print whether `len(\"apple\") > len(\"kiwi\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len",
+          ">"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Compare the two len() results."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Even is a boolean",
+      "instructions": "Create `n = 10`. Print the result of `n % 2 == 0`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the even-test expression."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Two checks",
+      "instructions": "Create `x = 5`. Print the result of `x > 0` on one line and `x < 10` on the next.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True\nTrue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ">",
+          "<"
+        ],
+        "message": "Print both comparisons."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: largest of three",
+      "instructions": "You have `a = 4`, `b = 9`, `c = 7`. Without using `max()`, print the largest value.",
+      "starterCode": "a = 4\nb = 9\nc = 7\n# find and print the largest\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "max"
+        ],
+        "message": "Use if comparisons — do not use max()."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: smallest of three",
+      "instructions": "You have `a = 12`, `b = 3`, `c = 8`. Print the smallest value (no `min()`).",
+      "starterCode": "a = 12\nb = 3\nc = 8\n# print the smallest\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "<"
+        ],
+        "exclude": [
+          "min"
+        ],
+        "message": "Use if comparisons — do not use min()."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen range",
+      "instructions": "Create `age = 15`. Print `True` if age is between 13 and 19 inclusive, else `False` (use `and`).",
+      "starterCode": "age = 15\n# print True/False for the teen range\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ">=",
+          "<=",
+          "and"
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Combine two comparisons with and."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: password match",
+      "instructions": "You have `actual = \"py123\"` and `entered = \"py123\"`. Print `True` if they match.",
+      "starterCode": "actual = \"py123\"\nentered = \"py123\"\n# print whether they match\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "=="
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Print the == comparison."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it even?",
+      "instructions": "Create `n = 14`. Print `True` if `n` is even, else `False`, using `% 2 == 0`.",
+      "starterCode": "n = 14\n# print whether n is even\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Print the even-test expression."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: who is older",
+      "instructions": "You have `ann = 17` and `ben = 21`. Print `ben` if ben is older, otherwise `ann`.",
+      "starterCode": "ann = 17\nben = 21\n# print the older name\n",
+      "expectedOutput": "ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Compare the ages in an if."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

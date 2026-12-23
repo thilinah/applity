@@ -1,0 +1,56 @@
+{
+  "uid": "zr_4affc53246f487e25b26",
+  "moduleId": "zr_cd29fecd87126fbc0221",
+  "title": "Lists of numbers",
+  "slug": "python-maths-y3-5/data-and-chance/lists-of-numbers",
+  "content": "# 📊 Lists of numbers\n\nWhen you have a bunch of numbers (test scores, temperatures, ages of your friends), Python's **list** is perfect.\n\nThree super-useful built-ins on a list:\n\n- `max(list)` — biggest\n- `min(list)` — smallest\n- `sum(list)` — adds them all\n\nAnd the **mean** (average) is just **sum ÷ count**:\n\n```python\nscores = [82, 95, 67, 88, 91]\nmean = sum(scores) / len(scores)\n```\n",
+  "starterCode": "",
+  "coachTip": "Lists are great for groups of numbers 📊. `max`, `min`, `sum` and `len` do the work — average = sum÷len.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Highest score",
+      "instructions": "Print the maximum of the scores list.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# print max(scores)\n",
+      "expectedOutput": "95",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Lowest score",
+      "instructions": "Print the minimum.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# print min(scores)\n",
+      "expectedOutput": "67",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Average (mean)",
+      "instructions": "Sum the scores, divide by how many there are.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# mean = sum(scores) / len(scores)\n# print mean\n",
+      "expectedOutput": "84.6",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Range = max − min",
+      "instructions": "The range tells you how spread out the scores are.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# print max(scores) - min(scores)\n",
+      "expectedOutput": "28",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

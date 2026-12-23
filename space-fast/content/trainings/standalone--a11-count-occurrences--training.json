@@ -1,0 +1,72 @@
+{
+  "uid": "zr_0c811000ba50c5f8eb26",
+  "challengeId": "zr_a032065e7bba9402fd6b",
+  "title": "Count over a threshold",
+  "slug": "standalone/a11-count-occurrences/training",
+  "language": "python",
+  "description": "Return how many items in `items` are greater than `threshold`. e.g. `countGreater([1, 5, 2, 8], 3)` → `2`.",
+  "intro": "The challenge counts items **equal** to a target. Here's counting items **greater** than a threshold. 👇",
+  "summary": "**The idea:** *scan and count* by a condition.\n\n1. Start a counter at 0.\n2. Add one for each item above the threshold.\n\nTest equality instead to count occurrences of a value.",
+  "segments": [
+    {
+      "code": "def countGreater(items, threshold):",
+      "explanation": "Defines the function, taking a list and a threshold.",
+      "visual": {
+        "kind": "function",
+        "name": "countGreater",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[1, 5, 2, 8]",
+            "type": "list"
+          },
+          {
+            "name": "threshold",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "    count = 0",
+      "explanation": "A counter from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for x in items:\n        if x > threshold:\n            count += 1",
+      "explanation": "Count items above the threshold.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "1",
+          "5",
+          "2",
+          "8"
+        ],
+        "highlight": [
+          1,
+          3
+        ],
+        "counter": "over 3: 2"
+      }
+    },
+    {
+      "code": "    return count",
+      "explanation": "Return the count.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "2",
+        "title": "how many over 3"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

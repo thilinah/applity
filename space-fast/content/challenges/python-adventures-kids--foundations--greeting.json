@@ -1,0 +1,39 @@
+{
+  "uid": "zr_d459afd91bcb7a51bc42",
+  "moduleId": "zr_52f15a93679971603a4b",
+  "title": "Greeting",
+  "slug": "python-adventures-kids/foundations/greeting",
+  "description": "# Greeting\n\nReturn the string `Hello, NAME!` for the given `name`.\n\n**Examples:**\n- `greeting(\"World\")` → `\"Hello, World!\"`\n- `greeting(\"Ada\")` → `\"Hello, Ada!\"`\n- `greeting(\"Sam\")` → `\"Hello, Sam!\"`\n\n_Implement the function `greeting` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def greeting(name):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "World"
+      ],
+      "expected": "Hello, World!",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "Ada"
+      ],
+      "expected": "Hello, Ada!",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "Sam"
+      ],
+      "expected": "Hello, Sam!",
+      "label": "example 3"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "greeting",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_fe7007c36dbc92516021",
+  "courseId": "zr_a2dfa9c12c0424aea592",
+  "title": "Module 3: Selection Sort",
+  "slug": "php-sorting-algorithms/selection-sort",
+  "description": "🎯 Find the smallest each round and slide it to the front. Slow on big lists but uses fewer swaps than bubble sort.",
+  "quickReference": "",
+  "sortOrder": 3
+}

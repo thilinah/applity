@@ -1,0 +1,101 @@
+{
+  "uid": "zr_d531b0301d3cda3f8111",
+  "moduleId": "zr_2e8d032c6512918bd340",
+  "title": "Employee Salaries",
+  "slug": "js-object-oriented/inheritance/employee-salaries",
+  "description": "# Employee Salaries\n\nA `Manager` is an `Employee` whose pay is their base **plus a 50% bonus** (use integer division: base + base/2). Each entry is `[\"base\", n]` or `[\"manager\", n]`. Return the list of pays.\n\n**Examples:**\n- `salaries([[\"base\", 1000], [\"manager\", 1000]])` → `[1000, 1500]`\n- `salaries([[\"manager\", 200]])` → `[300]`\n- `salaries([[\"base\", 50], [\"base\", 60]])` → `[50, 60]`\n\n_Implement the function `salaries` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function salaries(emps) {\n  // Manager pay = base + floor(base/2); others = base.\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            "base",
+            1000
+          ],
+          [
+            "manager",
+            1000
+          ]
+        ]
+      ],
+      "expected": [
+        1000,
+        1500
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          [
+            "manager",
+            200
+          ]
+        ]
+      ],
+      "expected": [
+        300
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          [
+            "base",
+            50
+          ],
+          [
+            "base",
+            60
+          ]
+        ]
+      ],
+      "expected": [
+        50,
+        60
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": [],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          [
+            "manager",
+            1000
+          ],
+          [
+            "base",
+            800
+          ],
+          [
+            "manager",
+            400
+          ]
+        ]
+      ],
+      "expected": [
+        1500,
+        800,
+        600
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "salaries",
+  "visibleTestCount": 3,
+  "topic": "inheritance"
+}

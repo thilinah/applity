@@ -1,0 +1,85 @@
+{
+  "uid": "zr_13f1c45f4688daf10876",
+  "moduleId": null,
+  "title": "Remove duplicates",
+  "slug": "standalone/a11-uniq",
+  "description": "Return a list with duplicate items removed, keeping the FIRST occurrence and preserving order.\n\n**Examples:**\n- `uniq([1,2,1,3,2]) → [1,2,3]`\n\n_Implement the function `uniq` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def uniq(items):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1,
+          3,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a",
+          "c"
+        ]
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 49,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "uniq",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_22c3274e886cc6f6d679",
+  "moduleId": "zr_c3f07bb87f98b90e897b",
+  "title": "Pivot and partition",
+  "slug": "js-sorting-algorithms/quick-sort/pivot-and-partition",
+  "content": "# 🎯 Pivot and partition\n\nQuick sort starts with one move: **pick a pivot** (any item from the array) and **partition** the rest into two groups — *smaller than pivot* and *bigger or equal*.\n\nAfter one partition, the pivot is in roughly the right neighbourhood. The two groups still need sorting — that's where recursion comes in (next lesson).\n",
+  "starterCode": "",
+  "coachTip": "Quick sort picks a pivot 🎯 and splits everything into 'smaller' and 'bigger' groups. Let's nail the partition step first.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pick the pivot",
+      "instructions": "Use the first element of the array as our pivot.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconsole.log(pivot);\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Group by pivot",
+      "instructions": "Walk the rest of the array. Put each item in `smaller` or `bigger`.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = [];\nconst bigger = [];\nfor (const x of rest) {\n  if (x < pivot) smaller.push(x);\n  else bigger.push(x);\n}\nconsole.log(JSON.stringify(smaller));\nconsole.log(JSON.stringify(bigger));\n",
+      "expectedOutput": "[2,1,3]\n[8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Filter-based version",
+      "instructions": "JS's `.filter()` does the partition in one line each.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = rest.filter(x => x < pivot);\nconst bigger  = rest.filter(x => x >= pivot);\nconsole.log(JSON.stringify(smaller));\nconsole.log(JSON.stringify(bigger));\n",
+      "expectedOutput": "[2,1,3]\n[8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Glue it back",
+      "instructions": "Combine `smaller`, `[pivot]`, and `bigger` with the spread operator. The pivot is now between two unsorted groups.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = rest.filter(x => x < pivot);\nconst bigger  = rest.filter(x => x >= pivot);\nconsole.log(JSON.stringify([...smaller, pivot, ...bigger]));\n",
+      "expectedOutput": "[2,1,3,5,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

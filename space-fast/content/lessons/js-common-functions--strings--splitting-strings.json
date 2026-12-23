@@ -1,0 +1,140 @@
+{
+  "uid": "zr_9968e744daecc795b922",
+  "moduleId": "zr_6f2953894b6d248d04e6",
+  "title": "Splitting, joining and formatting",
+  "slug": "js-common-functions/strings/splitting-strings",
+  "content": "# From strings to arrays\n\n`split` breaks text apart; `join` puts an array back together.",
+  "starterCode": "",
+  "coachTip": "`arr.join(\"x\")` is the inverse of `text.split(\"x\")`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split on comma",
+      "instructions": "Split `csv` on commas and print `JSON.stringify` of the array.\n\n**Expected output:**\n```\n[\"red\",\"green\",\"blue\"]\n```",
+      "starterCode": "const csv = \"red,green,blue\";\n// Write your code here\n",
+      "expectedOutput": "[\"red\",\"green\",\"blue\"]",
+      "hint": "csv.split(\",\")",
+      "codeCheck": {
+        "include": [
+          ".split("
+        ],
+        "message": "Make sure your code actually uses `split` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Split on space",
+      "instructions": "Split `sentence` on spaces and print `JSON.stringify` of the array.\n\n**Expected output:**\n```\n[\"learn\",\"js\",\"fast\"]\n```",
+      "starterCode": "const sentence = \"learn js fast\";\n// Write your code here\n",
+      "expectedOutput": "[\"learn\",\"js\",\"fast\"]",
+      "hint": "sentence.split(\" \")",
+      "codeCheck": {
+        "include": [
+          ".split("
+        ],
+        "message": "Make sure your code actually uses `split` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Join an array",
+      "instructions": "Join `words` with `-` and print the result.\n\n**Expected output:**\n```\nlearn-js-fast\n```",
+      "starterCode": "const words = [\"learn\", \"js\", \"fast\"];\n// Write your code here\n",
+      "expectedOutput": "learn-js-fast",
+      "hint": "words.join(\"-\")",
+      "codeCheck": {
+        "include": [
+          ".join("
+        ],
+        "message": "Make sure your code actually uses `join` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Starts with?",
+      "instructions": "Print whether `url` starts with `\"https\"`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const url = \"https://example.com\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "url.startsWith(\"https\")",
+      "codeCheck": {
+        "include": [
+          ".startsWith("
+        ],
+        "message": "Make sure your code actually uses `startsWith` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Ends with?",
+      "instructions": "Print whether `filename` ends with `\".pdf\"`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const filename = \"report.pdf\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "filename.endsWith(\".pdf\")",
+      "codeCheck": {
+        "include": [
+          ".endsWith("
+        ],
+        "message": "Make sure your code actually uses `endsWith` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Slice from the end",
+      "instructions": "Print the last 3 characters of `code` using `slice(-3)`.\n\n**Expected output:**\n```\n026\n```",
+      "starterCode": "const code = \"INV-2026\";\n// Write your code here\n",
+      "expectedOutput": "026",
+      "hint": "code.slice(-3)",
+      "codeCheck": {
+        "include": [
+          ".slice(-3)"
+        ],
+        "message": "Make sure your code actually uses `slice(-3)` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse a string",
+      "instructions": "Reverse `word` by spreading to an array, reversing, and joining; print it.\n\n**Expected output:**\n```\ndesserts\n```",
+      "starterCode": "const word = \"stressed\";\n// Write your code here\n",
+      "expectedOutput": "desserts",
+      "hint": "[...word].reverse().join(\"\")",
+      "codeCheck": {
+        "include": [
+          ".reverse("
+        ],
+        "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Format to 2 decimals",
+      "instructions": "Print `price` to exactly 2 decimals with `toFixed(2)`.\n\n**Expected output:**\n```\n3.50\n```",
+      "starterCode": "const price = 3.5;\n// Write your code here\n",
+      "expectedOutput": "3.50",
+      "hint": "price.toFixed(2) -> \"3.50\"",
+      "codeCheck": {
+        "include": [
+          ".toFixed("
+        ],
+        "message": "Make sure your code actually uses `toFixed` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

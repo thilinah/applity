@@ -1,0 +1,58 @@
+{
+  "uid": "zr_64eb622d34a49a62214c",
+  "moduleId": null,
+  "title": "Sum of three",
+  "slug": "standalone/a7-sum-three",
+  "description": "Add three numbers and return the total.\n\n**Examples:**\n- `sum3(1, 2, 3) → 6`\n\n_Implement the function `sum3` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def sum3(a, b, c):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        1,
+        2,
+        3
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        10,
+        20,
+        30
+      ],
+      "expected": 60
+    },
+    {
+      "args": [
+        -1,
+        1,
+        5
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        100,
+        200,
+        300
+      ],
+      "expected": 600
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 13,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "sum3",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

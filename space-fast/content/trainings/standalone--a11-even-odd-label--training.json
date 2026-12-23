@@ -1,0 +1,51 @@
+{
+  "uid": "zr_cccb92f9c4ee96ea931c",
+  "challengeId": "zr_8a4722ffd39630f4a27d",
+  "title": "Big or small?",
+  "slug": "standalone/a11-even-odd-label/training",
+  "language": "python",
+  "description": "Return `\"big\"` if `n` is at least 100, else `\"small\"`. e.g. `bigOrSmall(100)` → `\"big\"`.",
+  "intro": "The challenge returns `\"even\"`/`\"odd\"`. Here's `\"big\"`/`\"small\"` by size. 👇",
+  "summary": "**The idea:** return a label based on a **threshold**.\n\n1. If the number is at least 100, return \"big\"; otherwise \"small\".\n\nCheck the remainder instead to label even vs odd.",
+  "segments": [
+    {
+      "code": "def bigOrSmall(n):",
+      "explanation": "Defines the function, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "bigOrSmall",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "100",
+            "type": "number"
+          }
+        ],
+        "output": "\"big\"/\"small\""
+      }
+    },
+    {
+      "code": "    if n >= 100:\n        return \"big\"",
+      "explanation": "100 or more → \"big\".",
+      "visual": {
+        "kind": "compare",
+        "left": "n",
+        "right": "100",
+        "op": "≥",
+        "win": "left",
+        "result": "big?"
+      }
+    },
+    {
+      "code": "    return \"small\"",
+      "explanation": "Otherwise → \"small\".",
+      "visual": {
+        "kind": "transform",
+        "from": "else",
+        "to": "\"small\"",
+        "title": "under 100"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

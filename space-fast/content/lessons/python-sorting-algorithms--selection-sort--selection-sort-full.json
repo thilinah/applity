@@ -1,0 +1,78 @@
+{
+  "uid": "zr_2d4c68d7bbc034006248",
+  "moduleId": "zr_fae51d3f7509e7a207c3",
+  "title": "The full selection sort",
+  "slug": "python-sorting-algorithms/selection-sort/selection-sort-full",
+  "content": "# 🏆 Build the full selection sort\n\nYou already have all the pieces! Now we wrap them in a function. Bonus: a tiny tweak lets you sort **descending** by flipping the comparison from `<` to `>`.\n",
+  "starterCode": "",
+  "coachTip": "All the pieces are ready — wrap them in `selection_sort()` 📦. Flip `<` to `>` and you've got descending sort for free.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write selection_sort()",
+      "instructions": "Bundle the algorithm into a function and return the sorted list.",
+      "starterCode": "def selection_sort(nums):\n    n = len(nums)\n    for start in range(n):\n        smallest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] < nums[smallest_pos]:\n                smallest_pos = i\n        nums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\n    return nums\n\nprint(selection_sort([7, 3, 1, 5, 2]))\n",
+      "expectedOutput": "[1, 2, 3, 5, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Write selection_sort()",
+      "instructions": "Bundle the algorithm into a function and return the sorted list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 5, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Test on a longer list",
+      "instructions": "Same function, longer list.",
+      "starterCode": "def selection_sort(nums):\n    n = len(nums)\n    for start in range(n):\n        smallest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] < nums[smallest_pos]:\n                smallest_pos = i\n        nums[start], nums[smallest_pos] = nums[smallest_pos], nums[start]\n    return nums\n\nprint(selection_sort([6, 1, 8, 3, 9, 2, 7, 4, 5]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Test on a longer list",
+      "instructions": "Same function, longer list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sort descending",
+      "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.",
+      "starterCode": "def selection_sort_desc(nums):\n    n = len(nums)\n    for start in range(n):\n        largest_pos = start\n        for i in range(start + 1, n):\n            if nums[i] > nums[largest_pos]:\n                largest_pos = i\n        nums[start], nums[largest_pos] = nums[largest_pos], nums[start]\n    return nums\n\nprint(selection_sort_desc([7, 3, 1, 5, 2]))\n",
+      "expectedOutput": "[7, 5, 3, 2, 1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Sort descending",
+      "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[7, 5, 3, 2, 1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "uid": "zr_0cd1818502628db12609",
+  "moduleId": null,
+  "title": "Flatten one level",
+  "slug": "standalone/a11-flatten",
+  "description": "Given a list of lists, return a single flat list with the items in order.\n\n**Examples:**\n- `flatten([[1,2],[3]]) → [1,2,3]`\n\n_Implement the function `flatten` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def flatten(lists):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 60,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "flatten",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

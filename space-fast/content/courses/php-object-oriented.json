@@ -1,0 +1,13 @@
+{
+  "uid": "zr_053cd41b9db4c18c81b1",
+  "title": "PHP: Object-Oriented Programming",
+  "slug": "php-object-oriented",
+  "description": "Learn the four pillars of OOP in PHP — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Modern PHP 8+ features: constructor promotion, typed properties, readonly, real private/protected/public. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
+  "coverImage": null,
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 12,
+  "sortOrder": 32,
+  "difficulty": "INTERMEDIATE"
+}

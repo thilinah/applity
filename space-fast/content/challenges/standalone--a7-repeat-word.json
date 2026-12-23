@@ -1,0 +1,48 @@
+{
+  "uid": "zr_8f1142226bae5f9a75b8",
+  "moduleId": null,
+  "title": "Say it three times",
+  "slug": "standalone/a7-repeat-word",
+  "description": "Return the word stuck together 3 times.\n\n**Examples:**\n- `three_times(\"ha\") → \"hahaha\"`\n\n_Implement the function `three_times` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def three_times(word):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "ha"
+      ],
+      "expected": "hahaha"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": "xxx"
+    },
+    {
+      "args": [
+        "ab"
+      ],
+      "expected": "ababab"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "cat"
+      ],
+      "expected": "catcatcat"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 20,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "three_times",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

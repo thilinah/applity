@@ -1,0 +1,53 @@
+{
+  "uid": "zr_d844ef06f1981d257b08",
+  "moduleId": null,
+  "title": "Edit distance",
+  "slug": "standalone/a15-edit-distance",
+  "description": "Return the minimum number of single-character insertions, deletions, or substitutions to turn `a` into `b` (Levenshtein distance).\n\n**Examples:**\n- `edit_distance(\"kitten\", \"sitting\") → 3`\n\n_Implement the function `edit_distance` in **Python**. Return the right value — don't print._",
+  "difficulty": "HARD",
+  "starterCode": "def edit_distance(a, b):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "kitten",
+        "sitting"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "",
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "abc",
+        ""
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "horse",
+        "ros"
+      ],
+      "expected": 3
+    }
+  ],
+  "maxScore": 120,
+  "sortOrder": 93,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "edit_distance",
+  "visibleTestCount": 3,
+  "topic": "dp"
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "zr_4f21b5caaea6818f266c",
+  "moduleId": null,
+  "title": "Balanced brackets",
+  "slug": "standalone/a12-balanced",
+  "description": "Return `True` if every `(`, `[`, `{` in `s` is matched by the right closing bracket in the right order. Other characters are ignored.\n\n**Examples:**\n- `is_balanced(\"([])\") → True`\n- `is_balanced(\"(]\") → False`\n\n_Implement the function `is_balanced` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def is_balanced(s):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "([])"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "(]"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "({[()]})"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "("
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "hello (world [yo])"
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 89,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "is_balanced",
+  "visibleTestCount": 3,
+  "topic": "stacks"
+}

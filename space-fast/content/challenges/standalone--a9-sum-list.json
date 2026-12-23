@@ -1,0 +1,64 @@
+{
+  "uid": "zr_533e970ebce01b2272ee",
+  "moduleId": null,
+  "title": "Sum a list",
+  "slug": "standalone/a9-sum-list",
+  "description": "Return the sum of every number in `numbers`. If the list is empty, return 0.\n\n**Examples:**\n- `sum_list([1,2,3]) → 6`\n\n_Implement the function `sum_list` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def sum_list(numbers):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          5,
+          -5,
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 5
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 21,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "sum_list",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

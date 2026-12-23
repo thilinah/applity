@@ -1,0 +1,56 @@
+{
+  "uid": "zr_c62ff740e238e19cccdf",
+  "moduleId": "zr_009fa08894f15fbd5f92",
+  "title": "Move and repeat",
+  "slug": "js-sorting-algorithms/selection-sort/move-and-repeat",
+  "content": "# 🔁 Move and repeat\n\nNow we put it together. Round 1: find the smallest, swap it to position 0. Round 2: find the smallest of what's *left* (from position 1 onwards), swap it to position 1. Round 3: ... and so on.\n\nAfter n rounds the list is sorted!\n",
+  "starterCode": "",
+  "coachTip": "Find the smallest, swap it to the front, then repeat for the rest 🔁. After n rounds, the list is sorted.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Round 1: smallest to position 0",
+      "instructions": "Find smallest, swap with index 0, print.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nlet smallestPos = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[0], nums[smallestPos]] = [nums[smallestPos], nums[0]];\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,2,8,5,9,3]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Round 2: smallest of rest to position 1",
+      "instructions": "After round 1 the list is `[1,2,8,5,9,3]`. Find smallest from index 1 onwards, swap with index 1.",
+      "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 1;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,2,8,5,9,3]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Round 3 — see the pattern",
+      "instructions": "Now from index 2. Notice the same code with `start = 2`.",
+      "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 2;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,2,3,5,9,8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Wrap rounds in a loop",
+      "instructions": "The `start` value goes 0, 1, 2, ... — a `for` loop! Run the whole thing.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst n = nums.length;\nfor (let start = 0; start < n; start++) {\n  let smallestPos = start;\n  for (let i = start + 1; i < n; i++) {\n    if (nums[i] < nums[smallestPos]) smallestPos = i;\n  }\n  [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n}\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,2,3,5,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

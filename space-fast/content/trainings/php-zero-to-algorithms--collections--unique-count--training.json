@@ -1,0 +1,47 @@
+{
+  "uid": "zr_83b88862c4a1a3ae88d4",
+  "challengeId": "zr_1ffd268795d63432973d",
+  "title": "Any duplicates?",
+  "slug": "php-zero-to-algorithms/collections/unique-count/training",
+  "language": "php",
+  "description": "Return `True` if the list `items` has any repeated value. e.g. `hasDuplicates([1, 2, 2, 3])` → `True`.",
+  "intro": "The challenge counts distinct values. Here's a close cousin — does the list **have** duplicates? 👇",
+  "summary": "**The idea:** a **set** keeps only distinct values, so its size reveals repeats.\n\n1. Build a set from the list (duplicates collapse).\n2. Compare its size to the original length.\n3. If they differ, something repeated.\n\nThe diagram shows the duplicates collapsing — comparing the two counts is a quick test for repeats.",
+  "segments": [
+    {
+      "code": "function hasDuplicates($items) {",
+      "explanation": "Defines `hasDuplicates`, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "hasDuplicates",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[1, 2, 2, 3]",
+            "type": "list"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "  return count(array_unique($items)) !== count($items);\n}",
+      "explanation": "`array_unique` removes duplicates. If its `count` differs from the original list's, the list had repeats.",
+      "visual": {
+        "kind": "dedupe",
+        "items": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "unique": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "sortOrder": 1
+}

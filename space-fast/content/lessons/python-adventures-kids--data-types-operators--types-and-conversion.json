@@ -1,0 +1,370 @@
+{
+  "uid": "zr_802545466b6d48c75b52",
+  "moduleId": "zr_0f741e683e377657573e",
+  "title": "Types & Conversion",
+  "slug": "python-adventures-kids/data-types-operators/types-and-conversion",
+  "content": "# 🏷️ Types & Conversion — Telling apples from oranges\n\n## 🍎🍊 Every value has a *type*\n\nWhen you write `5` and `\"5\"`, those *look* the same on paper, but to Python they're completely different kinds of values:\n\n- `5` is an **int** (integer = whole number) — you can do math on it.\n- `\"5\"` is a **str** (string = text) — it's just the *character* \"5\".\n\nYou can ask Python what type something is:\n\n```python\nprint(type(5))         # <class 'int'>\nprint(type(5.0))       # <class 'float'>\nprint(type(\"5\"))       # <class 'str'>\nprint(type(True))      # <class 'bool'>\n```\n\nThe four types you'll meet the most:\n\n| Type | What it is | Examples |\n|---|---|---|\n| `int`  | whole number | `5`, `0`, `-42`, `1000` |\n| `float`| decimal number | `3.14`, `0.5`, `-2.0` |\n| `str`  | text | `\"hi\"`, `\"123\"`, `\"\"` |\n| `bool` | yes/no | `True`, `False` |\n\n> 🤔 Remember the `5.0` surprise from Lesson 1? The decimal point made it a `float` instead of an `int`.\n\n---\n\n## 🔀 Type matters when you do operations\n\nSame operator can mean different things depending on the types:\n\n| Expression | Types | Result | Why |\n|---|---|---|---|\n| `5 + 3`        | int + int | `8`     | normal math |\n| `\"5\" + \"3\"`    | str + str | `\"53\"`  | sticks text together |\n| `\"hi\" * 3`     | str * int | `\"hihihi\"` | repeat the text |\n| `5 + \"3\"`      | int + str | 💥 error | can't mix without a translator |\n\nThat last one is where new coders get stuck. The fix is to **convert** the type.\n\n---\n\n## 🪄 Conversion functions — the translators\n\nPython gives you three friendly translator functions. Each one says, *\"turn this into a ___.\"*\n\n| Function | Turns it into | Example | Result |\n|---|---|---|---|\n| `int(...)`   | a whole number | `int(\"42\")` | `42` |\n| `float(...)` | a decimal | `float(\"3.14\")` | `3.14` |\n| `str(...)`   | text | `str(7)` | `\"7\"` |\n\nSo the broken example becomes:\n\n```python\nprint(5 + int(\"3\"))      # 8   (translated \"3\" to int)\nprint(str(5) + \"3\")      # \"53\" (translated 5 to string)\n```\n\nPick which side to translate based on what answer you actually want.\n\n---\n\n## ⚠️ When conversion fails\n\nIf you ask Python to translate something it can't, it crashes:\n\n```python\nint(\"hello\")    # 💥 ValueError: invalid literal for int()\n```\n\nThat's because `\"hello\"` isn't a number. `int(\"42\")` works because `\"42\"` *looks* like a number. So always check what's inside before converting.\n\n---\n\n## 🧪 Quick predictions\n\nWhat do these print?\n\n| You write | Prediction |\n|---|---|\n| `print(int(3.9))` | `3` (chops off the decimal — does NOT round!) |\n| `print(float(5))` | `5.0` |\n| `print(str(True))` | `\"True\"` |\n| `print(int(\"12\") + 3)` | `15` |\n\nThat `int(3.9) == 3` is sneaky — `int()` **does not round**, it just throws away the decimal part. If you want rounding, use `round(3.9)` → `4`.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🏷️ Use `type()` to ask what kind of value you have.\n- 🔀 Convert between `int`, `float`, `str` with the translator functions.\n- ⚠️ Spot which expressions would crash and fix them.\n- 🚀 Final step: build a tiny \"calculator\" that reads two text inputs and adds them as numbers. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Every value has a type 🏷️. `5` is a number; `\"5\"` is text — totally different! Use the converter functions when you need to switch between them.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Type of a number",
+      "instructions": "Print the type of `7` using `type()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "<class 'int'>",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "type",
+          "7"
+        ],
+        "message": "Use type(7)."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Type of a decimal",
+      "instructions": "Print the type of `3.5`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "<class 'float'>",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "type",
+          "3.5"
+        ],
+        "message": "Use type(3.5)."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Type of text",
+      "instructions": "Print the type of `\"hi\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "<class 'str'>",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "type"
+        ],
+        "message": "Use type(\"hi\")."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Type of a boolean",
+      "instructions": "Print the type of `True`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "<class 'bool'>",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "type",
+          "True"
+        ],
+        "message": "Use type(True)."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Text to int",
+      "instructions": "Convert `\"12\"` to a number with `int()`, add 1, and print.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Use int(\"12\") + 1."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Int to text",
+      "instructions": "Create `n = 42`. Print `Answer: 42` by joining with `str()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Answer: 42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str",
+          "+"
+        ],
+        "message": "Use str(n) and +."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Text to float",
+      "instructions": "Convert `\"9.5\"` to a decimal with `float()` and print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "9.5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "float"
+        ],
+        "message": "Use float(\"9.5\")."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Truncate",
+      "instructions": "Print `int(3.9)` (it chops the decimal, not rounds).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "3.9"
+        ],
+        "message": "Use int(3.9)."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Round instead",
+      "instructions": "Print `round(3.9)` (this one rounds up).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "3.9"
+        ],
+        "message": "Use round(3.9)."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Float of an int",
+      "instructions": "Print `float(5)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5.0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "float",
+          "5"
+        ],
+        "message": "Use float(5)."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Add two text numbers",
+      "instructions": "You have `x = \"8\"` and `y = \"5\"` (both text). Print their numeric sum.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Convert both with int() before +."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Score label",
+      "instructions": "Create `score = 100`. Print `Score=100` using `str()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Score=100",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str",
+          "+"
+        ],
+        "message": "Join with str(score)."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Truthiness of zero",
+      "instructions": "Print `bool(0)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bool",
+          "0"
+        ],
+        "exclude": [
+          "False"
+        ],
+        "message": "Use bool(0)."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Truthiness of a number",
+      "instructions": "Print `bool(5)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bool",
+          "5"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use bool(5)."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: age next year",
+      "instructions": "The age arrives as text `age = \"16\"`. Convert it, add 1, and print next year's age.",
+      "starterCode": "age = \"16\"\n# convert and add 1\n",
+      "expectedOutput": "17",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "+"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "int(age) + 1."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: price label",
+      "instructions": "Create `price = 25`. Print `Price: $25` using `str()`.",
+      "starterCode": "price = 25\n# print \"Price: $25\"\n",
+      "expectedOutput": "Price: $25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str",
+          "+"
+        ],
+        "message": "Join \"Price: $\" with str(price)."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sum two texts",
+      "instructions": "You have `a = \"30\"` and `b = \"12\"` (text). Print their numeric sum.",
+      "starterCode": "a = \"30\"\nb = \"12\"\n# print the numeric sum\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "+"
+        ],
+        "exclude": [
+          "42"
+        ],
+        "message": "Convert both with int()."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: half of a value",
+      "instructions": "Convert `\"10\"` to a number and print half of it (use `/`).",
+      "starterCode": "# convert \"10\" and halve it\n",
+      "expectedOutput": "5.0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "/"
+        ],
+        "message": "int(\"10\") / 2."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: type detective",
+      "instructions": "Print the type of `42`, then the type of `\"42\"` (two lines).",
+      "starterCode": "# two type() lines\n",
+      "expectedOutput": "<class 'int'>\n<class 'str'>",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "type"
+        ],
+        "message": "Two type() calls."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: total from text",
+      "instructions": "Items cost text values `\"4\"`, `\"9\"`, `\"2\"`. Convert each and print the total.",
+      "starterCode": "# convert and total\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "int",
+          "+"
+        ],
+        "exclude": [
+          "15"
+        ],
+        "message": "int() each value, then +."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

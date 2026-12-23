@@ -1,0 +1,100 @@
+{
+  "uid": "zr_6215dc7cb613e30a29fd",
+  "moduleId": "zr_fae51d3f7509e7a207c3",
+  "title": "Find the smallest",
+  "slug": "python-sorting-algorithms/selection-sort/find-the-smallest",
+  "content": "# 🎯 Find the smallest\n\nSelection sort relies on one move: **find the smallest** and bring it to the front. So before we sort anything, let's learn how to *find* it.\n\nPython has `min()` built in. But the algorithm needs to do it manually, because that's how real algorithms work under the hood — and because once we know the **position** of the smallest, we can swap it.\n",
+  "starterCode": "",
+  "coachTip": "Selection sort starts with finding the smallest 🎯. Python has `min()`, but we'll also do it by hand because the algorithm needs the POSITION, not just the value.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Use min()",
+      "instructions": "Print the smallest number in the list using Python's `min()`.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the smallest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Use min()",
+      "instructions": "Print the smallest number in the list using Python's `min()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the smallest\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Find its position",
+      "instructions": "Use `.index()` to print *where* the smallest is.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the index of the smallest\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Find its position",
+      "instructions": "Use `.index()` to print *where* the smallest is.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\n# print the index of the smallest\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Find smallest by hand",
+      "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\nfor i in range(1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nprint(smallest_pos)\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Find smallest by hand",
+      "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsmallest_pos = 0\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Find smallest in a section",
+      "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.",
+      "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\nfor i in range(start + 1, len(nums)):\n    if nums[i] < nums[smallest_pos]:\n        smallest_pos = i\nprint(smallest_pos)\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Find smallest in a section",
+      "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [1, 2, 8, 5, 9, 3]\nstart = 2\nsmallest_pos = start\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

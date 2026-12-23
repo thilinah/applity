@@ -1,0 +1,53 @@
+{
+  "uid": "zr_54191ec677a29d37dc5a",
+  "moduleId": null,
+  "title": "Are they anagrams?",
+  "slug": "standalone/a11-anagram",
+  "description": "Return `True` if `a` and `b` use the exact same letters (case-sensitive, ignoring order).\n\n**Examples:**\n- `is_anagram(\"listen\",\"silent\") → True`\n\n_Implement the function `is_anagram` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def is_anagram(a, b):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "listen",
+        "silent"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello",
+        "world"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "",
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "abc",
+        "cab"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "abc",
+        "abcd"
+      ],
+      "expected": false
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 43,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "is_anagram",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

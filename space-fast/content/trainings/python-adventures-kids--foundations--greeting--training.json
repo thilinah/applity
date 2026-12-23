@@ -1,0 +1,45 @@
+{
+  "uid": "zr_387550f84321552958f2",
+  "challengeId": "zr_d459afd91bcb7a51bc42",
+  "title": "Make a price tag",
+  "slug": "python-adventures-kids/foundations/greeting/training",
+  "language": "python",
+  "description": "Given an `item` name and a `price`, return a label `\"<item>: $<price>\"`. e.g. `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`.",
+  "intro": "The challenge wants `greeting`. Here's a **similar** problem first — building a price tag with an f-string. Learn the trick, then adapt it. 👇 Click any line!",
+  "summary": "**The idea:** *fill in a template* — no loop or branching.\n\n1. Spot the fixed text and the changing values.\n2. Slot each value into the template (an f-string / string interpolation).\n3. Return the finished text.\n\nThe diagram shows the values sliding into the template. Any \"build a message or label from values\" task works this way.",
+  "segments": [
+    {
+      "code": "def makeTag(item, price):",
+      "explanation": "Defines `makeTag` with two inputs: an `item` name and a `price`.",
+      "visual": {
+        "kind": "function",
+        "name": "makeTag",
+        "inputs": [
+          {
+            "name": "item",
+            "shape": "\"Pen\"",
+            "type": "text"
+          },
+          {
+            "name": "price",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "\"Pen: $3\""
+      }
+    },
+    {
+      "code": "    return f\"{item}: ${price}\"",
+      "explanation": "An **f-string** drops both values into one piece of text — `{item}` and `{price}` become the real values, the `$` is just text. So `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`.",
+      "visual": {
+        "kind": "transform",
+        "from": "f\"{item}: ${price}\"",
+        "to": "\"Pen: $3\"",
+        "label": "item=\"Pen\", price=3",
+        "title": "fill in the slots"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

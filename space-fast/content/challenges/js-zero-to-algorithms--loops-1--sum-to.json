@@ -1,0 +1,53 @@
+{
+  "uid": "zr_509c5cd05aba875110ec",
+  "moduleId": "zr_079f51210868e0151928",
+  "title": "Sum to N",
+  "slug": "js-zero-to-algorithms/loops-1/sum-to",
+  "description": "# Sum to N\n\nReturn the sum `1 + 2 + ... + n`. If `n` is 0 or less, return 0.\n\n**Examples:**\n- `sumTo(5)` → `15`\n- `sumTo(1)` → `1`\n- `sumTo(10)` → `55`\n\n_Implement the function `sumTo` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function sumTo(n) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        5
+      ],
+      "expected": 15,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 55,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 5050,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "sumTo",
+  "visibleTestCount": 3,
+  "topic": "loops"
+}

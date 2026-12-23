@@ -1,0 +1,365 @@
+{
+  "uid": "zr_a6d0b48784752b68a90a",
+  "moduleId": "zr_6737775a253e2e5d9db2",
+  "title": "Boolean Logic",
+  "slug": "js-zero-to-algorithms/conditionals-2/boolean-logic",
+  "content": "# 🔗 Boolean Logic — `&&`, `||`, `!`\n\n## 🚪 Two doors at once\n\nJS glues booleans with three little operators:\n\n| Symbol | Word | Means |\n|---|---|---|\n| `&&` | and | both sides must be true |\n| `||` | or  | at least one side must be true |\n| `!`  | not | flip true ↔ false |\n\n---\n\n## 🤝 `&&` — both must be true\n\n```javascript\nlet sunny = true;\nlet homeworkDone = false;\nif (sunny && homeworkDone) {\n    console.log(\"Pool time! 🏊\");\n} else {\n    console.log(\"Maybe later.\");\n}\n```\n\nOutput: `Maybe later.` — `homeworkDone` is false.\n\n| Left | Right | `&&` |\n|---|---|---|\n| true | true | true |\n| true | false | false |\n| false | true | false |\n| false | false | false |\n\n---\n\n## 🤷 `||` — at least one must be true\n\n```javascript\nlet cold = false;\nlet raining = true;\nif (cold || raining) {\n    console.log(\"Grab a jacket 🧥\");\n}\n```\n\nOutput: `Grab a jacket 🧥`. `||` is *inclusive* — if both are true, result is still true.\n\n| Left | Right | `||` |\n|---|---|---|\n| true | true | true |\n| true | false | true |\n| false | true | true |\n| false | false | false |\n\n---\n\n## 🪞 `!` — flip it\n\n```javascript\nconsole.log(!true);          // false\nconsole.log(!false);         // true\nconsole.log(!(5 === 5));     // false\n```\n\nUse `!` to write conditions naturally:\n\n```javascript\nif (!raining) {\n    console.log(\"Go outside 🌞\");\n}\n```\n\nReads as: *\"if NOT raining.\"*\n\n---\n\n## 🧠 Number ranges\n\n```javascript\nlet n = 7;\nif (n >= 1 && n <= 10) {\n    console.log(\"in range ✅\");\n} else {\n    console.log(\"out of range ❌\");\n}\n```\n\nUnlike Python, JS doesn't allow `1 <= n <= 10`. Write it out with `&&`.\n\n---\n\n## 📐 Operator order\n\nWhen mixing `!`, `&&`, `||`:\n\n1. `!` runs first\n2. then `&&`\n3. then `||`\n\nSo `true || false && false` is `true || (false && false)` = `true`. When unsure, **add brackets**.\n\n---\n\n## 🪄 Short-circuit — a peek ahead\n\n`&&` and `||` are **lazy**. They stop checking as soon as they know the answer:\n\n```javascript\nconsole.log(false && wouldCrash());     // false (skips wouldCrash())\nconsole.log(true || wouldCrash());      // true  (skips wouldCrash())\n```\n\nThis lets you write safe checks like `user && user.name` — JS only looks up `.name` if `user` exists.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔗 Combine conditions with `&&` and `||`.\n- 🪞 Flip with `!`.\n- 📐 Check if a number is in a range.\n- 🚀 Final step: a \"can this person ride the rollercoaster?\" check. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Glue conditions together 🔗 with `and`/`&&` (both true) and `or`/`||` (at least one). `not`/`!` flips a boolean. Brackets help when you mix them.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "and: both true",
+      "instructions": "`let age = 16;`. If age>=13 AND age<=19, log `teen`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if"
+        ],
+        "message": "Use &&."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "or: one true",
+      "instructions": "`let day = \"Sun\";`. If day is Sat OR Sun, log `weekend`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "weekend",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if"
+        ],
+        "message": "Use ||."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "not: flip a flag",
+      "instructions": "`let loggedIn = false;`. Using `!`, if not logged in log `please log in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          "if"
+        ],
+        "message": "Use !."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "and truth table",
+      "instructions": "Log `true && false`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&"
+        ],
+        "exclude": [
+          "console.log(false)"
+        ],
+        "message": "Log the && expression."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "or truth table",
+      "instructions": "Log `true || false`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||"
+        ],
+        "message": "Log the || expression."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "not truth table",
+      "instructions": "Log `!true`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!"
+        ],
+        "message": "Log !true."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Combined and",
+      "instructions": "`let temp = 30, sunny = true;`. If temp>25 AND sunny log `beach day`, else `stay in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "beach day",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Combine with &&."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Either qualifies",
+      "instructions": "`let score = 45, bonus = true;`. If score>=50 OR bonus log `pass`, else `fail`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if",
+          "else"
+        ],
+        "message": "Combine with ||."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Single digit",
+      "instructions": "`let n = 7;`. If n>0 AND n<10, log `single digit`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "single digit",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&"
+        ],
+        "message": "Combine two comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "not equal via not",
+      "instructions": "`let x = 5;`. If not (x === 3), log `not three`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "not three",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!"
+        ],
+        "message": "Use !(x === 3)."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Increasing order",
+      "instructions": "`let a = 2, b = 4, c = 6;`. If a<b AND b<c, log `increasing`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "increasing",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "<"
+        ],
+        "message": "Chain comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Day off",
+      "instructions": "`let isWeekend = false, isHoliday = true;`. If either is true, log `day off`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "day off",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if"
+        ],
+        "message": "Use ||."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Both false",
+      "instructions": "Log `false || false`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||"
+        ],
+        "message": "Log the || expression."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "not of a compare",
+      "instructions": "`let n = 10;`. Log `!(n > 100)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          ">"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Log !(n > 100)."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: entry check",
+      "instructions": "`let age = 20, hasTicket = true;`. Log `Allowed` if age>=18 AND hasTicket, else `Denied`.",
+      "starterCode": "let age = 20, hasTicket = true;\n// Allowed or Denied\n",
+      "expectedOutput": "Allowed",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Combine with &&."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: discount rule",
+      "instructions": "`let member = false, total = 150;`. Log `discount` if member OR total>100, else `full price`.",
+      "starterCode": "let member = false, total = 150;\n// discount or full price\n",
+      "expectedOutput": "discount",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "||",
+          "if",
+          "else"
+        ],
+        "message": "Combine with ||."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen check",
+      "instructions": "`let age = 25;`. Log `teen` if between 13 and 19 inclusive, else `not teen` (use &&).",
+      "starterCode": "let age = 25;\n// teen range check\n",
+      "expectedOutput": "not teen",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "if",
+          "else"
+        ],
+        "message": "Use && for the range."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: leap year",
+      "instructions": "`let year = 2024;`. Log `true` if divisible by 4 AND (not by 100 OR by 400), else `false`.",
+      "starterCode": "let year = 2024;\n// log the leap-year rule\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "||",
+          "%"
+        ],
+        "exclude": [
+          "true",
+          "false"
+        ],
+        "message": "Combine the rules with && / ||."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: safe to drive",
+      "instructions": "`let hasLicense = true, hadDrink = false;`. Log `OK to drive` if hasLicense AND not hadDrink, else `do not drive`.",
+      "starterCode": "let hasLicense = true, hadDrink = false;\n// log the verdict\n",
+      "expectedOutput": "OK to drive",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "!",
+          "if"
+        ],
+        "message": "Combine && and !."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: FizzBuzz with and",
+      "instructions": "`let n = 30;`. Using `&&` to test divisible by 3 AND 5, log `FizzBuzz` if so, else the number.",
+      "starterCode": "let n = 30;\n// FizzBuzz using &&\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&",
+          "%",
+          "if",
+          "else"
+        ],
+        "message": "Test both with &&."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

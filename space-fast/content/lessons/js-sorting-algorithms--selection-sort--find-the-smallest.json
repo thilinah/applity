@@ -1,0 +1,56 @@
+{
+  "uid": "zr_afb861894a57c23bf2e8",
+  "moduleId": "zr_009fa08894f15fbd5f92",
+  "title": "Find the smallest",
+  "slug": "js-sorting-algorithms/selection-sort/find-the-smallest",
+  "content": "# 🎯 Find the smallest\n\nSelection sort relies on one move: **find the smallest** and bring it to the front. So before we sort anything, let's learn how to *find* it.\n\nJavaScript has `Math.min(...arr)` built in. But the algorithm needs to do it manually, because that's how real algorithms work under the hood — and because once we know the **position** of the smallest, we can swap it.\n",
+  "starterCode": "",
+  "coachTip": "Selection sort starts with finding the smallest 🎯. JS has `Math.min`, but we'll also do it by hand because the algorithm needs the INDEX, not just the value.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Use Math.min",
+      "instructions": "Print the smallest number in the array using `Math.min(...nums)`.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// print the smallest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Find its position",
+      "instructions": "Use `nums.indexOf(...)` to print *where* the smallest is.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// print the index of the smallest (use indexOf + Math.min)\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Find smallest by hand",
+      "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nlet smallestPos = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) {\n    smallestPos = i;\n  }\n}\nconsole.log(smallestPos);\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find smallest in a section",
+      "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.",
+      "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 2;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) {\n    smallestPos = i;\n  }\n}\nconsole.log(smallestPos);\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_ddb3c0d1f4aa0cd46d94",
+  "moduleId": "zr_25700b191564a42e5555",
+  "title": "The full bubble sort",
+  "slug": "php-sorting-algorithms/bubble-sort/bubble-sort-full",
+  "content": "# 🏗️ Build the full bubble sort\n\nTwo passes weren't enough for a 4-item list. In general, **n items** can take up to **n passes** to fully settle. So the trick is: wrap the inner loop in an outer loop that runs that many times.\n\nThen we bundle it into a function and call it a real algorithm. Finally we add a tiny optimisation: if no swaps happened in a pass, the list is already sorted — we can stop early. 🚀\n",
+  "starterCode": "",
+  "coachTip": "The full bubble sort = outer loop × inner loop ⚙️. Then wrap in a function. Bonus: an 'early-exit' flag lets it skip work when the list is already sorted!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Many passes — fully sorted",
+      "instructions": "Wrap the inner loop in an outer loop that runs `count($nums)` times.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$n = count($nums);\nfor ($pass = 0; $pass < $n; $pass++) {\n    for ($i = 0; $i < $n - 1; $i++) {\n        if ($nums[$i] > $nums[$i + 1]) {\n            [$nums[$i], $nums[$i + 1]] = [$nums[$i + 1], $nums[$i]];\n        }\n    }\n}\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 2, 3, 5, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Wrap it in a function",
+      "instructions": "Move the algorithm into `bubble_sort($nums)` and return the sorted array. Then call it.",
+      "starterCode": "function bubble_sort($nums) {\n    $n = count($nums);\n    for ($pass = 0; $pass < $n; $pass++) {\n        for ($i = 0; $i < $n - 1; $i++) {\n            if ($nums[$i] > $nums[$i + 1]) {\n                [$nums[$i], $nums[$i + 1]] = [$nums[$i + 1], $nums[$i]];\n            }\n        }\n    }\n    return $nums;\n}\n\necho implode(\", \", bubble_sort([7, 3, 1, 5, 2]));\n",
+      "expectedOutput": "1, 2, 3, 5, 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Try it on another list",
+      "instructions": "Reuse the function with a different array.",
+      "starterCode": "function bubble_sort($nums) {\n    $n = count($nums);\n    for ($pass = 0; $pass < $n; $pass++) {\n        for ($i = 0; $i < $n - 1; $i++) {\n            if ($nums[$i] > $nums[$i + 1]) {\n                [$nums[$i], $nums[$i + 1]] = [$nums[$i + 1], $nums[$i]];\n            }\n        }\n    }\n    return $nums;\n}\n\necho implode(\", \", bubble_sort([4, 1, 9, 6, 2, 8, 5, 3, 7]));\n",
+      "expectedOutput": "1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Smart bubble sort with early exit",
+      "instructions": "Add a `$swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.",
+      "starterCode": "function bubble_sort($nums) {\n    $n = count($nums);\n    for ($pass = 0; $pass < $n; $pass++) {\n        $swapped = false;\n        for ($i = 0; $i < $n - 1; $i++) {\n            if ($nums[$i] > $nums[$i + 1]) {\n                [$nums[$i], $nums[$i + 1]] = [$nums[$i + 1], $nums[$i]];\n                $swapped = true;\n            }\n        }\n        if (!$swapped) break;\n    }\n    return $nums;\n}\n\necho implode(\", \", bubble_sort([1, 2, 3, 4, 5]));   // already sorted — only one pass!\n",
+      "expectedOutput": "1, 2, 3, 4, 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

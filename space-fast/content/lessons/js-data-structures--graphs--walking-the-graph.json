@@ -1,0 +1,45 @@
+{
+  "uid": "zr_404adb57711f05986808",
+  "moduleId": "zr_8a1cf2ed71aea290f56d",
+  "title": "Walking the graph (BFS)",
+  "slug": "js-data-structures/graphs/walking-the-graph",
+  "content": "# 🚶 BFS — How many hops away?\n\nThe most famous graph operation: **how many people away** is someone in your network? Your direct friends are 1 hop, friends-of-friends are 2 hops, etc.\n\nThe algorithm is **BFS (Breadth-First Search)**:\n\n1. Start at YOU, distance 0.\n2. Visit all your direct friends, distance 1.\n3. Visit all their friends (that we haven't seen), distance 2.\n4. Keep going until you find the target.\n\nA **queue** keeps track of \"who to visit next\" — yes, the queue from Module 3! Data structures team up. 🤝\n",
+  "starterCode": "",
+  "coachTip": "BFS walks a graph by 'rings' 🚶 — friends first, then friends-of-friends, then 3 hops, and so on. Uses a QUEUE — they team up!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Set up the BFS",
+      "instructions": "Build a small friend graph and try a BFS from Alex.",
+      "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"],\n  \"Sam\":  [\"Alex\", \"Theo\"],\n  \"Mia\":  [\"Alex\", \"Lila\"],\n  \"Theo\": [\"Sam\"],\n  \"Lila\": [\"Mia\"]\n};\n\nconst seen = new Set([\"Alex\"]);\nconst q = [\"Alex\"];\nwhile (q.length > 0) {\n  const person = q.shift();\n  console.log(person);\n  for (const friend of friends[person]) {\n    if (!seen.has(friend)) {\n      seen.add(friend);\n      q.push(friend);\n    }\n  }\n}\n",
+      "expectedOutput": "Alex\nSam\nMia\nTheo\nLila",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "How many hops to a target?",
+      "instructions": "Track distance for each person while we BFS. Print the distance to Lila.",
+      "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n  \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n};\n\nfunction hops(start, target) {\n  const seen = new Set([start]);\n  const q = [[start, 0]];\n  while (q.length > 0) {\n    const [person, dist] = q.shift();\n    if (person === target) return dist;\n    for (const friend of (friends[person] || [])) {\n      if (!seen.has(friend)) {\n        seen.add(friend);\n        q.push([friend, dist + 1]);\n      }\n    }\n  }\n  return -1;\n}\n\nconsole.log(hops(\"Alex\", \"Lila\"));\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Friend-of-a-friend list",
+      "instructions": "All the people exactly 2 hops away from Alex.",
+      "starterCode": "const friends = {\n  \"Alex\": [\"Sam\", \"Mia\"], \"Sam\": [\"Alex\", \"Theo\"],\n  \"Mia\": [\"Alex\", \"Lila\"], \"Theo\": [\"Sam\"], \"Lila\": [\"Mia\"]\n};\n\nconst start = \"Alex\";\nconst seen = new Set([start]);\nconst q = [[start, 0]];\nconst atDistance2 = [];\nwhile (q.length > 0) {\n  const [person, dist] = q.shift();\n  if (dist === 2) atDistance2.push(person);\n  for (const friend of (friends[person] || [])) {\n    if (!seen.has(friend)) {\n      seen.add(friend);\n      q.push([friend, dist + 1]);\n    }\n  }\n}\natDistance2.sort();\nconsole.log(JSON.stringify(atDistance2));\n",
+      "expectedOutput": "[\"Lila\",\"Theo\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

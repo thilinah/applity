@@ -1,0 +1,56 @@
+{
+  "uid": "zr_07895385efd4aa4baf5e",
+  "moduleId": "zr_5627677154cfceb9b9de",
+  "title": "Compare and swap",
+  "slug": "js-sorting-algorithms/bubble-sort/compare-and-swap",
+  "content": "# 🫧 Compare and swap\n\nBubble sort is built from **one tiny rule**: if two next-door numbers are in the wrong order, swap them.\n\nSo first we need two superpowers:\n- ⚖️ Compare two values\n- 🔄 Swap two values\n\nWe'll meet both in this lesson, then put them together in the next.\n",
+  "starterCode": "",
+  "coachTip": "Bubble sort is built from one rule: compare two neighbours, swap if they're out of order 🫧. First let's learn the compare and the swap.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Which is bigger?",
+      "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.",
+      "starterCode": "let a = 5;\nlet b = 2;\n// console.log whether a > b\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Swap with a temp variable",
+      "instructions": "To swap two values the classic way you need a temporary holder. Use `let temp = a;`, then `a = b;`, then `b = temp;`.",
+      "starterCode": "let a = 5;\nlet b = 2;\n// swap a and b using a temp variable, then console.log(a, b)\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "JavaScript's magic swap",
+      "instructions": "JS has a beautiful one-liner using array destructuring: `[a, b] = [b, a];`. Try it.",
+      "starterCode": "let a = 5;\nlet b = 2;\n// do the one-line swap, then console.log(a, b)\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Swap two array items",
+      "instructions": "Same trick works on array positions: `[nums[0], nums[1]] = [nums[1], nums[0]];`.",
+      "starterCode": "const nums = [9, 4, 7];\n// swap the first two items, then console.log(JSON.stringify(nums))\n",
+      "expectedOutput": "[4,9,7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

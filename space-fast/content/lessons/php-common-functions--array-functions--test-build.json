@@ -1,0 +1,140 @@
+{
+  "uid": "zr_da4e7206a2e7011907d4",
+  "moduleId": "zr_8e349e64f60e486641d3",
+  "title": "Testing and building",
+  "slug": "php-common-functions/array-functions/test-build",
+  "content": "# Any, all, and building up\n\nAnswer yes/no questions over an array, and build new structures.",
+  "starterCode": "",
+  "coachTip": "For \"all truthy\", compare the filtered count to the original count.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Any true?",
+      "instructions": "Print whether any item in `$flags` is true, with `in_array(true, $flags, true)` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$flags = [false, false, true];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "in_array(true, $flags, true)",
+      "codeCheck": {
+        "include": [
+          "in_array("
+        ],
+        "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "All truthy?",
+      "instructions": "Print whether every item in `$checks` is truthy, comparing counts (json_encode the bool).\n\n**Expected output:**\n```\nfalse\n```",
+      "starterCode": "$checks = [true, true, false];\n// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "count(array_filter($checks)) === count($checks)",
+      "codeCheck": {
+        "include": [
+          "array_filter("
+        ],
+        "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Range of numbers",
+      "instructions": "Print `range(1, 5)` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4,5]\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "[1,2,3,4,5]",
+      "hint": "range(1, 5) is [1, 2, 3, 4, 5]",
+      "codeCheck": {
+        "include": [
+          "range("
+        ],
+        "message": "Make sure your code actually uses `range` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count matches",
+      "instructions": "Print how many numbers in `$nums` are even, using `array_filter` and `count`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "count(array_filter(...))",
+      "codeCheck": {
+        "include": [
+          "array_filter("
+        ],
+        "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Build a count map",
+      "instructions": "Tally `$votes` into a map with `array_reduce`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+      "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":3,\"b\":1}",
+      "hint": "$acc[$v] = ($acc[$v] ?? 0) + 1",
+      "codeCheck": {
+        "include": [
+          "array_reduce("
+        ],
+        "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Sort rows by a field",
+      "instructions": "Sort `$people` by `age` ascending with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]\n```",
+      "starterCode": "$people = [[\"n\" => \"a\", \"age\" => 30], [\"n\" => \"b\", \"age\" => 18]];\n// Write your code here\n",
+      "expectedOutput": "[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]",
+      "hint": "usort with $a[\"age\"] - $b[\"age\"]",
+      "codeCheck": {
+        "include": [
+          "usort("
+        ],
+        "message": "Make sure your code actually uses `usort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Filter then map",
+      "instructions": "Print the squares of only the even numbers in `$nums` (reindexed) as JSON.\n\n**Expected output:**\n```\n[4,16,36]\n```",
+      "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "[4,16,36]",
+      "hint": "filter then array_map",
+      "codeCheck": {
+        "include": [
+          "array_filter("
+        ],
+        "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Position-wise sums",
+      "instructions": "Given `$a` and `$b`, print their position-wise sums as JSON using `array_map`.\n\n**Expected output:**\n```\n[11,22,33]\n```",
+      "starterCode": "$a = [1, 2, 3];\n$b = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "[11,22,33]",
+      "hint": "array_map with two arrays pairs them up.",
+      "codeCheck": {
+        "include": [
+          "array_map("
+        ],
+        "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "uid": "zr_2612eb1781661df31a2f",
+  "challengeId": "zr_98633565a40fce7fa335",
+  "title": "Shift letters by one",
+  "slug": "standalone/a11-caesar/training",
+  "language": "python",
+  "description": "Shift each lowercase letter of `s` forward by 1 (z wraps to a); leave others. e.g. `rot1(\"abc\")` → `\"bcd\"`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** shift letters using their **position in the alphabet**, wrapping around.\n\n1. For each lowercase letter, turn it into a 0–25 index, add 1, wrap with `% 26`, turn back into a letter.\n2. Leave everything else unchanged.\n\nThe `% 26` makes z wrap to a. A full Caesar cipher uses a chosen `shift` instead of a fixed 1.",
+  "segments": [
+    {
+      "code": "def rot1(s):",
+      "explanation": "Defines the function, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "rot1",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"abc\"",
+            "type": "text"
+          }
+        ],
+        "output": "shifted"
+      }
+    },
+    {
+      "code": "    result = \"\"",
+      "explanation": "Build into an empty string.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"\"",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "    for ch in s:\n        if \"a\" <= ch <= \"z\":\n            result += chr((ord(ch) - ord(\"a\") + 1) % 26 + ord(\"a\"))\n        else:\n            result += ch",
+      "explanation": "Shift lowercase letters by 1 (wrapping z→a); keep others.",
+      "visual": {
+        "kind": "transform",
+        "from": "ch",
+        "to": "next letter",
+        "label": "shift, wrap z→a"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the shifted text.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"bcd\"",
+        "title": "done"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

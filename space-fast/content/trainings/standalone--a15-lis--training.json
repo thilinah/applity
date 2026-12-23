@@ -1,0 +1,62 @@
+{
+  "uid": "zr_41b5188800bd9318d2cf",
+  "challengeId": "zr_e724eb32f01d40fa85e8",
+  "title": "Longest increasing run",
+  "slug": "standalone/a15-lis/training",
+  "language": "python",
+  "description": "Return the length of the longest run of consecutive increasing numbers. e.g. `longestRun([1, 2, 3, 1, 2])` → `3`.",
+  "intro": "Here's a **simpler, related** problem that uses the same starting idea. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** scan once, **tracking a running streak** and the best streak seen.\n\n1. Walk the list; when the next value is bigger, the current run grows.\n2. A drop resets the run to 1.\n3. Keep the best run length.\n\nThis finds the longest **contiguous** increasing run. The longest increasing **subsequence** allows gaps, so it needs DP — for each item, the best increasing length ending there.",
+  "segments": [
+    {
+      "code": "def longestRun(nums):",
+      "explanation": "Defines the function, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "longestRun",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[1, 2, 3, 1, 2]",
+            "type": "list"
+          }
+        ],
+        "output": "length"
+      }
+    },
+    {
+      "code": "    if not nums:\n        return 0",
+      "explanation": "Empty list → 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "[]",
+        "to": "0",
+        "title": "empty case"
+      }
+    },
+    {
+      "code": "    best = 1\n    cur = 1\n    for i in range(1, len(nums)):\n        if nums[i] > nums[i - 1]:\n            cur += 1\n            best = max(best, cur)\n        else:\n            cur = 1",
+      "explanation": "Grow the run while values increase; reset on a drop; track the best.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "1<2<3",
+          "drop→reset",
+          "2"
+        ],
+        "label": "streaks"
+      }
+    },
+    {
+      "code": "    return best",
+      "explanation": "Return the longest run.",
+      "visual": {
+        "kind": "transform",
+        "from": "best",
+        "to": "3",
+        "title": "longest run"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

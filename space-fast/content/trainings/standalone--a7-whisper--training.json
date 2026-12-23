@@ -1,0 +1,39 @@
+{
+  "uid": "zr_285c76ff149da299c819",
+  "challengeId": "zr_a52aecd1b2a232bdfb05",
+  "title": "Capitalise a word",
+  "slug": "standalone/a7-whisper/training",
+  "language": "python",
+  "description": "Return the word with its first letter uppercase and the rest lowercase. e.g. `capitalizeWord(\"hELLO\")` → `\"Hello\"`.",
+  "intro": "The challenge **lowercases**. Here's **capitalize** (first letter up, rest down). 👇",
+  "summary": "**The idea:** one **string method** does it.\n\n1. Make the first letter uppercase and the rest lowercase.\n\nUpper- or lower-casing the whole word are the same kind of one-call transform.",
+  "segments": [
+    {
+      "code": "def capitalizeWord(s):",
+      "explanation": "Defines `capitalizeWord`, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "capitalizeWord",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"hELLO\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"Hello\""
+      }
+    },
+    {
+      "code": "    return s.capitalize()",
+      "explanation": "`.capitalize()` makes the first letter uppercase and the rest lowercase.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hELLO\".capitalize()",
+        "to": "\"Hello\"",
+        "label": "capitalize"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

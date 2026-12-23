@@ -1,0 +1,142 @@
+{
+  "uid": "zr_ada4a7dbe9bbf1383f0b",
+  "moduleId": null,
+  "title": "Rotate a matrix 90°",
+  "slug": "standalone/a12-rotate-90",
+  "description": "Rotate a square N×N matrix 90 degrees CLOCKWISE and return the result. The input is not modified.\n\n**Examples:**\n- `rotate90([[1,2],[3,4]]) → [[3,1],[4,2]]`\n\n_Implement the function `rotate90` in **Python**. Return the right value — don't print._",
+  "difficulty": "HARD",
+  "starterCode": "def rotate90(m):\n    return m\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          7,
+          4,
+          1
+        ],
+        [
+          8,
+          5,
+          2
+        ],
+        [
+          9,
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "maxScore": 108,
+  "sortOrder": 88,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "rotate90",
+  "visibleTestCount": 3,
+  "topic": "matrices"
+}

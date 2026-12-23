@@ -1,0 +1,70 @@
+{
+  "uid": "zr_859321545a36f35572e7",
+  "challengeId": "zr_b60e658e7bc261383f6f",
+  "title": "Cap at a limit",
+  "slug": "php-object-oriented/encapsulation/clamp-values/training",
+  "language": "php",
+  "description": "Return a list where each value above `limit` becomes `limit`. e.g. `capAt([5, 12, 7], 10)` → `[5, 10, 7]`.",
+  "intro": "The challenge **clamps** values into a range. Here's the half-version — **capping** at an upper limit only. 👇",
+  "summary": "**The idea:** *transform each item* with a bound.\n\n1. Walk the list.\n2. Replace anything above the limit with the limit; keep the rest.\n3. Return the new list.\n\nThe highlighted cell in the diagram was over the limit. Add a lower bound too and you have a full clamp.",
+  "segments": [
+    {
+      "code": "function capAt($values, $limit) {",
+      "explanation": "Defines the function, taking `values` and an upper `limit`.",
+      "visual": {
+        "kind": "function",
+        "name": "capAt",
+        "inputs": [
+          {
+            "name": "values",
+            "shape": "[5, 12, 7]",
+            "type": "list"
+          },
+          {
+            "name": "limit",
+            "shape": "10",
+            "type": "number"
+          }
+        ],
+        "output": "capped list"
+      }
+    },
+    {
+      "code": "  $result = [];",
+      "explanation": "Start an empty result list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "  foreach ($values as $v) {\n    if ($v > $limit) {\n      $result[] = $limit;\n    } else {\n      $result[] = $v;\n    }\n  }",
+      "explanation": "For each value, use `limit` if it's too big, otherwise keep it.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "5",
+          "12",
+          "7"
+        ],
+        "highlight": [
+          1
+        ],
+        "counter": "12 is over 10 → capped"
+      }
+    },
+    {
+      "code": "  return $result;\n}",
+      "explanation": "Return the capped list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[5, 10, 7]",
+        "title": "capped at 10"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "zr_5803fb7f3b0ad5be68eb",
+  "moduleId": "zr_b34b978d97747af04f96",
+  "title": "Factorial",
+  "slug": "php-zero-to-algorithms/reading-code-recursion/factorial",
+  "description": "# Factorial\n\nReturn `n!` (n factorial) using **recursion**. `factorial(0)` is 1.\n\n**Examples:**\n- `factorial(5)` → `120`\n- `factorial(0)` → `1`\n- `factorial(1)` → `1`\n\n_Implement the function `factorial` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function factorial($n) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        5
+      ],
+      "expected": 120,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 720,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 6,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 10,
+  "functionName": "factorial",
+  "visibleTestCount": 3,
+  "topic": "recursion"
+}

@@ -1,0 +1,140 @@
+{
+  "uid": "zr_47f5508dd3bee964a01d",
+  "moduleId": "zr_bef74031b47af5bbcb20",
+  "title": "Converting and rounding",
+  "slug": "js-common-functions/numbers/converting-numbers",
+  "content": "# Converting numbers\n\nParse text into numbers and round results.",
+  "starterCode": "",
+  "coachTip": "`(x).toFixed(n)` returns a string with n decimals.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Text to number",
+      "instructions": "Use `Number(\"42\")` and print it doubled.\n\n**Expected output:**\n```\n84\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "84",
+      "hint": "Number(\"42\") is 42.",
+      "codeCheck": {
+        "include": [
+          "Number("
+        ],
+        "message": "Make sure your code actually uses `Number` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Parse int",
+      "instructions": "Print `parseInt(\"42px\")` — it reads the leading number.\n\n**Expected output:**\n```\n42\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "42",
+      "hint": "parseInt stops at the first non-digit.",
+      "codeCheck": {
+        "include": [
+          "parseInt("
+        ],
+        "message": "Make sure your code actually uses `parseInt` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Parse float",
+      "instructions": "Print `parseFloat(\"3.14\")`.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "parseFloat(\"3.14\")",
+      "codeCheck": {
+        "include": [
+          "parseFloat("
+        ],
+        "message": "Make sure your code actually uses `parseFloat` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Round",
+      "instructions": "Print `Math.round(3.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "Math.round(3.7) -> 4",
+      "codeCheck": {
+        "include": [
+          "Math.round("
+        ],
+        "message": "Make sure your code actually uses `Math.round` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Fixed decimals",
+      "instructions": "Print `(3.14159).toFixed(2)`.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "(3.14159).toFixed(2)",
+      "codeCheck": {
+        "include": [
+          ".toFixed("
+        ],
+        "message": "Make sure your code actually uses `toFixed` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Absolute value",
+      "instructions": "Print `Math.abs(-8)`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "Math.abs(-8) -> 8",
+      "codeCheck": {
+        "include": [
+          "Math.abs("
+        ],
+        "message": "Make sure your code actually uses `Math.abs` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Truncate",
+      "instructions": "Print `Math.trunc(5.9)` — chop the decimals.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "Math.trunc(5.9) -> 5",
+      "codeCheck": {
+        "include": [
+          "Math.trunc("
+        ],
+        "message": "Make sure your code actually uses `Math.trunc` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number to string",
+      "instructions": "Print `\"Score: \" + String(score)`.\n\n**Expected output:**\n```\nScore: 99\n```",
+      "starterCode": "const score = 99;\n// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "String(score)",
+      "codeCheck": {
+        "include": [
+          "String("
+        ],
+        "message": "Make sure your code actually uses `String` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

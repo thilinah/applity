@@ -1,0 +1,56 @@
+{
+  "uid": "zr_91751ffb9f4f08bb5da6",
+  "moduleId": "zr_e51366b83948d45c2d63",
+  "title": "Shopping cart & money",
+  "slug": "python-maths-y3-5/fractions-decimals-money/shopping-cart",
+  "content": "# 🛒 Money & shopping\n\nTime to use everything you've learned for a real-world job: a **shopping cart**.\n\nWe'll add up prices, calculate **change**, and apply a **discount**. Use `sum()` to add a whole list at once.\n\n```python\nprices = [5.50, 3.20, 2.75]\ntotal = sum(prices)         # 11.45\n```\n\nFor discounts, multiply by a decimal: `total * 0.10` is \"ten percent of the total.\"\n",
+  "starterCode": "",
+  "coachTip": "Money + code = shopping cart 🛒. `sum(prices)` totals a whole list. `total * 0.10` is 10% off!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add three prices",
+      "instructions": "Add 5.50 + 3.20 + 2.75 and print the total.",
+      "starterCode": "# total = 5.50 + 3.20 + 2.75\n# print total\n",
+      "expectedOutput": "11.45",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Total a list with sum()",
+      "instructions": "Same prices but in a list. Use `sum(prices)` to add them all in one go.",
+      "starterCode": "prices = [5.50, 3.20, 2.75]\n# print sum(prices)\n",
+      "expectedOutput": "11.45",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Calculate change",
+      "instructions": "Paid $20, total was $11.45. Print the change.",
+      "starterCode": "paid = 20\ntotal = 11.45\n# print paid - total\n",
+      "expectedOutput": "8.55",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "10% discount",
+      "instructions": "Prices: $10, $5, $5. Take 10% off. Round to 2 decimals.",
+      "starterCode": "prices = [10, 5, 5]\ntotal = sum(prices)\n# discount = total * 0.10\n# final = total - discount\n# print round(final, 2)\n",
+      "expectedOutput": "18.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

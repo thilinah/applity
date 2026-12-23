@@ -1,0 +1,366 @@
+{
+  "uid": "zr_62ac40fe4b97bdbd0246",
+  "moduleId": "zr_01d3db255ac0b69c83eb",
+  "title": "if / else",
+  "slug": "js-zero-to-algorithms/conditionals-1/if-else",
+  "content": "# 🛤️ if / else — Letting your program choose\n\n## 🛣️ Picture two roads\n\nUntil now every line ran no matter what. `if` lets your program **make a choice**:\n\n- If it's raining → take an umbrella ☔\n- Otherwise → wear sunglasses 🕶️\n\n```javascript\nlet n = 7;\nif (n % 2 === 0) {\n    console.log(\"even\");\n} else {\n    console.log(\"odd\");\n}\n```\n\nOutput: `odd` — because 7 leaves a leftover of 1.\n\nRead it as English: *\"If n's remainder when divided by 2 is 0, print 'even'. Otherwise, print 'odd'.\"*\n\nJS groups lines with **curly braces** `{ }`. The condition goes inside **round brackets** `( )`.\n\n---\n\n## ⚖️ `=` vs `==` vs `===`\n\nJS has **three** equals operators. (Yes, three.)\n\n| Symbol | Means | Example |\n|---|---|---|\n| `=` | assign — put value into box | `let score = 10;` |\n| `==` | \"loosely equal\" (sneaky!) | `5 == \"5\"` is `true` |\n| `===` | \"exactly equal\" — same value AND type | `5 === \"5\"` is `false` |\n\n> 🎯 **Always use `===`.** It's stricter and avoids weird surprises. Pros call `==` \"the evil twin\" because of how strange its rules are.\n\nThe classic bug: writing `if (score = 10)` instead of `if (score === 10)`. The first assigns 10 to score, and the condition is \"truthy\" so it always runs. Be careful.\n\n---\n\n## 🔎 Comparison operators\n\n| Symbol | Means | Example | Answer |\n|---|---|---|---|\n| `===` | strict equal | `5 === 5` | `true` |\n| `!==` | strictly not equal | `5 !== 3` | `true` |\n| `<`   | less than | `3 < 5` | `true` |\n| `>`   | greater than | `5 > 3` | `true` |\n| `<=`  | less than or equal | `5 <= 5` | `true` |\n| `>=`  | greater than or equal | `5 >= 6` | `false` |\n\n---\n\n## 🌳 `else` — the \"otherwise\" branch\n\n`else` runs only when the `if` condition is **false**:\n\n```javascript\nlet age = 12;\nif (age >= 13) {\n    console.log(\"teen\");\n} else {\n    console.log(\"kid\");\n}\n```\n\nSince 12 isn't ≥ 13, it prints `kid`.\n\n---\n\n## ✂️ Many lines inside an `if`\n\n```javascript\nlet score = 85;\nif (score >= 60) {\n    console.log(\"Passed! 🎉\");\n    console.log(`Score: ${score}`);\n    console.log(\"Great work!\");\n}\nconsole.log(\"Done\");\n```\n\nAll three lines inside `{ }` run together. The last `console.log` runs no matter what.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔍 Use `===` to check exact equality.\n- ☀️ Use `<`, `>`, `<=`, `>=` to compare numbers.\n- 🛤️ Pick between two messages with `if` / `else`.\n- 🚀 Final step: write a program that decides if a number is positive, negative, or zero. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Time to teach your code to choose 🛤️. `if` runs only when the question is true; `else` covers the rest. Watch out — `=` assigns, `==`/`===` compares.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First decision",
+      "instructions": "Create `let x = 10;`. Using an `if`, log `big` when `x` is greater than 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "big",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Use an if with >."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Pass mark",
+      "instructions": "Create `let score = 72;`. If at least 50, log `pass`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Use an if with >=."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Even or odd",
+      "instructions": "Create `let n = 7;`. If even log `even`, otherwise `odd`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "odd",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use if/else and %."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Hot or cool",
+      "instructions": "Create `let temp = 15;`. If above 25 log `hot`, otherwise `cool`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "cool",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Use if/else with >."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Secret code",
+      "instructions": "Create `let code = \"1234\";`. If it equals `\"1234\"`, log `unlocked`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "unlocked",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "==="
+        ],
+        "message": "Compare with ===."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Not equal",
+      "instructions": "Create `let a = 5;`. If not equal to 3, log `different`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "different",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "!=="
+        ],
+        "message": "Use !==."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Negative number",
+      "instructions": "Create `let n = -4;`. If below 0 log `negative`, otherwise `not negative`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "negative",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "<"
+        ],
+        "message": "Use if/else with <."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Adult or minor",
+      "instructions": "Create `let age = 10;`. If 18 or more log `adult`, otherwise `minor`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "minor",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Use if/else with >=."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "On the boundary",
+      "instructions": "Create `let score = 50;`. If at least 50 log `pass`, otherwise `fail`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Check the boundary with >=."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Divisible by 3",
+      "instructions": "Create `let n = 9;`. If divisible by 3 log `yes`, otherwise `no`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "yes",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % to test divisibility."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Bigger of two",
+      "instructions": "Create `let a = 8, b = 5;`. If `a` is bigger log `a bigger`, otherwise `b bigger`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a bigger",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Compare a and b."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Admin check",
+      "instructions": "Create `let name = \"admin\";`. If it equals `\"admin\"`, log `welcome admin`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "welcome admin",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "==="
+        ],
+        "message": "Compare with ===."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Out of stock",
+      "instructions": "Create `let stock = 0;`. If 0 log `out of stock`, otherwise `available`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "out of stock",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "==="
+        ],
+        "message": "Use if/else with ===."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Distinction",
+      "instructions": "Create `let marks = 85;`. If 80 or more, log `distinction`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "distinction",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Use an if with >=."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: even checker",
+      "instructions": "Set `let number = 24;`. Log `even` if even, otherwise `odd`.",
+      "starterCode": "let number = 24;\n// log \"even\" or \"odd\"\n",
+      "expectedOutput": "even",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use if/else and %."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: weather",
+      "instructions": "Set `let temp = 30;`. Log `hot` if above 25, otherwise `cool`.",
+      "starterCode": "let temp = 30;\n// log \"hot\" or \"cool\"\n",
+      "expectedOutput": "hot",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Use if/else with >."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: door lock",
+      "instructions": "`let secret = \"open\", guess = \"open\";`. If they match log `Access granted`, otherwise `Denied`.",
+      "starterCode": "let secret = \"open\", guess = \"open\";\n// compare and log\n",
+      "expectedOutput": "Access granted",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "==="
+        ],
+        "message": "Compare guess and secret."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: multiple of 5",
+      "instructions": "Set `let n = 35;`. Log `multiple of 5` if divisible by 5, otherwise `not`.",
+      "starterCode": "let n = 35;\n// check divisibility by 5\n",
+      "expectedOutput": "multiple of 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % 5 in an if."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: voting age",
+      "instructions": "Set `let age = 20;`. Log `can vote` if 18 or older, otherwise `too young`.",
+      "starterCode": "let age = 20;\n// log eligibility\n",
+      "expectedOutput": "can vote",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Use if/else with >=."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: child ticket",
+      "instructions": "Set `let age = 12;`. Log `Child` if under 13, otherwise `Adult`.",
+      "starterCode": "let age = 12;\n// log ticket type\n",
+      "expectedOutput": "Child",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "<"
+        ],
+        "message": "Use if/else with <."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

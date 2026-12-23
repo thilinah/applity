@@ -1,0 +1,140 @@
+{
+  "uid": "zr_b1054e47be610632e3cf",
+  "moduleId": "zr_5cf52702eedc2e9a87fe",
+  "title": "Creating and accessing",
+  "slug": "php-common-functions/assoc-arrays/creating-assoc",
+  "content": "# Associative arrays\n\nKeys map to values with `=>`. Use `json_encode` to print.",
+  "starterCode": "",
+  "coachTip": "Use `??` to supply a fallback for a missing key.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Read by key",
+      "instructions": "Print the `\"name\"` value of `$user`.\n\n**Expected output:**\n```\nAda\n```",
+      "starterCode": "$user = [\"name\" => \"Ada\", \"age\" => 36];\n// Write your code here\n",
+      "expectedOutput": "Ada",
+      "hint": "$user[\"name\"]",
+      "codeCheck": {
+        "include": [
+          "$user["
+        ],
+        "message": "Make sure your code actually uses `$user[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Fallback with ??",
+      "instructions": "Print `$user[\"age\"] ?? \"unknown\"`.\n\n**Expected output:**\n```\nunknown\n```",
+      "starterCode": "$user = [\"name\" => \"Ada\"];\n// Write your code here\n",
+      "expectedOutput": "unknown",
+      "hint": "?? supplies a default for a missing key.",
+      "codeCheck": {
+        "include": [
+          "??"
+        ],
+        "message": "Make sure your code actually uses `??` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Key exists?",
+      "instructions": "Print whether `\"debug\"` is a key in `$config` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$config = [\"debug\" => true];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "array_key_exists(\"debug\", $config)",
+      "codeCheck": {
+        "include": [
+          "array_key_exists("
+        ],
+        "message": "Make sure your code actually uses `array_key_exists` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Number of keys",
+      "instructions": "Print how many keys `$prices` has.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "count($prices)",
+      "codeCheck": {
+        "include": [
+          "count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "All keys",
+      "instructions": "Print `array_keys($inv)` as JSON.\n\n**Expected output:**\n```\n[\"apple\",\"pear\"]\n```",
+      "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+      "expectedOutput": "[\"apple\",\"pear\"]",
+      "hint": "array_keys($inv)",
+      "codeCheck": {
+        "include": [
+          "array_keys("
+        ],
+        "message": "Make sure your code actually uses `array_keys` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "All values",
+      "instructions": "Print `array_values($inv)` as JSON.\n\n**Expected output:**\n```\n[3,5]\n```",
+      "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+      "expectedOutput": "[3,5]",
+      "hint": "array_values($inv)",
+      "codeCheck": {
+        "include": [
+          "array_values("
+        ],
+        "message": "Make sure your code actually uses `array_values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Nested access",
+      "instructions": "Print `$data[\"a\"][\"b\"]`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "$data = [\"a\" => [\"b\" => 9]];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "$data[\"a\"][\"b\"]",
+      "codeCheck": {
+        "include": [
+          "[\"b\"]"
+        ],
+        "message": "Make sure your code actually uses `[\"b\"]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Use a value in a calc",
+      "instructions": "Print `$item[\"price\"]` times `$item[\"qty\"]`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "$item = [\"price\" => 4, \"qty\" => 3];\n// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "$item[\"price\"] * $item[\"qty\"]",
+      "codeCheck": {
+        "include": [
+          "$item["
+        ],
+        "message": "Make sure your code actually uses `$item[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

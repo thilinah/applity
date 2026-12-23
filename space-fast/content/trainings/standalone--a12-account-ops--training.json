@@ -1,0 +1,61 @@
+{
+  "uid": "zr_988255202e3c143494af",
+  "challengeId": "zr_ca3f0dcad0aff2b791d2",
+  "title": "Warehouse stock",
+  "slug": "standalone/a12-account-ops/training",
+  "language": "python",
+  "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** apply a sequence of operations to a **running value**, guarding the invalid ones.\n\n1. Start the value at 0.\n2. For each op, add, or remove only if it won't go negative.\n3. Return the final value.\n\nThe diagram shows each op nudging the total. A bank ledger is the same with deposits and withdrawals (a withdrawal that would overdraw is skipped).",
+  "segments": [
+    {
+      "code": "def stockLevel(ops):",
+      "explanation": "Defines the function, taking a list of ops.",
+      "visual": {
+        "kind": "function",
+        "name": "stockLevel",
+        "inputs": [
+          {
+            "name": "ops",
+            "shape": "[[\"add\",100],…]",
+            "type": "list"
+          }
+        ],
+        "output": "final value"
+      }
+    },
+    {
+      "code": "    stock = 0",
+      "explanation": "Running value from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for op in ops:\n        action, n = op[0], op[1]\n        if action == \"add\":\n            stock += n\n        elif action == \"remove\":\n            if stock - n >= 0:\n                stock -= n",
+      "explanation": "Add, or remove only when it won't go negative.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "+100",
+          "-30"
+        ],
+        "label": "apply each op"
+      }
+    },
+    {
+      "code": "    return stock",
+      "explanation": "Return the final value.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "70",
+        "title": "final"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

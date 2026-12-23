@@ -1,0 +1,118 @@
+{
+  "uid": "zr_4d378fd1a09d863557b0",
+  "moduleId": "zr_cb84802c03ffee1516b1",
+  "title": "Times Table",
+  "slug": "python-maths-y3-5/operations-times-tables/times-table",
+  "description": "# Times Table\n\nReturn the times table of `n` from 1 to 12 as a list: `[n*1, n*2, ..., n*12]`.\n\n**Examples:**\n- `timesTable(3)` → `[3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]`\n- `timesTable(5)` → `[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]`\n- `timesTable(10)` → `[10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]`\n\n_Implement the function `timesTable` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def timesTable(n):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": [
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        56,
+        63,
+        70,
+        77,
+        84
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 8,
+  "functionName": "timesTable",
+  "visibleTestCount": 3,
+  "topic": "multiplication"
+}

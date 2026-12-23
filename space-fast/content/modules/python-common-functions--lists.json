@@ -1,0 +1,9 @@
+{
+  "uid": "zr_ca402210cc0389b3d070",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 2: Lists",
+  "slug": "python-common-functions/lists",
+  "description": "The list is Python's workhorse container — ordered, indexable, growable.",
+  "quickReference": "# 📋 Lists — Quick Reference\n\n```python\nlen(lst), lst[0], lst[-1], lst[1:3]\nlst.append(x), lst.insert(i, x)\nlst.remove(v), lst.pop(), lst.extend(xs)\nsorted(lst), lst.sort(), lst.reverse()\nx in lst, lst.count(x), lst.index(x)\nsum(lst), min(lst), max(lst)\n[expr for x in lst if cond]\n```",
+  "sortOrder": 2
+}

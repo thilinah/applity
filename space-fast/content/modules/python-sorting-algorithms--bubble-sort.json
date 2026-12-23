@@ -1,0 +1,9 @@
+{
+  "uid": "zr_ce1a4c96c5e8d6499f2b",
+  "courseId": "zr_e42fe8b717f03badbb41",
+  "title": "Module 2: Bubble Sort",
+  "slug": "python-sorting-algorithms/bubble-sort",
+  "description": "🫧 Compare neighbours and swap. The simplest sort — the biggest number \"bubbles\" to the end each pass.",
+  "quickReference": "",
+  "sortOrder": 2
+}

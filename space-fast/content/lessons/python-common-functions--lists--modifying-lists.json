@@ -1,0 +1,140 @@
+{
+  "uid": "zr_dfaae4e4d04492db01e4",
+  "moduleId": "zr_ca402210cc0389b3d070",
+  "title": "Modifying lists",
+  "slug": "python-common-functions/lists/modifying-lists",
+  "content": "# Changing a list\n\nLists are mutable — insert, remove, and reorder in place.",
+  "starterCode": "",
+  "coachTip": "`sort()` mutates and returns None; `sorted()` returns a new list.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert at a position",
+      "instructions": "Insert `\"coffee\"` at index 1 of `plan`, then print it.\n\n**Expected output:**\n```\n['wake', 'coffee', 'work', 'sleep']\n```",
+      "starterCode": "plan = [\"wake\", \"work\", \"sleep\"]\n# Write your code here\n",
+      "expectedOutput": "['wake', 'coffee', 'work', 'sleep']",
+      "hint": "plan.insert(1, \"coffee\")",
+      "codeCheck": {
+        "include": [
+          ".insert("
+        ],
+        "message": "Make sure your code actually uses `insert` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remove by value",
+      "instructions": "Remove `20` from `nums`, then print the list.\n\n**Expected output:**\n```\n[10, 30]\n```",
+      "starterCode": "nums = [10, 20, 30]\n# Write your code here\n",
+      "expectedOutput": "[10, 30]",
+      "hint": "nums.remove(20)",
+      "codeCheck": {
+        "include": [
+          ".remove("
+        ],
+        "message": "Make sure your code actually uses `remove` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Pop the last item",
+      "instructions": "Pop the last item off `stack` and print what was popped.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "stack = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "stack.pop() removes and returns the last item.",
+      "codeCheck": {
+        "include": [
+          ".pop("
+        ],
+        "message": "Make sure your code actually uses `pop` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sort in place",
+      "instructions": "Sort `data` in place, then print it.\n\n**Expected output:**\n```\n[1, 2, 3]\n```",
+      "starterCode": "data = [3, 1, 2]\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "data.sort() reorders the list itself.",
+      "codeCheck": {
+        "include": [
+          ".sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sorted copy",
+      "instructions": "Print a sorted copy of `data` (leave `data` unchanged) using `sorted()`.\n\n**Expected output:**\n```\n[1, 2, 3]\n```",
+      "starterCode": "data = [3, 1, 2]\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "sorted(data) returns a new list.",
+      "codeCheck": {
+        "include": [
+          "sorted("
+        ],
+        "message": "Make sure your code actually uses `sorted` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reverse in place",
+      "instructions": "Reverse `steps` in place, then print it.\n\n**Expected output:**\n```\n[3, 2, 1]\n```",
+      "starterCode": "steps = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "[3, 2, 1]",
+      "hint": "steps.reverse()",
+      "codeCheck": {
+        "include": [
+          ".reverse("
+        ],
+        "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Extend with another list",
+      "instructions": "Extend `a` with the items of `b`, then print `a`.\n\n**Expected output:**\n```\n[1, 2, 3, 4]\n```",
+      "starterCode": "a = [1, 2]\nb = [3, 4]\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "hint": "a.extend(b) appends each item of b.",
+      "codeCheck": {
+        "include": [
+          ".extend("
+        ],
+        "message": "Make sure your code actually uses `extend` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Sum a list",
+      "instructions": "Print the total of `nums` with `sum()`.\n\n**Expected output:**\n```\n60\n```",
+      "starterCode": "nums = [10, 20, 30]\n# Write your code here\n",
+      "expectedOutput": "60",
+      "hint": "sum(nums)",
+      "codeCheck": {
+        "include": [
+          "sum("
+        ],
+        "message": "Make sure your code actually uses `sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

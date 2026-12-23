@@ -1,0 +1,100 @@
+{
+  "uid": "zr_eec5b4e448e8eb9063e5",
+  "moduleId": "zr_c230f7d31dd20d38b1e0",
+  "title": "Python's sort tools",
+  "slug": "python-sorting-algorithms/why-sort/python-sort-tools",
+  "content": "# 🪄 Python's sort tools\n\nPython gives you **two** ways to sort, plus tricks to sort by anything you like.\n\n| Tool | What it does |\n|---|---|\n| `list.sort()` | sorts in place (changes the original) |\n| `sorted(list)` | returns a NEW sorted list (original untouched) |\n| `sort(key=...)` | sort by anything — length, second letter, etc |\n\nUse `.sort()` when you're done with the original. Use `sorted()` when you want to keep both.\n",
+  "starterCode": "",
+  "coachTip": "Two flavours of sort 🧊: `.sort()` changes the list, `sorted()` gives you a copy. Add a `key=` to sort by *anything* you like.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "sorted() keeps the original",
+      "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsorted_nums = sorted(nums)\n# print nums on one line, sorted_nums on the next\n",
+      "expectedOutput": "[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: sorted() keeps the original",
+      "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nsorted_nums = sorted(nums)\n# print nums on one line, sorted_nums on the next\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[5, 2, 8, 1, 9, 3]\n[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort by length",
+      "instructions": "Pass `key=len` to sort the words by length instead of alphabetically.",
+      "starterCode": "words = [\"sun\", \"octopus\", \"cat\", \"tomato\"]\n# sort by length, then print\n",
+      "expectedOutput": "['sun', 'cat', 'tomato', 'octopus']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Sort by length",
+      "instructions": "Pass `key=len` to sort the words by length instead of alphabetically.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "words = [\"sun\", \"octopus\", \"cat\", \"tomato\"]\n# sort by length, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['sun', 'cat', 'tomato', 'octopus']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sort pairs by the second item",
+      "instructions": "Each item is a `(name, age)` tuple. Sort by age (the index-1 item).",
+      "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by the second item in each tuple, then print\n# Tip: key=lambda p: p[1]\n",
+      "expectedOutput": "[('Lila', 9), ('Sam', 12), ('Theo', 15)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Sort pairs by the second item",
+      "instructions": "Each item is a `(name, age)` tuple. Sort by age (the index-1 item).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by the second item in each tuple, then print\n# Tip: key=lambda p: p[1]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[('Lila', 9), ('Sam', 12), ('Theo', 15)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse-sort the same pairs",
+      "instructions": "Same `key=` trick plus `reverse=True` to get oldest first.",
+      "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by age, oldest first, then print\n",
+      "expectedOutput": "[('Theo', 15), ('Sam', 12), ('Lila', 9)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Reverse-sort the same pairs",
+      "instructions": "Same `key=` trick plus `reverse=True` to get oldest first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "people = [(\"Sam\", 12), (\"Lila\", 9), (\"Theo\", 15)]\n# sort by age, oldest first, then print\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[('Theo', 15), ('Sam', 12), ('Lila', 9)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "uid": "zr_2be41f604baecf5980e9",
+  "moduleId": "zr_a63d4214c140c8cb3e92",
+  "title": "Looping over Strings",
+  "slug": "js-zero-to-algorithms/strings-in-depth/looping-over-strings",
+  "content": "# 🔁 Looping over Strings — Letter by letter\n\n## 🧵 A string is iterable\n\nYou can loop through a string one character at a time using `for...of`:\n\n```javascript\nfor (const letter of \"hello\") {\n    console.log(letter);\n}\n```\n\nOutput:\n```\nh\ne\nl\nl\no\n```\n\nRead it: *\"for each letter in the string `\"hello\"`, print it.\"*\n\n---\n\n## 🔢 Counting things\n\nThe accumulator pattern works perfectly here. Count vowels:\n\n```javascript\nconst text = \"apply the magic\";\nlet count = 0;\nfor (const ch of text) {\n    if (\"aeiou\".includes(ch)) {\n        count++;\n    }\n}\nconsole.log(count);    // 5\n```\n\n`\"aeiou\".includes(ch)` asks, *\"is `ch` one of these letters?\"* — returns true/false.\n\n---\n\n## 🔠 Build a new string\n\nYou can build up a new string character by character:\n\n```javascript\nconst text = \"applity\";\nlet upper = \"\";\nfor (const ch of text) {\n    upper += ch.toUpperCase();\n}\nconsole.log(upper);    // APPLITY\n```\n\n`text.toUpperCase()` is easier — but this pattern is useful when you want to skip or transform some characters:\n\n```javascript\nconst text = \"Applity Rocks!\";\nlet lettersOnly = \"\";\nfor (const ch of text) {\n    if (/[a-zA-Z]/.test(ch)) {     // is it a letter?\n        lettersOnly += ch;\n    }\n}\nconsole.log(lettersOnly);    // ApplityRocks\n```\n\n(`/[a-zA-Z]/.test(ch)` uses a \"regular expression\" — a tiny pattern matcher. `[a-zA-Z]` means \"any letter A through Z, lower or upper.\")\n\n---\n\n## 🧪 Useful character checks\n\n| You write | Asks |\n|---|---|\n| `/[a-zA-Z]/.test(ch)` | letter? |\n| `/[0-9]/.test(ch)` | digit? |\n| `ch === ch.toUpperCase()` | UPPERCASE? |\n| `ch === ch.toLowerCase()` | lowercase? |\n| `ch === \" \" || ch === \"\\t\" || ch === \"\\n\"` | whitespace? |\n\n---\n\n## 🪜 Index loop — when you need the position\n\nSometimes you need both the character **and** its position:\n\n```javascript\nconst text = \"hello\";\nfor (let i = 0; i < text.length; i++) {\n    console.log(i, text[i]);\n}\n```\n\nOutput:\n```\n0 h\n1 e\n2 l\n3 l\n4 o\n```\n\nYou can also use `.entries()` for index + value in `for...of`:\n\n```javascript\nfor (const [i, ch] of [...\"hello\"].entries()) {\n    console.log(i, ch);\n}\n```\n\n---\n\n## ⏪ Reverse loop\n\n```javascript\nconst text = \"applity\";\nfor (let i = text.length - 1; i >= 0; i--) {\n    process.stdout.write(text[i]);\n}\nconsole.log();\n```\n\nOr use the one-liner from the indexing lesson:\n\n```javascript\nconsole.log(\"applity\".split(\"\").reverse().join(\"\"));    // ytilppa\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔁 Loop through every letter with `for...of`.\n- 🧮 Count vowels, digits, capital letters.\n- 🪞 Build new strings character by character.\n- 🚀 Final step: write a small \"rate this username\" program. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "A string is a sequence — loop through it letter by letter 🔁. Great for counting vowels, building new strings, or filtering characters.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print each character",
+      "instructions": "Loop the characters of `\"abc\"` and log each.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Index each character."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Build uppercase",
+      "instructions": "`let word = \"hello\", result = \"\";`. For each char, append its upper version. Log result.",
+      "starterCode": "let word = \"hello\";\nlet result = \"\";\n// build the uppercase version\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "toUpperCase"
+        ],
+        "message": "Append toUpperCase of each char."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count the a's",
+      "instructions": "`let text = \"banana\", count = 0;`. Count the `\"a\"` letters. Log count.",
+      "starterCode": "let text = \"banana\";\nlet count = 0;\n// count the a letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when the char is \"a\"."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length via loop",
+      "instructions": "Count the characters in `\"python\"` with a loop and a counter (do not use `.length` to print it directly). Log the count.",
+      "starterCode": "let s = \"python\";\nlet count = 0;\n// count characters with a loop\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "Count in a loop."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Index loop",
+      "instructions": "Loop `i` over the indexes of `\"cat\"` and log `\"cat\"[i]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "c\na\nt",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "length"
+        ],
+        "message": "Use i < s.length."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reverse build",
+      "instructions": "`let word = \"code\", rev = \"\";`. For each char, put it at the FRONT of rev. Log rev.",
+      "starterCode": "let word = \"code\";\nlet rev = \"\";\n// build the reversed string\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "rev = char + rev each pass."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count vowels",
+      "instructions": "Count the vowels in `\"education\"` and log the count.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Count vowels in a loop."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Keep consonants",
+      "instructions": "`let word = \"apple\", result = \"\";`. Append each char UNLESS it is a vowel. Log result.",
+      "starterCode": "let word = \"apple\";\nlet result = \"\";\n// keep only consonants\n",
+      "expectedOutput": "ppl",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "!"
+        ],
+        "message": "Skip vowels with !includes."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Double each char",
+      "instructions": "`let word = \"ab\", result = \"\";`. For each char, append it twice. Log result.",
+      "starterCode": "let word = \"ab\";\nlet result = \"\";\n// double each character\n",
+      "expectedOutput": "aabb",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Append the char twice."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Count uppercase",
+      "instructions": "`let s = \"PyThOn\", count = 0;`. Count uppercase letters: a char is upper if `c === c.toUpperCase() && c !== c.toLowerCase()`. Log count.",
+      "starterCode": "let s = \"PyThOn\";\nlet count = 0;\n// count uppercase letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "toUpperCase"
+        ],
+        "message": "A letter is upper if it equals its uppercase form."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Join with dashes",
+      "instructions": "`let word = \"abc\", result = \"\";`. Append each char then `\"-\"`. Log `result.slice(0, -1)` to drop the trailing dash.",
+      "starterCode": "let word = \"abc\";\nlet result = \"\";\n// build \"a-b-c\"\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Append char and a dash, then slice off the last."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum the digits",
+      "instructions": "`let s = \"1234\", total = 0;`. For each char, add `Number(s[i])`. Log total.",
+      "starterCode": "let s = \"1234\";\nlet total = 0;\n// add up the digits\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "Number",
+          "+="
+        ],
+        "message": "Convert each char with Number()."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "First vowel",
+      "instructions": "`let word = \"crystal\";`. Loop; log the first vowel then break.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "if"
+        ],
+        "message": "Break at the first vowel."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Dots to spaces",
+      "instructions": "`let s = \"a.b.c\", result = \"\";`. For each char, append it but turn `\".\"` into `\" \"`. Log result.",
+      "starterCode": "let s = \"a.b.c\";\nlet result = \"\";\n// turn dots into spaces\n",
+      "expectedOutput": "a b c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "else"
+        ],
+        "message": "Replace dots while building."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: reverse with a loop",
+      "instructions": "Reverse `let word = \"python\"` WITHOUT `reverse` by building it in a loop. Log it.",
+      "starterCode": "let word = \"python\";\nlet rev = \"\";\n// reverse using a loop (no reverse)\n",
+      "expectedOutput": "nohtyp",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "exclude": [
+          "reverse"
+        ],
+        "message": "Build it in a loop — no reverse."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: count a letter",
+      "instructions": "Count how many times `\"s\"` appears in `\"mississippi\"` using a loop. Log the count.",
+      "starterCode": "let word = \"mississippi\";\nlet count = 0;\n// count the s letters\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when the char is \"s\"."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: uppercase it",
+      "instructions": "Build the uppercase version of `let word = \"robot\"` by looping and appending `.toUpperCase()`. Log it.",
+      "starterCode": "let word = \"robot\";\nlet result = \"\";\n// build the uppercase version\n",
+      "expectedOutput": "ROBOT",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "toUpperCase"
+        ],
+        "message": "Append toUpperCase."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: sum the digits",
+      "instructions": "Add up the digits in `let s = \"54321\"` (convert each with `Number`) and log the total.",
+      "starterCode": "let s = \"54321\";\nlet total = 0;\n// sum the digits\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "Number",
+          "+="
+        ],
+        "message": "Number() each char."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: keep the digits",
+      "instructions": "`let s = \"a1b2c3\", digits = \"\";`. Append a char only if it is a digit (`\"0123456789\".includes(c)`). Log digits.",
+      "starterCode": "let s = \"a1b2c3\";\nlet digits = \"\";\n// keep only the digits\n",
+      "expectedOutput": "123",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "includes"
+        ],
+        "message": "Check if the char is a digit."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: count words",
+      "instructions": "Count the words in `let sentence = \"I am learning Python\"` by counting spaces and adding 1. Log the count.",
+      "starterCode": "let sentence = \"I am learning Python\";\nlet spaces = 0;\n// words = spaces + 1\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Words = spaces + 1."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

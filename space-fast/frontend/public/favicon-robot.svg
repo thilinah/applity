@@ -1,0 +1,34 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- rounded indigo tile background — looks clean at any tab size -->
+  <rect width="1024" height="1024" rx="220" fill="#6366f1"/>
+
+  <!-- antenna -->
+  <line x1="512" y1="100" x2="512" y2="220" stroke="#e2e8f0" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="512" cy="80" r="48" fill="#f43f5e"/>
+
+  <!-- head -->
+  <rect x="170" y="220" width="684" height="680" rx="140" fill="#a5b4fc"/>
+  <rect x="170" y="220" width="684" height="680" rx="140" fill="#ffffff" opacity="0.08"/>
+
+  <!-- dark visor strip -->
+  <rect x="240" y="380" width="544" height="260" rx="90" fill="#0f172a"/>
+
+  <!-- two big cyan eyes -->
+  <circle cx="384" cy="510" r="88" fill="#22d3ee"/>
+  <circle cx="640" cy="510" r="88" fill="#22d3ee"/>
+
+  <!-- pupils -->
+  <circle cx="400" cy="525" r="36" fill="#0f172a"/>
+  <circle cx="656" cy="525" r="36" fill="#0f172a"/>
+
+  <!-- eye shines -->
+  <circle cx="416" cy="505" r="18" fill="#ffffff"/>
+  <circle cx="672" cy="505" r="18" fill="#ffffff"/>
+
+  <!-- mouth slot -->
+  <rect x="412" y="720" width="200" height="44" rx="22" fill="#fde68a"/>
+
+  <!-- ears -->
+  <rect x="90"  y="430" width="56" height="120" rx="20" fill="#a5b4fc"/>
+  <rect x="878" y="430" width="56" height="120" rx="20" fill="#a5b4fc"/>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "uid": "zr_e1326333c3a0508a873c",
+  "challengeId": "zr_263ae8bdd54d62ab00ef",
+  "title": "Warehouse stock",
+  "slug": "php-object-oriented/attributes-and-methods/bank-account/training",
+  "language": "php",
+  "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`.",
+  "intro": "The challenge tracks a **bank balance**. Here's the same running-total idea for **warehouse stock** — a remove that would go negative is ignored. 👇",
+  "summary": "**The idea:** apply a sequence of operations to a **running value**, guarding the invalid ones.\n\n1. Start the value at 0.\n2. For each operation, add, or remove only if it will not go negative.\n3. Return the final value.\n\nThe diagram shows each op nudging the total. A bank balance is the same with deposits and withdrawals.",
+  "segments": [
+    {
+      "code": "function stockLevel($ops) {",
+      "explanation": "Defines the function, taking a list of `ops`.",
+      "visual": {
+        "kind": "function",
+        "name": "stockLevel",
+        "inputs": [
+          {
+            "name": "ops",
+            "shape": "[[\"add\",100],…]",
+            "type": "list"
+          }
+        ],
+        "output": "final stock"
+      }
+    },
+    {
+      "code": "  $stock = 0;",
+      "explanation": "The running value, starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "0",
+        "label": "start at 0"
+      }
+    },
+    {
+      "code": "  foreach ($ops as $op) {\n    $action = $op[0];\n    $n = $op[1];\n    if ($action === \"add\") {\n      $stock += $n;\n    } elseif ($action === \"remove\") {\n      if ($stock - $n >= 0) {\n        $stock -= $n;\n      }\n    }\n  }",
+      "explanation": "For each op, read its action and amount; add, or remove only if it won't go below 0.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "+100",
+          "-30"
+        ],
+        "label": "apply each op in order"
+      }
+    },
+    {
+      "code": "  return $stock;\n}",
+      "explanation": "Return the final value.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "70",
+        "title": "final stock"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

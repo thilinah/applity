@@ -1,0 +1,78 @@
+{
+  "uid": "zr_89bde13caa3c34afdbb5",
+  "moduleId": "zr_ed786b4746143810abda",
+  "title": "Queues in action — Hot Potato",
+  "slug": "python-data-structures/queues/queues-in-action",
+  "content": "# 🥔 Hot Potato!\n\nTime for a classic queue puzzle. Kids stand in a circle and pass a hot potato. Every **N** passes, whoever is holding it is **out**. Last one standing wins!\n\nIn code: the kids are a queue. Each \"pass\" means take the front kid and put them at the back. After N passes, dequeue someone — they're out.\n",
+  "starterCode": "",
+  "coachTip": "Hot potato 🥔 — pass N times, eliminate the kid holding it, repeat. The queue is the circle of kids; passing is move-from-front-to-back!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pass once",
+      "instructions": "Move the front person to the back of the queue (one \"pass\").",
+      "starterCode": "from collections import deque\nkids = deque([\"Alex\", \"Sam\", \"Theo\", \"Mia\"])\nkids.append(kids.popleft())   # one pass\nprint(list(kids))\n",
+      "expectedOutput": "['Sam', 'Theo', 'Mia', 'Alex']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Pass once",
+      "instructions": "Move the front person to the back of the queue (one \"pass\").\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\nkids = deque([\"Alex\", \"Sam\", \"Theo\", \"Mia\"])\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Sam', 'Theo', 'Mia', 'Alex']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Pass N times, then eliminate",
+      "instructions": "After N passes, the kid at the front is OUT. Try N=3 on 4 kids.",
+      "starterCode": "from collections import deque\nkids = deque([\"Alex\", \"Sam\", \"Theo\", \"Mia\"])\nN = 3\nfor _ in range(N):\n    kids.append(kids.popleft())\nout = kids.popleft()\nprint(\"Out:\", out)\nprint(\"Remaining:\", list(kids))\n",
+      "expectedOutput": "Out: Alex\nRemaining: ['Sam', 'Theo', 'Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Pass N times, then eliminate",
+      "instructions": "After N passes, the kid at the front is OUT. Try N=3 on 4 kids.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\nkids = deque([\"Alex\", \"Sam\", \"Theo\", \"Mia\"])\nN = 3\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Out: Alex\nRemaining: ['Sam', 'Theo', 'Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Play the whole game",
+      "instructions": "Keep going until only one kid is left.",
+      "starterCode": "from collections import deque\n\ndef hot_potato(names, n):\n    q = deque(names)\n    while len(q) > 1:\n        for _ in range(n):\n            q.append(q.popleft())\n        q.popleft()  # eliminate\n    return q[0]\n\nprint(\"Winner:\", hot_potato([\"Alex\", \"Sam\", \"Theo\", \"Mia\"], 3))\n",
+      "expectedOutput": "Winner: Mia",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Play the whole game",
+      "instructions": "Keep going until only one kid is left.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Winner: Mia",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

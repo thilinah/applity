@@ -1,0 +1,395 @@
+{
+  "uid": "zr_b5bb5a52175aaee6537f",
+  "moduleId": "zr_01d3db255ac0b69c83eb",
+  "title": "Booleans & Comparisons",
+  "slug": "js-zero-to-algorithms/conditionals-1/booleans-and-comparisons",
+  "content": "# ✅ Booleans & Comparisons — Yes / No values\n\n## 🔘 Meet `true` and `false`\n\nJS has a tiny type with exactly two values:\n\n- `true` — yes / on / correct ✅\n- `false` — no / off / wrong ❌\n\n```javascript\nlet isRaining = true;\nlet isSunny = false;\nconsole.log(isRaining);    // true\nconsole.log(isSunny);      // false\n```\n\n> 🅻 Lowercase only: `true`, `false`. `True` (capital T) is a SyntaxError — JS thinks it's a variable name you haven't defined.\n\n---\n\n## 🤔 Where do booleans come from?\n\nEvery comparison gives a boolean:\n\n```javascript\nconsole.log(5 > 3);          // true\nconsole.log(10 === 9);       // false\nconsole.log(\"a\" === \"A\");    // false  (capitals count!)\n```\n\n| You write | Question | Answer |\n|---|---|---|\n| `7 < 9` | \"is 7 less than 9?\" | `true` |\n| `7 < 7` | \"is 7 less than 7?\" | `false` |\n| `7 <= 7` | \"is 7 ≤ 7?\" | `true` |\n| `\"cat\" === \"dog\"` | \"same word?\" | `false` |\n\n---\n\n## 📦 Storing the answer\n\nBecause booleans are values, you can put them in a variable:\n\n```javascript\nlet score = 85;\nlet passed = score >= 60;\nconsole.log(passed);    // true\n```\n\nThen use it in an `if`:\n\n```javascript\nif (passed) {\n    console.log(\"Nice work! 🎉\");\n} else {\n    console.log(\"Try again 💪\");\n}\n```\n\n`if (passed)` is enough — no need for `if (passed === true)`. The variable already IS a boolean.\n\n---\n\n## 🪞 Flipping with `!`\n\nThe exclamation mark **`!`** flips a boolean — read it as \"not\":\n\n| You write | Answer |\n|---|---|\n| `!true` | `false` |\n| `!false` | `true` |\n| `!(5 === 5)` | `false` |\n\n```javascript\nlet isRaining = false;\nif (!isRaining) {\n    console.log(\"Go outside 🌳\");\n}\n```\n\nReads as: *\"if NOT raining.\"*\n\n---\n\n## 🧠 \"Truthy\" and \"falsy\" — a tiny preview\n\nJS quietly treats some non-boolean values as if they were true or false:\n\n- `0`, `\"\"`, `null`, `undefined`, `NaN` are **falsy**.\n- Everything else (including `\"0\"`, `[]`, `{}`) is **truthy**.\n\nSo `if (0)` skips. `if (5)` runs. `if (\"\")` skips. `if (\"hi\")` runs.\n\nUseful for \"is this thing set and not empty?\" — but it's where a lot of bugs hide. Don't worry about all the rules now.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🟢 Print `true` and `false` directly.\n- ❓ Make comparisons and store the answer.\n- 🪞 Flip booleans with `!`.\n- 🚀 Final step: write a small \"is this number even?\" checker. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Booleans have just two values: `true` and `false` ✅. Every comparison gives you one, and `!` flips it. Keep them lowercase!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Is it bigger?",
+      "instructions": "Log the result of `5 > 3`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "5",
+          "3",
+          ">"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Log the comparison itself."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Are they equal?",
+      "instructions": "Log the result of `10 === 10`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "==="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Log the comparison."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Not equal",
+      "instructions": "Log the result of `10 !== 5`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!=="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use !==."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Less than",
+      "instructions": "Log the result of `2 < 1`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "<"
+        ],
+        "exclude": [
+          "false"
+        ],
+        "message": "Log the comparison."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "At least",
+      "instructions": "Log the result of `3 >= 3`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ">="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use >=."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Compare variables",
+      "instructions": "`let a = 7, b = 4;`. Log `a > b`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "a",
+          "b",
+          ">"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Compare the variables."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Compare strings",
+      "instructions": "Log the result of `\"cat\" === \"dog\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "==="
+        ],
+        "exclude": [
+          "false"
+        ],
+        "message": "Log the comparison."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Store a boolean",
+      "instructions": "Create `let isOpen = true;` and log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "isOpen"
+        ],
+        "message": "Create and log the variable."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Boolean from a compare",
+      "instructions": "`let score = 80;`. Log `score >= 50`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "score",
+          ">="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Log the comparison."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Use a flag",
+      "instructions": "Create `let isRaining = false;`. If true log `umbrella`, otherwise `no umbrella`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "no umbrella",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else"
+        ],
+        "message": "Test the flag in an if."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Negate a flag",
+      "instructions": "Create `let loggedIn = false;`. Using `!`, if not logged in log `please log in`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "please log in",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "!",
+          "if"
+        ],
+        "message": "Use the ! operator."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Compare lengths",
+      "instructions": "Log whether `\"apple\".length > \"kiwi\".length`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length",
+          ">"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Compare the two lengths."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Even is a boolean",
+      "instructions": "`let n = 10;`. Log `n % 2 === 0`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "==="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Log the even-test."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Two checks",
+      "instructions": "`let x = 5;`. Log `x > 0` on one line and `x < 10` on the next.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ">",
+          "<"
+        ],
+        "message": "Log both comparisons."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: largest of three",
+      "instructions": "`let a = 4, b = 9, c = 7;`. Without `Math.max`, log the largest.",
+      "starterCode": "let a = 4, b = 9, c = 7;\n// find and log the largest\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "Math.max"
+        ],
+        "message": "Use if comparisons — no Math.max."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: smallest of three",
+      "instructions": "`let a = 12, b = 3, c = 8;`. Log the smallest (no `Math.min`).",
+      "starterCode": "let a = 12, b = 3, c = 8;\n// log the smallest\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "<"
+        ],
+        "exclude": [
+          "Math.min"
+        ],
+        "message": "Use if comparisons — no Math.min."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: teen range",
+      "instructions": "`let age = 15;`. Log `true` if between 13 and 19 inclusive, else `false` (use `&&`).",
+      "starterCode": "let age = 15;\n// log the teen-range test\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&&"
+        ],
+        "exclude": [
+          "true",
+          "false"
+        ],
+        "message": "Combine two comparisons with &&."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: password match",
+      "instructions": "`let actual = \"py123\", entered = \"py123\";`. Log `true` if they match.",
+      "starterCode": "let actual = \"py123\", entered = \"py123\";\n// log whether they match\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "==="
+        ],
+        "exclude": [
+          "true",
+          "false"
+        ],
+        "message": "Log the === comparison."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it even?",
+      "instructions": "`let n = 14;`. Log `true` if even, else `false`, using `% 2 === 0`.",
+      "starterCode": "let n = 14;\n// log whether n is even\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "==="
+        ],
+        "exclude": [
+          "true",
+          "false"
+        ],
+        "message": "Log the even-test."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: who is older",
+      "instructions": "`let ann = 17, ben = 21;`. Log `ben` if older, otherwise `ann`.",
+      "starterCode": "let ann = 17, ben = 21;\n// log the older name\n",
+      "expectedOutput": "ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Compare the ages."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

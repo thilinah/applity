@@ -1,0 +1,45 @@
+{
+  "uid": "zr_0a8da76fd36270aafd5a",
+  "moduleId": "zr_64feaa46753187216cbc",
+  "title": "Searching a BST",
+  "slug": "php-data-structures/binary-trees/searching-a-bst",
+  "content": "# ⚡ Searching a BST (the fun part)\n\nHere's why BSTs are amazing. To check whether a value is in the tree:\n\n1. Start at the root.\n2. If it matches — found!\n3. If your value is smaller — go LEFT (the right side has only bigger things).\n4. If your value is bigger — go RIGHT.\n\nEvery step **throws away half the remaining tree**. A tree with a million items can be searched in only ~20 steps. Compare to a flat array (max 1,000,000 steps)!\n",
+  "starterCode": "",
+  "coachTip": "BST search is like the higher/lower game ⚡. One million items in 20 steps. The shape of the tree IS the algorithm.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Search by going left or right",
+      "instructions": "Recursive search returning true/false.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\nfunction insert(BinaryNode $node, $v): void {\n    if ($v < $node->value) {\n        if ($node->left === null) $node->left = new BinaryNode($v);\n        else insert($node->left, $v);\n    } else {\n        if ($node->right === null) $node->right = new BinaryNode($v);\n        else insert($node->right, $v);\n    }\n}\n\nfunction contains(?BinaryNode $node, $target): bool {\n    if ($node === null) return false;\n    if ($node->value === $target) return true;\n    if ($target < $node->value) return contains($node->left, $target);\n    return contains($node->right, $target);\n}\n\n$root = new BinaryNode(50);\nforeach ([30, 70, 20, 40, 60, 80] as $v) insert($root, $v);\necho (contains($root, 40) ? \"true\" : \"false\") . \"\\n\";\necho contains($root, 99) ? \"true\" : \"false\";\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Count the steps",
+      "instructions": "Add a step counter to see how few visits a BST search needs.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\nfunction insert(BinaryNode $node, $v): void {\n    if ($v < $node->value) {\n        if ($node->left === null) $node->left = new BinaryNode($v);\n        else insert($node->left, $v);\n    } else {\n        if ($node->right === null) $node->right = new BinaryNode($v);\n        else insert($node->right, $v);\n    }\n}\n\nfunction containsWithSteps(?BinaryNode $node, $target, int $steps): array {\n    if ($node === null) return [false, $steps];\n    $steps += 1;\n    if ($node->value === $target) return [true, $steps];\n    if ($target < $node->value) return containsWithSteps($node->left, $target, $steps);\n    return containsWithSteps($node->right, $target, $steps);\n}\n\n$root = new BinaryNode(50);\nforeach ([30, 70, 20, 40, 60, 80, 10, 25, 35, 45] as $v) insert($root, $v);\n[$found, $steps] = containsWithSteps($root, 45, 0);\necho ($found ? \"true\" : \"false\") . \" in \" . $steps . \" steps\";\n",
+      "expectedOutput": "true in 4 steps",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Find the smallest in a BST",
+      "instructions": "The smallest is always the leftmost node. Walk left until you can't.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\nfunction insert(BinaryNode $node, $v): void {\n    if ($v < $node->value) {\n        if ($node->left === null) $node->left = new BinaryNode($v);\n        else insert($node->left, $v);\n    } else {\n        if ($node->right === null) $node->right = new BinaryNode($v);\n        else insert($node->right, $v);\n    }\n}\n\nfunction smallest(BinaryNode $node) {\n    while ($node->left !== null) {\n        $node = $node->left;\n    }\n    return $node->value;\n}\n\n$root = new BinaryNode(50);\nforeach ([30, 70, 20, 40, 60, 80, 10] as $v) insert($root, $v);\necho smallest($root);\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

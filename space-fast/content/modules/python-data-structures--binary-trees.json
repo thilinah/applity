@@ -1,0 +1,9 @@
+{
+  "uid": "zr_d99f0553565a5241b89d",
+  "courseId": "zr_c7cd81df895341459ad8",
+  "title": "Module 5: Binary Trees & BSTs",
+  "slug": "python-data-structures/binary-trees",
+  "description": "🏆 Every node has at most 2 children. The Binary Search Tree (BST) lets you find any value in ~20 steps among a million.",
+  "quickReference": "",
+  "sortOrder": 5
+}

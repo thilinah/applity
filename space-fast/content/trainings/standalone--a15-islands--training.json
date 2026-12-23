@@ -1,0 +1,62 @@
+{
+  "uid": "zr_8698d3edecaf815d4e2d",
+  "challengeId": "zr_5aca09b3cd5227707bc7",
+  "title": "Count land cells",
+  "slug": "standalone/a15-islands/training",
+  "language": "python",
+  "description": "Return how many land cells (1s) are in the grid. e.g. a grid with four 1s → `4`.",
+  "intro": "Here's a **simpler, related** problem that uses the same starting idea. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** scan a **2-D grid** with nested loops.\n\n1. Walk every row, then every cell in it.\n2. Count the cells that are land (1).\n\n**Counting islands** is harder: you count connected *groups*, not cells — when you hit unvisited land, flood-fill it and all its connected neighbours (DFS or BFS) as one island before moving on.",
+  "segments": [
+    {
+      "code": "def countLand(grid):",
+      "explanation": "Defines the function, taking a 2-D grid.",
+      "visual": {
+        "kind": "function",
+        "name": "countLand",
+        "inputs": [
+          {
+            "name": "grid",
+            "shape": "[[1,1,0],…]",
+            "type": "list"
+          }
+        ],
+        "output": "land count"
+      }
+    },
+    {
+      "code": "    count = 0",
+      "explanation": "A counter from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for row in grid:\n        for cell in row:\n            if cell == 1:\n                count += 1",
+      "explanation": "Nested loops visit every cell; count the land.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "row 0",
+          "row 1",
+          "row 2"
+        ],
+        "label": "scan each cell"
+      }
+    },
+    {
+      "code": "    return count",
+      "explanation": "Return the land-cell count.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "4",
+        "title": "land cells"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

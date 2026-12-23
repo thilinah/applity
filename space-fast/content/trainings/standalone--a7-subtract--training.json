@@ -1,0 +1,49 @@
+{
+  "uid": "zr_4df5fe5ec9d8661a0034",
+  "challengeId": "zr_fea96dbcad3c20cb65ab",
+  "title": "Subtract three",
+  "slug": "standalone/a7-subtract/training",
+  "language": "python",
+  "description": "Return `a − b − c`. e.g. `subtract3(10, 4, 1)` → `5`.",
+  "intro": "The challenge subtracts **two** numbers. Here's **three** in a row. 👇",
+  "summary": "**The idea:** one left-to-right expression.\n\n1. Return a − b − c.\n\nTwo inputs make the plain subtract.",
+  "segments": [
+    {
+      "code": "def subtract3(a, b, c):",
+      "explanation": "Defines the function, taking three numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "subtract3",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "10",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "4",
+            "type": "number"
+          },
+          {
+            "name": "c",
+            "shape": "1",
+            "type": "number"
+          }
+        ],
+        "output": "a − b − c"
+      }
+    },
+    {
+      "code": "    return a - b - c",
+      "explanation": "Subtract both `b` and `c` from `a`.",
+      "visual": {
+        "kind": "transform",
+        "from": "a − b − c",
+        "to": "5",
+        "label": "left to right"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

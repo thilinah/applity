@@ -1,0 +1,100 @@
+{
+  "uid": "zr_760a6eb58dfc7662bb23",
+  "moduleId": "zr_67d673f49617cd738746",
+  "title": "Duck typing",
+  "slug": "js-object-oriented/polymorphism/duck-typing",
+  "content": "# 🦆 If it quacks like a duck…\n\nThere's a famous saying:\n\n> *\"If it walks like a duck and quacks like a duck, it must be a duck.\"*\n\nThis is **duck typing**: don't ask \"is this object a Duck class?\" — just ask \"does it have a `quack()` method?\" If it does, treat it like one.\n\nJavaScript loves duck typing — it doesn't enforce types, so you just call the method and see what happens. To check first, use `typeof obj.quack === 'function'`.\n\nReal-world: a USB stick, a printer, and a webcam all have a \"plug me in and I work\" interface. Your computer doesn't care what they ARE, only that they can do the USB thing.\n",
+  "starterCode": "",
+  "coachTip": "Duck typing 🦆: don't ask the object's CLASS — just call the method. If it acts like a duck, it IS a duck (as far as your code cares).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.",
+      "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\n\nclass PersonImitatingDuck {\n  quack() { return \"I'm a duck, I guess?\"; }\n}\n\nfor (const x of [new Duck(), new PersonImitatingDuck()]) {\n  console.log(x.quack());\n}\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.",
+      "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Frog {\n  quack() { return \"Ribbit (pretending to quack)\"; }\n}\n\nfunction makeItQuack(thing) {\n  return thing.quack();\n}\n\nconsole.log(makeItQuack(new Duck()));\nconsole.log(makeItQuack(new Frog()));\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Check before calling — typeof",
+      "instructions": "If you're not sure the object has the method, check `typeof` first.",
+      "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Rock {}\n\nfor (const x of [new Duck(), new Rock()]) {\n  if (typeof x.quack === \"function\") {\n    console.log(x.quack());\n  } else {\n    console.log(\"can't quack\");\n  }\n}\n",
+      "expectedOutput": "Quack!\ncan't quack",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Check before calling — typeof",
+      "instructions": "If you're not sure the object has the method, check `typeof` first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\ncan't quack",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "try/catch — handle missing methods",
+      "instructions": "Just try, catch errors. JS throws TypeError when you call a non-function.",
+      "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Rock {}\n\nfor (const x of [new Duck(), new Rock()]) {\n  try {\n    console.log(x.quack());\n  } catch (e) {\n    console.log(\"nope\");\n  }\n}\n",
+      "expectedOutput": "Quack!\nnope",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: try/catch — handle missing methods",
+      "instructions": "Just try, catch errors. JS throws TypeError when you call a non-function.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nnope",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

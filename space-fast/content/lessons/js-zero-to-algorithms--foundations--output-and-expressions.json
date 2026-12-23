@@ -1,0 +1,400 @@
+{
+  "uid": "zr_a1ff35bc4274772de6fa",
+  "moduleId": "zr_bcb9656c51389dd3046b",
+  "title": "Output & Expressions",
+  "slug": "js-zero-to-algorithms/foundations/output-and-expressions",
+  "content": "# 🎯 Output & Expressions — Tell the computer what to show\n\n## 🌟 Welcome, future coder!\n\nPretend you have a tiny robot friend who lives inside your computer. 🤖 You can ask that robot to do *anything* — print messages, do math, build games, even run websites. But only if you speak its language.\n\nThat language is called **JavaScript** — the language of the web. Today you'll learn its very first magic word:\n\n> **console.log**\n\nSay it out loud: *\"console dot log.\"* That's how you tell the robot, *\"Hey — show this on the screen!\"*\n\n---\n\n## 🖨️ `console.log()` — your robot's voice\n\n```javascript\nconsole.log(\"Hello, world!\");\nconsole.log(2 + 3);\n```\n\nBefore you run that, take a guess. **What will the screen show?**\n\nIt shows **two lines**:\n```\nHello, world!\n5\n```\n\nThe robot reads from top to bottom, one line at a time, just like you read a book. 📖 First it shouted *Hello, world!*, then it figured out that *2 + 3 = 5* and shouted **5**.\n\n> 🍰 **Recipe rule:** Code runs top to bottom, never skipping. Imagine a cake recipe that said *\"Step 3: stir. Step 1: crack the eggs.\"* — total chaos. JS won't get those out of order.\n\nEvery JavaScript statement ends with a **semicolon** `;` — that's the language's period. JS often forgives you for forgetting one, but writing them is a good habit.\n\n---\n\n## 🧮 JavaScript is a calculator — with super-powers\n\nYou already know `+`, `-`, `*`, `/`. JS has all of them, plus three super-powers.\n\n| Math word | JS | Example | Answer |\n|---|---|---|---|\n| plus      | `+` | `3 + 4` | `7` |\n| minus     | `-` | `10 - 6` | `4` |\n| times     | `*` | `5 * 6` | `30` |\n| divide    | `/` | `20 / 4` | `5` |\n| power     | `**` | `2 ** 10` | `1024` |\n| leftover  | `%` | `17 % 5` | `2` |\n\n---\n\n## 🦸 Super-power #1 — `%` The leftover (modulo)\n\nPicture **17 cookies** 🍪 shared between **5 friends**. Each gets 3 (that's 15 cookies), and **2 are left**.\n\n```javascript\nconsole.log(17 % 5);    // 2\n```\n\n`%` (called *modulo*, but you can just call it \"the leftover\") tells you what's left after dividing.\n\n| You write | Means | Answer |\n|---|---|---|\n| `17 % 5` | leftover after 17 split into 5 | `2` |\n| `12 % 4` | 12 splits perfectly | `0` |\n| `11 % 3` | 11 = 3×3 + 2 | `2` |\n\n> 🤯 **Secret odd/even detector!**\n> - Any even number `% 2` is `0`.\n> - Any odd number `% 2` is `1`.\n>\n> Try these in your head:\n> - `8 % 2` → `0`\n> - `9 % 2` → `1`\n> - `100 % 2` → `0`\n\n---\n\n## 💥 Super-power #2 — `**` Powers\n\nYou probably know `2 × 2 = 4`. And `2 × 2 × 2 = 8`. Writing those out gets boring. **`**`** is the shortcut.\n\n```javascript\nconsole.log(2 ** 10);    // 1024\n```\n\nThat says *\"two, times itself, ten times\"* and gives **1024** — a number you'll see *everywhere* in computers.\n\n| You write | Means | Answer |\n|---|---|---|\n| `3 ** 2` | 3 × 3 | `9` |\n| `5 ** 3` | 5 × 5 × 5 | `125` |\n| `2 ** 8` | 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 | `256` |\n| `10 ** 6` | 10 × 10 × 10 × 10 × 10 × 10 | `1000000` 😲 |\n\n> 🧠 **Did you know?** A chessboard has 64 squares. Put 1 grain of rice on the first, 2 on the second, 4 on the third (doubling each step), and the last square needs `2 ** 63` grains — more than all the rice in the world. Powers grow *fast.*\n\n---\n\n## ➗ Whole-number division — `Math.floor`\n\nJS's `/` always gives a decimal answer when the division isn't even:\n\n```javascript\nconsole.log(20 / 4);    // 5\nconsole.log(17 / 5);    // 3.4\n```\n\nFor **just the whole-number part**, use `Math.floor`:\n\n```javascript\nconsole.log(Math.floor(17 / 5));    // 3\nconsole.log(Math.floor(20 / 4));    // 5\n```\n\n`Math.floor` rounds **down** (towards 0 for positive numbers). It's like saying, *\"give me only the whole bit.\"*\n\n---\n\n## 📋 What you'll do in this lesson\n\nYou'll work through **20 little steps**:\n\n1. ▶️ Read a tiny program and guess what it prints.\n2. 🏃 Run it.\n3. ✍️ Tweak it to print something different.\n4. 🚀 The last few steps ask you to write a program from scratch. Finishing it unlocks the next lesson!\n\n---\n\n## 💡 Three things to remember\n\n- 🖨️ `console.log(...)` shows whatever you give it.\n- 🧮 `+` `-` `*` `/` are like a calculator. `%` is the leftover. `**` is power.\n- ⚠️ End statements with a **semicolon** `;` (good habit).\n\nIt's totally fine to forget some of this. That's exactly what the next 20 steps are for. Let's go! 💪\n",
+  "starterCode": "",
+  "coachTip": "This lesson is all about showing things on the screen 🖨️. Words go in quotes, numbers don't — and the computer does maths too. Try `2 + 3` and see!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Say hello",
+      "instructions": "Use `console.log()` to display this exact message:\n\n**Hello, world!**",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello, world!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "console.log"
+        ],
+        "message": "console.log(\"Hello, world!\");"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Print a number",
+      "instructions": "Numbers do not need quotes. Log the number **42**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "console.log",
+          "42"
+        ],
+        "message": "console.log(42);"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add",
+      "instructions": "Using `+`, log the result of adding **8** and **5**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "8",
+          "5",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "console.log(8 + 5);"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Let JS decide the order",
+      "instructions": "Using `*` and `-`, log the result of **10 minus 3 times 2** (normal order of operations).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "10",
+          "3",
+          "2",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "4"
+        ],
+        "message": "Write the expression 10 - 3 * 2."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Make 17",
+      "instructions": "Using **7**, **5** and **2** with `+` and `*` (no parentheses), log **17**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "17",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "7",
+          "5",
+          "2",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "Build it from 7, 5, 2 — do not just log 17."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Make 24 with parentheses",
+      "instructions": "Use **7**, **5** and **2** with parentheses `( )`, `+` and `*` to log **24**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(",
+          ")",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "24"
+        ],
+        "message": "Force the addition first: (7 + 5) * 2."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Divide",
+      "instructions": "Using `/`, log **10 divided by 4**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2.5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "10",
+          "4",
+          "/"
+        ],
+        "exclude": [
+          "2.5"
+        ],
+        "message": "console.log(10 / 4);"
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Whole-number division",
+      "instructions": "JS has no `//`; use `Math.floor()`. Log `Math.floor(17 / 5)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.floor"
+        ],
+        "exclude": [
+          "3"
+        ],
+        "message": "Use Math.floor(17 / 5)."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "The remainder",
+      "instructions": "Using `%`, log the remainder when 17 is divided by 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "console.log(17 % 5);"
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Power",
+      "instructions": "Using `**`, log **2 to the power of 10**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1024",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "exclude": [
+          "1024"
+        ],
+        "message": "console.log(2 ** 10);"
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Label a value",
+      "instructions": "In a single `console.log`, show the text `Sum:` and the result of `2 + 3` so the output is **Sum: 5** (comma-separate them).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sum: 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Sum",
+          "2",
+          "3",
+          "+"
+        ],
+        "message": "console.log(\"Sum:\", 2 + 3);"
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Join with dashes",
+      "instructions": "Log the letters `a`, `b`, `c` joined with dashes using `[\"a\",\"b\",\"c\"].join(\"-\")`: **a-b-c**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "join",
+          "a",
+          "b",
+          "c"
+        ],
+        "message": "Use .join(\"-\")."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Join on one line",
+      "instructions": "Log `Loading` and `done` joined into one line so the output reads **Loading...done** (use `+`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Loading...done",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+",
+          "Loading",
+          "done"
+        ],
+        "exclude": [
+          "Loading...done"
+        ],
+        "message": "Join with the + operator."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Bigger calculation",
+      "instructions": "Log the result of **100 minus 6 times 7**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "58",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "100",
+          "6",
+          "7",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "58"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Two lines",
+      "instructions": "Use two `console.log` calls to output exactly:\n```\nLine one\nLine two\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Line one\nLine two",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "console.log"
+        ],
+        "message": "One console.log per line."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Average of three",
+      "instructions": "Log the average of **6, 10 and 8** (add them in parentheses, then divide by 3).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "6",
+          "10",
+          "8",
+          "(",
+          ")",
+          "+",
+          "/"
+        ],
+        "message": "Use (6 + 10 + 8) / 3."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Minutes and seconds",
+      "instructions": "`let seconds = 200;`. Log whole **minutes** with `Math.floor`, then the leftover **seconds** with `%` (two lines).",
+      "starterCode": "let seconds = 200;\n// minutes then leftover seconds\n",
+      "expectedOutput": "3\n20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.floor",
+          "%"
+        ],
+        "message": "Use Math.floor and %."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Cartons of eggs",
+      "instructions": "`let eggs = 30, per = 12;`. Log full cartons with `Math.floor`, then leftover eggs with `%` (two lines).",
+      "starterCode": "let eggs = 30, per = 12;\n// full cartons, then leftover\n",
+      "expectedOutput": "2\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.floor",
+          "%"
+        ],
+        "message": "Use Math.floor and %."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Stationery bill",
+      "instructions": "3 pens at 4 each, 2 books at 9 each. Log the pen cost, the book cost, then the total (three lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12\n18\n30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Calculate with * and +."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Shop totals",
+      "instructions": "7 pens at 3 each, 4 erasers at 2 each. Log the pen cost, the eraser cost, then the grand total (three lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "21\n8\n29",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Expected: 21, 8, 29."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

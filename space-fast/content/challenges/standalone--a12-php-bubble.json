@@ -1,0 +1,84 @@
+{
+  "uid": "zr_7b4a2ed83bf6af91e222",
+  "moduleId": null,
+  "title": "Bubble sort (PHP)",
+  "slug": "standalone/a12-php-bubble",
+  "description": "Implement bubble sort yourself — don't use the built-in sort. Return the sorted array ascending.\n\n**Examples:**\n- `bubbleSort([5,2,4,1,3]) → [1,2,3,4,5]`\n\n_Implement the function `bubbleSort` in **PHP**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function bubbleSort(array $nums): array {\n    return $nums;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -1,
+          5,
+          0,
+          7
+        ]
+      ],
+      "expected": [
+        -1,
+        0,
+        5,
+        7,
+        10
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 78,
+  "language": "php",
+  "minAge": 12,
+  "functionName": "bubbleSort",
+  "visibleTestCount": 3,
+  "topic": "algorithms"
+}

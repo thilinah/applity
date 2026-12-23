@@ -1,0 +1,100 @@
+{
+  "uid": "zr_465baf62a36a06ccd3e9",
+  "moduleId": "zr_ce1a4c96c5e8d6499f2b",
+  "title": "The full bubble sort",
+  "slug": "python-sorting-algorithms/bubble-sort/bubble-sort-full",
+  "content": "# 🏗️ Build the full bubble sort\n\nTwo passes weren't enough for a 4-item list. In general, **n items** can take up to **n passes** to fully settle. So the trick is: wrap the inner loop in an outer loop that runs that many times.\n\nThen we bundle it into a function and call it a real algorithm. Finally we add a tiny optimisation: if no swaps happened in a pass, the list is already sorted — we can stop early. 🚀\n",
+  "starterCode": "",
+  "coachTip": "The full bubble sort = outer loop × inner loop ⚙️. Then wrap in a function. Bonus: an 'early-exit' flag lets it skip work when the list is already sorted!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Many passes — fully sorted",
+      "instructions": "Wrap the inner loop in an outer loop that runs `len(nums)` times.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\nfor _ in range(n):\n    for i in range(n - 1):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\nprint(nums)\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Many passes — fully sorted",
+      "instructions": "Wrap the inner loop in an outer loop that runs `len(nums)` times.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nn = len(nums)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Wrap it in a function",
+      "instructions": "Move the algorithm into `bubble_sort(nums)` and return the sorted list. Then call it.",
+      "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    return nums\n\nprint(bubble_sort([7, 3, 1, 5, 2]))\n",
+      "expectedOutput": "[1, 2, 3, 5, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Wrap it in a function",
+      "instructions": "Move the algorithm into `bubble_sort(nums)` and return the sorted list. Then call it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 5, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Try it on another list",
+      "instructions": "Reuse the function with a different list.",
+      "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    return nums\n\nprint(bubble_sort([4, 1, 9, 6, 2, 8, 5, 3, 7]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Try it on another list",
+      "instructions": "Reuse the function with a different list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Smart bubble sort with early exit",
+      "instructions": "Add a `swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.",
+      "starterCode": "def bubble_sort(nums):\n    n = len(nums)\n    for _ in range(n):\n        swapped = False\n        for i in range(n - 1):\n            if nums[i] > nums[i + 1]:\n                nums[i], nums[i + 1] = nums[i + 1], nums[i]\n                swapped = True\n        if not swapped:\n            break\n    return nums\n\nprint(bubble_sort([1, 2, 3, 4, 5]))   # already sorted — only one pass!\n",
+      "expectedOutput": "[1, 2, 3, 4, 5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Smart bubble sort with early exit",
+      "instructions": "Add a `swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

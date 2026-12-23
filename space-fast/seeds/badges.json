@@ -1,0 +1,7 @@
+[
+  { "name": "First Steps", "description": "Complete your first lesson", "icon": "rocket", "criteria": { "type": "lessons_completed", "count": 1 } },
+  { "name": "Getting Started", "description": "Complete 5 lessons", "icon": "star", "criteria": { "type": "lessons_completed", "count": 5 } },
+  { "name": "Bug Squasher", "description": "Pass your first challenge", "icon": "bug", "criteria": { "type": "challenges_passed", "count": 1 } },
+  { "name": "Code Warrior", "description": "Earn 500 XP", "icon": "trophy", "criteria": { "type": "xp_earned", "count": 500 } },
+  { "name": "Streak Master", "description": "Maintain a 7-day streak", "icon": "fire", "criteria": { "type": "streak_days", "count": 7 } }
+]

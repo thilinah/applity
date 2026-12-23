@@ -1,0 +1,62 @@
+{
+  "uid": "zr_c87f4d865d8ec8d58075",
+  "challengeId": "zr_5ee8a0834162a2552d41",
+  "title": "Every other character",
+  "slug": "standalone/a11-js-reverse/training",
+  "language": "javascript",
+  "description": "Return the characters of `s` at every second position (0, 2, 4 …). e.g. `everyOther(\"hello\")` → `\"hlo\"`.",
+  "intro": "The challenge **reverses** a string. Here's a sibling — keep **every 2nd character** by stepping the index. 👇",
+  "summary": "**The idea:** keep the characters at every second position (0, 2, 4 …).\n\n1. Walk those positions — a stepped slice, or a loop that jumps by 2.\n2. Collect each character you land on.\n3. Return the result.\n\nThe diagram shows which indices are kept. The same stepping idea, run backwards, walks the string in reverse.",
+  "segments": [
+    {
+      "code": "function everyOther(s) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "everyOther",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "every 2nd char"
+      }
+    },
+    {
+      "code": "  let result = \"\";",
+      "explanation": "Start with an empty string.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"\"",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "  for (let i = 0; i < s.length; i += 2) {\n    result += s[i];\n  }",
+      "explanation": "Step the index by 2, keeping those characters.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "s[0]",
+          "s[2]",
+          "s[4]"
+        ],
+        "label": "indices 0, 2, 4 …"
+      }
+    },
+    {
+      "code": "  return result;\n}",
+      "explanation": "Return the built string.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"hlo\"",
+        "title": "every 2nd"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

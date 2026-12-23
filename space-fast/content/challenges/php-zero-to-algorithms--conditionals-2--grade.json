@@ -1,0 +1,53 @@
+{
+  "uid": "zr_89a27ecfdfac69a0fc8c",
+  "moduleId": "zr_64290343be5647786f7d",
+  "title": "Letter Grade",
+  "slug": "php-zero-to-algorithms/conditionals-2/grade",
+  "description": "# Letter Grade\n\nReturn the letter grade for a `score`: 90+ → `A`, 80+ → `B`, 70+ → `C`, 60+ → `D`, else `F`.\n\n**Examples:**\n- `grade(95)` → `\"A\"`\n- `grade(83)` → `\"B\"`\n- `grade(71)` → `\"C\"`\n\n_Implement the function `grade` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function grade($score) {\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        95
+      ],
+      "expected": "A",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        83
+      ],
+      "expected": "B",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        71
+      ],
+      "expected": "C",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        60
+      ],
+      "expected": "D",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        40
+      ],
+      "expected": "F",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 10,
+  "functionName": "grade",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

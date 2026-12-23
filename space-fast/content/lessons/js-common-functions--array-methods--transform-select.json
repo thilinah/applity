@@ -1,0 +1,140 @@
+{
+  "uid": "zr_7f2a731335bb9833f1ea",
+  "moduleId": "zr_2b94892aa990bc9a3cce",
+  "title": "Transform and select",
+  "slug": "js-common-functions/array-methods/transform-select",
+  "content": "# map, filter, find\n\nReturn new arrays (or one item) without touching the original.",
+  "starterCode": "",
+  "coachTip": "`map` transforms; `filter` keeps a subset; `find` returns one.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Map",
+      "instructions": "Print `JSON.stringify(nums.map(n => n * n))`.\n\n**Expected output:**\n```\n[1,4,9]\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[1,4,9]",
+      "hint": "nums.map(n => n * n)",
+      "codeCheck": {
+        "include": [
+          ".map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Map to strings",
+      "instructions": "Print `JSON.stringify(nums.map(String))`.\n\n**Expected output:**\n```\n[\"1\",\"2\",\"3\"]\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[\"1\",\"2\",\"3\"]",
+      "hint": "nums.map(String)",
+      "codeCheck": {
+        "include": [
+          ".map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Filter",
+      "instructions": "Print the even numbers in `nums` as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+      "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "[2,4,6]",
+      "hint": "nums.filter(n => n % 2 === 0)",
+      "codeCheck": {
+        "include": [
+          ".filter("
+        ],
+        "message": "Make sure your code actually uses `filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find",
+      "instructions": "Print the first user in `users` under 18 (as JSON) using `find`.\n\n**Expected output:**\n```\n{\"name\":\"b\",\"age\":17}\n```",
+      "starterCode": "const users = [{ name: \"a\", age: 30 }, { name: \"b\", age: 17 }];\n// Write your code here\n",
+      "expectedOutput": "{\"name\":\"b\",\"age\":17}",
+      "hint": "users.find(u => u.age < 18)",
+      "codeCheck": {
+        "include": [
+          ".find("
+        ],
+        "message": "Make sure your code actually uses `find` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Find index",
+      "instructions": "Print the index of the first number greater than 6 in `nums`.\n\n**Expected output:**\n```\n1\n```",
+      "starterCode": "const nums = [5, 8, 2];\n// Write your code here\n",
+      "expectedOutput": "1",
+      "hint": "nums.findIndex(n => n > 6)",
+      "codeCheck": {
+        "include": [
+          ".findIndex("
+        ],
+        "message": "Make sure your code actually uses `findIndex` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Some",
+      "instructions": "Print whether any number in `nums` is greater than 5.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const nums = [1, 2, 8];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "nums.some(n => n > 5)",
+      "codeCheck": {
+        "include": [
+          ".some("
+        ],
+        "message": "Make sure your code actually uses `some` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Every",
+      "instructions": "Print whether every number in `nums` is even.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const nums = [2, 4, 6];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "nums.every(n => n % 2 === 0)",
+      "codeCheck": {
+        "include": [
+          ".every("
+        ],
+        "message": "Make sure your code actually uses `every` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Includes",
+      "instructions": "Print whether `nums` includes `2`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "nums.includes(2)",
+      "codeCheck": {
+        "include": [
+          ".includes("
+        ],
+        "message": "Make sure your code actually uses `includes` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "uid": "zr_3ad00aba63b7aac6e4de",
+  "challengeId": "zr_865f8592532a18c1e10a",
+  "title": "Total letters",
+  "slug": "standalone/a11-word-count/training",
+  "language": "python",
+  "description": "Return the total number of letters across all words. e.g. `totalLetters(\"the quick fox\")` → `11`.",
+  "intro": "The challenge counts **how many words**. Here's the total **letters** across words. 👇",
+  "summary": "**The idea:** *split, then accumulate*.\n\n1. Split into words.\n2. Add up each word's length.\n\nCount the words instead (the size of the split) for a word count.",
+  "segments": [
+    {
+      "code": "def totalLetters(s):",
+      "explanation": "Defines the function, taking a sentence.",
+      "visual": {
+        "kind": "function",
+        "name": "totalLetters",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"the quick fox\"",
+            "type": "text"
+          }
+        ],
+        "output": "letter total"
+      }
+    },
+    {
+      "code": "    total = 0",
+      "explanation": "An accumulator from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for w in s.split():\n        total += len(w)",
+      "explanation": "Add each word's length.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "the=3",
+          "quick=5",
+          "fox=3"
+        ],
+        "label": "sum word lengths"
+      }
+    },
+    {
+      "code": "    return total",
+      "explanation": "Return the total letters.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "11",
+        "title": "3+5+3"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

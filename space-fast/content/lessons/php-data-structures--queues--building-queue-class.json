@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b8221a3de350ed537564",
+  "moduleId": "zr_10c94851a5b6c8499a75",
+  "title": "Build a Queue class",
+  "slug": "php-data-structures/queues/building-queue-class",
+  "content": "# 🏗️ Wrap it in a class\n\nSame idea as the Stack class: wrap the data + operations in a class with a clean API — `enqueue`, `dequeue`, `peek`, `isEmpty`.\n\nWe'll use a plain array inside so the code stays simple. (In real production you might use PHP's `SplQueue` for very big queues.)\n",
+  "starterCode": "",
+  "coachTip": "Wrap an array in a Queue class 🏗️: enqueue (join back), dequeue (serve front), peek, isEmpty.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Queue class",
+      "instructions": "Class with an `items` array and an `isEmpty()` method.",
+      "starterCode": "<?php\nclass Queue {\n    private array $items = [];\n\n    public function isEmpty(): bool {\n        return count($this->items) === 0;\n    }\n}\n\n$q = new Queue();\necho $q->isEmpty() ? \"true\" : \"false\";\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "enqueue and peek",
+      "instructions": "Add `enqueue($x)` to push to the back, and `peek()` to see the front.",
+      "starterCode": "<?php\nclass Queue {\n    private array $items = [];\n    public function enqueue($x): void { $this->items[] = $x; }\n    public function peek() { return $this->items[0]; }\n    public function isEmpty(): bool { return count($this->items) === 0; }\n}\n\n$q = new Queue();\n$q->enqueue(\"Alex\"); $q->enqueue(\"Sam\");\necho $q->peek();\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "dequeue",
+      "instructions": "Add `dequeue()` to pop from the front using `array_shift`.",
+      "starterCode": "<?php\nclass Queue {\n    private array $items = [];\n    public function enqueue($x): void { $this->items[] = $x; }\n    public function dequeue() { return array_shift($this->items); }\n    public function peek() { return $this->items[0]; }\n    public function isEmpty(): bool { return count($this->items) === 0; }\n}\n\n$q = new Queue();\n$q->enqueue(1); $q->enqueue(2); $q->enqueue(3);\necho $q->dequeue() . \"\\n\";\necho $q->dequeue();\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Run a tiny print queue",
+      "instructions": "Send 3 pages to the printer, then print them in order.",
+      "starterCode": "<?php\nclass Queue {\n    private array $items = [];\n    public function enqueue($x): void { $this->items[] = $x; }\n    public function dequeue() { return array_shift($this->items); }\n    public function isEmpty(): bool { return count($this->items) === 0; }\n}\n\n$jobs = new Queue();\n$jobs->enqueue(\"invoice.pdf\");\n$jobs->enqueue(\"photo.jpg\");\n$jobs->enqueue(\"report.docx\");\nwhile (!$jobs->isEmpty()) {\n    echo \"Printing: \" . $jobs->dequeue() . \"\\n\";\n}\n",
+      "expectedOutput": "Printing: invoice.pdf\nPrinting: photo.jpg\nPrinting: report.docx",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

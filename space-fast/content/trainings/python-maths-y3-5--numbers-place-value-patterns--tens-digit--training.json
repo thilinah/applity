@@ -1,0 +1,39 @@
+{
+  "uid": "zr_b884a22723e9f1da8777",
+  "challengeId": "zr_0a88eb30ae69aa72ac86",
+  "title": "The units digit",
+  "slug": "python-maths-y3-5/numbers-place-value-patterns/tens-digit/training",
+  "language": "python",
+  "description": "Return the last (units) digit of a whole number `n`. e.g. `onesDigit(347)` → `7`.",
+  "intro": "The challenge wants the **tens** digit. Here's the **units** digit — same modulo trick. 👇",
+  "summary": "**The idea:** the **remainder by 10** is the last digit.\n\n1. Take `n % 10`.\n\nThe diagram shows 10 splitting off the final digit. Dividing by 10 first shifts to the next digit along — that is how you reach the tens, hundreds, and so on.",
+  "segments": [
+    {
+      "code": "def onesDigit(n):",
+      "explanation": "Defines `onesDigit`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "onesDigit",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "347",
+            "type": "number"
+          }
+        ],
+        "output": "units digit"
+      }
+    },
+    {
+      "code": "    return n % 10",
+      "explanation": "`n % 10` is the remainder by 10 — the last digit.",
+      "visual": {
+        "kind": "transform",
+        "from": "347 % 10",
+        "to": "7",
+        "label": "remainder by 10 = last digit"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

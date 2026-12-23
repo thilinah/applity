@@ -1,0 +1,2587 @@
+{
+  "slug": "js-object-oriented",
+  "title": "JavaScript: Object-Oriented Programming",
+  "description": "Learn the four pillars of OOP in JavaScript — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
+  "language": "javascript",
+  "difficulty": "INTERMEDIATE",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 22,
+  "minAge": 12,
+  "modules": [
+    {
+      "slug": "classes-and-objects",
+      "title": "Module 1: Classes & Objects",
+      "description": "🍪 The blueprint idea. A class describes the shape; objects are the real things made from it. Cookie cutters, dogs, bank accounts.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "classes-as-blueprints",
+          "title": "Classes are blueprints, objects are the real things",
+          "content": "# 🍪 Classes & objects\n\nA **class** is a *blueprint*. An **object** is a real thing made from that blueprint.\n\nReal-world examples you already know:\n\n| Blueprint (class) | Real thing (object) |\n|---|---|\n| 🍪 Cookie cutter | the individual cookies you stamp out |\n| 🏠 House plans | the houses built from them |\n| 🐕 The idea of \"Dog\" | your actual pet dog, Rex |\n| 🎮 Game character template | every NPC you meet in the game |\n\nThe cookie cutter doesn't *eat* anything — it just *describes the shape*. The actual cookies are different objects: chocolate-chip, oatmeal, sugar. Same blueprint, many different objects.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "A class is a blueprint 🧱. An object is a real thing made from it. One cookie cutter → many cookies. One Dog class → many dogs.",
+          "steps": [
+            {
+              "title": "Define an empty class",
+              "instructions": "Use the `class` keyword with empty braces — that's a complete (if empty) blueprint.",
+              "starterCode": "class Cookie {}\n\nconsole.log(\"Cookie class defined!\");\n",
+              "expectedOutput": "Cookie class defined!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Define an empty class",
+              "instructions": "Use the `class` keyword with empty braces — that's a complete (if empty) blueprint.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Cookie class defined!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Make a cookie object",
+              "instructions": "Use `new` to create an object from a class. `obj.constructor.name` gives you the class name.",
+              "starterCode": "class Cookie {}\n\nconst firstCookie = new Cookie();\nconsole.log(firstCookie.constructor.name);\n",
+              "expectedOutput": "Cookie",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Make a cookie object",
+              "instructions": "Use `new` to create an object from a class. `obj.constructor.name` gives you the class name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Cookie",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Make many cookies",
+              "instructions": "Make 3 separate cookie objects in an array.",
+              "starterCode": "class Cookie {}\n\nconst cookies = [new Cookie(), new Cookie(), new Cookie()];\nconsole.log(cookies.length);\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Make many cookies",
+              "instructions": "Make 3 separate cookie objects in an array.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Each one is its own thing",
+              "instructions": "Compare two cookies with `===`. They came from the same blueprint but they're separate objects.",
+              "starterCode": "class Cookie {}\n\nconst a = new Cookie();\nconst b = new Cookie();\nconsole.log(a === b);\n",
+              "expectedOutput": "false",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Each one is its own thing",
+              "instructions": "Compare two cookies with `===`. They came from the same blueprint but they're separate objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "false",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "init-and-attributes",
+          "title": "Give objects state with constructor",
+          "content": "# ✨ `constructor` — the setup function\n\nAn empty class isn't very useful. We want each cookie to **remember its flavour**, each dog to **know its name**.\n\nWhen you make an object with `new`, JavaScript calls the class's special `constructor` method. That's where you set up the object's starting **properties** (its data).\n\n```js\nclass Cookie {\n  constructor(flavour) {\n    this.flavour = flavour;   // remember the flavour\n  }\n}\n```\n\n`this` is *\"this specific object I'm setting up.\"* Each cookie has its own `this`, so each one can have a different flavour.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`constructor` runs when you use `new` ✨. It sets up the starting properties — like giving each cookie a flavour or each dog a name.",
+          "steps": [
+            {
+              "title": "Add a constructor for flavour",
+              "instructions": "Add a `constructor(flavour)` and store it on `this.flavour`.",
+              "starterCode": "class Cookie {\n  constructor(flavour) {\n    this.flavour = flavour;\n  }\n}\n\nconst choc = new Cookie(\"chocolate chip\");\nconsole.log(choc.flavour);\n",
+              "expectedOutput": "chocolate chip",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add a constructor for flavour",
+              "instructions": "Add a `constructor(flavour)` and store it on `this.flavour`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "chocolate chip",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Two different cookies",
+              "instructions": "Make two cookies with different flavours. Print both.",
+              "starterCode": "class Cookie {\n  constructor(flavour) {\n    this.flavour = flavour;\n  }\n}\n\nconst choc = new Cookie(\"chocolate chip\");\nconst oat  = new Cookie(\"oatmeal raisin\");\nconsole.log(choc.flavour);\nconsole.log(oat.flavour);\n",
+              "expectedOutput": "chocolate chip\noatmeal raisin",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Two different cookies",
+              "instructions": "Make two cookies with different flavours. Print both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "chocolate chip\noatmeal raisin",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Many cookies, many flavours",
+              "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.",
+              "starterCode": "class Cookie {\n  constructor(flavour) {\n    this.flavour = flavour;\n  }\n}\n\nconst tray = [new Cookie(\"choc\"), new Cookie(\"oat\"), new Cookie(\"sugar\")];\nfor (const c of tray) {\n  console.log(c.flavour);\n}\n",
+              "expectedOutput": "choc\noat\nsugar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Many cookies, many flavours",
+              "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "choc\noat\nsugar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Two properties",
+              "instructions": "Cookies have a flavour AND a size. Store both.",
+              "starterCode": "class Cookie {\n  constructor(flavour, size) {\n    this.flavour = flavour;\n    this.size = size;\n  }\n}\n\nconst c = new Cookie(\"choc\", \"large\");\nconsole.log(c.flavour, c.size);\n",
+              "expectedOutput": "choc large",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Two properties",
+              "instructions": "Cookies have a flavour AND a size. Store both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "choc large",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "first-real-class-dog",
+          "title": "A first real class — Dog",
+          "content": "# 🐕 First real class: Dog\n\nLet's leave the cookies behind and build something more interesting: a `Dog` class. Every dog has a **name** and an **age**. Different dogs are different objects with the same properties.\n\nThis is the shape of *every* class you'll write for the rest of your life: a `constructor` that sets up properties, plus useful things you can do with them (those come next module).\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Time for a real class 🐕! A Dog has a name and an age — those are its properties. Each dog you make is a separate object.",
+          "steps": [
+            {
+              "title": "Define the Dog class",
+              "instructions": "Class with `constructor(name, age)`. Store both on `this`.",
+              "starterCode": "class Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconsole.log(rex.name, \"is\", rex.age);\n",
+              "expectedOutput": "Rex is 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Define the Dog class",
+              "instructions": "Class with `constructor(name, age)`. Store both on `this`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex is 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Two different dogs",
+              "instructions": "Make Rex (4) and Bella (2). Print each on its own line.",
+              "starterCode": "class Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconst bella = new Dog(\"Bella\", 2);\nconsole.log(rex.name, rex.age);\nconsole.log(bella.name, bella.age);\n",
+              "expectedOutput": "Rex 4\nBella 2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Two different dogs",
+              "instructions": "Make Rex (4) and Bella (2). Print each on its own line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex 4\nBella 2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Loop through an array of dogs",
+              "instructions": "Build a kennel array with 3 dogs and print each name.",
+              "starterCode": "class Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst kennel = [new Dog(\"Rex\", 4), new Dog(\"Bella\", 2), new Dog(\"Milo\", 7)];\nfor (const d of kennel) {\n  console.log(d.name);\n}\n",
+              "expectedOutput": "Rex\nBella\nMilo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Loop through an array of dogs",
+              "instructions": "Build a kennel array with 3 dogs and print each name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex\nBella\nMilo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Use the property in a calculation",
+              "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.",
+              "starterCode": "class Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconsole.log(rex.name, \"is\", rex.age * 7, \"in dog years\");\n",
+              "expectedOutput": "Rex is 28 in dog years",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Use the property in a calculation",
+              "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex is 28 in dog years",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "rectangle-class",
+          "title": "Rectangle",
+          "description": "# Rectangle\n\nModel a rectangle (a class is a great way to do this). Return `[area, perimeter]` for width `w` and height `h`.\n\n**Examples:**\n- `rectangle(3, 4)` → `[12, 14]`\n- `rectangle(5, 5)` → `[25, 20]`\n- `rectangle(2, 10)` → `[20, 24]`\n\n_Implement the function `rectangle` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function rectangle(w, h) {\n  // Return [area, perimeter].\n  return [0, 0];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": [
+                12,
+                14
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": [
+                25,
+                20
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                2,
+                10
+              ],
+              "expected": [
+                20,
+                24
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1,
+                1
+              ],
+              "expected": [
+                1,
+                4
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                6,
+                3
+              ],
+              "expected": [
+                18,
+                18
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "rectangle",
+          "visibleTestCount": 3,
+          "topic": "classes",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Square: area & perimeter",
+            "intro": "The challenge models a **rectangle** and returns [area, perimeter]. Here's the **square** version (one side) — same idea, simpler. 👇",
+            "summary": "**The idea:** compute several derived values and **return them together**.\n\n1. Work out each value from the input.\n2. Return them in a list.\n\nThe diagram shows both results coming out. A rectangle is the same idea with two different sides.",
+            "segments": [
+              {
+                "code": "function squareStats(side) {",
+                "explanation": "Defines the function, taking the `side` length.",
+                "visual": {
+                  "kind": "function",
+                  "name": "squareStats",
+                  "inputs": [
+                    {
+                      "name": "side",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[area, perimeter]"
+                }
+              },
+              {
+                "code": "  const area = side * side;",
+                "explanation": "Compute the area — side times side.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "side × side",
+                  "to": "25",
+                  "label": "area"
+                }
+              },
+              {
+                "code": "  const perimeter = 4 * side;",
+                "explanation": "Compute the perimeter — four sides.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "4 × side",
+                  "to": "20",
+                  "label": "perimeter"
+                }
+              },
+              {
+                "code": "  return [area, perimeter];\n}",
+                "explanation": "Return both values together in a list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[area, perimeter]",
+                  "to": "[25, 20]",
+                  "title": "return both"
+                }
+              }
+            ],
+            "description": "Given a square's `side`, return `[area, perimeter]`. e.g. `squareStats(5)` → `[25, 20]`."
+          }
+        }
+      ],
+      "quickReference": "# 📦 Classes & Objects — Quick Reference\n\nA complete tour of JavaScript classes, the building block of every object-oriented program. Use this page as your cheat sheet whenever you forget how something works.\n\n---\n\n## 🧱 What is a class?\n\nA **class** is a *blueprint* that describes a kind of thing. An **object** (or *instance*) is a real thing made from that blueprint. A cookie cutter is a class; the actual cookies are objects.\n\n```javascript\nclass Dog {}            // an empty blueprint — does nothing yet\n\nconst rex = new Dog();   // create an OBJECT from the blueprint\nconst bella = new Dog(); // another object, independent of rex\n```\n\nTwo important checks:\n\n```javascript\nconsole.log(rex.constructor.name);  // 'Dog'\nconsole.log(rex === bella);         // false — separate objects\nconsole.log(rex instanceof Dog);    // true\n```\n\n---\n\n## 🛠️ Defining a class — the basic shape\n\n```javascript\nclass Dog {\n  constructor(name, age) {      // the constructor\n    this.name = name;            // instance fields\n    this.age = age;\n  }\n\n  bark() {                       // an instance method\n    console.log(this.name + \" says: Woof!\");\n  }\n}\n```\n\nKey parts:\n\n- `class Dog {` — declares the class. **PascalCase** is the convention for class names (`Dog`, `BankAccount`, not `dog` or `bankAccount`).\n- `constructor(…)` — called automatically when you do `new Dog(…)`.\n- `this.name = name` — stores the value on the object so other methods can use it.\n- `bark() {` — a method. No `function` keyword needed inside a class body.\n\n---\n\n## 🪄 `constructor` — the setup function\n\n`constructor` is called for you the moment you create an object with `new`. Its job is to set up the object's starting **state** (its fields).\n\n```javascript\nclass Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconsole.log(rex.name, rex.age);   // Rex 4\n```\n\nYou **don't call `constructor` yourself** — `new Dog(\"Rex\", 4)` does it automatically. **Always use `new`** — calling `Dog(\"Rex\", 4)` without it throws a `TypeError`.\n\nIf you don't write a `constructor`, JavaScript uses an empty default one.\n\n---\n\n## 🧠 What is `this`?\n\nWhen you write `rex.bark()`, JavaScript sets `this` to **the object before the dot** — `rex`. So **`this` is \"this specific object I'm working on.\"** Every method uses it to know *which* dog is barking, *which* account is depositing, etc.\n\n```javascript\nclass Dog {\n  constructor(name) {\n    this.name = name;     // 'this' here is the new object being set up\n  }\n  bark() {\n    console.log(this.name); // 'this' here is the dog that called .bark()\n  }\n}\n\nnew Dog(\"Rex\").bark();    // prints Rex\n```\n\n⚠️ Unlike Python's `self`, you never declare `this` as a parameter — it's built in. But beware: a **regular function** detached from its object loses `this`. Arrow functions and `.bind(this)` are the usual fixes (more in later modules).\n\n---\n\n## 🏷️ Fields — what an object KNOWS\n\nFields (also called properties or attributes) are variables stored on an object. The most common kind are **instance fields**, set inside the constructor:\n\n```javascript\nclass Dog {\n  constructor(name) {\n    this.name = name;     // instance field\n  }\n}\n```\n\nYou read and write them with a dot:\n\n```javascript\nconst rex = new Dog(\"Rex\");\nconsole.log(rex.name);    // read\nrex.name = \"Rexy\";        // write\n```\n\nYou can also add fields after the object exists — JavaScript is flexible:\n\n```javascript\nrex.colour = \"brown\";     // adds a new field on the fly\n```\n\nYou can also declare fields at the top of the class body, with or without a default:\n\n```javascript\nclass Dog {\n  colour = \"brown\";       // class field with a default\n}\n```\n\n(Bonus: `Object.keys(rex)` lists every own field on an object.)\n\n---\n\n## 🏛️ Static fields (shared across all instances)\n\nA **static field** belongs to the class itself, not any one object. All instances share it.\n\n```javascript\nclass Dog {\n  static species = \"Canis familiaris\";   // static field\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nconsole.log(Dog.species);              // via the class\nconsole.log(new Dog(\"Rex\").species);   // undefined! — NOT on instances\n```\n\nUnlike Python, a static field is reached **only through the class** (`Dog.species`), not through an instance. Use static fields for values that are the same for **every** object (a constant, a shared counter, a default).\n\n---\n\n## 🎬 Methods — what an object can DO\n\nA **method** is a function defined inside a class. Inside the body you can read/modify the object's fields via `this`.\n\n```javascript\nclass Dog {\n  constructor(name) {\n    this.name = name;\n    this.treats = 0;\n  }\n  giveTreat() {\n    this.treats += 1;          // changes the object's state\n  }\n  isHappy() {\n    return this.treats > 0;    // returns a value\n  }\n}\n```\n\nMethods can take arguments:\n\n```javascript\nclass Dog {\n  constructor(name) { this.name = name; }\n  fetch(toy) {\n    console.log(this.name + \" runs after the \" + toy);\n  }\n}\n\nnew Dog(\"Rex\").fetch(\"ball\");\n```\n\n---\n\n## ⚙️ Static methods — `static`\n\nA **static method** belongs to the class but doesn't use a specific instance. It's basically a regular function that you put inside the class for organisation.\n\n```javascript\nclass MathUtil {\n  static square(x) {\n    return x * x;\n  }\n}\n\nconsole.log(MathUtil.square(5));   // 25 — no `new` needed\n```\n\nUse static methods for helper functions that are logically tied to the class but don't need a specific object.\n\n---\n\n## 🏛️ Static factory methods (alternative constructors)\n\nJavaScript has no separate \"class method\" like Python's `@classmethod`, but a **static method that returns a new instance** does the same job — an *alternative constructor*.\n\n```javascript\nclass Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n  static puppy(name) {\n    return new Dog(name, 0);     // convenient way to make a puppy\n  }\n}\n\nconst p = Dog.puppy(\"Bella\");\nconsole.log(p.name, p.age);       // Bella 0\n```\n\nThe most common use is named builders like `Dog.puppy(...)`, `Date.fromISO(...)`, `BankAccount.empty()` — different ways to build the same kind of object.\n\n---\n\n## 🖨️ `toString()` — make printing pretty\n\nBy default, turning an object into a string gives the useless `[object Object]`. Define `toString()` to give it a friendly string:\n\n```javascript\nclass Dog {\n  constructor(name, age) { this.name = name; this.age = age; }\n  toString() {\n    return `${this.name} (age ${this.age})`;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconsole.log(`${rex}`);     // Rex (age 4) — template string calls toString\nconsole.log(\"\" + rex);     // Rex (age 4)\n```\n\nNote: `console.log(rex)` on its own shows the object's structure, not `toString()` — but string concatenation and template literals use it.\n\n---\n\n## 🪤 Common pitfalls\n\n- **Forgetting `new`**: `Dog(\"Rex\")` throws `TypeError: Class constructor cannot be invoked without 'new'`.\n- **Reading a static field off an instance**: `new Dog().species` is `undefined`; use `Dog.species`.\n- **Losing `this`**: passing `rex.bark` as a callback (`setTimeout(rex.bark)`) detaches `this`. Use `rex.bark.bind(rex)` or an arrow `() => rex.bark()`.\n- **Mutable shared defaults**: a class field `items = []` gives each instance its **own** array (good), but a `static items = []` is shared by everyone (often a surprise).\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | Syntax |\n|---|---|\n| Define a class | `class Dog { … }` |\n| Constructor | `constructor(…) { … }` |\n| Instance field | `this.name = name` |\n| Static field | `static species = \"…\"` |\n| Instance method | `bark(…) { … }` |\n| Static method | `static square(…) { … }` |\n| Create object | `const rex = new Dog(\"Rex\", 4)` |\n| Read field | `rex.name` |\n| Check type | `rex instanceof Dog` |\n| Pretty print | define `toString()` |"
+    },
+    {
+      "slug": "attributes-and-methods",
+      "title": "Module 2: Attributes & Methods",
+      "description": "🎬 Properties = what an object KNOWS. Methods = what it can DO. Build a BankAccount with deposit and withdraw.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "methods-introduce",
+          "title": "Methods — what objects can DO",
+          "content": "# 🎬 Methods make objects act\n\nProperties are what an object **knows** (data). **Methods** are what it can **do** (actions).\n\nIn code, a method is just a function defined inside the class. Inside a method, `this` refers to the object the method was called on — that's how the method knows *which* object it's working on.\n\nA Dog can:\n- 🗣️ `bark()`\n- 🐾 `fetch(toy)`\n- 😴 `sleep()`\n\nThe `bark` method needs to know which dog is barking — that's why we use `this`.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Properties = what an object KNOWS. Methods = what it can DO 🎬. Inside a method, `this` means 'the object I was called on'.",
+          "steps": [
+            {
+              "title": "Add a bark() method",
+              "instructions": "A method called `bark` that prints 'Woof!'.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; }\n  bark() {\n    console.log(\"Woof!\");\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.bark();\n",
+              "expectedOutput": "Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add a bark() method",
+              "instructions": "A method called `bark` that prints 'Woof!'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Use this.name inside the method",
+              "instructions": "Make `bark` print the dog's own name.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; }\n  bark() {\n    console.log(this.name + \" says: Woof!\");\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.bark();\n",
+              "expectedOutput": "Rex says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Use this.name inside the method",
+              "instructions": "Make `bark` print the dog's own name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Different dogs, different barks",
+              "instructions": "Same method, different objects — each prints its OWN name.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; }\n  bark() {\n    console.log(this.name + \" says: Woof!\");\n  }\n}\n\nfor (const name of [\"Rex\", \"Bella\", \"Milo\"]) {\n  new Dog(name).bark();\n}\n",
+              "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Different dogs, different barks",
+              "instructions": "Same method, different objects — each prints its OWN name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Method with a parameter",
+              "instructions": "Add `fetch(toy)` — uses `this` AND the toy.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; }\n  fetch(toy) {\n    console.log(this.name + \" runs after the \" + toy);\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.fetch(\"ball\");\n",
+              "expectedOutput": "Rex runs after the ball",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Method with a parameter",
+              "instructions": "Add `fetch(toy)` — uses `this` AND the toy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex runs after the ball",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "methods-change-state",
+          "title": "Methods that change the object",
+          "content": "# 🔄 Methods can change the object\n\nMost methods don't just print things — they **update the object's state**. Think of:\n\n- 📥 `account.deposit(50)` — changes the balance.\n- 🎮 `player.gainXp(20)` — changes the XP property.\n- 🍪 `cookie.eat()` — flags it as eaten.\n\nInside the method we just do `this.property = something` to change it. The change sticks because each object remembers its own state.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Methods can CHANGE the object's data 🔄: `this.x = something`. That's how a dog earns treats or a player gains XP.",
+          "steps": [
+            {
+              "title": "A counter property",
+              "instructions": "Add a `treats` property starting at 0, and a `giveTreat()` method that adds 1.",
+              "starterCode": "class Dog {\n  constructor(name) {\n    this.name = name;\n    this.treats = 0;\n  }\n  giveTreat() {\n    this.treats += 1;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.giveTreat();\nconsole.log(rex.treats);\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A counter property",
+              "instructions": "Add a `treats` property starting at 0, and a `giveTreat()` method that adds 1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Call it several times",
+              "instructions": "Give Rex 3 treats. Print the total.",
+              "starterCode": "class Dog {\n  constructor(name) {\n    this.name = name;\n    this.treats = 0;\n  }\n  giveTreat() {\n    this.treats += 1;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nrex.giveTreat();\nrex.giveTreat();\nrex.giveTreat();\nconsole.log(rex.name, \"has\", rex.treats, \"treats\");\n",
+              "expectedOutput": "Rex has 3 treats",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Call it several times",
+              "instructions": "Give Rex 3 treats. Print the total.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex has 3 treats",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A method that returns a boolean",
+              "instructions": "`isHappy()` returns true if treats > 0.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; this.treats = 0; }\n  giveTreat() { this.treats += 1; }\n  isHappy() {\n    return this.treats > 0;\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nconsole.log(rex.isHappy());\nrex.giveTreat();\nconsole.log(rex.isHappy());\n",
+              "expectedOutput": "false\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A method that returns a boolean",
+              "instructions": "`isHappy()` returns true if treats > 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "false\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Two dogs, independent state",
+              "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.",
+              "starterCode": "class Dog {\n  constructor(name) { this.name = name; this.treats = 0; }\n  giveTreat() { this.treats += 1; }\n}\n\nconst rex = new Dog(\"Rex\");\nconst bella = new Dog(\"Bella\");\nfor (let i = 0; i < 2; i++) rex.giveTreat();\nfor (let i = 0; i < 5; i++) bella.giveTreat();\nconsole.log(rex.treats, bella.treats);\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Two dogs, independent state",
+              "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "bank-account",
+          "title": "A real example — BankAccount",
+          "content": "# 💳 BankAccount\n\nLet's apply everything: build a small `BankAccount` class with:\n\n- A property `balance` (starts at 0).\n- A method `deposit(amount)` — adds to balance.\n- A method `withdraw(amount)` — subtracts, but only if there's enough.\n\nA BankAccount is just an object that **knows** its balance and **can** deposit / withdraw. This pattern is used in every banking app you've ever opened.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Time for a real example — BankAccount 💳. State = balance; methods = deposit / withdraw. Same pattern every banking app uses.",
+          "steps": [
+            {
+              "title": "Create the class",
+              "instructions": "BankAccount with a balance starting at 0.",
+              "starterCode": "class BankAccount {\n  constructor() {\n    this.balance = 0;\n  }\n}\n\nconst acct = new BankAccount();\nconsole.log(acct.balance);\n",
+              "expectedOutput": "0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create the class",
+              "instructions": "BankAccount with a balance starting at 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Add deposit()",
+              "instructions": "Method to deposit money — adds to balance.",
+              "starterCode": "class BankAccount {\n  constructor() { this.balance = 0; }\n  deposit(amount) {\n    this.balance += amount;\n  }\n}\n\nconst acct = new BankAccount();\nacct.deposit(50);\nacct.deposit(30);\nconsole.log(acct.balance);\n",
+              "expectedOutput": "80",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Add deposit()",
+              "instructions": "Method to deposit money — adds to balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "80",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add withdraw() with a check",
+              "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.",
+              "starterCode": "class BankAccount {\n  constructor() { this.balance = 0; }\n  deposit(a) { this.balance += a; }\n  withdraw(a) {\n    if (a > this.balance) {\n      console.log(\"Insufficient funds\");\n      return;\n    }\n    this.balance -= a;\n  }\n}\n\nconst acct = new BankAccount();\nacct.deposit(100);\nacct.withdraw(40);\nconsole.log(acct.balance);\nacct.withdraw(200);\nconsole.log(acct.balance);\n",
+              "expectedOutput": "60\nInsufficient funds\n60",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add withdraw() with a check",
+              "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "60\nInsufficient funds\n60",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Transaction history",
+              "instructions": "Add a `history` array. Every deposit and withdraw pushes a record.",
+              "starterCode": "class BankAccount {\n  constructor() {\n    this.balance = 0;\n    this.history = [];\n  }\n  deposit(a) {\n    this.balance += a;\n    this.history.push([\"deposit\", a]);\n  }\n  withdraw(a) {\n    if (a > this.balance) return;\n    this.balance -= a;\n    this.history.push([\"withdraw\", a]);\n  }\n}\n\nconst acct = new BankAccount();\nacct.deposit(100);\nacct.withdraw(30);\nacct.deposit(50);\nconsole.log(acct.balance);\nconsole.log(JSON.stringify(acct.history));\n",
+              "expectedOutput": "120\n[[\"deposit\",100],[\"withdraw\",30],[\"deposit\",50]]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Transaction history",
+              "instructions": "Add a `history` array. Every deposit and withdraw pushes a record.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "120\n[[\"deposit\",100],[\"withdraw\",30],[\"deposit\",50]]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "bank-account",
+          "title": "Bank Account",
+          "description": "# Bank Account\n\nModel a bank account starting at 0. Apply each operation `[\"deposit\", n]` or `[\"withdraw\", n]` in order. A withdrawal that would overdraw is **ignored**. Return the final balance.\n\n**Examples:**\n- `accountBalance([[\"deposit\", 100], [\"withdraw\", 30]])` → `70`\n- `accountBalance([[\"deposit\", 50], [\"withdraw\", 80]])` → `50`\n- `accountBalance([[\"deposit\", 20], [\"deposit\", 5]])` → `25`\n\n_Implement the function `accountBalance` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function accountBalance(ops) {\n  // Apply deposits/withdrawals; ignore overdrawing withdrawals.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    100
+                  ],
+                  [
+                    "withdraw",
+                    30
+                  ]
+                ]
+              ],
+              "expected": 70,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    50
+                  ],
+                  [
+                    "withdraw",
+                    80
+                  ]
+                ]
+              ],
+              "expected": 50,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    20
+                  ],
+                  [
+                    "deposit",
+                    5
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "withdraw",
+                    10
+                  ],
+                  [
+                    "deposit",
+                    40
+                  ],
+                  [
+                    "withdraw",
+                    15
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "accountBalance",
+          "visibleTestCount": 3,
+          "topic": "methods",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Warehouse stock",
+            "intro": "The challenge tracks a **bank balance**. Here's the same running-total idea for **warehouse stock** — a remove that would go negative is ignored. 👇",
+            "summary": "**The idea:** apply a sequence of operations to a **running value**, guarding the invalid ones.\n\n1. Start the value at 0.\n2. For each operation, add, or remove only if it will not go negative.\n3. Return the final value.\n\nThe diagram shows each op nudging the total. A bank balance is the same with deposits and withdrawals.",
+            "segments": [
+              {
+                "code": "function stockLevel(ops) {",
+                "explanation": "Defines the function, taking a list of `ops`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "stockLevel",
+                  "inputs": [
+                    {
+                      "name": "ops",
+                      "shape": "[[\"add\",100],…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "final stock"
+                }
+              },
+              {
+                "code": "  let stock = 0;",
+                "explanation": "The running value, starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "stock",
+                  "to": "0",
+                  "label": "start at 0"
+                }
+              },
+              {
+                "code": "  for (const op of ops) {\n    const action = op[0];\n    const n = op[1];\n    if (action === \"add\") {\n      stock += n;\n    } else if (action === \"remove\") {\n      if (stock - n >= 0) {\n        stock -= n;\n      }\n    }\n  }",
+                "explanation": "For each op, read its action and amount; add, or remove only if it won't go below 0.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "+100",
+                    "-30"
+                  ],
+                  "label": "apply each op in order"
+                }
+              },
+              {
+                "code": "  return stock;\n}",
+                "explanation": "Return the final value.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "stock",
+                  "to": "70",
+                  "title": "final stock"
+                }
+              }
+            ],
+            "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`."
+          }
+        }
+      ],
+      "quickReference": "# 🎬 Attributes & Methods — Quick Reference\n\nEverything you can do with an object's **data** and **actions**.\n\n---\n\n## 🏷️ Instance fields — per-object data\n\nSet in the constructor (or anywhere on the object). Each object has its own:\n\n```javascript\nclass Dog {\n  constructor(name, age) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconst bella = new Dog(\"Bella\", 2);\nconsole.log(rex.name, bella.name);   // Rex Bella — totally independent\n```\n\nReading and writing uses the dot:\n\n```javascript\nrex.age = 5;            // update\nconsole.log(rex.age);   // read\ndelete rex.age;         // remove (rare)\n```\n\nYou can also declare fields at the top of the class body with defaults:\n\n```javascript\nclass Dog {\n  legs = 4;             // every Dog starts with legs = 4\n}\n```\n\n---\n\n## 🏛️ Static fields — shared across instances\n\nDeclared with `static` and reached through the **class**, not an instance:\n\n```javascript\nclass Dog {\n  static species = \"Canis familiaris\";\n  static legs = 4;\n  constructor(name) { this.name = name; }\n}\n\nconsole.log(Dog.species);   // accessed via class\nconsole.log(Dog.legs);      // NOT via new Dog().legs — that's undefined\n```\n\nUseful for constants, shared defaults, or a class-wide counter:\n\n```javascript\nclass Dog {\n  static count = 0;\n  constructor(name) {\n    this.name = name;\n    Dog.count += 1;\n  }\n}\n\nnew Dog(\"Rex\"); new Dog(\"Bella\"); new Dog(\"Milo\");\nconsole.log(Dog.count);     // 3\n```\n\n⚠️ **Watch out** for mutable static fields (like a shared array) — every part of your program sees the same one.\n\n---\n\n## 🎬 Instance methods — operate on `this`\n\n```javascript\nclass BankAccount {\n  constructor() {\n    this.balance = 0;\n  }\n  deposit(amount) {\n    this.balance += amount;\n  }\n  withdraw(amount) {\n    if (amount > this.balance) {\n      return false;            // methods can return anything\n    }\n    this.balance -= amount;\n    return true;\n  }\n}\n```\n\nThe method *belongs to the instance*. Calling `acct.deposit(50)` sets `this` to `acct` automatically.\n\n---\n\n## ⚙️ Static methods — utility functions in the class\n\nA static method works without an instance. It's a normal function nested inside the class because it's logically related.\n\n```javascript\nclass MathUtil {\n  static isEven(n) {\n    return n % 2 === 0;\n  }\n}\n\nconsole.log(MathUtil.isEven(8));   // true — no `new` needed\n```\n\nUse cases:\n\n- Pure helpers tied to a class but not to any one object.\n- Validation rules (`Email.isValid(text)`).\n- Conversions (`Distance.kmToMiles(km)`).\n\n---\n\n## 🏛️ Static factory methods — alternative constructors\n\nJavaScript has no `@classmethod`, but a **static method returning a new instance** gives you the same thing — extra ways to build an object.\n\n```javascript\nclass MyDate {\n  constructor(year, month, day) {\n    this.year = year; this.month = month; this.day = day;\n  }\n\n  static today() {\n    const d = new Date();\n    return new MyDate(d.getFullYear(), d.getMonth() + 1, d.getDate());\n  }\n\n  static fromString(s) {\n    const [y, m, d] = s.split(\"-\").map(Number);\n    return new MyDate(y, m, d);\n  }\n}\n\nconsole.log(MyDate.today().year);\nconsole.log(MyDate.fromString(\"2026-05-30\").month);\n```\n\nYou can have **many** factory methods — handy when there's more than one natural way to build the object.\n\n---\n\n## ✏️ Methods that mutate vs methods that return\n\nTwo flavours:\n\n```javascript\nclass Counter {\n  constructor() {\n    this.value = 0;\n  }\n  increment() {        // MUTATES — no return\n    this.value += 1;\n  }\n  doubled() {          // PURE — returns a new value\n    return this.value * 2;\n  }\n}\n```\n\nStyle tip: avoid a method that **both** mutates state AND returns something meaningful. It's confusing.\n\n---\n\n## 🪞 `toString()` and `valueOf()` — coercion hooks\n\nJavaScript calls these when an object is turned into a string or number:\n\n```javascript\nclass Dog {\n  constructor(name, age) { this.name = name; this.age = age; }\n  toString() {\n    return `${this.name} (age ${this.age})`;\n  }\n}\n\nconst rex = new Dog(\"Rex\", 4);\nconsole.log(`${rex}`);      // \"Rex (age 4)\" — template literal uses toString\nconsole.log(\"Meet \" + rex); // \"Meet Rex (age 4)\"\n```\n\n| Method | When it's used |\n|---|---|\n| `toString()` | string context: `` `${x}` ``, `\"\" + x`, `String(x)` |\n| `valueOf()` | numeric context: `x * 2`, `x + 1` |\n| `[Symbol.toPrimitive](hint)` | full control over *both*, given a `\"string\"`/`\"number\"`/`\"default\"` hint |\n\nNote: `console.log(x)` shows the raw object, *not* `toString()` — only string coercion triggers it.\n\n---\n\n## ⚖️ Well-known symbols worth knowing\n\nJavaScript's equivalent of Python's \"dunder\" methods are **well-known symbols** and a few special method names:\n\n| Hook | Purpose | Enables |\n|---|---|---|\n| `[Symbol.iterator]()` | make the object iterable | `for…of`, spread `[...x]` |\n| `toString()` | string form | template literals, concat |\n| `valueOf()` | numeric form | arithmetic |\n| `[Symbol.toPrimitive]()` | full coercion control | both of the above |\n| `get`/`set` accessor | property-like getters/setters | `x.area` (next module) |\n\n```javascript\nclass Playlist {\n  constructor() {\n    this.songs = [];\n  }\n  get length() {                 // a getter — reads like a field\n    return this.songs.length;\n  }\n  *[Symbol.iterator]() {         // makes Playlist work with for…of\n    yield* this.songs;\n  }\n}\n\nconst p = new Playlist();\np.songs = [\"A\", \"B\", \"C\"];\nconsole.log(p.length);           // 3\nfor (const s of p) console.log(s);  // A B C\n```\n\n⚠️ Unlike Python, JavaScript has **no operator overloading** — you can't define a custom `==` or `+`. The closest you get is `valueOf`/`toString` coercion.\n\n---\n\n## 🧠 Common gotchas\n\n- **Static method called on an instance**: `new MathUtil().isEven(8)` does **not** work — static methods live only on the class.\n- **Forgetting to return** from a method that's supposed to give you a value — JavaScript silently returns `undefined`.\n- **Losing `this` in a callback**: `arr.forEach(this.process)` loses `this`. Use `arr.forEach(x => this.process(x))`.\n- **Arrow methods as fields**: `process = () => {…}` binds `this` permanently — handy for callbacks, but one copy per instance (slightly heavier).\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Per-object data | instance field (set in constructor) |\n| Shared constant / counter | `static` field |\n| Action that uses object's data | instance method (`foo() {…}`) |\n| Helper tied to the class | `static` method |\n| Alternative constructor | `static from…() { return new … }` |\n| Pretty print | `toString()` |\n| Property-like read | `get name() {…}` |\n| Make iterable | `[Symbol.iterator]()` |"
+    },
+    {
+      "slug": "encapsulation",
+      "title": "Module 3: Encapsulation",
+      "description": "🚗 Hide the internals. Use `#privateFields` and getters/setters to protect the data. A Temperature class that refuses values below absolute zero.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "public-vs-private",
+          "title": "Public vs private — hide the engine",
+          "content": "# 🚗 Encapsulation — hide the engine\n\nWhen you drive a car, you don't reach into the engine — you use the **steering wheel, pedals, and indicators**. The engine is hidden because messing with it directly would break things.\n\nThat's **encapsulation**: keep the inner workings hidden, expose a clean *interface*.\n\nIn modern JavaScript you can make a field **truly private** with a `#` prefix:\n\n```js\nclass BankAccount {\n  #balance = 0;     // outside code literally CAN'T touch this\n  deposit(a) { this.#balance += a; }\n  getBalance() { return this.#balance; }\n}\n```\n\nOlder code used a convention like `_balance` (just a hint — anyone could still touch it). `#` makes the privacy real.\n\nWhy does it matter? Because if someone writes `account.balance = -9999`, your withdraw checks are bypassed and your bank is broken!\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Encapsulation = hide the internals 🚗. Like a car: you touch the steering wheel, not the engine. `#balance` makes a field truly private in JS.",
+          "steps": [
+            {
+              "title": "The danger of public state",
+              "instructions": "When `balance` is public, anyone can break the rules.",
+              "starterCode": "class BankAccount {\n  constructor() {\n    this.balance = 0;\n  }\n}\n\nconst acct = new BankAccount();\nacct.balance = -9999;     // 😱 nothing stops this!\nconsole.log(acct.balance);\n",
+              "expectedOutput": "-9999",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The danger of public state",
+              "instructions": "When `balance` is public, anyone can break the rules.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "-9999",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Make balance truly private with #",
+              "instructions": "Rename to `#balance` and add a `getBalance()` method.",
+              "starterCode": "class BankAccount {\n  #balance = 0;\n  deposit(a) { this.#balance += a; }\n  getBalance() { return this.#balance; }\n}\n\nconst acct = new BankAccount();\nacct.deposit(100);\nconsole.log(acct.getBalance());\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Make balance truly private with #",
+              "instructions": "Rename to `#balance` and add a `getBalance()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A setter with validation",
+              "instructions": "Want to set the balance? Use a method that REJECTS negatives.",
+              "starterCode": "class BankAccount {\n  #balance = 0;\n  setBalance(amount) {\n    if (amount < 0) {\n      console.log(\"Balance can't be negative!\");\n      return;\n    }\n    this.#balance = amount;\n  }\n  getBalance() { return this.#balance; }\n}\n\nconst acct = new BankAccount();\nacct.setBalance(50);\nacct.setBalance(-100);\nconsole.log(acct.getBalance());\n",
+              "expectedOutput": "Balance can't be negative!\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A setter with validation",
+              "instructions": "Want to set the balance? Use a method that REJECTS negatives.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Balance can't be negative!\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Method-only API",
+              "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.",
+              "starterCode": "class BankAccount {\n  #balance = 0;\n  deposit(a) {\n    if (a < 0) return;\n    this.#balance += a;\n  }\n  withdraw(a) {\n    if (a < 0 || a > this.#balance) return;\n    this.#balance -= a;\n  }\n  getBalance() { return this.#balance; }\n}\n\nconst acct = new BankAccount();\nacct.deposit(100);\nacct.withdraw(-50);        // rejected\nconsole.log(acct.getBalance());\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Method-only API",
+              "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "properties",
+          "title": "Getters and setters — the clean way",
+          "content": "# ✨ Getters and setters\n\nWriting `acct.getBalance()` everywhere is ugly. JavaScript has a neat trick: `get` and `set` let a **method look like a property**.\n\n```js\nclass BankAccount {\n  #balance = 0;\n  get balance() { return this.#balance; }\n  set balance(value) {\n    if (value < 0) return;\n    this.#balance = value;\n  }\n}\n```\n\nNow `acct.balance` *calls the getter* and `acct.balance = 50` *calls the setter*. Cleaner to read, and you keep all the protection of encapsulation.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`get` and `set` make methods look like properties ✨. Read `acct.balance` cleanly — but a method runs behind the scenes to protect the data.",
+          "steps": [
+            {
+              "title": "A read-only getter",
+              "instructions": "Use `get balance()` so `acct.balance` reads like a property but actually runs the method.",
+              "starterCode": "class BankAccount {\n  #balance = 0;\n  deposit(a) { this.#balance += a; }\n\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst acct = new BankAccount();\nacct.deposit(75);\nconsole.log(acct.balance);   // no brackets!\n",
+              "expectedOutput": "75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A read-only getter",
+              "instructions": "Use `get balance()` so `acct.balance` reads like a property but actually runs the method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A setter with validation",
+              "instructions": "Add `set balance(v)` that rejects negative values.",
+              "starterCode": "class BankAccount {\n  #balance = 0;\n\n  get balance() { return this.#balance; }\n\n  set balance(value) {\n    if (value < 0) {\n      console.log(\"Rejected\");\n      return;\n    }\n    this.#balance = value;\n  }\n}\n\nconst acct = new BankAccount();\nacct.balance = 50;    // uses setter\nacct.balance = -10;   // rejected\nconsole.log(acct.balance);\n",
+              "expectedOutput": "Rejected\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A setter with validation",
+              "instructions": "Add `set balance(v)` that rejects negative values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rejected\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A computed getter",
+              "instructions": "`fullName` is computed from first + last each time it's read.",
+              "starterCode": "class Person {\n  constructor(first, last) {\n    this.first = first;\n    this.last = last;\n  }\n\n  get fullName() {\n    return this.first + \" \" + this.last;\n  }\n}\n\nconst p = new Person(\"Sam\", \"Lee\");\nconsole.log(p.fullName);\np.last = \"Park\";\nconsole.log(p.fullName);\n",
+              "expectedOutput": "Sam Lee\nSam Park",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A computed getter",
+              "instructions": "`fullName` is computed from first + last each time it's read.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Sam Lee\nSam Park",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "A getter for area",
+              "instructions": "A `Circle` with a getter `area` — call it like a property, no brackets.",
+              "starterCode": "class Circle {\n  constructor(radius) {\n    this.radius = radius;\n  }\n\n  get area() {\n    return 3.14159 * this.radius * this.radius;\n  }\n}\n\nconst c = new Circle(5);\nconsole.log(c.area.toFixed(2));\n",
+              "expectedOutput": "78.54",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: A getter for area",
+              "instructions": "A `Circle` with a getter `area` — call it like a property, no brackets.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "78.54",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "temperature-class",
+          "title": "Putting it all together — Temperature",
+          "content": "# 🌡️ Temperature class — encapsulation in action\n\nA Temperature should never go below absolute zero (-273.15 °C). Also, the user might want to read or set it in Celsius **or** Fahrenheit — but we only store ONE value internally to keep things consistent.\n\nThis is *the* classic encapsulation example:\n\n- Store `#celsius` privately.\n- Getter/setter `celsius` read/write with validation.\n- Getter/setter `fahrenheit` are *computed* from `#celsius`.\n\nSet in Fahrenheit, read in Celsius — magic!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Encapsulation in action 🌡️: keep ONE value internally, expose Celsius AND Fahrenheit as getters. No way to set a temperature below absolute zero.",
+          "steps": [
+            {
+              "title": "The Temperature shell",
+              "instructions": "Store `#celsius` privately; expose it via a getter.",
+              "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) {\n    this.#celsius = c;\n  }\n\n  get celsius() {\n    return this.#celsius;\n  }\n}\n\nconst t = new Temperature(25);\nconsole.log(t.celsius);\n",
+              "expectedOutput": "25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The Temperature shell",
+              "instructions": "Store `#celsius` privately; expose it via a getter.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Validate the setter",
+              "instructions": "Setter rejects anything below -273.15 (absolute zero).",
+              "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n\n  set celsius(value) {\n    if (value < -273.15) {\n      console.log(\"Below absolute zero — rejected\");\n      return;\n    }\n    this.#celsius = value;\n  }\n}\n\nconst t = new Temperature(25);\nt.celsius = 100;\nt.celsius = -500;   // rejected\nconsole.log(t.celsius);\n",
+              "expectedOutput": "Below absolute zero — rejected\n100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Validate the setter",
+              "instructions": "Setter rejects anything below -273.15 (absolute zero).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Below absolute zero — rejected\n100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Computed Fahrenheit",
+              "instructions": "Getter `fahrenheit` derives from `#celsius`.",
+              "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n\n  get fahrenheit() {\n    return this.#celsius * 9 / 5 + 32;\n  }\n}\n\nconst t = new Temperature(100);\nconsole.log(t.fahrenheit);\n",
+              "expectedOutput": "212",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Computed Fahrenheit",
+              "instructions": "Getter `fahrenheit` derives from `#celsius`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "212",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Set via Fahrenheit, read via Celsius",
+              "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.",
+              "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n  set celsius(v) {\n    if (v < -273.15) return;\n    this.#celsius = v;\n  }\n\n  get fahrenheit() {\n    return this.#celsius * 9 / 5 + 32;\n  }\n  set fahrenheit(f) {\n    this.celsius = (f - 32) * 5 / 9;\n  }\n}\n\nconst t = new Temperature(0);\nt.fahrenheit = 212;\nconsole.log(t.celsius);\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Set via Fahrenheit, read via Celsius",
+              "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "clamp-values",
+          "title": "Clamp Values",
+          "description": "# Clamp Values\n\nEncapsulation often means a setter that keeps a value in range. Return a new list where each value in `values` is clamped to the range `[low, high]`.\n\n**Examples:**\n- `clamp([5, -3, 12, 7], 0, 10)` → `[5, 0, 10, 7]`\n- `clamp([1, 2, 3], 0, 10)` → `[1, 2, 3]`\n- `clamp([100, -100], 0, 50)` → `[50, 0]`\n\n_Implement the function `clamp` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function clamp(values, low, high) {\n  // Clamp each value into [low, high].\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  -3,
+                  12,
+                  7
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                5,
+                0,
+                10,
+                7
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                1,
+                2,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  100,
+                  -100
+                ],
+                0,
+                50
+              ],
+              "expected": [
+                50,
+                0
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ],
+                5,
+                5
+              ],
+              "expected": [
+                5
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  8,
+                  8,
+                  8
+                ],
+                0,
+                7
+              ],
+              "expected": [
+                7,
+                7,
+                7
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "clamp",
+          "visibleTestCount": 3,
+          "topic": "encapsulation",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Cap at a limit",
+            "intro": "The challenge **clamps** values into a range. Here's the half-version — **capping** at an upper limit only. 👇",
+            "summary": "**The idea:** *transform each item* with a bound.\n\n1. Walk the list.\n2. Replace anything above the limit with the limit; keep the rest.\n3. Return the new list.\n\nThe highlighted cell in the diagram was over the limit. Add a lower bound too and you have a full clamp.",
+            "segments": [
+              {
+                "code": "function capAt(values, limit) {",
+                "explanation": "Defines the function, taking `values` and an upper `limit`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "capAt",
+                  "inputs": [
+                    {
+                      "name": "values",
+                      "shape": "[5, 12, 7]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "limit",
+                      "shape": "10",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "capped list"
+                }
+              },
+              {
+                "code": "  const result = [];",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  for (const v of values) {\n    if (v > limit) {\n      result.push(limit);\n    } else {\n      result.push(v);\n    }\n  }",
+                "explanation": "For each value, use `limit` if it's too big, otherwise keep it.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "5",
+                    "12",
+                    "7"
+                  ],
+                  "highlight": [
+                    1
+                  ],
+                  "counter": "12 is over 10 → capped"
+                }
+              },
+              {
+                "code": "  return result;\n}",
+                "explanation": "Return the capped list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[5, 10, 7]",
+                  "title": "capped at 10"
+                }
+              }
+            ],
+            "description": "Return a list where each value above `limit` becomes `limit`. e.g. `capAt([5, 12, 7], 10)` → `[5, 10, 7]`."
+          }
+        }
+      ],
+      "quickReference": "# 🚗 Encapsulation — Quick Reference\n\nHow to hide an object's internal state and expose a clean, safe interface.\n\n---\n\n## 💡 The idea\n\nWhen you drive a car, you touch the steering wheel and pedals — you don't reach into the engine. **Encapsulation** is that: keep the inner workings hidden, expose a friendly API.\n\nWhy? So calling code can't accidentally break the object (`account.balance = -9999`).\n\n---\n\n## 🔓 Public fields — no protection\n\nBy default every field in JavaScript is public:\n\n```javascript\nclass BankAccount {\n  constructor() {\n    this.balance = 0;\n  }\n}\n\nconst acct = new BankAccount();\nacct.balance = -9999;        // 😱 no validation, no protection\n```\n\nThat works but lets anyone bypass your rules. Encapsulation is what stops that.\n\n---\n\n## ⚠️ Underscore prefix — \"internal, please don't touch\"\n\nBy convention, prefix a field with `_` to say *\"this is internal.\"* JavaScript doesn't enforce it — it's an honour-system thing many coders use.\n\n```javascript\nclass BankAccount {\n  constructor() {\n    this._balance = 0;        // internal (by convention)\n  }\n  deposit(amount) {\n    if (amount < 0) return;\n    this._balance += amount;\n  }\n  getBalance() {\n    return this._balance;\n  }\n}\n```\n\nYou **can** still write `acct._balance = -9999`, but a teammate reading your code knows they shouldn't.\n\n---\n\n## 🔒 Private fields — `#` (truly private)\n\nPrefix a field with `#` and it becomes **genuinely private** — unreachable from outside the class. This is real enforcement, unlike Python's name-mangling honour system.\n\n```javascript\nclass BankAccount {\n  #balance = 0;             // private field — must be declared in class body\n\n  deposit(amount) {\n    if (amount >= 0) this.#balance += amount;\n  }\n  getBalance() {\n    return this.#balance;\n  }\n}\n\nconst acct = new BankAccount();\nconsole.log(acct.getBalance());  // 0\nconsole.log(acct.#balance);      // 💥 SyntaxError — private outside class\n```\n\nPrivate fields **must be declared** at the top of the class body (you can't create one on the fly). Use `#` when you want a value that nothing outside the class can read or change.\n\n---\n\n## 🪄 `get` — make a method look like a field\n\nWriting `acct.getBalance()` everywhere is ugly. A **getter** lets a method look like a field:\n\n```javascript\nclass BankAccount {\n  #balance = 0;\n\n  get balance() {            // read like a field\n    return this.#balance;\n  }\n}\n\nconst acct = new BankAccount();\nconsole.log(acct.balance);    // NO brackets — calls the getter\n```\n\nBenefits:\n\n- Cleaner syntax — `acct.balance` reads like a normal field.\n- You can add validation later without changing every caller.\n\n---\n\n## 🛡️ Setters — validate on write\n\nAdd a `set` to control how the value can be changed:\n\n```javascript\nclass BankAccount {\n  #balance = 0;\n\n  get balance() {\n    return this.#balance;\n  }\n  set balance(value) {\n    if (value < 0) {\n      throw new Error(\"Balance can't be negative\");\n    }\n    this.#balance = value;\n  }\n}\n\nconst acct = new BankAccount();\nacct.balance = 50;        // OK — setter runs\nacct.balance = -10;       // 💥 Error\n```\n\nA getter and setter with the **same name** together act like one controlled property.\n\n---\n\n## 🪧 Read-only properties — getter, no setter\n\nA `get` with no matching `set` is **read-only**:\n\n```javascript\nclass Circle {\n  constructor(radius) {\n    this.radius = radius;\n  }\n  get area() {\n    return 3.14159 * this.radius * this.radius;\n  }\n}\n\nconst c = new Circle(5);\nconsole.log(c.area);      // 78.54...\nc.area = 100;             // silently ignored (or throws in strict mode)\n```\n\nGreat for **computed values** (like `area`) where setting wouldn't make sense.\n\n---\n\n## 🧮 Computed properties — fresh value each read\n\nThe getter runs every time you read it, so the value can depend on other fields:\n\n```javascript\nclass Person {\n  constructor(first, last) {\n    this.first = first;\n    this.last = last;\n  }\n  get fullName() {\n    return `${this.first} ${this.last}`;\n  }\n}\n\nconst p = new Person(\"Sam\", \"Lee\");\nconsole.log(p.fullName);   // \"Sam Lee\"\np.last = \"Park\";\nconsole.log(p.fullName);   // \"Sam Park\" — recomputed\n```\n\n---\n\n## 🌡️ A classic example — Temperature\n\nStore celsius privately; expose **both** `celsius` and `fahrenheit` as properties:\n\n```javascript\nclass Temperature {\n  #celsius;\n  constructor(c) {\n    this.#celsius = c;\n  }\n\n  get celsius() {\n    return this.#celsius;\n  }\n  set celsius(v) {\n    if (v < -273.15) throw new Error(\"Below absolute zero!\");\n    this.#celsius = v;\n  }\n\n  get fahrenheit() {\n    return this.#celsius * 9 / 5 + 32;\n  }\n  set fahrenheit(f) {\n    this.celsius = (f - 32) * 5 / 9;   // reuse the validated setter\n  }\n}\n\nconst t = new Temperature(0);\nt.fahrenheit = 212;\nconsole.log(t.celsius);    // 100\nt.celsius = -500;          // 💥 Error\n```\n\nThis is **the** textbook encapsulation example: ONE source of truth (`#celsius`), TWO views (Celsius + Fahrenheit), validation centralised in one setter.\n\n---\n\n## 🪤 Common gotchas\n\n- **Infinite recursion**: a getter `get balance() { return this.balance; }` calls *itself* forever. Back it with a different storage name — `this.#balance` or `this._balance`.\n- **Forgetting to declare a `#` field**: writing `this.#balance = 0` without declaring `#balance` at the top of the class is a SyntaxError.\n- **`#` is not `_`**: `_balance` is just a naming convention (still public); `#balance` is real privacy.\n- **Don't make getters slow** — readers expect property access to be cheap.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Public field | just `this.balance = …` |\n| Mark as internal (convention) | prefix `_` (`this._balance`) |\n| Truly private | `#balance` declared in class body |\n| Read like a field | `get balance() {…}` |\n| Validate on write | `set balance(v) {…}` |\n| Computed value | `get` with no `set` |\n| Read-only | getter only (no setter) |"
+    },
+    {
+      "slug": "inheritance",
+      "title": "Module 4: Inheritance",
+      "description": "🧬 Family trees for classes. Dog IS-A Animal; ElectricCar IS-A Car IS-A Vehicle. `super(...)` chains parent setup.",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "family-trees",
+          "title": "Family trees for classes",
+          "content": "# 🧬 Inheritance — classes can have parents\n\nWhen you adopt a dog, the dog already knows how to **eat, sleep, breathe** — those are *general animal* skills. Different breeds add their *own* extra skills on top.\n\nThat's exactly how **inheritance** works in code:\n\n```js\nclass Animal {                 // parent\n  eat() { console.log(\"munch\"); }\n}\n\nclass Dog extends Animal {}    // child — gets eat() automatically\n```\n\nA `Dog` is an `Animal` (is-a relationship). It gets all of `Animal`'s methods for free. Then we can add Dog-specific things like `bark()`.\n\nYou'll see the same pattern in real code:\n\n- 🚗 `Vehicle` → `Car`, `Motorbike`, `Truck`\n- 🎮 `Character` → `Player`, `NPC`, `Boss`\n- 📱 `Widget` → `Button`, `Slider`, `TextField`\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Inheritance 🧬: a child class gets all the parent's methods for free. `class Dog extends Animal` — Dog is-an Animal and can eat, sleep, breathe automatically.",
+          "steps": [
+            {
+              "title": "Parent class with one method",
+              "instructions": "`Animal` has `eat()`. Create an Animal and call eat.",
+              "starterCode": "class Animal {\n  eat() {\n    console.log(\"munch munch\");\n  }\n}\n\nconst a = new Animal();\na.eat();\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Parent class with one method",
+              "instructions": "`Animal` has `eat()`. Create an Animal and call eat.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Child class — Dog inherits",
+              "instructions": "Dog extends Animal. It can eat() without writing the method itself.",
+              "starterCode": "class Animal {\n  eat() { console.log(\"munch munch\"); }\n}\n\nclass Dog extends Animal {}\n\nconst rex = new Dog();\nrex.eat();\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Child class — Dog inherits",
+              "instructions": "Dog extends Animal. It can eat() without writing the method itself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add Dog-specific behaviour",
+              "instructions": "Add a `bark()` method to Dog. Cat won't have it.",
+              "starterCode": "class Animal {\n  eat() { console.log(\"munch\"); }\n}\n\nclass Dog extends Animal {\n  bark() { console.log(\"Woof!\"); }\n}\n\nclass Cat extends Animal {}\n\nnew Dog().eat();\nnew Dog().bark();\nnew Cat().eat();\n",
+              "expectedOutput": "munch\nWoof!\nmunch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add Dog-specific behaviour",
+              "instructions": "Add a `bark()` method to Dog. Cat won't have it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch\nWoof!\nmunch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "instanceof check",
+              "instructions": "JavaScript lets you ask 'is this object a Dog?' or 'is this object an Animal?'.",
+              "starterCode": "class Animal {}\nclass Dog extends Animal {}\n\nconst rex = new Dog();\nconsole.log(rex instanceof Dog);\nconsole.log(rex instanceof Animal);\n",
+              "expectedOutput": "true\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: instanceof check",
+              "instructions": "JavaScript lets you ask 'is this object a Dog?' or 'is this object an Animal?'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "true\ntrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "overriding",
+          "title": "Adding and overriding methods",
+          "content": "# 🎭 Override the parent\n\nA child class can:\n\n- **Add** new methods the parent doesn't have (`bark()` on Dog).\n- **Override** a parent method — replace it with its own version.\n\nOverriding is super useful when each kind of child should behave a little differently for the *same* method. Every animal has a `speak()` method, but a Dog's speak is \"Woof!\" and a Cat's speak is \"Meow!\".\n\nThis is the seed of **polymorphism** — same method name, different behaviour. We'll meet that whole topic in Module 5.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Override 🎭: child class redefines a method to behave its own way. Animal.speak says 'sound', Dog.speak says 'Woof!', Cat.speak says 'Meow!'.",
+          "steps": [
+            {
+              "title": "Parent has a default speak()",
+              "instructions": "Animal.speak returns 'some animal sound'.",
+              "starterCode": "class Animal {\n  speak() {\n    return \"some animal sound\";\n  }\n}\n\nconsole.log(new Animal().speak());\n",
+              "expectedOutput": "some animal sound",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Parent has a default speak()",
+              "instructions": "Animal.speak returns 'some animal sound'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Dog overrides speak()",
+              "instructions": "Dog defines its own `speak` — JS uses Dog's version when you call it on a Dog.",
+              "starterCode": "class Animal {\n  speak() { return \"some animal sound\"; }\n}\n\nclass Dog extends Animal {\n  speak() { return \"Woof!\"; }\n}\n\nconsole.log(new Animal().speak());\nconsole.log(new Dog().speak());\n",
+              "expectedOutput": "some animal sound\nWoof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Dog overrides speak()",
+              "instructions": "Dog defines its own `speak` — JS uses Dog's version when you call it on a Dog.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound\nWoof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Cat overrides too",
+              "instructions": "Two siblings, two different speak()s.",
+              "starterCode": "class Animal {\n  speak() { return \"some animal sound\"; }\n}\nclass Dog extends Animal {\n  speak() { return \"Woof!\"; }\n}\nclass Cat extends Animal {\n  speak() { return \"Meow!\"; }\n}\n\nfor (const a of [new Animal(), new Dog(), new Cat()]) {\n  console.log(a.speak());\n}\n",
+              "expectedOutput": "some animal sound\nWoof!\nMeow!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Cat overrides too",
+              "instructions": "Two siblings, two different speak()s.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound\nWoof!\nMeow!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Inherited properties too",
+              "instructions": "Properties work the same way. Animal has a `name`; Dog inherits the constructor, adds bark.",
+              "starterCode": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n}\n\nclass Dog extends Animal {\n  bark() {\n    console.log(this.name + \" says Woof!\");\n  }\n}\n\nconst rex = new Dog(\"Rex\");\nconsole.log(rex.name);\nrex.bark();\n",
+              "expectedOutput": "Rex\nRex says Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Inherited properties too",
+              "instructions": "Properties work the same way. Animal has a `name`; Dog inherits the constructor, adds bark.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex\nRex says Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "super-call",
+          "title": "super — calling the parent",
+          "content": "# 🪜 `super` — let the parent do its job\n\nSometimes the child class wants to *add* extra setup on top of what the parent does — not replace it. That's what `super` is for: *\"call the parent's version of this method first, then I'll add my bit.\"*\n\n```js\nclass Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);          // let Vehicle set wheels=4\n    this.fuel = fuel;  // then add my own\n  }\n}\n```\n\nThis is how real codebases stack behaviour: `ElectricCar` builds on `Car` which builds on `Vehicle`. Each level adds a little. (In JS, if a subclass has its own constructor, you MUST call `super(...)` before touching `this`.)\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`super(...)` 🪜 calls the parent constructor. Inside the child constructor you MUST call `super(...)` before using `this`.",
+          "steps": [
+            {
+              "title": "Vehicle parent",
+              "instructions": "Vehicle stores wheels.",
+              "starterCode": "class Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nconst v = new Vehicle(2);\nconsole.log(v.wheels);\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Vehicle parent",
+              "instructions": "Vehicle stores wheels.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Car uses super(...)",
+              "instructions": "Car calls Vehicle's constructor with wheels=4, then adds its own `fuel`.",
+              "starterCode": "class Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);\n    this.fuel = fuel;\n  }\n}\n\nconst c = new Car(\"petrol\");\nconsole.log(c.wheels, c.fuel);\n",
+              "expectedOutput": "4 petrol",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Car uses super(...)",
+              "instructions": "Car calls Vehicle's constructor with wheels=4, then adds its own `fuel`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4 petrol",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Override + call super.method()",
+              "instructions": "Override a method but still use the parent's result via `super.describe()`.",
+              "starterCode": "class Animal {\n  describe() {\n    return \"I am an animal\";\n  }\n}\n\nclass Dog extends Animal {\n  describe() {\n    return super.describe() + \" (a dog)\";\n  }\n}\n\nconsole.log(new Dog().describe());\n",
+              "expectedOutput": "I am an animal (a dog)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Override + call super.method()",
+              "instructions": "Override a method but still use the parent's result via `super.describe()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "I am an animal (a dog)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Three-level chain",
+              "instructions": "ElectricCar extends Car extends Vehicle.",
+              "starterCode": "class Vehicle {\n  constructor(wheels) { this.wheels = wheels; }\n}\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);\n    this.fuel = fuel;\n  }\n}\nclass ElectricCar extends Car {\n  constructor(batteryKwh) {\n    super(\"electric\");\n    this.batteryKwh = batteryKwh;\n  }\n}\n\nconst tesla = new ElectricCar(75);\nconsole.log(tesla.wheels, tesla.fuel, tesla.batteryKwh);\n",
+              "expectedOutput": "4 electric 75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Three-level chain",
+              "instructions": "ElectricCar extends Car extends Vehicle.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4 electric 75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "employee-salaries",
+          "title": "Employee Salaries",
+          "description": "# Employee Salaries\n\nA `Manager` is an `Employee` whose pay is their base **plus a 50% bonus** (use integer division: base + base/2). Each entry is `[\"base\", n]` or `[\"manager\", n]`. Return the list of pays.\n\n**Examples:**\n- `salaries([[\"base\", 1000], [\"manager\", 1000]])` → `[1000, 1500]`\n- `salaries([[\"manager\", 200]])` → `[300]`\n- `salaries([[\"base\", 50], [\"base\", 60]])` → `[50, 60]`\n\n_Implement the function `salaries` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function salaries(emps) {\n  // Manager pay = base + floor(base/2); others = base.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    1000
+                  ],
+                  [
+                    "manager",
+                    1000
+                  ]
+                ]
+              ],
+              "expected": [
+                1000,
+                1500
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    200
+                  ]
+                ]
+              ],
+              "expected": [
+                300
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    50
+                  ],
+                  [
+                    "base",
+                    60
+                  ]
+                ]
+              ],
+              "expected": [
+                50,
+                60
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    1000
+                  ],
+                  [
+                    "base",
+                    800
+                  ],
+                  [
+                    "manager",
+                    400
+                  ]
+                ]
+              ],
+              "expected": [
+                1500,
+                800,
+                600
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "salaries",
+          "visibleTestCount": 3,
+          "topic": "inheritance",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Apply a price rule",
+            "intro": "The challenge pays **managers** a bonus. Here's the same type-based formula for **sale** prices (half off). 👇",
+            "summary": "**The idea:** choose a formula **per item type**.\n\n1. Read each item's type and amount.\n2. Apply the matching formula (a sale is half off; others stay).\n3. Collect the results.\n\nThe diagram shows each item transformed. Different types just mean different branches and formulas.",
+            "segments": [
+              {
+                "code": "function prices(items) {",
+                "explanation": "Defines the function, taking a list of `items`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "prices",
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "shape": "[[\"sale\",1000],…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "list of prices"
+                }
+              },
+              {
+                "code": "  const result = [];",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  for (const item of items) {\n    const kind = item[0];\n    const n = item[1];\n    if (kind === \"sale\") {\n      result.push(n - Math.floor(n / 2));\n    } else {\n      result.push(n);\n    }\n  }",
+                "explanation": "For each item, read its kind and amount; a `sale` is half off, others stay.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "regular",
+                    "sale"
+                  ],
+                  "label": "check each item type"
+                }
+              },
+              {
+                "code": "  return result;\n}",
+                "explanation": "Return the list of prices.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "sale 1000",
+                  "to": "500",
+                  "title": "half off"
+                }
+              }
+            ],
+            "description": "Given items `[\"regular\"|\"sale\", n]`, return each price (a sale is half off). e.g. `[[\"regular\",1000],[\"sale\",1000]]` → `[1000, 500]`."
+          }
+        }
+      ],
+      "quickReference": "# 🧬 Inheritance — Quick Reference\n\nBuild new classes on top of existing ones so you don't repeat yourself.\n\n---\n\n## 💡 The idea\n\nA child class **inherits** all the fields and methods of its parent class for free. You only write what's new or different. Real examples:\n\n- 🐕 Animal → Dog, Cat\n- 🚗 Vehicle → Car → ElectricCar\n- 🎮 Character → Player, NPC, Boss\n- 📱 Widget → Button, TextField, Slider\n\n---\n\n## 🪧 Defining a child class\n\nUse `extends`:\n\n```javascript\nclass Animal {\n  eat() {\n    console.log(\"munch munch\");\n  }\n}\n\nclass Dog extends Animal {}   // Dog inherits from Animal\n\nconst rex = new Dog();\nrex.eat();                    // works — inherited from Animal!\n```\n\n`Dog` got `eat` for free because it `extends Animal`.\n\n---\n\n## ➕ Adding methods\n\nA child class can add brand-new methods the parent doesn't have:\n\n```javascript\nclass Animal {\n  eat() { console.log(\"munch munch\"); }\n}\n\nclass Dog extends Animal {\n  bark() { console.log(\"Woof!\"); }\n}\n\nclass Cat extends Animal {\n  purr() { console.log(\"Prrr\"); }\n}\n\nnew Dog().bark();    // works\nnew Cat().purr();    // works\nnew Dog().purr();    // 💥 TypeError — Dog doesn't have purr\n```\n\n---\n\n## 🎭 Overriding methods\n\nA child can **replace** a parent method with its own version:\n\n```javascript\nclass Animal {\n  speak() { return \"some animal sound\"; }\n}\n\nclass Dog extends Animal {\n  speak() { return \"Woof!\"; }   // overrides Animal.speak\n}\n\nclass Cat extends Animal {\n  speak() { return \"Meow!\"; }\n}\n\nfor (const a of [new Animal(), new Dog(), new Cat()]) {\n  console.log(a.speak());        // prints each version\n}\n```\n\nJavaScript picks the **most specific** version: if a Dog has `speak`, that's the one used; otherwise it falls back to Animal's.\n\n---\n\n## 🪜 `super` — call the parent's version\n\nSometimes you want to *extend* the parent's behaviour rather than replace it. Call `super.method()` to invoke the parent's version, then add your bit:\n\n```javascript\nclass Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  describe() {\n    return `I am ${this.name}`;\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);                 // let Animal set name\n    this.breed = breed;          // then add my own\n  }\n  describe() {\n    return super.describe() + ` (a ${this.breed})`;\n  }\n}\n\nconsole.log(new Dog(\"Rex\", \"Labrador\").describe());\n// I am Rex (a Labrador)\n```\n\n⚠️ In a subclass constructor you **must call `super(...)` before using `this`** — otherwise JavaScript throws a `ReferenceError`.\n\n---\n\n## 🪜 Multi-level inheritance\n\nA chain works exactly like you'd expect:\n\n```javascript\nclass Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);\n    this.fuel = fuel;\n  }\n}\n\nclass ElectricCar extends Car {\n  constructor(batteryKwh) {\n    super(\"electric\");\n    this.batteryKwh = batteryKwh;\n  }\n}\n\nconst tesla = new ElectricCar(75);\nconsole.log(tesla.wheels, tesla.fuel, tesla.batteryKwh);\n// 4 electric 75\n```\n\nEach `super(...)` walks up one level — and each level adds a little.\n\n---\n\n## 🔍 `instanceof`\n\nAsk whether an object belongs to a class:\n\n```javascript\nclass Animal {}\nclass Dog extends Animal {}\n\nconst rex = new Dog();\nconsole.log(rex instanceof Dog);      // true\nconsole.log(rex instanceof Animal);   // true (Dog IS an Animal)\n```\n\nPrefer `instanceof` over `rex.constructor === Dog` — `instanceof` understands the whole inheritance chain, the raw constructor check doesn't.\n\n---\n\n## 🧬 No multiple inheritance — use mixins\n\nUnlike Python, a JavaScript class can `extends` **only one** parent. When you need behaviour from several sources, use a **mixin** — a function that adds methods to a class:\n\n```javascript\nconst Swimmer = (Base) => class extends Base {\n  swim() { console.log(\"splash\"); }\n};\nconst Runner = (Base) => class extends Base {\n  run() { console.log(\"zoom\"); }\n};\n\nclass Athlete {}\nclass Triathlete extends Swimmer(Runner(Athlete)) {}\n\nconst t = new Triathlete();\nt.swim();\nt.run();\n```\n\nMixins are powerful but can get tangled. Rule of thumb: reach for them only when you really need shared behaviour from multiple sources. **Composition** (next module) is often clearer.\n\n---\n\n## 🪞 `Object` — the ultimate parent\n\nEvery JavaScript class ultimately inherits from `Object`. That's where `toString()`, `hasOwnProperty()`, etc. come from.\n\n```javascript\nclass A {}\nconsole.log(new A() instanceof Object);   // true\nconsole.log(Object.getPrototypeOf(A.prototype) === Object.prototype); // true\n```\n\n---\n\n## 🛑 \"Abstract\" base classes — force an override\n\nJavaScript has no built-in `abstract` keyword, but you can **simulate** one: stop the base from being instantiated directly, and make un-overridden methods throw.\n\n```javascript\nclass Shape {\n  constructor() {\n    if (new.target === Shape) {\n      throw new Error(\"Shape is abstract — subclass it\");\n    }\n  }\n  area() {\n    throw new Error(\"Subclasses must implement area()\");\n  }\n}\n\nclass Square extends Shape {\n  constructor(side) { super(); this.side = side; }\n  area() { return this.side * this.side; }\n}\n\nconsole.log(new Square(4).area());  // 16\nnew Shape();                        // 💥 Error: Shape is abstract\n```\n\n`new.target` is the class actually being constructed — handy for this guard.\n\n---\n\n## 🪤 Common gotchas\n\n- **Using `this` before `super()`** in a subclass constructor — always call `super(...)` first.\n- **Forgetting `super(...)` entirely** when the parent has a constructor — the parent's setup never runs.\n- **Overriding with a different signature** (different parameters) — works but can surprise callers expecting the parent's shape.\n- **Inheriting \"just because\"** — if it's not really an *is-a* relationship, use composition (HAS-A) instead.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Child class | `class Dog extends Animal {}` |\n| Call parent's constructor | `super(…)` |\n| Call parent's method | `super.method(…)` |\n| Override parent's method | redefine it on the child |\n| Check is-a | `rex instanceof Animal` |\n| Behaviour from many sources | mixins (no multiple `extends`) |\n| Force subclasses to implement | throw in base method / `new.target` guard |"
+    },
+    {
+      "slug": "polymorphism",
+      "title": "Module 5: Polymorphism",
+      "description": "🎭 Same method call, different behaviour. Mixed shape array calling .area(); a media player that plays songs, videos and podcasts.",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "same-call-different-behaviour",
+          "title": "Same call, different behaviour",
+          "content": "# 🎭 Polymorphism — \"many forms\"\n\nImagine an array of mixed shapes — circles, squares, triangles — and you want to print each one's area. With polymorphism, you don't care what each shape *is*. You just call `.area()` on each and the right code runs.\n\n```js\nfor (const shape of shapes) {\n  console.log(shape.area());   // works for circles, squares, triangles…\n}\n```\n\nThis is huge. You can add a new shape (Hexagon!) without changing any code that uses shapes — as long as it has an `area()` method, it slots straight in. That's the **open/closed principle** at work.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Polymorphism 🎭: same method call works on many types. Loop over mixed shapes calling .area() and each runs its own code. Magic!",
+          "steps": [
+            {
+              "title": "Two shapes with area()",
+              "instructions": "Circle and Square — each has an `area()` method.",
+              "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\n\nclass Square {\n  constructor(side) { this.side = side; }\n  area() { return this.side * this.side; }\n}\n\nconsole.log(new Circle(5).area());\nconsole.log(new Square(4).area());\n",
+              "expectedOutput": "78.54\n16",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Two shapes with area()",
+              "instructions": "Circle and Square — each has an `area()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "78.54\n16",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Loop over a mixed array",
+              "instructions": "Call `.area()` on each. JS figures out which class's method to use.",
+              "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(side) { this.side = side; }\n  area() { return this.side * this.side; }\n}\n\nconst shapes = [new Circle(2), new Square(3), new Circle(1)];\nfor (const s of shapes) {\n  console.log(s.area());\n}\n",
+              "expectedOutput": "12.57\n9\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Loop over a mixed array",
+              "instructions": "Call `.area()` on each. JS figures out which class's method to use.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57\n9\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add a new shape — it just works",
+              "instructions": "Drop in a Triangle. Nothing else changes.",
+              "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(s) { this.s = s; }\n  area() { return this.s * this.s; }\n}\nclass Triangle {\n  constructor(base, height) { this.base = base; this.height = height; }\n  area() { return 0.5 * this.base * this.height; }\n}\n\nconst shapes = [new Circle(2), new Square(3), new Triangle(4, 6)];\nfor (const s of shapes) {\n  console.log(s.area());\n}\n",
+              "expectedOutput": "12.57\n9\n12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add a new shape — it just works",
+              "instructions": "Drop in a Triangle. Nothing else changes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57\n9\n12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Total area of mixed shapes",
+              "instructions": "Sum all the areas using `reduce`.",
+              "starterCode": "class Circle {\n  constructor(r) { this.r = r; }\n  area() { return +(3.14159 * this.r * this.r).toFixed(2); }\n}\nclass Square {\n  constructor(s) { this.s = s; }\n  area() { return this.s * this.s; }\n}\n\nconst shapes = [new Circle(1), new Square(2), new Square(3), new Circle(2)];\nconst total = shapes.reduce((sum, s) => sum + s.area(), 0);\nconsole.log(total.toFixed(2));\n",
+              "expectedOutput": "28.71",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Total area of mixed shapes",
+              "instructions": "Sum all the areas using `reduce`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "28.71",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "duck-typing",
+          "title": "Duck typing",
+          "content": "# 🦆 If it quacks like a duck…\n\nThere's a famous saying:\n\n> *\"If it walks like a duck and quacks like a duck, it must be a duck.\"*\n\nThis is **duck typing**: don't ask \"is this object a Duck class?\" — just ask \"does it have a `quack()` method?\" If it does, treat it like one.\n\nJavaScript loves duck typing — it doesn't enforce types, so you just call the method and see what happens. To check first, use `typeof obj.quack === 'function'`.\n\nReal-world: a USB stick, a printer, and a webcam all have a \"plug me in and I work\" interface. Your computer doesn't care what they ARE, only that they can do the USB thing.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Duck typing 🦆: don't ask the object's CLASS — just call the method. If it acts like a duck, it IS a duck (as far as your code cares).",
+          "steps": [
+            {
+              "title": "Duck and Person both quack",
+              "instructions": "Totally unrelated classes — both define `quack()`. Call them both.",
+              "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\n\nclass PersonImitatingDuck {\n  quack() { return \"I'm a duck, I guess?\"; }\n}\n\nfor (const x of [new Duck(), new PersonImitatingDuck()]) {\n  console.log(x.quack());\n}\n",
+              "expectedOutput": "Quack!\nI'm a duck, I guess?",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Duck and Person both quack",
+              "instructions": "Totally unrelated classes — both define `quack()`. Call them both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nI'm a duck, I guess?",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A function that takes anything quacky",
+              "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.",
+              "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Frog {\n  quack() { return \"Ribbit (pretending to quack)\"; }\n}\n\nfunction makeItQuack(thing) {\n  return thing.quack();\n}\n\nconsole.log(makeItQuack(new Duck()));\nconsole.log(makeItQuack(new Frog()));\n",
+              "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A function that takes anything quacky",
+              "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Check before calling — typeof",
+              "instructions": "If you're not sure the object has the method, check `typeof` first.",
+              "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Rock {}\n\nfor (const x of [new Duck(), new Rock()]) {\n  if (typeof x.quack === \"function\") {\n    console.log(x.quack());\n  } else {\n    console.log(\"can't quack\");\n  }\n}\n",
+              "expectedOutput": "Quack!\ncan't quack",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Check before calling — typeof",
+              "instructions": "If you're not sure the object has the method, check `typeof` first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\ncan't quack",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "try/catch — handle missing methods",
+              "instructions": "Just try, catch errors. JS throws TypeError when you call a non-function.",
+              "starterCode": "class Duck {\n  quack() { return \"Quack!\"; }\n}\nclass Rock {}\n\nfor (const x of [new Duck(), new Rock()]) {\n  try {\n    console.log(x.quack());\n  } catch (e) {\n    console.log(\"nope\");\n  }\n}\n",
+              "expectedOutput": "Quack!\nnope",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: try/catch — handle missing methods",
+              "instructions": "Just try, catch errors. JS throws TypeError when you call a non-function.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nnope",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "media-player",
+          "title": "Polymorphism in action — Media Player",
+          "content": "# 🎵 Media Player\n\nReal-world polymorphism: a playlist app holds **songs, videos, podcasts** — all completely different inside but all playable. The user just clicks \"play next\" and the right thing happens.\n\nThis is the perfect job for polymorphism: every media item has a `play()` method that does its own thing. The playlist just loops and calls `play()` on each.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Media player 🎵 — every kind of media (song, video, podcast) has its own `play()`. Playlist just loops and calls `.play()`. Add a new type — no other code changes!",
+          "steps": [
+            {
+              "title": "Song, Video, Podcast",
+              "instructions": "Each class has a `play()` method that prints its own message.",
+              "starterCode": "class Song {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎵 Playing song:\", this.name); }\n}\n\nclass Video {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"📺 Playing video:\", this.name); }\n}\n\nclass Podcast {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎙️  Playing podcast:\", this.name); }\n}\n\nnew Song(\"Espresso\").play();\nnew Video(\"Cat falls off table\").play();\nnew Podcast(\"Tech Talk\").play();\n",
+              "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Song, Video, Podcast",
+              "instructions": "Each class has a `play()` method that prints its own message.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A mixed playlist",
+              "instructions": "Put them in one array and loop.",
+              "starterCode": "class Song {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎵\", this.n); }\n}\nclass Video {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"📺\", this.n); }\n}\nclass Podcast {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎙️ \", this.n); }\n}\n\nconst playlist = [new Song(\"Track A\"), new Video(\"Clip B\"), new Podcast(\"Ep C\"), new Song(\"Track D\")];\nfor (const item of playlist) {\n  item.play();\n}\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A mixed playlist",
+              "instructions": "Put them in one array and loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add a new media type — no other code changes",
+              "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.",
+              "starterCode": "class Song {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🎵\", this.n); }\n}\nclass Video {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"📺\", this.n); }\n}\nclass LiveStream {\n  constructor(n) { this.n = n; }\n  play() { console.log(\"🔴 LIVE:\", this.n); }\n}\n\nconst playlist = [new Song(\"A\"), new LiveStream(\"Big match\"), new Video(\"B\")];\nfor (const item of playlist) {\n  item.play();\n}\n",
+              "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add a new media type — no other code changes",
+              "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Inheritance + polymorphism",
+              "instructions": "All three could extend a common `Media` base — both worlds combined.",
+              "starterCode": "class Media {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"Playing\", this.name); }\n}\n\nclass Song extends Media {\n  play() { console.log(\"🎵\", this.name); }\n}\nclass Video extends Media {\n  play() { console.log(\"📺\", this.name); }\n}\n\nfor (const m of [new Song(\"Track A\"), new Video(\"Clip B\"), new Media(\"Mystery file\")]) {\n  m.play();\n}\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Inheritance + polymorphism",
+              "instructions": "All three could extend a common `Media` base — both worlds combined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "animal-sounds",
+          "title": "Animal Sounds",
+          "description": "# Animal Sounds\n\nSame call, different behaviour. For each animal name, return its sound: dog→`Woof`, cat→`Meow`, cow→`Moo`, duck→`Quack`. Anything else→`...`. Return the list of sounds.\n\n**Examples:**\n- `makeSounds([\"dog\", \"cat\", \"cow\"])` → `[\"Woof\", \"Meow\", \"Moo\"]`\n- `makeSounds([\"duck\", \"dog\"])` → `[\"Quack\", \"Woof\"]`\n- `makeSounds([\"fox\"])` → `[\"...\"]`\n\n_Implement the function `makeSounds` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function makeSounds(animals) {\n  // Map each animal to its sound.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "dog",
+                  "cat",
+                  "cow"
+                ]
+              ],
+              "expected": [
+                "Woof",
+                "Meow",
+                "Moo"
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "duck",
+                  "dog"
+                ]
+              ],
+              "expected": [
+                "Quack",
+                "Woof"
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "fox"
+                ]
+              ],
+              "expected": [
+                "..."
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "cow",
+                  "cow",
+                  "duck"
+                ]
+              ],
+              "expected": [
+                "Moo",
+                "Moo",
+                "Quack"
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "makeSounds",
+          "visibleTestCount": 3,
+          "topic": "polymorphism",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Look up an action",
+            "intro": "The challenge maps **animals → sounds**. Here's the same lookup-with-default for **traffic lights → actions**. 👇",
+            "summary": "**The idea:** a **lookup map** turns inputs into outputs, with a default.\n\n1. Keep a map from input → output.\n2. For each input, use its mapped value, or a default if it is missing.\n3. Collect the results.\n\nThe diagram shows the map. Same-call / different-result problems are all lookups.",
+            "segments": [
+              {
+                "code": "function trafficActions(colors) {",
+                "explanation": "Defines the function, taking a list of `colors`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "trafficActions",
+                  "inputs": [
+                    {
+                      "name": "colors",
+                      "shape": "[\"red\",\"green\"]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "list of actions"
+                }
+              },
+              {
+                "code": "  const actions = { red: \"Stop\", yellow: \"Slow\", green: \"Go\" };",
+                "explanation": "A lookup map from colour → action.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "lookup",
+                  "to": "{red:Stop, …}",
+                  "title": "colour → action map"
+                }
+              },
+              {
+                "code": "  const result = [];",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  for (const c of colors) {\n    if (c in actions) {\n      result.push(actions[c]);\n    } else {\n      result.push(\"?\");\n    }\n  }",
+                "explanation": "For each colour, use its mapped action, or `\"?\"` if it isn't in the map.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "red",
+                    "green"
+                  ],
+                  "label": "look up each colour"
+                }
+              },
+              {
+                "code": "  return result;\n}",
+                "explanation": "Return the list of actions.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[\"Stop\",\"Go\"]",
+                  "title": "actions"
+                }
+              }
+            ],
+            "description": "Given a list of colours, return each one's action — `red`→`Stop`, `yellow`→`Slow`, `green`→`Go`, anything else→`?`. e.g. `[\"red\",\"green\"]` → `[\"Stop\",\"Go\"]`."
+          }
+        }
+      ],
+      "quickReference": "# 🎭 Polymorphism — Quick Reference\n\n\"Many forms\" — the same method call doing different things depending on the object.\n\n---\n\n## 💡 The idea\n\nYou have a list of mixed shapes. You loop through and call `.area()` on each one. JavaScript figures out *which class's* `area` to run for each object. You don't write any `if (x instanceof …)` — that's polymorphism.\n\n```javascript\nfor (const shape of shapes) {\n  console.log(shape.area());     // works for Circle, Square, Triangle, …\n}\n```\n\n---\n\n## 🪞 Polymorphism via inheritance\n\nDefine a common method on a parent, override it on each child:\n\n```javascript\nclass Animal {\n  speak() { return \"some sound\"; }\n}\n\nclass Dog extends Animal {\n  speak() { return \"Woof!\"; }\n}\n\nclass Cat extends Animal {\n  speak() { return \"Meow!\"; }\n}\n\nfor (const a of [new Dog(), new Cat(), new Animal()]) {\n  console.log(a.speak());\n}\n// Woof!\n// Meow!\n// some sound\n```\n\nThe looping code didn't change when you added Cat. **Add a new animal — no other code is touched.** That's the magic.\n\n---\n\n## 🪞 Polymorphism without inheritance — duck typing\n\n> \"If it walks like a duck and quacks like a duck, treat it like a duck.\"\n\nJavaScript doesn't care about the *type*. It cares whether the object **has the method you're calling**.\n\n```javascript\nclass Duck {\n  quack() { return \"Quack!\"; }\n}\n\nclass Person {\n  quack() { return \"I'm a duck, I guess?\"; }\n}\n\nfunction makeItQuack(thing) {\n  return thing.quack();\n}\n\nconsole.log(makeItQuack(new Duck()));\nconsole.log(makeItQuack(new Person()));\n```\n\nNeither class inherits from the other. They just happen to both define `quack`. JavaScript is fine with that — its dynamic nature makes duck typing natural.\n\n---\n\n## 🛡️ Safe duck typing — feature-check or `try / catch`\n\nIf you're not sure the object has the method:\n\n```javascript\nclass Rock {}\nclass Duck {\n  quack() { return \"Quack!\"; }\n}\n\n// Option A — check first\nfor (const x of [new Duck(), new Rock()]) {\n  if (typeof x.quack === \"function\") {\n    console.log(x.quack());\n  } else {\n    console.log(\"can't quack\");\n  }\n}\n\n// Option B — try and recover\nfor (const x of [new Duck(), new Rock()]) {\n  try {\n    console.log(x.quack());\n  } catch (e) {\n    console.log(\"not a quacker\");\n  }\n}\n```\n\n`typeof x.quack === \"function\"` is the usual, cheap check.\n\n---\n\n## 🪞 A real example — media player\n\nEvery media kind has its own `play()`. The playlist just loops:\n\n```javascript\nclass Song {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎵\", this.name); }\n}\n\nclass Video {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"📺\", this.name); }\n}\n\nclass Podcast {\n  constructor(name) { this.name = name; }\n  play() { console.log(\"🎙️\", this.name); }\n}\n\nconst playlist = [new Song(\"Espresso\"), new Video(\"Cat clip\"), new Podcast(\"Tech Talk\")];\nfor (const item of playlist) {\n  item.play();\n}\n```\n\nAdd a new media type? Just give it a `play` method. The playlist loop never changes. This is the **Open/Closed Principle** at work — code is *open to extension, closed to modification*.\n\n---\n\n## ➕ Coercion hooks — JavaScript's take on \"operators\"\n\nUnlike Python, JavaScript has **no operator overloading** — you can't define a custom `+` or `==` on your class. What you *can* customise is how an object **coerces** to a primitive, via `toString()`, `valueOf()`, or `Symbol.toPrimitive`:\n\n```javascript\nclass Money {\n  constructor(amount) { this.amount = amount; }\n  valueOf() { return this.amount; }        // used in numeric context\n  toString() { return `$${this.amount}`; } // used in string context\n}\n\nconst a = new Money(50), b = new Money(30);\nconsole.log(a + b);          // 80   — valueOf kicks in, gives a number\nconsole.log(`${a}`);         // \"$50\" — toString kicks in\nconsole.log(a > b);          // true — compared via valueOf\n```\n\nNote `a + b` gives the **number** `80`, not a `Money` — JavaScript can't return your custom type from `+`. For real value-objects, write explicit methods instead:\n\n```javascript\nclass Money {\n  constructor(amount) { this.amount = amount; }\n  add(other) { return new Money(this.amount + other.amount); }\n  equals(other) { return this.amount === other.amount; }\n}\n\nconsole.log(new Money(50).add(new Money(30)).amount);  // 80\n```\n\n| Want… | JavaScript way |\n|---|---|\n| `+`, `*`, `<` on numbers | `valueOf()` (returns a number) |\n| string form | `toString()` |\n| full coercion control | `[Symbol.toPrimitive](hint)` |\n| add/compare *value objects* | explicit `.add()`, `.equals()` methods |\n\n---\n\n## 🛑 \"Abstract\" methods — force a polymorphic contract\n\nJavaScript has no `abstract` keyword, but you can make a base method **throw** so every child is forced to override it:\n\n```javascript\nclass Animal {\n  speak() {\n    throw new Error(\"Subclasses must implement speak()\");\n  }\n}\n\nclass Dog extends Animal {\n  speak() { return \"Woof\"; }\n}\n\nconsole.log(new Dog().speak());  // Woof\nnew Animal().speak();            // 💥 Error: Subclasses must implement speak()\n```\n\nUseful in larger codebases where you want to **enforce** a polymorphic interface.\n\n---\n\n## 🪤 Common gotchas\n\n- **Inconsistent return types**: if one `speak` returns a string and another `console.log`s directly, callers can't rely on polymorphism. Pick one shape.\n- **Confusing duck typing with inheritance** — both let you call the same method on different types; duck typing just doesn't need a shared parent.\n- **Expecting operator overloading** — `myObj + other` won't call a custom method; it coerces via `valueOf`/`toString`. Use named methods for value objects.\n- **`instanceof` everywhere defeats polymorphism** — trust the method.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Same method, different behaviour | override in each child |\n| No need for shared parent | duck typing — just define the method |\n| Safely call a maybe-missing method | `typeof x.fn === \"function\"` or `try / catch` |\n| Make `+`, `<` use a number | `valueOf()` |\n| Custom string form | `toString()` |\n| Add/compare value objects | explicit `.add()` / `.equals()` methods |\n| Force every subclass to implement | throw in the base method |"
+    },
+    {
+      "slug": "composition",
+      "title": "Module 6: Composition",
+      "description": "🧩 Has-a, not is-a. Car HAS-A Engine, Computer HAS-A CPU+RAM+Disk, School HAS classrooms with students. Often more flexible than inheritance.",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "has-a-vs-is-a",
+          "title": "Has-a vs Is-a",
+          "content": "# 🧩 Composition — has-a, not is-a\n\nInheritance says `Dog` **is-a** `Animal`. **Composition** says `Car` **has-a** `Engine`. Both are useful, but they're for different relationships.\n\n| Question | Use… |\n|---|---|\n| \"X is a kind of Y\" | inheritance (`class X extends Y`) |\n| \"X has a Y inside it\" | composition (Y stored as a property of X) |\n\nA Car *isn't* an Engine — it *contains* one. The engine can even be swapped out (replace petrol with electric) without re-designing the whole Car.\n\nComposition is often **more flexible** than inheritance. The advice \"prefer composition over inheritance\" is a real coding rule. 💡\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Has-a not is-a 🧩. Car HAS-A Engine. Dog IS-A Animal. Composition keeps parts swappable; inheritance is for true family ties.",
+          "steps": [
+            {
+              "title": "An Engine class",
+              "instructions": "Engine knows its horsepower.",
+              "starterCode": "class Engine {\n  constructor(hp) {\n    this.horsepower = hp;\n  }\n}\n\nconst e = new Engine(200);\nconsole.log(e.horsepower);\n",
+              "expectedOutput": "200",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: An Engine class",
+              "instructions": "Engine knows its horsepower.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "200",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A Car HAS an Engine",
+              "instructions": "Car stores an Engine object as a property.",
+              "starterCode": "class Engine {\n  constructor(hp) { this.horsepower = hp; }\n}\n\nclass Car {\n  constructor(name, engine) {\n    this.name = name;\n    this.engine = engine;       // composition!\n  }\n}\n\nconst myCar = new Car(\"Mini\", new Engine(150));\nconsole.log(myCar.name, \"—\", myCar.engine.horsepower, \"HP\");\n",
+              "expectedOutput": "Mini — 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A Car HAS an Engine",
+              "instructions": "Car stores an Engine object as a property.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Mini — 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Method that uses the contained part",
+              "instructions": "A Car method that asks its engine for power.",
+              "starterCode": "class Engine {\n  constructor(hp) { this.horsepower = hp; }\n}\nclass Car {\n  constructor(name, engine) {\n    this.name = name;\n    this.engine = engine;\n  }\n  describe() {\n    return this.name + \" with \" + this.engine.horsepower + \" HP\";\n  }\n}\n\nconsole.log(new Car(\"Mini\", new Engine(150)).describe());\n",
+              "expectedOutput": "Mini with 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Method that uses the contained part",
+              "instructions": "A Car method that asks its engine for power.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Mini with 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Swap the engine!",
+              "instructions": "Composition's superpower: replace a part without rebuilding the whole.",
+              "starterCode": "class Engine {\n  constructor(hp, kind = \"petrol\") {\n    this.horsepower = hp;\n    this.kind = kind;\n  }\n}\nclass Car {\n  constructor(name, engine) {\n    this.name = name;\n    this.engine = engine;\n  }\n}\n\nconst myCar = new Car(\"Mini\", new Engine(150, \"petrol\"));\nmyCar.engine = new Engine(250, \"electric\");   // 🔋 upgrade!\nconsole.log(myCar.engine.kind, myCar.engine.horsepower);\n",
+              "expectedOutput": "electric 250",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Swap the engine!",
+              "instructions": "Composition's superpower: replace a part without rebuilding the whole.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "electric 250",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "composing-complex",
+          "title": "Composing complex objects — a Computer",
+          "content": "# 💻 Build a Computer from parts\n\nA computer isn't just one thing — it's a CPU, RAM, a Disk, all working together. **Composition** is the natural way to model it: a `Computer` HAS a CPU, HAS RAM, HAS a Disk.\n\nThis is exactly how object code in real apps grows: small focused classes plugged together. Each part can be developed, tested, and improved on its own.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "A computer 💻 HAS a CPU, RAM and Disk — natural composition. Small classes plugged together, each easy to change on its own.",
+          "steps": [
+            {
+              "title": "Three small classes",
+              "instructions": "CPU, RAM, Disk — each knows one thing.",
+              "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nconsole.log(new CPU(3.2).ghz, new RAM(16).gb, new Disk(512).gb);\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Three small classes",
+              "instructions": "CPU, RAM, Disk — each knows one thing.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A Computer holds them all",
+              "instructions": "Computer composes CPU + RAM + Disk.",
+              "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n}\n\nconst pc = new Computer(new CPU(3.2), new RAM(16), new Disk(512));\nconsole.log(pc.cpu.ghz, pc.ram.gb, pc.disk.gb);\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A Computer holds them all",
+              "instructions": "Computer composes CPU + RAM + Disk.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A method that uses all parts",
+              "instructions": "`describe()` builds a string from all the parts.",
+              "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n  describe() {\n    return `${this.cpu.ghz}GHz, ${this.ram.gb}GB RAM, ${this.disk.gb}GB disk`;\n  }\n}\n\nconsole.log(new Computer(new CPU(3.2), new RAM(16), new Disk(512)).describe());\n",
+              "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A method that uses all parts",
+              "instructions": "`describe()` builds a string from all the parts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Build two configs from the same parts",
+              "instructions": "Same classes, different configurations. That's the power of composition.",
+              "starterCode": "class CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu; this.ram = ram; this.disk = disk;\n  }\n  describe() {\n    return `${this.cpu.ghz}GHz / ${this.ram.gb}GB / ${this.disk.gb}GB`;\n  }\n}\n\nconst budget = new Computer(new CPU(2.5), new RAM(8), new Disk(256));\nconst gaming = new Computer(new CPU(4.5), new RAM(32), new Disk(2048));\nconsole.log(budget.describe());\nconsole.log(gaming.describe());\n",
+              "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Build two configs from the same parts",
+              "instructions": "Same classes, different configurations. That's the power of composition.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "school-example",
+          "title": "A School example — composition all the way down",
+          "content": "# 🏫 A School example\n\nA `School` HAS classrooms. A `Classroom` HAS students. A `Student` HAS a name and a grade. Composition all the way down!\n\nReal apps work this way: small classes glued together by larger classes. Each level adds a bit of behaviour — a Student knows its own grade, a Classroom can compute its average, a School can count all students across every classroom.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "A School 🏫 HAS Classrooms HAS Students — composition all the way down. Each class does its own small job, the bigger ones glue them.",
+          "steps": [
+            {
+              "title": "Student class",
+              "instructions": "Student with name and grade.",
+              "starterCode": "class Student {\n  constructor(name, grade) {\n    this.name = name;\n    this.grade = grade;\n  }\n}\n\nconst s = new Student(\"Sam\", 88);\nconsole.log(s.name, s.grade);\n",
+              "expectedOutput": "Sam 88",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Student class",
+              "instructions": "Student with name and grade.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Sam 88",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Classroom holds students",
+              "instructions": "Classroom has an array of Students.",
+              "starterCode": "class Student {\n  constructor(name, grade) {\n    this.name = name;\n    this.grade = grade;\n  }\n}\n\nclass Classroom {\n  constructor(room) {\n    this.room = room;\n    this.students = [];\n  }\n  add(student) {\n    this.students.push(student);\n  }\n}\n\nconst c = new Classroom(\"A-101\");\nc.add(new Student(\"Sam\", 88));\nc.add(new Student(\"Lila\", 92));\nconsole.log(c.room, \"has\", c.students.length, \"students\");\n",
+              "expectedOutput": "A-101 has 2 students",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Classroom holds students",
+              "instructions": "Classroom has an array of Students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "A-101 has 2 students",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "School holds classrooms",
+              "instructions": "School with an array of Classroom objects.",
+              "starterCode": "class Student {\n  constructor(n, g) { this.name = n; this.grade = g; }\n}\nclass Classroom {\n  constructor(r) { this.room = r; this.students = []; }\n  add(s) { this.students.push(s); }\n}\nclass School {\n  constructor(name) { this.name = name; this.classrooms = []; }\n  add(c) { this.classrooms.push(c); }\n}\n\nconst sch = new School(\"Applity Academy\");\nconst c1 = new Classroom(\"A-101\"); c1.add(new Student(\"Sam\", 88));\nconst c2 = new Classroom(\"B-202\"); c2.add(new Student(\"Lila\", 92)); c2.add(new Student(\"Theo\", 75));\nsch.add(c1); sch.add(c2);\nconsole.log(sch.name, \"—\", sch.classrooms.length, \"classrooms\");\n",
+              "expectedOutput": "Applity Academy — 2 classrooms",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: School holds classrooms",
+              "instructions": "School with an array of Classroom objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Applity Academy — 2 classrooms",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Count all students across the whole school",
+              "instructions": "Method on School that loops through classrooms and totals students.",
+              "starterCode": "class Student {\n  constructor(n, g) { this.name = n; this.grade = g; }\n}\nclass Classroom {\n  constructor(r) { this.room = r; this.students = []; }\n  add(s) { this.students.push(s); }\n}\nclass School {\n  constructor(name) { this.name = name; this.classrooms = []; }\n  add(c) { this.classrooms.push(c); }\n  totalStudents() {\n    return this.classrooms.reduce((sum, c) => sum + c.students.length, 0);\n  }\n}\n\nconst sch = new School(\"Applity Academy\");\nfor (const room of [\"A-101\", \"B-202\", \"C-303\"]) {\n  const c = new Classroom(room);\n  for (const n of [\"Sam\", \"Lila\", \"Theo\"]) c.add(new Student(n, 90));\n  sch.add(c);\n}\nconsole.log(\"Total students:\", sch.totalStudents());\n",
+              "expectedOutput": "Total students: 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Count all students across the whole school",
+              "instructions": "Method on School that loops through classrooms and totals students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Total students: 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "computer-price",
+          "title": "Computer Price",
+          "description": "# Computer Price\n\nA computer **has** parts. Each part is `[\"name\", price]`. Return the total price of all parts.\n\n**Examples:**\n- `computerPrice([[\"cpu\", 200], [\"gpu\", 500]])` → `700`\n- `computerPrice([[\"ram\", 80], [\"ram\", 80], [\"ssd\", 120]])` → `280`\n- `computerPrice([])` → `0`\n\n_Implement the function `computerPrice` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function computerPrice(parts) {\n  // Total the part prices.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    200
+                  ],
+                  [
+                    "gpu",
+                    500
+                  ]
+                ]
+              ],
+              "expected": 700,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ssd",
+                    120
+                  ]
+                ]
+              ],
+              "expected": 280,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "case",
+                    60
+                  ]
+                ]
+              ],
+              "expected": 60,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    150
+                  ],
+                  [
+                    "gpu",
+                    0
+                  ],
+                  [
+                    "psu",
+                    90
+                  ]
+                ]
+              ],
+              "expected": 240,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "computerPrice",
+          "visibleTestCount": 3,
+          "topic": "composition",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Count expensive parts",
+            "intro": "The challenge **totals** a computer's part prices. Here's the same loop **counting** the expensive parts instead. 👇",
+            "summary": "**The idea:** read a field out of each record and **count by a condition**.\n\n1. Start a counter at 0.\n2. For each record, look at the field (here, the price).\n3. Count the ones over the threshold.\n\nThe highlighted cell in the diagram passed the test. Add the prices instead of counting to get a total.",
+            "segments": [
+              {
+                "code": "function countExpensive(parts, threshold) {",
+                "explanation": "Defines the function, taking a list of `parts` and a `threshold`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "countExpensive",
+                  "inputs": [
+                    {
+                      "name": "parts",
+                      "shape": "[[\"cpu\",200],…]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "threshold",
+                      "shape": "300",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "count"
+                }
+              },
+              {
+                "code": "  let count = 0;",
+                "explanation": "A counter starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "0",
+                  "label": "start at 0"
+                }
+              },
+              {
+                "code": "  for (const part of parts) {\n    const price = part[1];\n    if (price > threshold) {\n      count += 1;\n    }\n  }",
+                "explanation": "For each part, read its price; if it's above the threshold, count it.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "200",
+                    "500",
+                    "120"
+                  ],
+                  "highlight": [
+                    1
+                  ],
+                  "counter": "over 300: just 500"
+                }
+              },
+              {
+                "code": "  return count;\n}",
+                "explanation": "Return the count.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "1",
+                  "title": "how many over 300"
+                }
+              }
+            ],
+            "description": "Given parts `[name, price]` and a `threshold`, return how many cost more than the threshold. e.g. `([[\"cpu\",200],[\"gpu\",500]], 300)` → `1`."
+          }
+        }
+      ],
+      "quickReference": "# 🧩 Composition — Quick Reference\n\n\"Has-a\" relationships — building complex things from smaller things.\n\n---\n\n## 💡 The idea\n\nInheritance is **is-a**: a Dog IS-AN Animal. **Composition** is **has-a**: a Car HAS-AN Engine, a Computer HAS-A CPU + RAM + Disk, a School HAS Classrooms.\n\nYou build a bigger object by *storing other objects inside it as fields*. No inheritance, no complicated class hierarchy.\n\n---\n\n## 🪧 The simplest example\n\n```javascript\nclass Engine {\n  constructor(hp) {\n    this.horsepower = hp;\n  }\n}\n\nclass Car {\n  constructor(name, engine) {\n    this.name = name;\n    this.engine = engine;        // composition!\n  }\n}\n\nconst mini = new Car(\"Mini\", new Engine(150));\nconsole.log(mini.engine.horsepower);   // 150\n```\n\nThe Car HAS an Engine. It doesn't `extends Engine` (a Car is not a kind of Engine). The Engine is just *stored* as a field.\n\n---\n\n## ⚖️ Composition vs inheritance — which to use?\n\n| Question | Use |\n|---|---|\n| Is X a *kind of* Y? | inheritance |\n| Does X *contain* a Y? | composition |\n| Could X swap its Y for a different one later? | composition |\n| Do you only need a few methods from Y? | composition |\n\nThere's a famous coding rule: **\"prefer composition over inheritance\"**. Inheritance is rigid (a class `extends` exactly one parent, fixed at definition); composition is flexible (just swap the inner object).\n\n---\n\n## 🔄 The \"swap the engine\" benefit\n\nComposition lets you replace a part without rebuilding the whole:\n\n```javascript\nclass Engine {\n  constructor(hp, kind = \"petrol\") {\n    this.hp = hp;\n    this.kind = kind;\n  }\n}\n\nclass Car {\n  constructor(name, engine) {\n    this.name = name;\n    this.engine = engine;\n  }\n}\n\nconst myCar = new Car(\"Mini\", new Engine(150, \"petrol\"));\nmyCar.engine = new Engine(250, \"electric\");   // 🔋 instant upgrade\nconsole.log(myCar.engine.kind, myCar.engine.hp);\n```\n\nTry doing that with inheritance — you can't change a parent class at runtime.\n\n---\n\n## 🏗️ Composing complex objects\n\nA real example — a computer is built from parts:\n\n```javascript\nclass CPU {\n  constructor(ghz) { this.ghz = ghz; }\n}\nclass RAM {\n  constructor(gb) { this.gb = gb; }\n}\nclass Disk {\n  constructor(gb) { this.gb = gb; }\n}\n\nclass Computer {\n  constructor(cpu, ram, disk) {\n    this.cpu = cpu;\n    this.ram = ram;\n    this.disk = disk;\n  }\n  describe() {\n    return `${this.cpu.ghz}GHz / ${this.ram.gb}GB / ${this.disk.gb}GB`;\n  }\n}\n\nconsole.log(new Computer(new CPU(3.2), new RAM(16), new Disk(512)).describe());\n// 3.2GHz / 16GB / 512GB\n```\n\nEach part is its own little class. The big class just holds them and uses them.\n\n---\n\n## 🏫 Composition all the way down\n\n```javascript\nclass Student {\n  constructor(name, grade) {\n    this.name = name;\n    this.grade = grade;\n  }\n}\n\nclass Classroom {\n  constructor(room) {\n    this.room = room;\n    this.students = [];\n  }\n  add(student) {\n    this.students.push(student);\n  }\n}\n\nclass School {\n  constructor(name) {\n    this.name = name;\n    this.classrooms = [];\n  }\n  add(classroom) {\n    this.classrooms.push(classroom);\n  }\n  totalStudents() {\n    return this.classrooms.reduce((sum, c) => sum + c.students.length, 0);\n  }\n}\n```\n\n`School` → `Classroom` → `Student`. Three small classes, each does one thing. The big behaviour (count every student across the school) lives in the level that needs it.\n\n---\n\n## 🧺 Composition vs aggregation\n\nTwo flavours:\n\n- **Composition** — the parts can't exist without the whole. Killing the Car kills its Engine.\n- **Aggregation** — the parts are independent. A School \"has\" Students, but Students exist outside the School too.\n\nIn JavaScript both look the same in code — it's a *design distinction*. Mostly people just say \"composition.\"\n\n---\n\n## 💉 Dependency injection — pass dependencies in\n\nInstead of a class creating its own dependencies, pass them in. That's **dependency injection**, and it's a sibling of composition.\n\n```javascript\n// ❌ harder to test — the Car can ONLY ever have this exact engine\nclass Car {\n  constructor() {\n    this.engine = new Engine(150);   // creates its own\n  }\n}\n\n// ✅ flexible — caller decides which engine\nclass Car {\n  constructor(engine) {\n    this.engine = engine;            // accepts what's passed in\n  }\n}\n```\n\nThe second version is easier to test (pass a fake engine!) and easier to extend (any engine works).\n\n---\n\n## 🪞 Composition + polymorphism = real power\n\n```javascript\nclass GasEngine {\n  start() { return \"vroom\"; }\n}\nclass ElectricEngine {\n  start() { return \"hum\"; }\n}\n\nclass Car {\n  constructor(engine) {\n    this.engine = engine;\n  }\n  go() {\n    console.log(this.engine.start());\n  }\n}\n\nnew Car(new GasEngine()).go();       // vroom\nnew Car(new ElectricEngine()).go();  // hum\n```\n\nThe Car doesn't know which kind of engine it has — and doesn't need to. Both engines have a `start` method (duck typing!), so the Car just calls it. Polymorphism is the *interface*, composition is the *structure*.\n\n---\n\n## 🪤 Common gotchas\n\n- **Over-engineering** — don't break trivial classes into 5 pieces just because you can.\n- **Tight coupling** — if the bigger object pokes deep into its inner objects (`car.engine.cylinders.firstOne.size`), that's a smell. Add a method on Engine to keep the API clean.\n- **Hidden composition** — passing plain objects / arrays and converting them inside is composition in disguise but messier. If you find yourself doing it, make a real class.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | What |\n|---|---|\n| Composition | object HAS another object as a field |\n| Aggregation | composition where the part has independent life |\n| Dependency injection | pass dependencies in, don't construct them inside |\n| When to use vs inheritance | when \"has-a\" fits and you want flexibility |\n| When to combine with polymorphism | when the inner part has variants (gas vs electric engine) |\n| Famous rule | \"Prefer composition over inheritance\" |"
+    }
+  ]
+}

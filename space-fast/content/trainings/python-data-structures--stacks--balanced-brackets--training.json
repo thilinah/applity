@@ -1,0 +1,91 @@
+{
+  "uid": "zr_a3d1ab987276a39ac9dd",
+  "challengeId": "zr_d2b127287a08e83b751b",
+  "title": "Balanced parentheses",
+  "slug": "python-data-structures/stacks/balanced-brackets/training",
+  "language": "python",
+  "description": "Return `True` if every `(` in `s` has a matching `)` in the right order. e.g. `parensBalanced(\"(())\")` → `True`.",
+  "intro": "The challenge handles `()`, `[]` and `{}`. Here's the simpler **one-bracket** version so the stack idea is clear. 👇",
+  "summary": "**The idea:** matching pairs are a job for a **stack**.\n\n1. Keep a stack of unmatched openers.\n2. Push on an opening bracket.\n3. On a closing bracket, pop its partner — an empty stack means unbalanced.\n4. Balanced means the stack is empty at the end.\n\nThe diagram shows the stack growing and shrinking. The same push/pop idea extends to several bracket types with a small lookup.",
+  "segments": [
+    {
+      "code": "def parensBalanced(s):",
+      "explanation": "Defines `parensBalanced`, taking a string of round brackets.",
+      "visual": {
+        "kind": "function",
+        "name": "parensBalanced",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"(())\"",
+            "type": "text"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "    stack = []",
+      "explanation": "An empty **stack** for openers waiting to be closed.",
+      "visual": {
+        "kind": "stack",
+        "items": [],
+        "ok": false,
+        "note": "start with an empty stack"
+      }
+    },
+    {
+      "code": "    for ch in s:",
+      "explanation": "Read each bracket in turn.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "(",
+          "(",
+          ")",
+          ")"
+        ],
+        "highlight": [],
+        "title": "read each bracket"
+      }
+    },
+    {
+      "code": "        if ch == \"(\":\n            stack.append(ch)",
+      "explanation": "An opening bracket is **pushed** on.",
+      "visual": {
+        "kind": "stack",
+        "items": [
+          "(",
+          "("
+        ],
+        "ok": false,
+        "note": "push every \"(\"",
+        "action": "push"
+      }
+    },
+    {
+      "code": "        elif ch == \")\":\n            if not stack:\n                return False\n            stack.pop()",
+      "explanation": "A `)` must match an opener: empty stack → unbalanced; otherwise **pop** one off.",
+      "visual": {
+        "kind": "stack",
+        "items": [
+          "("
+        ],
+        "ok": false,
+        "note": "a \")\" pops the last \"(\"",
+        "action": "pop"
+      }
+    },
+    {
+      "code": "    return len(stack) == 0",
+      "explanation": "Empty stack at the end → every bracket matched.",
+      "visual": {
+        "kind": "stack",
+        "items": [],
+        "ok": true,
+        "note": "empty at the end → balanced ✓"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

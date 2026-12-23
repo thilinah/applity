@@ -1,0 +1,140 @@
+{
+  "uid": "zr_d4e7ec81a586c8729beb",
+  "moduleId": "zr_b233038d27f6618bb8bf",
+  "title": "Sets: unique values",
+  "slug": "python-common-functions/sets-and-tuples/sets-basics",
+  "content": "# Sets\n\nAn unordered collection of **unique** items. We print sorted because sets have no fixed order.",
+  "starterCode": "",
+  "coachTip": "`set(my_list)` is the idiomatic way to drop duplicates.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Dedup a list",
+      "instructions": "Turn `tags` into a set to drop duplicates, then print it sorted.\n\n**Expected output:**\n```\n['a', 'b', 'c']\n```",
+      "starterCode": "tags = [\"a\", \"b\", \"a\", \"c\", \"b\"]\n# Write your code here\n",
+      "expectedOutput": "['a', 'b', 'c']",
+      "hint": "sorted(set(tags))",
+      "codeCheck": {
+        "include": [
+          "set("
+        ],
+        "message": "Make sure your code actually uses `set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add to a set",
+      "instructions": "Add `3` to `s`, then print it sorted.\n\n**Expected output:**\n```\n[1, 2, 3]\n```",
+      "starterCode": "s = {1, 2}\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "s.add(3)",
+      "codeCheck": {
+        "include": [
+          ".add("
+        ],
+        "message": "Make sure your code actually uses `add` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Membership",
+      "instructions": "Print whether `\"admin\"` is in the set `allowed`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "allowed = {\"admin\", \"editor\"}\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "\"admin\" in allowed",
+      "codeCheck": {
+        "include": [
+          " in "
+        ],
+        "message": "Make sure your code actually uses `in` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count unique",
+      "instructions": "Print how many unique values are in `nums` using a set.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "nums = [1, 2, 2, 3, 3, 3]\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "len(set(nums))",
+      "codeCheck": {
+        "include": [
+          "set("
+        ],
+        "message": "Make sure your code actually uses `set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Discard a value",
+      "instructions": "Discard `2` from `s`, then print it sorted.\n\n**Expected output:**\n```\n[1, 3]\n```",
+      "starterCode": "s = {1, 2, 3}\n# Write your code here\n",
+      "expectedOutput": "[1, 3]",
+      "hint": "discard removes without erroring if absent.",
+      "codeCheck": {
+        "include": [
+          ".discard("
+        ],
+        "message": "Make sure your code actually uses `discard` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Union",
+      "instructions": "Print the sorted union of sets `a` and `b` using `|`.\n\n**Expected output:**\n```\n[1, 2, 3, 4]\n```",
+      "starterCode": "a = {1, 2, 3}\nb = {3, 4}\n# Write your code here\n",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "hint": "a | b is everything in either set.",
+      "codeCheck": {
+        "include": [
+          "|"
+        ],
+        "message": "Make sure your code actually uses `|` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Intersection",
+      "instructions": "Print the sorted intersection of `a` and `b` using `&`.\n\n**Expected output:**\n```\n[2, 3]\n```",
+      "starterCode": "a = {1, 2, 3}\nb = {2, 3, 4}\n# Write your code here\n",
+      "expectedOutput": "[2, 3]",
+      "hint": "a & b is only the shared items.",
+      "codeCheck": {
+        "include": [
+          "&"
+        ],
+        "message": "Make sure your code actually uses `&` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Difference",
+      "instructions": "Print the sorted difference `a - b`.\n\n**Expected output:**\n```\n[1, 2]\n```",
+      "starterCode": "a = {1, 2, 3}\nb = {3}\n# Write your code here\n",
+      "expectedOutput": "[1, 2]",
+      "hint": "a - b is items in a but not b.",
+      "codeCheck": {
+        "include": [
+          "-"
+        ],
+        "message": "Make sure your code actually uses `-` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

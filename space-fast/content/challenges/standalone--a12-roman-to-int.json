@@ -1,0 +1,48 @@
+{
+  "uid": "zr_ad6d62465438740bd941",
+  "moduleId": null,
+  "title": "Roman to integer",
+  "slug": "standalone/a12-roman-to-int",
+  "description": "Convert a Roman numeral string to an integer. Letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. A smaller numeral before a larger one is SUBTRACTED (IV = 4, IX = 9).\n\n**Examples:**\n- `roman_to_int(\"IX\") → 9`\n- `roman_to_int(\"MCMXCIV\") → 1994`\n\n_Implement the function `roman_to_int` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def roman_to_int(s):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "IX"
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        "MCMXCIV"
+      ],
+      "expected": 1994
+    },
+    {
+      "args": [
+        "III"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "LVIII"
+      ],
+      "expected": 58
+    },
+    {
+      "args": [
+        "MMXXVI"
+      ],
+      "expected": 2026
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 81,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "roman_to_int",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

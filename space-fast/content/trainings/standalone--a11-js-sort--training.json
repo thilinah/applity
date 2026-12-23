@@ -1,0 +1,39 @@
+{
+  "uid": "zr_9ba6b922e494305af2a8",
+  "challengeId": "zr_52b3499809a30e0e6da8",
+  "title": "Sort descending",
+  "slug": "standalone/a11-js-sort/training",
+  "language": "javascript",
+  "description": "Return `nums` sorted largest-first. e.g. `sortDesc([3, 1, 2])` → `[3, 2, 1]`.",
+  "intro": "The challenge sorts **ascending**. Here's **descending**. 👇",
+  "summary": "**The idea:** the **built-in sort** with a reversed order.\n\n1. Sort a copy largest-first and return it.\n\nThe default order sorts smallest-first.",
+  "segments": [
+    {
+      "code": "function sortDesc(nums) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "sortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[3, 1, 2]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "  return [...nums].sort((a, b) => b - a);\n}",
+      "explanation": "Copy, then sort with a `b - a` comparator (largest first).",
+      "visual": {
+        "kind": "transform",
+        "from": "[3, 1, 2]",
+        "to": "[3, 2, 1]",
+        "label": "sort descending"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

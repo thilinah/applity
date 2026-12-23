@@ -1,0 +1,53 @@
+{
+  "uid": "zr_0589e2bd2dd5ead3f357",
+  "moduleId": null,
+  "title": "Has a letter?",
+  "slug": "standalone/a9-contains-letter",
+  "description": "Return `True` if `s` contains the character `c`.\n\n**Examples:**\n- `contains(\"apple\", \"p\") → True`\n\n_Implement the function `contains` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def contains(s, c):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "apple",
+        "p"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "apple",
+        "z"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "",
+        "a"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "banana",
+        "a"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello",
+        "l"
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 40,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "contains",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_e38e11b1af9e4f3d5c91",
+  "moduleId": "zr_97acc9b48688da406232",
+  "title": "Has-a vs Is-a",
+  "slug": "python-object-oriented/composition/has-a-vs-is-a",
+  "content": "# 🧩 Composition — has-a, not is-a\n\nInheritance says `Dog` **is-a** `Animal`. **Composition** says `Car` **has-a** `Engine`. Both are useful, but they're for different relationships.\n\n| Question | Use… |\n|---|---|\n| \"X is a kind of Y\" | inheritance (`class X(Y)`) |\n| \"X has a Y inside it\" | composition (Y stored as an attribute of X) |\n\nA Car *isn't* an Engine — it *contains* one. The engine can even be swapped out (replace petrol with electric) without re-designing the whole Car.\n\nComposition is often **more flexible** than inheritance. The advice \"prefer composition over inheritance\" is a real coding rule. 💡\n",
+  "starterCode": "",
+  "coachTip": "Has-a not is-a 🧩. Car HAS-A Engine. Dog IS-A Animal. Composition keeps parts swappable; inheritance is for true family ties.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "An Engine class",
+      "instructions": "Engine knows its horsepower.",
+      "starterCode": "class Engine:\n    def __init__(self, hp):\n        self.horsepower = hp\n\ne = Engine(200)\nprint(e.horsepower)\n",
+      "expectedOutput": "200",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: An Engine class",
+      "instructions": "Engine knows its horsepower.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "200",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A Car HAS an Engine",
+      "instructions": "Car stores an Engine object as an attribute.",
+      "starterCode": "class Engine:\n    def __init__(self, hp): self.horsepower = hp\n\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name\n        self.engine = engine     # composition!\n\nmy_car = Car(\"Mini\", Engine(150))\nprint(my_car.name, \"—\", my_car.engine.horsepower, \"HP\")\n",
+      "expectedOutput": "Mini — 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A Car HAS an Engine",
+      "instructions": "Car stores an Engine object as an attribute.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Mini — 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Method that uses the contained part",
+      "instructions": "A Car method that asks its engine for power.",
+      "starterCode": "class Engine:\n    def __init__(self, hp): self.horsepower = hp\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name; self.engine = engine\n    def describe(self):\n        return self.name + \" with \" + str(self.engine.horsepower) + \" HP\"\n\nprint(Car(\"Mini\", Engine(150)).describe())\n",
+      "expectedOutput": "Mini with 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Method that uses the contained part",
+      "instructions": "A Car method that asks its engine for power.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Mini with 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Swap the engine!",
+      "instructions": "Composition's superpower: replace a part without rebuilding the whole.",
+      "starterCode": "class Engine:\n    def __init__(self, hp, kind=\"petrol\"):\n        self.horsepower = hp; self.kind = kind\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name; self.engine = engine\n\nmy_car = Car(\"Mini\", Engine(150, \"petrol\"))\nmy_car.engine = Engine(250, \"electric\")   # 🔋 upgrade!\nprint(my_car.engine.kind, my_car.engine.horsepower)\n",
+      "expectedOutput": "electric 250",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Swap the engine!",
+      "instructions": "Composition's superpower: replace a part without rebuilding the whole.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "electric 250",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

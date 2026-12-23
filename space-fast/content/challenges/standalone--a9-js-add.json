@@ -1,0 +1,53 @@
+{
+  "uid": "zr_34ad8e91069034de62d1",
+  "moduleId": null,
+  "title": "Add (JS)",
+  "slug": "standalone/a9-js-add",
+  "description": "Return the sum of `a` and `b`.\n\n**Examples:**\n- `add(2, 3) → 5`\n\n_Implement the function `add` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function add(a, b) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        2,
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        10,
+        4
+      ],
+      "expected": 14
+    },
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        -1,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        100,
+        250
+      ],
+      "expected": 350
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 31,
+  "language": "javascript",
+  "minAge": 9,
+  "functionName": "add",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

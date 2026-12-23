@@ -1,0 +1,153 @@
+{
+  "uid": "zr_b376c5d7bc11ac3cf02b",
+  "challengeId": "zr_772a81ac9a5fe632978e",
+  "title": "Search a sorted list",
+  "slug": "js-zero-to-algorithms/searching-and-sorting/binary-search/training",
+  "language": "javascript",
+  "description": "Given a sorted list `values` and a `target`, return `True` if present (binary search). e.g. `containsSorted([1,3,5,7,9], 5)` → `True`.",
+  "intro": "The challenge returns the *index* via binary search. Here's the same halving search returning just **true/false**. 👇",
+  "summary": "**The idea:** when data is **sorted**, throw away half the search each step (binary search).\n\n1. Track the live section with two markers (the whole list to start).\n2. Look at the middle.\n3. Match → done; too small → search the right half; too big → the left half.\n4. Repeat until the section is empty.\n\nThe shrinking band in the diagram halves each round — far faster than checking every item.",
+  "segments": [
+    {
+      "code": "function containsSorted(arr, target) {",
+      "explanation": "A **sorted** list `arr` and the `target` we're checking for.",
+      "visual": {
+        "kind": "function",
+        "name": "containsSorted",
+        "inputs": [
+          {
+            "name": "arr",
+            "shape": "[1, 3, 5, 7, 9]",
+            "type": "sorted list"
+          },
+          {
+            "name": "target",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "  let low = 0;\n  let high = arr.length - 1;",
+      "explanation": "Markers for the section still in play — the whole list to start.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "low": 0,
+        "high": 4,
+        "note": "search the whole list (low=0, high=4)"
+      }
+    },
+    {
+      "code": "  while (low <= high) {",
+      "explanation": "Keep going while a section remains.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "low": 0,
+        "high": 4,
+        "note": "keep going while low ≤ high"
+      }
+    },
+    {
+      "code": "    const mid = Math.floor((low + high) / 2);",
+      "explanation": "The middle index. `Math.floor` keeps it a whole number.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "low": 0,
+        "high": 4,
+        "mid": 2,
+        "note": "middle index = 2"
+      }
+    },
+    {
+      "code": "    if (arr[mid] === target) {\n      return true;\n    }",
+      "explanation": "Middle equals the target → it's here, return true.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "found": 2,
+        "note": "arr[2] = 5 = target → true"
+      }
+    },
+    {
+      "code": "    else if (arr[mid] < target) {\n      low = mid + 1;\n    }",
+      "explanation": "Middle too small → search the right half.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "low": 3,
+        "high": 4,
+        "mid": 2,
+        "note": "too small → search the right half"
+      }
+    },
+    {
+      "code": "    else {\n      high = mid - 1;\n    }\n  }",
+      "explanation": "Middle too big → search the left half.",
+      "visual": {
+        "kind": "bsearch",
+        "values": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "target": 5,
+        "low": 0,
+        "high": 1,
+        "mid": 2,
+        "note": "too big → search the left half"
+      }
+    },
+    {
+      "code": "  return false;\n}",
+      "explanation": "Section empty without a match → not present.",
+      "visual": {
+        "kind": "transform",
+        "from": "not found",
+        "to": "false"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

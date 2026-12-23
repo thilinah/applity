@@ -1,0 +1,100 @@
+{
+  "uid": "zr_9cdeed048f28a44ae7e0",
+  "moduleId": "zr_c6102f3043a7edbece4c",
+  "title": "Public vs private — hide the engine",
+  "slug": "python-object-oriented/encapsulation/public-vs-private",
+  "content": "# 🚗 Encapsulation — hide the engine\n\nWhen you drive a car, you don't reach into the engine — you use the **steering wheel, pedals, and indicators**. The engine is hidden because messing with it directly would break things.\n\nThat's **encapsulation**: keep the inner workings hidden, expose a clean *interface*.\n\nIn Python the convention is to prefix attributes with an underscore (`_balance`) to say *\"please don't touch this directly — go through the methods.\"* Python doesn't actually stop you (it's a polite agreement), but every Python coder respects it.\n\nWhy does it matter? Because if someone writes `account.balance = -9999`, your withdraw checks are bypassed and your bank is broken!\n",
+  "starterCode": "",
+  "coachTip": "Encapsulation = hide the internals 🚗. Like a car: you touch the steering wheel, not the engine. `_balance` means 'go through the methods'.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "The danger of public state",
+      "instructions": "When `balance` is public, anyone can break the rules.",
+      "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\nacct = BankAccount()\nacct.balance = -9999     # 😱 nothing stops this!\nprint(acct.balance)\n",
+      "expectedOutput": "-9999",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: The danger of public state",
+      "instructions": "When `balance` is public, anyone can break the rules.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "-9999",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Mark balance as \"internal\" with _",
+      "instructions": "Rename to `_balance` and add a `get_balance()` method.",
+      "starterCode": "class BankAccount:\n    def __init__(self):\n        self._balance = 0\n    def deposit(self, a): self._balance += a\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.deposit(100)\nprint(acct.get_balance())\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Mark balance as \"internal\" with _",
+      "instructions": "Rename to `_balance` and add a `get_balance()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A setter with validation",
+      "instructions": "Want to set the balance? Use a method that REJECTS negatives.",
+      "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def set_balance(self, amount):\n        if amount < 0:\n            print(\"Balance can't be negative!\")\n            return\n        self._balance = amount\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.set_balance(50)\nacct.set_balance(-100)\nprint(acct.get_balance())\n",
+      "expectedOutput": "Balance can't be negative!\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A setter with validation",
+      "instructions": "Want to set the balance? Use a method that REJECTS negatives.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Balance can't be negative!\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Method-only API",
+      "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.",
+      "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def deposit(self, a):\n        if a < 0: return\n        self._balance += a\n    def withdraw(self, a):\n        if a < 0 or a > self._balance: return\n        self._balance -= a\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(-50)        # rejected\nprint(acct.get_balance())\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Method-only API",
+      "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "uid": "zr_fd47eca81350df2507a8",
+  "moduleId": "zr_8d1b9083cf4ce7b4dfe5",
+  "title": "Pivot choice matters",
+  "slug": "php-sorting-algorithms/quick-sort/pivot-choice-matters",
+  "content": "# 🤔 Pivot choice matters\n\nWe always picked **the first element** as the pivot. That's the simplest choice, but it has a problem: if the array is already sorted, the pivot is always the smallest, and quick sort runs slower than bubble sort! 😱\n\nIn real code, pros pick the **middle** element, or a **random** one, to avoid this worst case. Let's try a couple of variations.\n",
+  "starterCode": "",
+  "coachTip": "Picking the wrong pivot is slow 🐢 — especially on sorted data! Real-world quick sort picks the middle or a random item to stay fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First-pivot on sorted input",
+      "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.",
+      "starterCode": "function quick_sort($nums) {\n    if (count($nums) <= 1) return $nums;\n    $pivot = $nums[0];\n    $rest = array_slice($nums, 1);\n    $smaller = array_values(array_filter($rest, fn($x) => $x < $pivot));\n    $bigger  = array_values(array_filter($rest, fn($x) => $x >= $pivot));\n    return array_merge(quick_sort($smaller), [$pivot], quick_sort($bigger));\n}\n\necho implode(\", \", quick_sort([1, 2, 3, 4, 5]));\n",
+      "expectedOutput": "1, 2, 3, 4, 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Middle pivot — better balance",
+      "instructions": "Picking the middle item splits the array more evenly. Same algorithm, just a different pivot.",
+      "starterCode": "function quick_sort($nums) {\n    if (count($nums) <= 1) return $nums;\n    $mid = intdiv(count($nums), 2);\n    $pivot = $nums[$mid];\n    $rest = array_merge(array_slice($nums, 0, $mid), array_slice($nums, $mid + 1));\n    $smaller = array_values(array_filter($rest, fn($x) => $x < $pivot));\n    $bigger  = array_values(array_filter($rest, fn($x) => $x >= $pivot));\n    return array_merge(quick_sort($smaller), [$pivot], quick_sort($bigger));\n}\n\necho implode(\", \", quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]));\n",
+      "expectedOutput": "1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Random pivot — always fast on average",
+      "instructions": "Pick a random pivot so an attacker can't feed you the worst-case input. PHP's `mt_srand` makes the random sequence reproducible.",
+      "starterCode": "mt_srand(0);   // makes the example reproducible\n\nfunction quick_sort($nums) {\n    if (count($nums) <= 1) return $nums;\n    $p = mt_rand(0, count($nums) - 1);\n    $pivot = $nums[$p];\n    $rest = array_merge(array_slice($nums, 0, $p), array_slice($nums, $p + 1));\n    $smaller = array_values(array_filter($rest, fn($x) => $x < $pivot));\n    $bigger  = array_values(array_filter($rest, fn($x) => $x >= $pivot));\n    return array_merge(quick_sort($smaller), [$pivot], quick_sort($bigger));\n}\n\necho implode(\", \", quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]));\n",
+      "expectedOutput": "1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

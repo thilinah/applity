@@ -1,0 +1,140 @@
+{
+  "uid": "zr_ac254a651d9c9ca7b39e",
+  "moduleId": "zr_b997ecf08409581957ff",
+  "title": "Splitting, joining and formatting",
+  "slug": "python-common-functions/strings/splitting-strings",
+  "content": "# From strings to lists and back\n\n`split` breaks text apart; `join` puts it together.",
+  "starterCode": "",
+  "coachTip": "`sep.join(list)` is the inverse of `text.split(sep)`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split on a comma",
+      "instructions": "Split `csv` on commas and print the resulting list.\n\n**Expected output:**\n```\n['red', 'green', 'blue']\n```",
+      "starterCode": "csv = \"red,green,blue\"\n# Write your code here\n",
+      "expectedOutput": "['red', 'green', 'blue']",
+      "hint": "csv.split(\",\")",
+      "codeCheck": {
+        "include": [
+          ".split("
+        ],
+        "message": "Make sure your code actually uses `split` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Split on spaces",
+      "instructions": "Split `sentence` into words (no argument splits on whitespace) and print the list.\n\n**Expected output:**\n```\n['learn', 'python', 'fast']\n```",
+      "starterCode": "sentence = \"learn python fast\"\n# Write your code here\n",
+      "expectedOutput": "['learn', 'python', 'fast']",
+      "hint": "sentence.split() with no argument.",
+      "codeCheck": {
+        "include": [
+          ".split("
+        ],
+        "message": "Make sure your code actually uses `split` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Join a list",
+      "instructions": "Join `words` with `-` between each and print the result.\n\n**Expected output:**\n```\nlearn-python-fast\n```",
+      "starterCode": "words = [\"learn\", \"python\", \"fast\"]\n# Write your code here\n",
+      "expectedOutput": "learn-python-fast",
+      "hint": "\"-\".join(words)",
+      "codeCheck": {
+        "include": [
+          ".join("
+        ],
+        "message": "Make sure your code actually uses `join` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Starts with?",
+      "instructions": "Print whether `url` starts with `\"https\"`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "url = \"https://example.com\"\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "url.startswith(\"https\")",
+      "codeCheck": {
+        "include": [
+          ".startswith("
+        ],
+        "message": "Make sure your code actually uses `startswith` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Ends with?",
+      "instructions": "Print whether `filename` ends with `\".pdf\"`.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "filename = \"report.pdf\"\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "filename.endswith(\".pdf\")",
+      "codeCheck": {
+        "include": [
+          ".endswith("
+        ],
+        "message": "Make sure your code actually uses `endswith` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Remove with replace",
+      "instructions": "Remove every space from `phone` by replacing `\" \"` with `\"\"`, then print it.\n\n**Expected output:**\n```\n07123456\n```",
+      "starterCode": "phone = \"07 123 456\"\n# Write your code here\n",
+      "expectedOutput": "07123456",
+      "hint": "replace(\" \", \"\") deletes the spaces.",
+      "codeCheck": {
+        "include": [
+          ".replace("
+        ],
+        "message": "Make sure your code actually uses `replace` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Format to 2 decimals",
+      "instructions": "Print `price` formatted to exactly 2 decimal places using an f-string.\n\n**Expected output:**\n```\n3.50\n```",
+      "starterCode": "price = 3.5\n# Write your code here\n",
+      "expectedOutput": "3.50",
+      "hint": "f\"{price:.2f}\" -> 3.50",
+      "codeCheck": {
+        "include": [
+          ":.2f"
+        ],
+        "message": "Make sure your code actually uses `:.2f` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Reverse a string",
+      "instructions": "Print `word` reversed using a slice with step `-1`.\n\n**Expected output:**\n```\ndesserts\n```",
+      "starterCode": "word = \"stressed\"\n# Write your code here\n",
+      "expectedOutput": "desserts",
+      "hint": "word[::-1] walks the string backwards.",
+      "codeCheck": {
+        "include": [
+          "[::-1]"
+        ],
+        "message": "Make sure your code actually uses `[::-1]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

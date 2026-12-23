@@ -1,0 +1,140 @@
+{
+  "uid": "zr_f1a12efde5b5eda56255",
+  "moduleId": "zr_8e349e64f60e486641d3",
+  "title": "Reduce and sort",
+  "slug": "php-common-functions/array-functions/reduce-sort",
+  "content": "# array_reduce and usort\n\nFold an array to one value, or reorder it with a custom comparison.",
+  "starterCode": "",
+  "coachTip": "`array_reduce` is the general tool behind sum, product, and custom folds.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Reduce to a sum",
+      "instructions": "Print the sum of `$nums` with `array_reduce`.\n\n**Expected output:**\n```\n20\n```",
+      "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "array_reduce($nums, fn($c, $n) => $c + $n, 0)",
+      "codeCheck": {
+        "include": [
+          "array_reduce("
+        ],
+        "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Reduce to a product",
+      "instructions": "Print the product of `$nums` with `array_reduce`.\n\n**Expected output:**\n```\n24\n```",
+      "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "start at 1 for a product",
+      "codeCheck": {
+        "include": [
+          "array_reduce("
+        ],
+        "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort by a key",
+      "instructions": "Sort `$words` by length with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[\"fig\",\"pear\",\"apple\"]\n```",
+      "starterCode": "$words = [\"pear\", \"fig\", \"apple\"];\n// Write your code here\n",
+      "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+      "hint": "usort with a comparator",
+      "codeCheck": {
+        "include": [
+          "usort("
+        ],
+        "message": "Make sure your code actually uses `usort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sort descending",
+      "instructions": "Sort `$nums` high-to-low with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[10,3,2]\n```",
+      "starterCode": "$nums = [3, 10, 2];\n// Write your code here\n",
+      "expectedOutput": "[10,3,2]",
+      "hint": "fn($a, $b) => $b - $a",
+      "codeCheck": {
+        "include": [
+          "usort("
+        ],
+        "message": "Make sure your code actually uses `usort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Smallest",
+      "instructions": "Print the smallest of `$nums` with `min`.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "min($nums)",
+      "codeCheck": {
+        "include": [
+          "min("
+        ],
+        "message": "Make sure your code actually uses `min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Largest",
+      "instructions": "Print the largest of `$nums` with `max`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "max($nums)",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse",
+      "instructions": "Print `array_reverse($nums)` as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+      "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[3,2,1]",
+      "hint": "array_reverse($nums)",
+      "codeCheck": {
+        "include": [
+          "array_reverse("
+        ],
+        "message": "Make sure your code actually uses `array_reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Join",
+      "instructions": "Print `$words` joined by `-` with `implode`.\n\n**Expected output:**\n```\nlearn-php-fast\n```",
+      "starterCode": "$words = [\"learn\", \"php\", \"fast\"];\n// Write your code here\n",
+      "expectedOutput": "learn-php-fast",
+      "hint": "implode(\"-\", $words)",
+      "codeCheck": {
+        "include": [
+          "implode("
+        ],
+        "message": "Make sure your code actually uses `implode` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

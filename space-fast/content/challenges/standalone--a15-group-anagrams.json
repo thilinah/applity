@@ -1,0 +1,92 @@
+{
+  "uid": "zr_3a2a9c49d2b2df4c7e16",
+  "moduleId": null,
+  "title": "Group anagrams",
+  "slug": "standalone/a15-group-anagrams",
+  "description": "Group words that are anagrams together. Return a list of groups (each group sorted alphabetically; outer list sorted by first word).\n\n**Examples:**\n- `group_anagrams([\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]) → [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]`\n\n_Implement the function `group_anagrams` in **Python**. Return the right value — don't print._",
+  "difficulty": "HARD",
+  "starterCode": "def group_anagrams(words):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "eat",
+          "tea",
+          "tan",
+          "ate",
+          "nat",
+          "bat"
+        ]
+      ],
+      "expected": [
+        [
+          "ate",
+          "eat",
+          "tea"
+        ],
+        [
+          "bat"
+        ],
+        [
+          "nat",
+          "tan"
+        ]
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          ""
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "abc",
+          "cba",
+          "xyz"
+        ]
+      ],
+      "expected": [
+        [
+          "abc",
+          "cba"
+        ],
+        [
+          "xyz"
+        ]
+      ]
+    }
+  ],
+  "maxScore": 120,
+  "sortOrder": 96,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "group_anagrams",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

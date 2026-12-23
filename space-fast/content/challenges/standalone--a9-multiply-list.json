@@ -1,0 +1,81 @@
+{
+  "uid": "zr_2e510cd0bb96985cd8a6",
+  "moduleId": null,
+  "title": "Multiply each",
+  "slug": "standalone/a9-multiply-list",
+  "description": "Return a NEW list where each number from `numbers` has been multiplied by `factor`.\n\n**Examples:**\n- `multiply_each([1,2,3], 10) → [10, 20, 30]`\n\n_Implement the function `multiply_each` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def multiply_each(numbers, factor):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        10
+      ],
+      "expected": [
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          4
+        ],
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -2,
+          -3
+        ],
+        -1
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 26,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "multiply_each",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

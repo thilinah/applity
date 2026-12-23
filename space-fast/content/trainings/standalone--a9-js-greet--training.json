@@ -1,0 +1,39 @@
+{
+  "uid": "zr_146dc91286ac3ece0cc2",
+  "challengeId": "zr_f6a1c10b7ce451e0d599",
+  "title": "Say goodbye",
+  "slug": "standalone/a9-js-greet/training",
+  "language": "javascript",
+  "description": "Return a goodbye `\"Bye, <name>!\"`. e.g. `farewell(\"Sam\")` → `\"Bye, Sam!\"`.",
+  "intro": "The challenge says **hello**. Here's a **goodbye** — same template literal. 👇",
+  "summary": "**The idea:** *fill in a template* with an f-string.\n\n1. Drop the name into the goodbye phrase and return.\n\nChange the words for a hello, a cheer, or any message.",
+  "segments": [
+    {
+      "code": "function farewell(name) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "farewell",
+        "inputs": [
+          {
+            "name": "name",
+            "shape": "\"Sam\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"Bye, Sam!\""
+      }
+    },
+    {
+      "code": "  return `Bye, ${name}!`;\n}",
+      "explanation": "A template literal slots the name in.",
+      "visual": {
+        "kind": "transform",
+        "from": "`Bye, ${name}!`",
+        "to": "\"Bye, Sam!\"",
+        "label": "name=\"Sam\""
+      }
+    }
+  ],
+  "sortOrder": 1
+}

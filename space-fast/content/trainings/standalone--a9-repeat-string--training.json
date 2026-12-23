@@ -1,0 +1,44 @@
+{
+  "uid": "zr_6a8ec7b0308ab706e4c0",
+  "challengeId": "zr_3e0636edc8cc29308b2d",
+  "title": "A list of copies",
+  "slug": "standalone/a9-repeat-string/training",
+  "language": "python",
+  "description": "Return a list with `n` copies of `item`. e.g. `repeatList(\"x\", 3)` → `[\"x\",\"x\",\"x\"]`.",
+  "intro": "The challenge repeats a **string** n times. Here's repeating into a **list**. 👇",
+  "summary": "**The idea:** repetition builds a list too.\n\n1. Make a list with n copies of the item.\n\nMultiplying a string instead repeats text.",
+  "segments": [
+    {
+      "code": "def repeatList(item, n):",
+      "explanation": "Defines the function, taking an item and a count.",
+      "visual": {
+        "kind": "function",
+        "name": "repeatList",
+        "inputs": [
+          {
+            "name": "item",
+            "shape": "\"x\"",
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "list of copies"
+      }
+    },
+    {
+      "code": "    return [item] * n",
+      "explanation": "`[item] * n` builds a list with n copies.",
+      "visual": {
+        "kind": "transform",
+        "from": "[item] * n",
+        "to": "[\"x\", \"x\", \"x\"]",
+        "label": "n copies"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

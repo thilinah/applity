@@ -1,0 +1,53 @@
+{
+  "uid": "zr_827799b354857a4a6349",
+  "moduleId": "zr_0f741e683e377657573e",
+  "title": "Even or Odd",
+  "slug": "python-adventures-kids/data-types-operators/is-even",
+  "description": "# Even or Odd\n\nReturn `true` if `n` is even, `false` if it is odd.\n\n**Examples:**\n- `isEven(4)` → `true`\n- `isEven(7)` → `false`\n- `isEven(0)` → `true`\n\n_Implement the function `isEven` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def isEven(n):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": true,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        99
+      ],
+      "expected": false,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "isEven",
+  "visibleTestCount": 3,
+  "topic": "operators"
+}

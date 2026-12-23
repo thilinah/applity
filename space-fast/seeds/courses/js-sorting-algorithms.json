@@ -1,0 +1,1989 @@
+{
+  "slug": "js-sorting-algorithms",
+  "title": "JavaScript: Sorting Algorithms",
+  "description": "Learn how computers put things in order with JavaScript. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
+  "language": "javascript",
+  "difficulty": "ADVANCED",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 20,
+  "minAge": 11,
+  "modules": [
+    {
+      "slug": "why-sort",
+      "title": "Module 1: Why Sort?",
+      "description": "🌟 Why sorting matters, plus a tour of JavaScript's built-in sort tools. Warm-up before we build the algorithms ourselves.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "sorting-in-real-life",
+          "title": "Sorting in real life",
+          "content": "# 📦 Sorting in real life\n\n## 🌟 Why bother?\n\nImagine your music app showed songs in a random order. Or your phone listed contacts not by name but by who-knows-what. You'd never find anything! 🤯\n\n**Sorting** is just putting things in order — alphabetical, numerical, biggest first, smallest first. Once a list is in order, you can scan it, find things, count things, and **make sense** of it.\n\nIn this lesson we'll just *look* at sorted vs unsorted data and meet JavaScript's quickest sort tool: `.sort()`.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Sorting puts things in order so you can find stuff fast 🔎. We're warming up — soon you'll write the algorithms yourself!",
+          "steps": [
+            {
+              "title": "A messy shopping list",
+              "instructions": "Run this — see how scattered the items look.",
+              "starterCode": "const items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\nconsole.log(JSON.stringify(items));\n",
+              "expectedOutput": "[\"milk\",\"apples\",\"bread\",\"cheese\",\"biscuits\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Sort the list alphabetically",
+              "instructions": "Call `items.sort()` to put them in alphabetical order, then print with `JSON.stringify`.",
+              "starterCode": "const items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\n// call items.sort() then console.log(JSON.stringify(items))\n",
+              "expectedOutput": "[\"apples\",\"biscuits\",\"bread\",\"cheese\",\"milk\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort numbers",
+              "instructions": "⚠️ JS's default sort is *alphabetical*, even on numbers! Pass a compare function `(a, b) => a - b` to sort smallest → biggest.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// nums.sort((a, b) => a - b);  then print as JSON.stringify\n",
+              "expectedOutput": "[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Biggest first",
+              "instructions": "Flip the compare to `(a, b) => b - a` for descending order.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// sort biggest-first then print\n",
+              "expectedOutput": "[9,8,5,3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "python-sort-tools",
+          "title": "JavaScript's sort tools",
+          "content": "# 🪄 JavaScript's sort tools\n\nJS gives you a few ways to sort, plus tricks to sort by anything you like.\n\n| Tool | What it does |\n|---|---|\n| `arr.sort(cmp)` | sorts in place (changes the original) and returns it |\n| `[...arr].sort(cmp)` | spread first to keep the original untouched |\n| `arr.sort((a, b) => f(a) - f(b))` | sort by anything — length, age, etc |\n\nUse `.sort()` when you're done with the original. Spread (`[...arr]`) when you want to keep both.\n\n⚠️ Without a compare function, JS sorts as strings — `[10, 2, 1].sort()` gives `[1, 10, 2]`! Always pass `(a, b) => a - b` for numbers.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Two flavours of sort 🧊: `.sort()` changes the array, `[...arr].sort()` gives you a copy. Pass a compare function to sort by *anything* you like.",
+          "steps": [
+            {
+              "title": "Spread to keep the original",
+              "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst sortedNums = [...nums].sort((a, b) => a - b);\n// print nums on one line, sortedNums on the next (use JSON.stringify)\n",
+              "expectedOutput": "[5,2,8,1,9,3]\n[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Sort by length",
+              "instructions": "Pass `(a, b) => a.length - b.length` to sort the words by length instead of alphabetically.",
+              "starterCode": "const words = [\"sun\", \"octopus\", \"cat\", \"tomato\"];\n// sort by length, then print as JSON.stringify\n",
+              "expectedOutput": "[\"sun\",\"cat\",\"tomato\",\"octopus\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort pairs by the second item",
+              "instructions": "Each item is a `[name, age]` pair. Sort by age (the index-1 item).",
+              "starterCode": "const people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// sort by p[1], then print as JSON.stringify\n// Tip: (a, b) => a[1] - b[1]\n",
+              "expectedOutput": "[[\"Lila\",9],[\"Sam\",12],[\"Theo\",15]]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Reverse-sort the same pairs",
+              "instructions": "Same compare trick, but flip it to `b[1] - a[1]` for oldest first.",
+              "starterCode": "const people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// sort by age, oldest first, then print as JSON.stringify\n",
+              "expectedOutput": "[[\"Theo\",15],[\"Sam\",12],[\"Lila\",9]]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "why-learn-algorithms",
+          "title": "Why learn the algorithms?",
+          "content": "# 🧠 Why learn the algorithms?\n\nJavaScript already sorts perfectly. So why bother building the algorithms ourselves?\n\n- 🏗️ **They teach you how to think.** Algorithm = recipe. Coding is just writing recipes.\n- 🪜 **They show how computers really work.** Every fast app uses these ideas.\n- 🏆 **They're a coder rite of passage.** Job interviews still ask about them.\n\nIn the next 5 modules you'll write **bubble**, **selection**, **insertion**, **merge** and **quick** sort with your own hands. By the end you'll *get* why \"fast\" really matters when there are a million items to sort.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "JS sorts for us 🪄 — but soon YOU'LL write each algorithm yourself. It's a coder rite of passage!",
+          "steps": [
+            {
+              "title": "A 100-number sort",
+              "instructions": "Run this. JS sorts 100 numbers in a blink — even though we have no idea HOW.",
+              "starterCode": "const nums = [];\nfor (let i = 100; i >= 1; i--) nums.push(i);   // 100 down to 1\nnums.sort((a, b) => a - b);\nconsole.log(JSON.stringify(nums.slice(0, 5)), \"...\", JSON.stringify(nums.slice(-5)));\n",
+              "expectedOutput": "[1,2,3,4,5] ... [96,97,98,99,100]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "A 1000-number sort",
+              "instructions": "Same trick with 1000 numbers. Still instant.",
+              "starterCode": "const nums = [];\nfor (let i = 1000; i >= 1; i--) nums.push(i);\nnums.sort((a, b) => a - b);\nconsole.log(nums.length, \"sorted; first:\", nums[0], \"last:\", nums[nums.length - 1]);\n",
+              "expectedOutput": "1000 sorted; first: 1 last: 1000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Preview: how many comparisons?",
+              "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.",
+              "starterCode": "const n = 1000;\nconst bubble = n * n;\nconst quick = n * 10;             // rough O(n log n) ≈ n × log2(n)\nconsole.log(bubble, \"vs\", quick);\n",
+              "expectedOutput": "1000000 vs 10000",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "why-sort",
+          "title": "Sort Descending",
+          "description": "# Sort Descending\n\nReturn `nums` sorted from **largest to smallest**. (You may use your language's built-in sort here.)\n\n**Examples:**\n- `sortDescending([5, 2, 9, 1, 5, 6])` → `[9, 6, 5, 5, 2, 1]`\n- `sortDescending([3, 3, 3])` → `[3, 3, 3]`\n- `sortDescending([42])` → `[42]`\n\n_Implement the function `sortDescending` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function sortDescending(nums) {\n  // Return nums sorted from largest to smallest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                9,
+                6,
+                5,
+                5,
+                2,
+                1
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                10,
+                4,
+                0,
+                -1,
+                -3
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "sortDescending",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Sort ascending",
+            "intro": "The challenge sorts **largest first** (built-in allowed). Here's the **ascending** version. 👇",
+            "summary": "**The idea:** lean on the **built-in sort** when allowed.\n\n1. Sort a copy of the list smallest-first and return it.\n\nThe diagram shows the unordered list becoming ordered. Ask for the reverse order to sort largest-first.",
+            "segments": [
+              {
+                "code": "function sortAscending(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "sortAscending",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "sorted list"
+                }
+              },
+              {
+                "code": "  return [...nums].sort((a, b) => a - b);\n}",
+                "explanation": "Use the built-in sort to order the numbers smallest → largest, and return them.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[1, 2, 5, 9]",
+                  "label": "built-in sort, ascending"
+                }
+              }
+            ],
+            "description": "Return `nums` sorted smallest-first. e.g. `sortAscending([3, 1, 2])` → `[1, 2, 3]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bubble-sort",
+      "title": "Module 2: Bubble Sort",
+      "description": "🫧 Compare neighbours and swap. The simplest sort — the biggest number \"bubbles\" to the end each pass.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "compare-and-swap",
+          "title": "Compare and swap",
+          "content": "# 🫧 Compare and swap\n\nBubble sort is built from **one tiny rule**: if two next-door numbers are in the wrong order, swap them.\n\nSo first we need two superpowers:\n- ⚖️ Compare two values\n- 🔄 Swap two values\n\nWe'll meet both in this lesson, then put them together in the next.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Bubble sort is built from one rule: compare two neighbours, swap if they're out of order 🫧. First let's learn the compare and the swap.",
+          "steps": [
+            {
+              "title": "Which is bigger?",
+              "instructions": "Print whether `a > b`. This is the question bubble sort asks at every step.",
+              "starterCode": "let a = 5;\nlet b = 2;\n// console.log whether a > b\n",
+              "expectedOutput": "true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Swap with a temp variable",
+              "instructions": "To swap two values the classic way you need a temporary holder. Use `let temp = a;`, then `a = b;`, then `b = temp;`.",
+              "starterCode": "let a = 5;\nlet b = 2;\n// swap a and b using a temp variable, then console.log(a, b)\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "JavaScript's magic swap",
+              "instructions": "JS has a beautiful one-liner using array destructuring: `[a, b] = [b, a];`. Try it.",
+              "starterCode": "let a = 5;\nlet b = 2;\n// do the one-line swap, then console.log(a, b)\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Swap two array items",
+              "instructions": "Same trick works on array positions: `[nums[0], nums[1]] = [nums[1], nums[0]];`.",
+              "starterCode": "const nums = [9, 4, 7];\n// swap the first two items, then console.log(JSON.stringify(nums))\n",
+              "expectedOutput": "[4,9,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "one-pass-bubble",
+          "title": "One pass through the list",
+          "content": "# 🚶 One pass through the list\n\nTime to walk through the array. We'll compare every neighbour pair and swap the out-of-order ones.\n\nAfter **one full pass** something cool happens: the **biggest number ends up at the very end**, like a big bubble rising to the top. After another pass, the second-biggest settles. And so on.\n\nThis lesson does one pass and then notices what one pass *doesn't* do.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "One pass through the list bubbles the biggest number to the end 🎈. But it takes more than one pass to sort everything — let's see why.",
+          "steps": [
+            {
+              "title": "Just the first pair",
+              "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the array.",
+              "starterCode": "const nums = [3, 1, 4, 2];\nif (nums[0] > nums[1]) {\n  [nums[0], nums[1]] = [nums[1], nums[0]];\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,3,4,2]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Walk every pair",
+              "instructions": "Loop `i` from 0 up to (but not including) `nums.length - 1` and swap each out-of-order pair. The biggest should land at the end.",
+              "starterCode": "const nums = [3, 1, 4, 2];\nfor (let i = 0; i < nums.length - 1; i++) {\n  if (nums[i] > nums[i + 1]) {\n    [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n  }\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,3,2,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Is the list sorted yet?",
+              "instructions": "Look at the previous output: `[1,3,2,4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!",
+              "starterCode": "const arr = [1, 3, 2, 4];\nconst sorted = [...arr].sort((a, b) => a - b);\nconsole.log(\"After one pass:\", JSON.stringify(arr));\nconsole.log(\"Sorted?\", JSON.stringify(arr) === JSON.stringify(sorted));\n",
+              "expectedOutput": "After one pass: [1,3,2,4]\nSorted? false",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Two passes",
+              "instructions": "Run two passes back-to-back. Print after each pass.",
+              "starterCode": "const nums = [3, 1, 4, 2];\nfor (let pass = 0; pass < 2; pass++) {           // two passes\n  for (let i = 0; i < nums.length - 1; i++) {\n    if (nums[i] > nums[i + 1]) {\n      [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n    }\n  }\n  console.log(JSON.stringify(nums));\n}\n",
+              "expectedOutput": "[1,3,2,4]\n[1,2,3,4]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "bubble-sort-full",
+          "title": "The full bubble sort",
+          "content": "# 🏗️ Build the full bubble sort\n\nTwo passes weren't enough for a 4-item list. In general, **n items** can take up to **n passes** to fully settle. So the trick is: wrap the inner loop in an outer loop that runs that many times.\n\nThen we bundle it into a function and call it a real algorithm. Finally we add a tiny optimisation: if no swaps happened in a pass, the list is already sorted — we can stop early. 🚀\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "The full bubble sort = outer loop × inner loop ⚙️. Then wrap in a function. Bonus: an 'early-exit' flag lets it skip work when the list is already sorted!",
+          "steps": [
+            {
+              "title": "Many passes — fully sorted",
+              "instructions": "Wrap the inner loop in an outer loop that runs `nums.length` times.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst n = nums.length;\nfor (let pass = 0; pass < n; pass++) {\n  for (let i = 0; i < n - 1; i++) {\n    if (nums[i] > nums[i + 1]) {\n      [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n    }\n  }\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Wrap it in a function",
+              "instructions": "Move the algorithm into `bubbleSort(nums)` and return the sorted array. Then call it.",
+              "starterCode": "function bubbleSort(nums) {\n  const n = nums.length;\n  for (let pass = 0; pass < n; pass++) {\n    for (let i = 0; i < n - 1; i++) {\n      if (nums[i] > nums[i + 1]) {\n        [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n      }\n    }\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(bubbleSort([7, 3, 1, 5, 2])));\n",
+              "expectedOutput": "[1,2,3,5,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Try it on another list",
+              "instructions": "Reuse the function with a different array.",
+              "starterCode": "function bubbleSort(nums) {\n  const n = nums.length;\n  for (let pass = 0; pass < n; pass++) {\n    for (let i = 0; i < n - 1; i++) {\n      if (nums[i] > nums[i + 1]) {\n        [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n      }\n    }\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(bubbleSort([4, 1, 9, 6, 2, 8, 5, 3, 7])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Smart bubble sort with early exit",
+              "instructions": "Add a `swapped` flag. If a pass made no swaps, the list is already sorted — `break` out early.",
+              "starterCode": "function bubbleSort(nums) {\n  const n = nums.length;\n  for (let pass = 0; pass < n; pass++) {\n    let swapped = false;\n    for (let i = 0; i < n - 1; i++) {\n      if (nums[i] > nums[i + 1]) {\n        [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n        swapped = true;\n      }\n    }\n    if (!swapped) break;\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(bubbleSort([1, 2, 3, 4, 5])));   // already sorted — only one pass!\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "bubble-sort",
+          "title": "Bubble Sort",
+          "description": "# Bubble Sort\n\nImplement **bubble sort**: return `nums` sorted from smallest to largest by repeatedly swapping adjacent out-of-order items.\n\n**Examples:**\n- `bubbleSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `bubbleSort([3, 3, 3])` → `[3, 3, 3]`\n- `bubbleSort([42])` → `[42]`\n\n_Implement the function `bubbleSort` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function bubbleSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "bubbleSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Bubble sort",
+            "intro": "The challenge is **bubble sort** (ascending). Here's the very same algorithm sorting **descending** — learn the swaps, then flip them. 👇",
+            "summary": "**The idea:** **bubble sort** repeatedly swaps out-of-order neighbours.\n\n1. Make repeated passes over the list.\n2. Compare each neighbour pair; swap when they are in the wrong order so the right value moves forward.\n3. After enough passes everything settles.\n\nThe diagram shows neighbours being compared and swapped. Flip the comparison to sort the other direction.",
+            "segments": [
+              {
+                "code": "function bubbleSortDesc(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "bubbleSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  const arr = [...nums];\n  const n = arr.length;",
+                "explanation": "Copy the list (don't change the original) and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for (let i = 0; i < n; i++) {",
+                "explanation": "Make repeated passes over the list.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "compare neighbours, pass by pass"
+                }
+              },
+              {
+                "code": "    for (let j = 0; j < n - 1 - i; j++) {\n      if (arr[j] < arr[j + 1]) {\n        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];\n      }\n    }\n  }",
+                "explanation": "Compare each pair of neighbours; if the left is **smaller**, swap them so the bigger moves left.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[j+1]",
+                  "op": "<",
+                  "win": "right",
+                  "result": "swap so the bigger is first"
+                }
+              },
+              {
+                "code": "  return arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using bubble sort. e.g. `bubbleSortDesc([5, 2, 4, 1, 3])` → `[5, 4, 3, 2, 1]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "selection-sort",
+      "title": "Module 3: Selection Sort",
+      "description": "🎯 Find the smallest each round and slide it to the front. Slow on big lists but uses fewer swaps than bubble sort.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "find-the-smallest",
+          "title": "Find the smallest",
+          "content": "# 🎯 Find the smallest\n\nSelection sort relies on one move: **find the smallest** and bring it to the front. So before we sort anything, let's learn how to *find* it.\n\nJavaScript has `Math.min(...arr)` built in. But the algorithm needs to do it manually, because that's how real algorithms work under the hood — and because once we know the **position** of the smallest, we can swap it.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Selection sort starts with finding the smallest 🎯. JS has `Math.min`, but we'll also do it by hand because the algorithm needs the INDEX, not just the value.",
+          "steps": [
+            {
+              "title": "Use Math.min",
+              "instructions": "Print the smallest number in the array using `Math.min(...nums)`.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// print the smallest\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Find its position",
+              "instructions": "Use `nums.indexOf(...)` to print *where* the smallest is.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// print the index of the smallest (use indexOf + Math.min)\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Find smallest by hand",
+              "instructions": "Real algorithms don't use built-ins. Loop and track the smallest position yourself.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nlet smallestPos = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) {\n    smallestPos = i;\n  }\n}\nconsole.log(smallestPos);\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Find smallest in a section",
+              "instructions": "Start at index 2 instead of 0 — find the smallest of what's left from there.",
+              "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 2;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) {\n    smallestPos = i;\n  }\n}\nconsole.log(smallestPos);\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "move-and-repeat",
+          "title": "Move and repeat",
+          "content": "# 🔁 Move and repeat\n\nNow we put it together. Round 1: find the smallest, swap it to position 0. Round 2: find the smallest of what's *left* (from position 1 onwards), swap it to position 1. Round 3: ... and so on.\n\nAfter n rounds the list is sorted!\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Find the smallest, swap it to the front, then repeat for the rest 🔁. After n rounds, the list is sorted.",
+          "steps": [
+            {
+              "title": "Round 1: smallest to position 0",
+              "instructions": "Find smallest, swap with index 0, print.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nlet smallestPos = 0;\nfor (let i = 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[0], nums[smallestPos]] = [nums[smallestPos], nums[0]];\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,8,5,9,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Round 2: smallest of rest to position 1",
+              "instructions": "After round 1 the list is `[1,2,8,5,9,3]`. Find smallest from index 1 onwards, swap with index 1.",
+              "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 1;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,8,5,9,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Round 3 — see the pattern",
+              "instructions": "Now from index 2. Notice the same code with `start = 2`.",
+              "starterCode": "const nums = [1, 2, 8, 5, 9, 3];\nconst start = 2;\nlet smallestPos = start;\nfor (let i = start + 1; i < nums.length; i++) {\n  if (nums[i] < nums[smallestPos]) smallestPos = i;\n}\n[nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,3,5,9,8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Wrap rounds in a loop",
+              "instructions": "The `start` value goes 0, 1, 2, ... — a `for` loop! Run the whole thing.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst n = nums.length;\nfor (let start = 0; start < n; start++) {\n  let smallestPos = start;\n  for (let i = start + 1; i < n; i++) {\n    if (nums[i] < nums[smallestPos]) smallestPos = i;\n  }\n  [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "selection-sort-full",
+          "title": "The full selection sort",
+          "content": "# 🏆 Build the full selection sort\n\nYou already have all the pieces! Now we wrap them in a function. Bonus: a tiny tweak lets you sort **descending** by flipping the comparison from `<` to `>`.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "All the pieces are ready — wrap them in `selectionSort()` 📦. Flip `<` to `>` and you've got descending sort for free.",
+          "steps": [
+            {
+              "title": "Write selectionSort()",
+              "instructions": "Bundle the algorithm into a function and return the sorted array.",
+              "starterCode": "function selectionSort(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let smallestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] < nums[smallestPos]) smallestPos = i;\n    }\n    [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSort([7, 3, 1, 5, 2])));\n",
+              "expectedOutput": "[1,2,3,5,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Test on a longer list",
+              "instructions": "Same function, longer array.",
+              "starterCode": "function selectionSort(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let smallestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] < nums[smallestPos]) smallestPos = i;\n    }\n    [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSort([6, 1, 8, 3, 9, 2, 7, 4, 5])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort descending",
+              "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.",
+              "starterCode": "function selectionSortDesc(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let largestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] > nums[largestPos]) largestPos = i;\n    }\n    [nums[start], nums[largestPos]] = [nums[largestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSortDesc([7, 3, 1, 5, 2])));\n",
+              "expectedOutput": "[7,5,3,2,1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "selection-sort",
+          "title": "Selection Sort",
+          "description": "# Selection Sort\n\nImplement **selection sort**: repeatedly find the smallest remaining item and place it next. Return the sorted list.\n\n**Examples:**\n- `selectionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `selectionSort([3, 3, 3])` → `[3, 3, 3]`\n- `selectionSort([42])` → `[42]`\n\n_Implement the function `selectionSort` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function selectionSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "selectionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Selection sort",
+            "intro": "The challenge is **selection sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **selection sort** places one extreme at a time.\n\n1. For each position, scan the rest for the best remaining value.\n2. Swap it into that position.\n3. Move on.\n\nThe diagram shows positions filled left to right. Search for the opposite extreme to flip the sort direction.",
+            "segments": [
+              {
+                "code": "function selectionSortDesc(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "selectionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  const arr = [...nums];\n  const n = arr.length;",
+                "explanation": "Copy the list and note its length.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for (let i = 0; i < n; i++) {\n    let best = i;",
+                "explanation": "For each position, assume the current index holds the best (largest).",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "fill positions left → right"
+                }
+              },
+              {
+                "code": "    for (let j = i + 1; j < n; j++) {\n      if (arr[j] > arr[best]) {\n        best = j;\n      }\n    }",
+                "explanation": "Scan the rest; if something is **larger**, remember its index.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "arr[j]",
+                  "right": "arr[best]",
+                  "op": ">",
+                  "win": "left",
+                  "result": "track the largest"
+                }
+              },
+              {
+                "code": "    [arr[i], arr[best]] = [arr[best], arr[i]];\n  }",
+                "explanation": "Swap the largest found into the current position.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "largest",
+                  "to": "→ front",
+                  "label": "place it next"
+                }
+              },
+              {
+                "code": "  return arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using selection sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "insertion-sort",
+      "title": "Module 4: Insertion Sort",
+      "description": "✋ Grow a sorted part one item at a time. Like sorting cards in your hand — slide each new card into the right spot.",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "card-player-idea",
+          "title": "The card player's idea",
+          "content": "# ✋ The card player's idea\n\nPicture someone dealing you cards one at a time. As each card arrives, you slide it into the right place among the cards already in your hand. The \"hand\" stays sorted the whole time.\n\nThat's **insertion sort**. We treat the start of the array as our \"sorted hand\" and slot the rest in, one at a time.\n\nThis lesson practises *inserting into an already-sorted array* — the core trick.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Insertion sort = sorting cards in your hand ✋. Slide each new card into the right place among the sorted ones.",
+          "steps": [
+            {
+              "title": "Insert a card into a 1-card hand",
+              "instructions": "Your hand has just `[5]`. A `2` arrives. Insert so it stays sorted.",
+              "starterCode": "const hand = [5];\nconst newCard = 2;\n// insert newCard so hand stays sorted, then console.log(JSON.stringify(hand))\n",
+              "expectedOutput": "[2,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Insert into a 3-card hand",
+              "instructions": "Sorted hand `[1, 4, 7]`, new `5`. Use `hand.splice(index, 0, value)` to place it.",
+              "starterCode": "const hand = [1, 4, 7];\nconst newCard = 5;\n// Tip: find the right index, then hand.splice(index, 0, newCard)\nconsole.log(JSON.stringify(hand));\n",
+              "expectedOutput": "[1,4,5,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Where does it go?",
+              "instructions": "Print the index where `5` should land in `[1, 4, 7, 9]`. (Hint: count how many items are < 5.)",
+              "starterCode": "const hand = [1, 4, 7, 9];\nconst newCard = 5;\n// print the index where newCard belongs\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        },
+        {
+          "slug": "shift-right-pattern",
+          "title": "The shift-right pattern",
+          "content": "# ➡️ The shift-right pattern\n\nJS's `.splice()` is doing a lot of work for us behind the scenes. To understand the real algorithm we'll do it by hand: **shift the bigger numbers right** to make room, then drop the new value into the gap.\n\nThis is the engine room of insertion sort. Once you've done it for one card, you do it for every card.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "To insert without `.splice()` we shift the big numbers right one slot ➡️, then drop the new value into the gap.",
+          "steps": [
+            {
+              "title": "Shift one item right",
+              "instructions": "Position 4 is empty (`0`). Copy `nums[3]` into `nums[4]` to shift it right. Print.",
+              "starterCode": "const nums = [1, 4, 7, 9, 0];   // last slot is a placeholder\nnums[4] = nums[3];\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,4,7,9,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Shift only the bigger ones",
+              "instructions": "Walk left from the end. While the item is bigger than 5, shift it right.",
+              "starterCode": "const nums = [1, 4, 7, 9, 0];   // placeholder at end\nconst newValue = 5;\nlet i = 3;\nwhile (i >= 0 && nums[i] > newValue) {\n  nums[i + 1] = nums[i];\n  i -= 1;\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,4,7,7,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Drop the new value in",
+              "instructions": "After the loop, `i + 1` is the gap. Put `newValue` there.",
+              "starterCode": "const nums = [1, 4, 7, 9, 0];\nconst newValue = 5;\nlet i = 3;\nwhile (i >= 0 && nums[i] > newValue) {\n  nums[i + 1] = nums[i];\n  i -= 1;\n}\nnums[i + 1] = newValue;\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,4,5,7,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Do the same on a tiny list",
+              "instructions": "Treat `nums[0]` as already sorted. Insert `nums[1]` into the right spot.",
+              "starterCode": "const nums = [3, 1];\nconst current = nums[1];\nlet i = 0;\nwhile (i >= 0 && nums[i] > current) {\n  nums[i + 1] = nums[i];\n  i -= 1;\n}\nnums[i + 1] = current;\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "insertion-sort-full",
+          "title": "The full insertion sort",
+          "content": "# 🏗️ Build the full insertion sort\n\nYou have the inner trick. Now apply it to every position from 1 onward. Position 0 is \"already sorted\" (a list of one is trivially sorted).\n\nInsertion sort has a superpower: it's **really fast on nearly-sorted data**. That's why real-world sorting code often uses it for small or almost-sorted pieces inside fancier algorithms.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Wrap the shift-and-drop in an outer loop and you've got insertion sort 🎯. Bonus: it's the fastest classic sort for *nearly-sorted* lists.",
+          "steps": [
+            {
+              "title": "The outer loop",
+              "instructions": "Walk `pos` from 1 to the end. For each, insert `nums[pos]` into the sorted left.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nfor (let pos = 1; pos < nums.length; pos++) {\n  const current = nums[pos];\n  let i = pos - 1;\n  while (i >= 0 && nums[i] > current) {\n    nums[i + 1] = nums[i];\n    i -= 1;\n  }\n  nums[i + 1] = current;\n}\nconsole.log(JSON.stringify(nums));\n",
+              "expectedOutput": "[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Wrap it in a function",
+              "instructions": "Move it into `insertionSort(nums)` and return the sorted array.",
+              "starterCode": "function insertionSort(nums) {\n  for (let pos = 1; pos < nums.length; pos++) {\n    const current = nums[pos];\n    let i = pos - 1;\n    while (i >= 0 && nums[i] > current) {\n      nums[i + 1] = nums[i];\n      i -= 1;\n    }\n    nums[i + 1] = current;\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(insertionSort([4, 1, 3, 2, 5])));\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Try a longer list",
+              "instructions": "Same function, more items.",
+              "starterCode": "function insertionSort(nums) {\n  for (let pos = 1; pos < nums.length; pos++) {\n    const current = nums[pos];\n    let i = pos - 1;\n    while (i >= 0 && nums[i] > current) {\n      nums[i + 1] = nums[i];\n      i -= 1;\n    }\n    nums[i + 1] = current;\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(insertionSort([9, 4, 7, 1, 8, 3, 2, 6, 5])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Watch it FLY on a sorted list",
+              "instructions": "On `[1, 2, 3, 4, 5]`, the inner `while` never runs — each step exits immediately. That's why insertion sort is fast on near-sorted data.",
+              "starterCode": "function insertionSort(nums) {\n  let work = 0;\n  for (let pos = 1; pos < nums.length; pos++) {\n    const current = nums[pos];\n    let i = pos - 1;\n    while (i >= 0 && nums[i] > current) {\n      nums[i + 1] = nums[i];\n      i -= 1;\n      work += 1;\n    }\n    nums[i + 1] = current;\n  }\n  return { sorted: nums, work };\n}\n\nconst { sorted, work } = insertionSort([1, 2, 3, 4, 5]);\nconsole.log(JSON.stringify(sorted), \"— shifts:\", work);\n",
+              "expectedOutput": "[1,2,3,4,5] — shifts: 0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "insertion-sort",
+          "title": "Insertion Sort",
+          "description": "# Insertion Sort\n\nImplement **insertion sort**: build the sorted list one item at a time, inserting each into place. Return the sorted list.\n\n**Examples:**\n- `insertionSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `insertionSort([3, 3, 3])` → `[3, 3, 3]`\n- `insertionSort([42])` → `[42]`\n\n_Implement the function `insertionSort` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function insertionSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "insertionSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Insertion sort",
+            "intro": "The challenge is **insertion sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+            "summary": "**The idea:** **insertion sort** grows a sorted part one item at a time.\n\n1. Take each item as a key.\n2. Shift the already-sorted items aside until the key's slot appears.\n3. Drop the key in.\n\nThe diagram shows items being inserted in order. Reverse the shift condition to sort the other way.",
+            "segments": [
+              {
+                "code": "function insertionSortDesc(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "insertionSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  const arr = [...nums];",
+                "explanation": "Copy the list to work on.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "copy of nums",
+                  "label": "work on a copy"
+                }
+              },
+              {
+                "code": "  for (let i = 1; i < arr.length; i++) {\n    const key = arr[i];\n    let j = i - 1;",
+                "explanation": "Take each item (the `key`) and look at the sorted part to its left.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    5,
+                    2,
+                    9,
+                    1
+                  ],
+                  "label": "insert items one by one"
+                }
+              },
+              {
+                "code": "    while (j >= 0 && arr[j] < key) {\n      arr[j + 1] = arr[j];\n      j -= 1;\n    }",
+                "explanation": "Shift items right while they are **smaller** than the key (so bigger stays left).",
+                "visual": {
+                  "kind": "transform",
+                  "from": "shift",
+                  "to": "while arr[j] < key",
+                  "label": "make room for the key"
+                }
+              },
+              {
+                "code": "    arr[j + 1] = key;\n  }",
+                "explanation": "Drop the key into the gap.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "key",
+                  "to": "→ slot",
+                  "label": "drop it in place"
+                }
+              },
+              {
+                "code": "  return arr;\n}",
+                "explanation": "Return the sorted copy.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "arr",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using insertion sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "merge-sort",
+      "title": "Module 5: Merge Sort",
+      "description": "🪓 Divide and conquer. Split the array in half, sort each half, then merge them. Much faster than bubble sort on big arrays!",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "divide-and-conquer",
+          "title": "Divide and conquer",
+          "content": "# ⚔️ Divide and conquer\n\nBubble, selection, insertion — they all compare next-door items. Merge sort uses a completely different idea: **break the problem in half, sort each half, then merge them back together.**\n\nThis trick is called **divide and conquer** and it's *much* faster on big lists. The first step is just splitting. Sounds easy — and it is!\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Merge sort splits the list in half, sorts each half, then merges them back ⚔️. Step 1: just split.",
+          "steps": [
+            {
+              "title": "Split in half",
+              "instructions": "Use `Math.floor` and `slice` to find the midpoint. Print left then right on separate lines.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst mid = Math.floor(nums.length / 2);\nconst left = nums.slice(0, mid);\nconst right = nums.slice(mid);\nconsole.log(JSON.stringify(left));\nconsole.log(JSON.stringify(right));\n",
+              "expectedOutput": "[5,2,8]\n[1,9,3]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Split an odd-length list",
+              "instructions": "What happens with 7 items? `Math.floor` rounds down, so right is one bigger.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3, 7];\nconst mid = Math.floor(nums.length / 2);\nconsole.log(JSON.stringify(nums.slice(0, mid)));\nconsole.log(JSON.stringify(nums.slice(mid)));\n",
+              "expectedOutput": "[5,2,8]\n[1,9,3,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Split again — and again",
+              "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.",
+              "starterCode": "const nums = [5, 2, 8, 1];\nconst mid = Math.floor(nums.length / 2);\nconst left = nums.slice(0, mid);\nconst right = nums.slice(mid);\nconsole.log(JSON.stringify(left.slice(0, 1)), JSON.stringify(left.slice(1)), JSON.stringify(right.slice(0, 1)), JSON.stringify(right.slice(1)));\n",
+              "expectedOutput": "[5] [2] [8] [1]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "When can we stop splitting?",
+              "instructions": "An array of length 1 is *already sorted*! That's where the splitting stops. Print which arrays in `[[5], [2], [8], [1]]` are already sorted.",
+              "starterCode": "const pieces = [[5], [2], [8], [1]];\nfor (const p of pieces) {\n  console.log(JSON.stringify(p), \"sorted?\", p.length <= 1);\n}\n",
+              "expectedOutput": "[5] sorted? true\n[2] sorted? true\n[8] sorted? true\n[1] sorted? true",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "the-merge-step",
+          "title": "The merge step",
+          "content": "# 🔗 The merge step\n\nSplitting was easy. The clever part is **merging** two already-sorted arrays back into one sorted array.\n\nThe trick: use **two pointers**, one on each array. Compare the items they point at, pick the smaller, advance that pointer. Repeat until one array runs out — then add the leftovers from the other.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Merge takes two already-sorted arrays and weaves them into one sorted array 🔗. Use two pointers and compare the front of each.",
+          "steps": [
+            {
+              "title": "Trying with concat",
+              "instructions": "Could we just glue the two halves together with `concat`? Let's see — it doesn't actually sort them!",
+              "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconsole.log(JSON.stringify(left.concat(right)));\n",
+              "expectedOutput": "[1,4,7,2,3,8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Two-pointer merge",
+              "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.",
+              "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconst merged = [];\nlet i = 0, j = 0;\nwhile (i < left.length && j < right.length) {\n  if (left[i] <= right[j]) {\n    merged.push(left[i]);\n    i += 1;\n  } else {\n    merged.push(right[j]);\n    j += 1;\n  }\n}\nconsole.log(JSON.stringify(merged));\n",
+              "expectedOutput": "[1,2,3,4,7]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Add the leftovers",
+              "instructions": "One array runs out before the other. Add whatever's left.",
+              "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconst merged = [];\nlet i = 0, j = 0;\nwhile (i < left.length && j < right.length) {\n  if (left[i] <= right[j]) { merged.push(left[i]); i += 1; }\n  else { merged.push(right[j]); j += 1; }\n}\nwhile (i < left.length) { merged.push(left[i]); i += 1; }\nwhile (j < right.length) { merged.push(right[j]); j += 1; }\nconsole.log(JSON.stringify(merged));\n",
+              "expectedOutput": "[1,2,3,4,7,8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Wrap it in merge()",
+              "instructions": "Move it into a function `merge(left, right)` and test.",
+              "starterCode": "function merge(left, right) {\n  const merged = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) { merged.push(left[i]); i += 1; }\n    else { merged.push(right[j]); j += 1; }\n  }\n  while (i < left.length) { merged.push(left[i]); i += 1; }\n  while (j < right.length) { merged.push(right[j]); j += 1; }\n  return merged;\n}\n\nconsole.log(JSON.stringify(merge([1, 5, 9], [2, 4, 6])));\n",
+              "expectedOutput": "[1,2,4,5,6,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "merge-sort-full",
+          "title": "The recursive merge sort",
+          "content": "# 🪞 The recursive merge sort\n\nTime to combine **split** + **merge** into one elegant function.\n\nThe trick is **recursion**: `mergeSort` calls itself on each half. Each half is smaller, so each recursive call is a smaller problem — until we reach arrays of size 1 (the base case), which are sorted by definition.\n\nThis is your first real algorithm that calls itself. It looks magical when it works! 🪄\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Recursion! `mergeSort` calls itself on each half 🪞. Base case: an array of 1 is already sorted. Then merge the halves back.",
+          "steps": [
+            {
+              "title": "Base case: size 1",
+              "instructions": "If the array has 0 or 1 items, return it unchanged (it's already sorted).",
+              "starterCode": "function mergeSort(nums) {\n  if (nums.length <= 1) return nums;\n  return nums;  // we'll fix this for bigger lists next\n}\n\nconsole.log(JSON.stringify(mergeSort([7])));\nconsole.log(JSON.stringify(mergeSort([])));\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Recursive split",
+              "instructions": "For bigger arrays: split, sort each half by *calling mergeSort on it*, then merge.",
+              "starterCode": "function merge(left, right) {\n  const out = []; let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) { out.push(left[i]); i += 1; }\n    else { out.push(right[j]); j += 1; }\n  }\n  while (i < left.length) { out.push(left[i]); i += 1; }\n  while (j < right.length) { out.push(right[j]); j += 1; }\n  return out;\n}\n\nfunction mergeSort(nums) {\n  if (nums.length <= 1) return nums;\n  const mid = Math.floor(nums.length / 2);\n  const left = mergeSort(nums.slice(0, mid));\n  const right = mergeSort(nums.slice(mid));\n  return merge(left, right);\n}\n\nconsole.log(JSON.stringify(mergeSort([5, 2, 8, 1])));\n",
+              "expectedOutput": "[1,2,5,8]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Test on a longer list",
+              "instructions": "9 items, fully mixed.",
+              "starterCode": "function merge(left, right) {\n  const out = []; let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) { out.push(left[i]); i += 1; }\n    else { out.push(right[j]); j += 1; }\n  }\n  while (i < left.length) { out.push(left[i]); i += 1; }\n  while (j < right.length) { out.push(right[j]); j += 1; }\n  return out;\n}\n\nfunction mergeSort(nums) {\n  if (nums.length <= 1) return nums;\n  const mid = Math.floor(nums.length / 2);\n  return merge(mergeSort(nums.slice(0, mid)), mergeSort(nums.slice(mid)));\n}\n\nconsole.log(JSON.stringify(mergeSort([9, 4, 7, 1, 8, 3, 2, 6, 5])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Sort strings too",
+              "instructions": "Same algorithm works on anything that supports `<=`. Try sorting names.",
+              "starterCode": "function merge(left, right) {\n  const out = []; let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) { out.push(left[i]); i += 1; }\n    else { out.push(right[j]); j += 1; }\n  }\n  while (i < left.length) { out.push(left[i]); i += 1; }\n  while (j < right.length) { out.push(right[j]); j += 1; }\n  return out;\n}\n\nfunction mergeSort(items) {\n  if (items.length <= 1) return items;\n  const mid = Math.floor(items.length / 2);\n  return merge(mergeSort(items.slice(0, mid)), mergeSort(items.slice(mid)));\n}\n\nconsole.log(JSON.stringify(mergeSort([\"Theo\", \"Sam\", \"Lila\", \"Mia\"])));\n",
+              "expectedOutput": "[\"Lila\",\"Mia\",\"Sam\",\"Theo\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "merge-sort",
+          "title": "Merge Sort",
+          "description": "# Merge Sort\n\nImplement **merge sort**: split, sort each half, and merge. Return the sorted list.\n\n**Examples:**\n- `mergeSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `mergeSort([3, 3, 3])` → `[3, 3, 3]`\n- `mergeSort([42])` → `[42]`\n\n_Implement the function `mergeSort` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function mergeSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "mergeSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Merge sort",
+            "intro": "The challenge is **merge sort** (ascending). Here's the same split-sort-merge producing **descending** order. 👇",
+            "summary": "**The idea:** **merge sort** = split, sort each half, then merge.\n\n1. Base case: a 0/1-item list is already sorted.\n2. Split in half and recursively sort each.\n3. Merge by repeatedly taking the better of the two fronts.\n\nThe diagram shows the split and merge. Flip the merge comparison to choose the sort direction.",
+            "segments": [
+              {
+                "code": "function mergeSortDesc(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "mergeSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  if (nums.length <= 1) {\n    return [...nums];\n  }",
+                "explanation": "**Base case**: a list of 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "  const mid = Math.floor(nums.length / 2);\n  const left = mergeSortDesc(nums.slice(0, mid));\n  const right = mergeSortDesc(nums.slice(mid));",
+                "explanation": "Split in half and **recursively** sort each half.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "[5, 2] + [9, 1]",
+                  "label": "split & recurse"
+                }
+              },
+              {
+                "code": "  const result = [];\n  let i = 0, j = 0;",
+                "explanation": "Prepare an empty result and two pointers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "label": "merge into result"
+                }
+              },
+              {
+                "code": "  while (i < left.length && j < right.length) {\n    if (left[i] >= right[j]) {\n      result.push(left[i]);\n      i++;\n    } else {\n      result.push(right[j]);\n      j++;\n    }\n  }",
+                "explanation": "Merge: repeatedly take the **bigger** of the two front items.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "left[i]",
+                  "right": "right[j]",
+                  "op": "≥",
+                  "win": "left",
+                  "result": "take the bigger first"
+                }
+              },
+              {
+                "code": "  return result.concat(left.slice(i)).concat(right.slice(j));\n}",
+                "explanation": "Add any leftovers and return the merged list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "merged",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "sorted high→low"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using merge sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "quick-sort",
+      "title": "Module 6: Quick Sort",
+      "description": "⚡ Pick a pivot, split smaller/bigger, recurse. The fastest of the classic sorts on average — used in real-world engines (with tweaks).",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "pivot-and-partition",
+          "title": "Pivot and partition",
+          "content": "# 🎯 Pivot and partition\n\nQuick sort starts with one move: **pick a pivot** (any item from the array) and **partition** the rest into two groups — *smaller than pivot* and *bigger or equal*.\n\nAfter one partition, the pivot is in roughly the right neighbourhood. The two groups still need sorting — that's where recursion comes in (next lesson).\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Quick sort picks a pivot 🎯 and splits everything into 'smaller' and 'bigger' groups. Let's nail the partition step first.",
+          "steps": [
+            {
+              "title": "Pick the pivot",
+              "instructions": "Use the first element of the array as our pivot.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconsole.log(pivot);\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Group by pivot",
+              "instructions": "Walk the rest of the array. Put each item in `smaller` or `bigger`.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = [];\nconst bigger = [];\nfor (const x of rest) {\n  if (x < pivot) smaller.push(x);\n  else bigger.push(x);\n}\nconsole.log(JSON.stringify(smaller));\nconsole.log(JSON.stringify(bigger));\n",
+              "expectedOutput": "[2,1,3]\n[8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Filter-based version",
+              "instructions": "JS's `.filter()` does the partition in one line each.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = rest.filter(x => x < pivot);\nconst bigger  = rest.filter(x => x >= pivot);\nconsole.log(JSON.stringify(smaller));\nconsole.log(JSON.stringify(bigger));\n",
+              "expectedOutput": "[2,1,3]\n[8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Glue it back",
+              "instructions": "Combine `smaller`, `[pivot]`, and `bigger` with the spread operator. The pivot is now between two unsorted groups.",
+              "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst pivot = nums[0];\nconst rest = nums.slice(1);\nconst smaller = rest.filter(x => x < pivot);\nconst bigger  = rest.filter(x => x >= pivot);\nconsole.log(JSON.stringify([...smaller, pivot, ...bigger]));\n",
+              "expectedOutput": "[2,1,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "quick-sort-recursive",
+          "title": "The recursive sort",
+          "content": "# 🪞 The recursive sort\n\nThe two groups (`smaller` and `bigger`) aren't sorted yet — but we have a tool for sorting any array: **`quickSort` itself!** Just call it on each group.\n\nBase case (the part that stops the recursion): an empty array or an array with one item is already sorted. Done!\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "The smaller and bigger groups need sorting — just call quickSort on each 🪞. Base case: empty/single-item arrays are already sorted.",
+          "steps": [
+            {
+              "title": "Add the base case",
+              "instructions": "If the array has 0 or 1 items, return it.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  return nums;  // we'll add the recursion next\n}\n\nconsole.log(JSON.stringify(quickSort([7])));\nconsole.log(JSON.stringify(quickSort([])));\n",
+              "expectedOutput": "[7]\n[]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Recursive call on both halves",
+              "instructions": "Glue: `[...quickSort(smaller), pivot, ...quickSort(bigger)]`.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  const smaller = rest.filter(x => x < pivot);\n  const bigger  = rest.filter(x => x >= pivot);\n  return [...quickSort(smaller), pivot, ...quickSort(bigger)];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3])));\n",
+              "expectedOutput": "[1,2,3,5,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Tricky list with duplicates and a negative",
+              "instructions": "Quick sort handles duplicates fine because of the `>=` split.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([3, -1, 4, 1, 5, 9, 2, 6, 5, 3, 5])));\n",
+              "expectedOutput": "[-1,1,2,3,3,4,5,5,5,6,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Sort words too",
+              "instructions": "Strings compare alphabetically with `<` and `>=`, so quickSort works on words straight away.",
+              "starterCode": "function quickSort(items) {\n  if (items.length <= 1) return items;\n  const pivot = items[0];\n  const rest = items.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([\"banana\", \"apple\", \"cherry\", \"date\"])));\n",
+              "expectedOutput": "[\"apple\",\"banana\",\"cherry\",\"date\"]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "pivot-choice-matters",
+          "title": "Pivot choice matters",
+          "content": "# 🤔 Pivot choice matters\n\nWe always picked **the first element** as the pivot. That's the simplest choice, but it has a problem: if the array is already sorted, the pivot is always the smallest, and quick sort runs slower than bubble sort! 😱\n\nIn real code, pros pick the **middle** element to avoid this worst case. (A *random* pivot is even safer, but JS's `Math.random()` isn't seedable so we can't show a repeatable demo — middle-pivot it is.)\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Picking the wrong pivot is slow 🐢 — especially on sorted data! Real-world quick sort picks the middle item to stay fast.",
+          "steps": [
+            {
+              "title": "First-pivot on sorted input",
+              "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const pivot = nums[0];\n  const rest = nums.slice(1);\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([1, 2, 3, 4, 5])));\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 1
+            },
+            {
+              "title": "Middle pivot — better balance",
+              "instructions": "Picking the middle item splits the array more evenly. Same algorithm, just a different pivot.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  const mid = Math.floor(nums.length / 2);\n  const pivot = nums[mid];\n  const rest = [...nums.slice(0, mid), ...nums.slice(mid + 1)];\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3, 7, 4, 6])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 2
+            },
+            {
+              "title": "Why not random in JS?",
+              "instructions": "In real-world quick sort the pros pick a *random* pivot so an attacker can't feed you the worst-case input. JS's `Math.random()` isn't seedable for repeatable demos, but the idea is the same — just swap the middle pivot for `nums[Math.floor(Math.random() * nums.length)]`.",
+              "starterCode": "function quickSort(nums) {\n  if (nums.length <= 1) return nums;\n  // Use middle pivot for a safe, repeatable demo in JS\n  const p = Math.floor(nums.length / 2);\n  const pivot = nums[p];\n  const rest = [...nums.slice(0, p), ...nums.slice(p + 1)];\n  return [...quickSort(rest.filter(x => x < pivot)), pivot, ...quickSort(rest.filter(x => x >= pivot))];\n}\n\nconsole.log(JSON.stringify(quickSort([5, 2, 8, 1, 9, 3, 7, 4, 6])));\n",
+              "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "quick-sort",
+          "title": "Quick Sort",
+          "description": "# Quick Sort\n\nImplement **quick sort**: pick a pivot, partition, and recurse. Return the sorted list.\n\n**Examples:**\n- `quickSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `quickSort([3, 3, 3])` → `[3, 3, 3]`\n- `quickSort([42])` → `[42]`\n\n_Implement the function `quickSort` in **JavaScript**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "function quickSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  2,
+                  9,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                5,
+                5,
+                6,
+                9
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "expected": [
+                3,
+                3,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "expected": [
+                42
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  -3,
+                  10,
+                  -1,
+                  0,
+                  4
+                ]
+              ],
+              "expected": [
+                -3,
+                -1,
+                0,
+                4,
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "javascript",
+          "functionName": "quickSort",
+          "visibleTestCount": 3,
+          "topic": "sorting",
+          "sortOrder": 1,
+          "minAge": 11,
+          "training": {
+            "title": "Quick sort",
+            "intro": "The challenge is **quick sort** (ascending). Here's the same pivot-partition-recurse producing **descending** order. 👇",
+            "summary": "**The idea:** **quick sort** = pick a pivot, partition, recurse.\n\n1. Base case: 0/1 item is sorted.\n2. Pick a pivot, then split the rest into the two sides relative to it.\n3. Recurse on each side and join with the pivot in the middle.\n\nThe diagram shows the partition. Which side gets the bigger values decides the sort direction.",
+            "segments": [
+              {
+                "code": "function quickSortDesc(nums) {",
+                "explanation": "Defines the function, taking `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "quickSortDesc",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[5, 2, 9, 1, 5, 6]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "high → low"
+                }
+              },
+              {
+                "code": "  if (nums.length <= 1) {\n    return [...nums];\n  }",
+                "explanation": "**Base case**: 0 or 1 items is already sorted.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[5, 2, 9, 1]",
+                  "to": "len ≤ 1?",
+                  "label": "base case"
+                }
+              },
+              {
+                "code": "  const pivot = nums[0];",
+                "explanation": "Pick the first item as the **pivot**.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "pivot",
+                  "to": "nums[0] = 5",
+                  "label": "pick a pivot"
+                }
+              },
+              {
+                "code": "  const bigger = nums.slice(1).filter(x => x >= pivot);\n  const smaller = nums.slice(1).filter(x => x < pivot);",
+                "explanation": "Partition the rest: items **≥ pivot** go left (bigger), items **< pivot** go right.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "rest",
+                  "to": "≥5 | <5",
+                  "label": "partition around pivot"
+                }
+              },
+              {
+                "code": "  return [...quickSortDesc(bigger), pivot, ...quickSortDesc(smaller)];\n}",
+                "explanation": "Recurse on each side and join: bigger + pivot + smaller.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[9, 5, 2, 1]",
+                  "label": "bigger + pivot + smaller"
+                }
+              }
+            ],
+            "description": "Sort `nums` largest-first using quick sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`."
+          }
+        }
+      ]
+    }
+  ]
+}

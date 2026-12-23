@@ -1,0 +1,39 @@
+{
+  "uid": "zr_40d04dd8ef20972b8c11",
+  "challengeId": "zr_0de97b3b3a581209940a",
+  "title": "Times ten",
+  "slug": "standalone/a7-double/training",
+  "language": "python",
+  "description": "Return `n` times 10. e.g. `tenTimes(4)` → `40`.",
+  "intro": "The challenge **doubles** (×2). Here's the same idea ×10. 👇",
+  "summary": "**The idea:** one multiply, returned.\n\n1. Multiply the input by 10.\n\nChange the factor for doubling, tripling, and so on.",
+  "segments": [
+    {
+      "code": "def tenTimes(n):",
+      "explanation": "Defines `tenTimes`, taking one number.",
+      "visual": {
+        "kind": "function",
+        "name": "tenTimes",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "n × 10"
+      }
+    },
+    {
+      "code": "    return n * 10",
+      "explanation": "Multiply by 10 and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "n × 10",
+        "to": "40",
+        "label": "times ten"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

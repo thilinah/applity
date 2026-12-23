@@ -1,0 +1,61 @@
+{
+  "uid": "zr_5bf5745e9b185e2cc035",
+  "challengeId": "zr_6239b94592386f503589",
+  "title": "Apply a price rule",
+  "slug": "python-object-oriented/inheritance/employee-salaries/training",
+  "language": "python",
+  "description": "Given items `[\"regular\"|\"sale\", n]`, return each price (a sale is half off). e.g. `[[\"regular\",1000],[\"sale\",1000]]` → `[1000, 500]`.",
+  "intro": "The challenge pays **managers** a bonus. Here's the same type-based formula for **sale** prices (half off). 👇",
+  "summary": "**The idea:** choose a formula **per item type**.\n\n1. Read each item's type and amount.\n2. Apply the matching formula (a sale is half off; others stay).\n3. Collect the results.\n\nThe diagram shows each item transformed. Different types just mean different branches and formulas.",
+  "segments": [
+    {
+      "code": "def prices(items):",
+      "explanation": "Defines the function, taking a list of `items`.",
+      "visual": {
+        "kind": "function",
+        "name": "prices",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[[\"sale\",1000],…]",
+            "type": "list"
+          }
+        ],
+        "output": "list of prices"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty result list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "    for item in items:\n        kind, n = item[0], item[1]\n        if kind == \"sale\":\n            result.append(n - n // 2)\n        else:\n            result.append(n)",
+      "explanation": "For each item, read its kind and amount; a `sale` is half off, others stay.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "regular",
+          "sale"
+        ],
+        "label": "check each item type"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the list of prices.",
+      "visual": {
+        "kind": "transform",
+        "from": "sale 1000",
+        "to": "500",
+        "title": "half off"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

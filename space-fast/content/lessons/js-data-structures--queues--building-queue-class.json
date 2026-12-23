@@ -1,0 +1,56 @@
+{
+  "uid": "zr_d4dab05d0c225e53243e",
+  "moduleId": "zr_c0a5678903d8b7ff79dc",
+  "title": "Build a Queue class",
+  "slug": "js-data-structures/queues/building-queue-class",
+  "content": "# 🏗️ Wrap it in a class\n\nSame idea as the Stack class: wrap the data + operations in a class with a clean API — `enqueue`, `dequeue`, `peek`, `isEmpty`.\n\nWe'll use a plain array inside so the code stays simple. (In real production you'd use a more efficient structure for very big queues.)\n",
+  "starterCode": "",
+  "coachTip": "Wrap an array in a Queue class 🏗️: enqueue (join back), dequeue (serve front), peek, isEmpty.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Queue class",
+      "instructions": "Class with an `items` array and an `isEmpty()` method.",
+      "starterCode": "class Queue {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() {\n    return this.items.length === 0;\n  }\n}\n\nconst q = new Queue();\nconsole.log(q.isEmpty());\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "enqueue and peek",
+      "instructions": "Add `enqueue(x)` to push to the back, and `peek()` to see the front.",
+      "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  peek() { return this.items[0]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst q = new Queue();\nq.enqueue(\"Alex\"); q.enqueue(\"Sam\");\nconsole.log(q.peek());\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "dequeue",
+      "instructions": "Add `dequeue()` to pop from the front using `.shift()`.",
+      "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() { return this.items.shift(); }\n  peek() { return this.items[0]; }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst q = new Queue();\nq.enqueue(1); q.enqueue(2); q.enqueue(3);\nconsole.log(q.dequeue());\nconsole.log(q.dequeue());\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Run a tiny print queue",
+      "instructions": "Send 3 pages to the printer, then print them in order.",
+      "starterCode": "class Queue {\n  constructor() { this.items = []; }\n  enqueue(x) { this.items.push(x); }\n  dequeue() { return this.items.shift(); }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst jobs = new Queue();\njobs.enqueue(\"invoice.pdf\");\njobs.enqueue(\"photo.jpg\");\njobs.enqueue(\"report.docx\");\nwhile (!jobs.isEmpty()) {\n  console.log(\"Printing:\", jobs.dequeue());\n}\n",
+      "expectedOutput": "Printing: invoice.pdf\nPrinting: photo.jpg\nPrinting: report.docx",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

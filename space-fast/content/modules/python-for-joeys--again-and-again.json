@@ -1,0 +1,9 @@
+{
+  "uid": "zr_1df280a908e857fc6517",
+  "courseId": "zr_61833a0e5d195502ec65",
+  "title": "Module 4: Again and Again 🔁",
+  "slug": "python-for-joeys/again-and-again",
+  "description": "Make Python repeat things with a loop — no copy-paste needed!",
+  "quickReference": "# 🔁 Quick Reference\n\n```python\nfor i in range(3):\n    print(\"HOP\")     # prints HOP 3 times\n\nfor i in range(1, 4):\n    print(i)          # prints 1, 2, 3\n```",
+  "sortOrder": 4
+}

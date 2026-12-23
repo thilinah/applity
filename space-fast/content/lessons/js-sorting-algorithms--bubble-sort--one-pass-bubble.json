@@ -1,0 +1,56 @@
+{
+  "uid": "zr_9f8e4456d464641a7a6f",
+  "moduleId": "zr_5627677154cfceb9b9de",
+  "title": "One pass through the list",
+  "slug": "js-sorting-algorithms/bubble-sort/one-pass-bubble",
+  "content": "# 🚶 One pass through the list\n\nTime to walk through the array. We'll compare every neighbour pair and swap the out-of-order ones.\n\nAfter **one full pass** something cool happens: the **biggest number ends up at the very end**, like a big bubble rising to the top. After another pass, the second-biggest settles. And so on.\n\nThis lesson does one pass and then notices what one pass *doesn't* do.\n",
+  "starterCode": "",
+  "coachTip": "One pass through the list bubbles the biggest number to the end 🎈. But it takes more than one pass to sort everything — let's see why.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Just the first pair",
+      "instructions": "Compare `nums[0]` and `nums[1]`. If out of order, swap. Print the array.",
+      "starterCode": "const nums = [3, 1, 4, 2];\nif (nums[0] > nums[1]) {\n  [nums[0], nums[1]] = [nums[1], nums[0]];\n}\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,3,4,2]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Walk every pair",
+      "instructions": "Loop `i` from 0 up to (but not including) `nums.length - 1` and swap each out-of-order pair. The biggest should land at the end.",
+      "starterCode": "const nums = [3, 1, 4, 2];\nfor (let i = 0; i < nums.length - 1; i++) {\n  if (nums[i] > nums[i + 1]) {\n    [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n  }\n}\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[1,3,2,4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Is the list sorted yet?",
+      "instructions": "Look at the previous output: `[1,3,2,4]`. The biggest (4) is in place, but the 3 and 2 are still in the wrong order. One pass isn't enough!",
+      "starterCode": "const arr = [1, 3, 2, 4];\nconst sorted = [...arr].sort((a, b) => a - b);\nconsole.log(\"After one pass:\", JSON.stringify(arr));\nconsole.log(\"Sorted?\", JSON.stringify(arr) === JSON.stringify(sorted));\n",
+      "expectedOutput": "After one pass: [1,3,2,4]\nSorted? false",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Two passes",
+      "instructions": "Run two passes back-to-back. Print after each pass.",
+      "starterCode": "const nums = [3, 1, 4, 2];\nfor (let pass = 0; pass < 2; pass++) {           // two passes\n  for (let i = 0; i < nums.length - 1; i++) {\n    if (nums[i] > nums[i + 1]) {\n      [nums[i], nums[i + 1]] = [nums[i + 1], nums[i]];\n    }\n  }\n  console.log(JSON.stringify(nums));\n}\n",
+      "expectedOutput": "[1,3,2,4]\n[1,2,3,4]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

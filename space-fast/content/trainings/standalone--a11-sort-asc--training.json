@@ -1,0 +1,39 @@
+{
+  "uid": "zr_0d9934b4092e5fd06143",
+  "challengeId": "zr_c066f987aae27f4a34aa",
+  "title": "Sort descending",
+  "slug": "standalone/a11-sort-asc/training",
+  "language": "python",
+  "description": "Return `nums` sorted largest-first. e.g. `sortDesc([3, 1, 2])` → `[3, 2, 1]`.",
+  "intro": "The challenge sorts **ascending**. Here's **descending**. 👇",
+  "summary": "**The idea:** the **built-in sort** with a reversed order.\n\n1. Sort a copy largest-first and return it.\n\nThe default order sorts smallest-first.",
+  "segments": [
+    {
+      "code": "def sortDesc(nums):",
+      "explanation": "Defines `sortDesc`, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "sortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[3, 1, 2]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "    return sorted(nums, reverse=True)",
+      "explanation": "`reverse=True` sorts largest first.",
+      "visual": {
+        "kind": "transform",
+        "from": "[3, 1, 2]",
+        "to": "[3, 2, 1]",
+        "label": "sort descending"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

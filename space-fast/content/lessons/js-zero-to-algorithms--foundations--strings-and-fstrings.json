@@ -1,0 +1,369 @@
+{
+  "uid": "zr_67fa32f7668b66b07c05",
+  "moduleId": "zr_bcb9656c51389dd3046b",
+  "title": "Strings & Templates",
+  "slug": "js-zero-to-algorithms/foundations/strings-and-fstrings",
+  "content": "# 🧵 Strings & Templates — Working with words\n\n## ✏️ A \"string\" is just text\n\nAnything in quotes is a **string** — letters threaded together like beads. 🧵 JS gives you **three** types of quotes:\n\n| Quotes | Use |\n|---|---|\n| `\"...\"` | normal text |\n| `'...'` | also normal text |\n| `\\`...\\`` | **template literal** — magic! |\n\n```javascript\nlet name = \"Sam\";\nconsole.log(\"Hi \" + name + \"!\");\nconsole.log('Single quotes work too');\n```\n\n---\n\n## 🔗 Concatenation — `+` glues strings together\n\nIn JS, **`+`** sticks strings together:\n\n```javascript\nconsole.log(\"ha\" + \"ha\" + \"!\");    // haha!\nconsole.log(\"=\" + \"=\" + \"=\");      // ===\n```\n\nYou can use `+=` to keep building:\n\n```javascript\nlet greeting = \"Hello\";\ngreeting += \", world!\";\nconsole.log(greeting);    // Hello, world!\n```\n\n> ⚠️ **`+` does math OR concatenation depending on types.**\n> - `5 + 3` → `8` (math)\n> - `\"5\" + 3` → `\"53\"` (concat — the number 3 became \"3\")\n> - `5 + \"3\"` → `\"53\"` (same — the string wins)\n>\n> When in doubt, convert first with `Number(x)` or `String(x)`.\n\n---\n\n## 🪄 Template literals — the cool way\n\nThe backtick `\\`...\\`` quote lets you drop **values straight into text** using `${...}`:\n\n```javascript\nlet name = \"Sam\";\nlet coins = 5;\nconsole.log(`Hi ${name}, you have ${coins} coins.`);\n// → Hi Sam, you have 5 coins.\n```\n\nAnything between `${ }` is computed and dropped in. Including math:\n\n```javascript\nlet score = 7;\nconsole.log(`Double the score is ${score * 2}.`);\n// → Double the score is 14.\n```\n\n> 🪅 **Template literals are your new best friend.** Once you try them, you won't go back to `+`. Pros use them all day.\n\nYou can even break across multiple lines:\n\n```javascript\nlet msg = `Hi there,\nWelcome to Applity!`;\n```\n\n---\n\n## 🔢 Counting characters — `.length`\n\n```javascript\nconsole.log(\"hello\".length);     // 5\nconsole.log(\"applity\".length);   // 7\n```\n\nNote: `.length` has **no brackets** — it's a property, not a function.\n\n---\n\n## 🔁 Repeat a string — `.repeat`\n\n```javascript\nconsole.log(\"-\".repeat(20));     // --------------------\nconsole.log(\"hi\".repeat(3));     // hihihi\n```\n\n---\n\n## 🔠 Quick case helpers\n\n```javascript\nconsole.log(\"hello\".toUpperCase());   // HELLO\nconsole.log(\"HELLO\".toLowerCase());   // hello\n```\n\nWe'll see lots more in Module 8.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- ✏️ Make strings with all three quote types.\n- 🔗 Glue strings with `+`.\n- 🪄 Use **template literals** to drop variables into text.\n- 🚀 Final step: print a small \"scoreboard.\" Finishing it unlocks the next lesson!\n\n> 💡 If you see \"SyntaxError: Unexpected token\", you probably forgot a closing quote or backtick. Look at the line and add the missing one.\n",
+  "starterCode": "",
+  "coachTip": "Strings are just text in quotes 🧵. You can glue them together, repeat them, or drop variables straight inside with template strings.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Join words",
+      "instructions": "Use `+` to join `\"Code\"` and `\"Quest\"` (output: **CodeQuest**).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "CodeQuest",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+",
+          "Code",
+          "Quest"
+        ],
+        "exclude": [
+          "CodeQuest"
+        ],
+        "message": "Join with +."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Join with a space",
+      "instructions": "Using `+`, log `\"Hello\"` and `\"World\"` with a space between: **Hello World**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello World",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "exclude": [
+          "Hello World"
+        ],
+        "message": "Add \" \" between the words."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Repeat a string",
+      "instructions": "Use `.repeat()` to log `\"ab\"` three times: **ababab**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ababab",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat"
+        ],
+        "exclude": [
+          "ababab"
+        ],
+        "message": "Use \"ab\".repeat(3)."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count the letters",
+      "instructions": "Use `.length` to log the number of characters in `\"Python\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length",
+          "Python"
+        ],
+        "exclude": [
+          "6"
+        ],
+        "message": "Use \"Python\".length."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Length counts spaces",
+      "instructions": "Use `.length` on `\"hi there\"` (the space counts!).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "exclude": [
+          "8"
+        ],
+        "message": "Use .length."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Template literal",
+      "instructions": "Create `let name = \"Sam\";`. Use a template literal to log **Hi Sam**.",
+      "starterCode": "let name = \"Sam\";\n// use a template literal: `Hi ${name}`\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${",
+          "name"
+        ],
+        "message": "Use backticks and ${name}."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Template with a number",
+      "instructions": "Create `let age = 16;`. Use a template literal to log **Age: 16**.",
+      "starterCode": "let age = 16;\n// `Age: ${age}`\n",
+      "expectedOutput": "Age: 16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${",
+          "age"
+        ],
+        "message": "Use ${age} inside backticks."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Math in a template",
+      "instructions": "Use a template literal with `${2 + 3}` to log **5 apples**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5 apples",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${",
+          "+"
+        ],
+        "message": "Put the calculation ${2 + 3} inside backticks."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Full name",
+      "instructions": "Create `let a = \"Ada\", b = \"Lovelace\";`. Use a template literal to log **Ada Lovelace**.",
+      "starterCode": "let a = \"Ada\", b = \"Lovelace\";\n// `${a} ${b}`\n",
+      "expectedOutput": "Ada Lovelace",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${"
+        ],
+        "message": "Use `${a} ${b}`."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Make a line",
+      "instructions": "Use `.repeat()` to log a line of **5 dashes**: -----",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "-----",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat"
+        ],
+        "exclude": [
+          "-----"
+        ],
+        "message": "Use \"-\".repeat(5)."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Number into text",
+      "instructions": "Log **Score: 99** by joining the text `\"Score: \"` with the number `99` using `+`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+",
+          "99"
+        ],
+        "message": "Concatenate the text and 99."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Repeat then add",
+      "instructions": "Log `\"ha\"` twice then a `\"!\"`: **haha!**",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "haha!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat",
+          "+"
+        ],
+        "exclude": [
+          "haha!"
+        ],
+        "message": "Use .repeat then + \"!\"."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "New line in a string",
+      "instructions": "Log `a` and `b` on two lines using a single string with `\\n`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a\nb",
+      "hint": "",
+      "codeCheck": {},
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a divider",
+      "instructions": "Log a divider of **10 equals signs** using `.repeat()`: ==========",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "==========",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat"
+        ],
+        "exclude": [
+          "=========="
+        ],
+        "message": "Use \"=\".repeat(10)."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: greeting",
+      "instructions": "Create `let name = \"Maya\";`. Use a template literal to log exactly **Hi, Maya!**",
+      "starterCode": "let name = \"Maya\";\n// log \"Hi, Maya!\"\n",
+      "expectedOutput": "Hi, Maya!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${"
+        ],
+        "message": "Use `Hi, ${name}!`."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: cheer",
+      "instructions": "Log `go` three times with no spaces, so the output is **gogogo**.",
+      "starterCode": "// repeat \"go\" 3 times\n",
+      "expectedOutput": "gogogo",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat"
+        ],
+        "exclude": [
+          "gogogo"
+        ],
+        "message": "Use \"go\".repeat(3)."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: long word",
+      "instructions": "Use `.length` to log the number of characters in `\"watermelon\"`.",
+      "starterCode": "// log the length\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "exclude": [
+          "10"
+        ],
+        "message": "Use .length."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: name and age",
+      "instructions": "Create `let name = \"Sam\", age = 15;`. Use a template literal to log exactly **Sam is 15**.",
+      "starterCode": "let name = \"Sam\", age = 15;\n// log \"Sam is 15\"\n",
+      "expectedOutput": "Sam is 15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "${"
+        ],
+        "message": "Use `${name} is ${age}`."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: menu banner",
+      "instructions": "Log a line of **8 stars**, then `MENU`, then another line of **8 stars** (three lines).",
+      "starterCode": "// stars, MENU, stars\n",
+      "expectedOutput": "********\nMENU\n********",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "repeat"
+        ],
+        "message": "Use \"*\".repeat(8)."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: initials",
+      "instructions": "You have `let first = \"Ada\", last = \"Lovelace\";`. Using `[0]`, log the initials joined: **AL**",
+      "starterCode": "let first = \"Ada\", last = \"Lovelace\";\n// log first[0] + last[0]\n",
+      "expectedOutput": "AL",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "+"
+        ],
+        "exclude": [
+          "AL"
+        ],
+        "message": "Use first[0] + last[0]."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

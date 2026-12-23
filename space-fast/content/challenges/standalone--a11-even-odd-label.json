@@ -1,0 +1,48 @@
+{
+  "uid": "zr_8a4722ffd39630f4a27d",
+  "moduleId": null,
+  "title": "Even or odd",
+  "slug": "standalone/a11-even-odd-label",
+  "description": "Return \"even\" if `n` is even, otherwise \"odd\".\n\n**Examples:**\n- `parity(4) → \"even\"`\n\n_Implement the function `parity` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def parity(n):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": "even"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": "odd"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": "even"
+    },
+    {
+      "args": [
+        -3
+      ],
+      "expected": "odd"
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": "even"
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 67,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "parity",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

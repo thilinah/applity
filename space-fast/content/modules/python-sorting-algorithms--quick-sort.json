@@ -1,0 +1,9 @@
+{
+  "uid": "zr_b1b36c5bb54bcd52920e",
+  "courseId": "zr_e42fe8b717f03badbb41",
+  "title": "Module 6: Quick Sort",
+  "slug": "python-sorting-algorithms/quick-sort",
+  "description": "⚡ Pick a pivot, split smaller/bigger, recurse. The fastest of the classic sorts on average — and what Python uses internally (with tweaks).",
+  "quickReference": "",
+  "sortOrder": 6
+}

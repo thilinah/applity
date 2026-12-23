@@ -1,0 +1,50 @@
+{
+  "uid": "zr_1e19c000b0840ba107ce",
+  "moduleId": "zr_da35c41556817e4372ca",
+  "title": "The Larger One",
+  "slug": "php-zero-to-algorithms/conditionals-1/larger",
+  "description": "# The Larger One\n\nReturn the larger of two numbers `a` and `b` (if equal, return either).\n\n**Examples:**\n- `larger(3, 7)` → `7`\n- `larger(10, 2)` → `10`\n- `larger(5, 5)` → `5`\n\n_Implement the function `larger` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function larger($a, $b) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        3,
+        7
+      ],
+      "expected": 7,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        10,
+        2
+      ],
+      "expected": 10,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        5,
+        5
+      ],
+      "expected": 5,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        -1,
+        -4
+      ],
+      "expected": -1,
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 10,
+  "functionName": "larger",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

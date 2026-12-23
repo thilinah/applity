@@ -1,0 +1,9 @@
+{
+  "uid": "zr_64feaa46753187216cbc",
+  "courseId": "zr_1393ffabaa3d3db9661c",
+  "title": "Module 5: Binary Trees & BSTs",
+  "slug": "php-data-structures/binary-trees",
+  "description": "🏆 Every node has at most 2 children. The Binary Search Tree (BST) lets you find any value in ~20 steps among a million.",
+  "quickReference": "",
+  "sortOrder": 5
+}

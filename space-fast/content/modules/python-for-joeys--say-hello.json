@@ -1,0 +1,9 @@
+{
+  "uid": "zr_44ba0eeb459fcf64f2e5",
+  "courseId": "zr_61833a0e5d195502ec65",
+  "title": "Module 1: G'day! Say Hello 🦘",
+  "slug": "python-for-joeys/say-hello",
+  "description": "Meet Python! Learn to make the computer say things with print.",
+  "quickReference": "# 🦘 Quick Reference\n\n```python\nprint(\"Hi!\")      # show words (keep the quotes!)\nprint(\"🦘\")       # show an emoji\nprint(\"a\")\nprint(\"b\")        # two prints = two lines\n```",
+  "sortOrder": 1
+}

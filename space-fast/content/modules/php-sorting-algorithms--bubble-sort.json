@@ -1,0 +1,9 @@
+{
+  "uid": "zr_25700b191564a42e5555",
+  "courseId": "zr_a2dfa9c12c0424aea592",
+  "title": "Module 2: Bubble Sort",
+  "slug": "php-sorting-algorithms/bubble-sort",
+  "description": "🫧 Compare neighbours and swap. The simplest sort — the biggest number \"bubbles\" to the end each pass.",
+  "quickReference": "",
+  "sortOrder": 2
+}

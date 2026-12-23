@@ -1,0 +1,100 @@
+{
+  "uid": "zr_923f7fce5a6594c8db78",
+  "moduleId": "zr_05065d23dfaebbe1b9b0",
+  "title": "Family trees for classes",
+  "slug": "php-object-oriented/inheritance/family-trees",
+  "content": "# 🧬 Inheritance — classes can have parents\n\nWhen you adopt a dog, the dog already knows how to **eat, sleep, breathe** — those are *general animal* skills. Different breeds add their *own* extra skills on top.\n\nThat's exactly how **inheritance** works in code:\n\n```php\nclass Animal {                  // parent\n    public function eat(): void { echo \"munch\"; }\n}\n\nclass Dog extends Animal {}     // child — gets eat() automatically\n```\n\nA `Dog` is an `Animal` (is-a relationship). It gets all of `Animal`'s methods for free. Then we can add Dog-specific things like `bark()`.\n\nYou'll see the same pattern in real code:\n\n- 🚗 `Vehicle` → `Car`, `Motorbike`, `Truck`\n- 🎮 `Character` → `Player`, `NPC`, `Boss`\n- 📱 `Widget` → `Button`, `Slider`, `TextField`\n",
+  "starterCode": "",
+  "coachTip": "Inheritance 🧬: a child class gets all the parent's methods for free. `class Dog extends Animal` — Dog is-an Animal and can eat, sleep, breathe automatically.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Parent class with one method",
+      "instructions": "`Animal` has `eat()`. Create an Animal and call eat.",
+      "starterCode": "class Animal {\n    public function eat(): void {\n        echo \"munch munch\";\n    }\n}\n\n$a = new Animal();\n$a->eat();\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Parent class with one method",
+      "instructions": "`Animal` has `eat()`. Create an Animal and call eat.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Child class — Dog inherits",
+      "instructions": "Dog extends Animal. It can eat() without writing the method itself.",
+      "starterCode": "class Animal {\n    public function eat(): void { echo \"munch munch\"; }\n}\n\nclass Dog extends Animal {}\n\n$rex = new Dog();\n$rex->eat();\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Child class — Dog inherits",
+      "instructions": "Dog extends Animal. It can eat() without writing the method itself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch munch",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add Dog-specific behaviour",
+      "instructions": "Add a `bark()` method to Dog. Cat won't have it.",
+      "starterCode": "class Animal {\n    public function eat(): void { echo \"munch\\n\"; }\n}\n\nclass Dog extends Animal {\n    public function bark(): void { echo \"Woof!\\n\"; }\n}\n\nclass Cat extends Animal {}\n\n(new Dog())->eat();\n(new Dog())->bark();\n(new Cat())->eat();\n",
+      "expectedOutput": "munch\nWoof!\nmunch\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add Dog-specific behaviour",
+      "instructions": "Add a `bark()` method to Dog. Cat won't have it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "munch\nWoof!\nmunch\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "instanceof check",
+      "instructions": "PHP lets you ask 'is this object a Dog?' or 'is this object an Animal?'.",
+      "starterCode": "class Animal {}\nclass Dog extends Animal {}\n\n$rex = new Dog();\necho $rex instanceof Dog ? \"true\" : \"false\";\necho \"\\n\";\necho $rex instanceof Animal ? \"true\" : \"false\";\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: instanceof check",
+      "instructions": "PHP lets you ask 'is this object a Dog?' or 'is this object an Animal?'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "true\ntrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

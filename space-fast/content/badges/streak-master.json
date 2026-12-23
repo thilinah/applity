@@ -1,0 +1,10 @@
+{
+  "uid": "zr_c5a374b5aabd433b72d0",
+  "name": "Streak Master",
+  "description": "Maintain a 7-day streak",
+  "icon": "fire",
+  "criteria": {
+    "type": "streak_days",
+    "count": 7
+  }
+}

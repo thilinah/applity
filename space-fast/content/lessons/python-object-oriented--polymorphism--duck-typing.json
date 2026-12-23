@@ -1,0 +1,100 @@
+{
+  "uid": "zr_c9d4a07c9036ad52ab24",
+  "moduleId": "zr_44d4c2748f5bd6514ec7",
+  "title": "Duck typing",
+  "slug": "python-object-oriented/polymorphism/duck-typing",
+  "content": "# 🦆 If it quacks like a duck…\n\nThere's a famous saying in Python:\n\n> *\"If it walks like a duck and quacks like a duck, it must be a duck.\"*\n\nThis is **duck typing**: don't ask \"is this object a Duck class?\" — just ask \"does it have a `quack()` method?\" If it does, treat it like one.\n\nReal-world: a USB stick, a printer, and a webcam all have a \"plug me in and I work\" interface. Your computer doesn't care what they ARE, only that they can do the USB thing.\n\nIn Python you can use `hasattr(obj, 'method_name')` to check before calling — or just call it and handle the error.\n",
+  "starterCode": "",
+  "coachTip": "Duck typing 🦆: don't ask the object's CLASS — just call the method. If it acts like a duck, it IS a duck (as far as your code cares).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.",
+      "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\n\nclass PersonImitatingDuck:\n    def quack(self): return \"I'm a duck, I guess?\"\n\nfor x in [Duck(), PersonImitatingDuck()]:\n    print(x.quack())\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.",
+      "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Frog:\n    def quack(self): return \"Ribbit (pretending to quack)\"\n\ndef make_it_quack(thing):\n    return thing.quack()\n\nprint(make_it_quack(Duck()))\nprint(make_it_quack(Frog()))\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Check before calling — hasattr",
+      "instructions": "If you're not sure the object has the method, use `hasattr` first.",
+      "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Rock:\n    pass\n\nfor x in [Duck(), Rock()]:\n    if hasattr(x, \"quack\"):\n        print(x.quack())\n    else:\n        print(\"can't quack\")\n",
+      "expectedOutput": "Quack!\ncan't quack",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Check before calling — hasattr",
+      "instructions": "If you're not sure the object has the method, use `hasattr` first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\ncan't quack",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "try/except — the EAFP way",
+      "instructions": "Python style: 'Easier to Ask Forgiveness than Permission'. Just try, catch errors.",
+      "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Rock:\n    pass\n\nfor x in [Duck(), Rock()]:\n    try:\n        print(x.quack())\n    except AttributeError:\n        print(\"nope\")\n",
+      "expectedOutput": "Quack!\nnope",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: try/except — the EAFP way",
+      "instructions": "Python style: 'Easier to Ask Forgiveness than Permission'. Just try, catch errors.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nnope",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

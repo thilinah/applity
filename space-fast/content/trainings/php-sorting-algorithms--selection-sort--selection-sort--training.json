@@ -1,0 +1,85 @@
+{
+  "uid": "zr_cb3ad1d97276eacfd5b2",
+  "challengeId": "zr_554ef6debd29429451df",
+  "title": "Selection sort",
+  "slug": "php-sorting-algorithms/selection-sort/selection-sort/training",
+  "language": "php",
+  "description": "Sort `nums` largest-first using selection sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`.",
+  "intro": "The challenge is **selection sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+  "summary": "**The idea:** **selection sort** places one extreme at a time.\n\n1. For each position, scan the rest for the best remaining value.\n2. Swap it into that position.\n3. Move on.\n\nThe diagram shows positions filled left to right. Search for the opposite extreme to flip the sort direction.",
+  "segments": [
+    {
+      "code": "function selectionSortDesc($nums) {",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "selectionSortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "  $arr = $nums;\n  $n = count($arr);",
+      "explanation": "Copy the list and note its length.",
+      "visual": {
+        "kind": "transform",
+        "from": "arr",
+        "to": "copy of nums",
+        "label": "work on a copy"
+      }
+    },
+    {
+      "code": "  for ($i = 0; $i < $n; $i++) {\n    $best = $i;",
+      "explanation": "For each position, assume the current index holds the best (largest).",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          5,
+          2,
+          9,
+          1
+        ],
+        "label": "fill positions left → right"
+      }
+    },
+    {
+      "code": "    for ($j = $i + 1; $j < $n; $j++) {\n      if ($arr[$j] > $arr[$best]) {\n        $best = $j;\n      }\n    }",
+      "explanation": "Scan the rest; if something is **larger**, remember its index.",
+      "visual": {
+        "kind": "compare",
+        "left": "arr[j]",
+        "right": "arr[best]",
+        "op": ">",
+        "win": "left",
+        "result": "track the largest"
+      }
+    },
+    {
+      "code": "    $tmp = $arr[$i];\n    $arr[$i] = $arr[$best];\n    $arr[$best] = $tmp;\n  }",
+      "explanation": "Swap the largest found into the current position.",
+      "visual": {
+        "kind": "transform",
+        "from": "largest",
+        "to": "→ front",
+        "label": "place it next"
+      }
+    },
+    {
+      "code": "  return $arr;\n}",
+      "explanation": "Return the sorted copy.",
+      "visual": {
+        "kind": "transform",
+        "from": "arr",
+        "to": "[9, 5, 2, 1]",
+        "label": "sorted high→low"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

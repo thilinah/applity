@@ -1,0 +1,380 @@
+{
+  "uid": "zr_c8df10ee7d10063fc5a6",
+  "moduleId": "zr_ca18b620b6f787678021",
+  "title": "Operators in Depth",
+  "slug": "php-zero-to-algorithms/data-types-operators/operators-in-depth",
+  "content": "# 🧮 Operators in Depth — The order of operations\n\n## 📐 You already know this from maths\n\nIn maths you learned \"brackets first, then multiply, then add.\" PHP follows the same rules.\n\n```php\necho 2 + 3 * 4;       // 14, not 20\necho (2 + 3) * 4;     // 20\n```\n\nWithout brackets, PHP does `3 * 4 = 12` first, then adds 2 → **14**.\n\n---\n\n## 🏆 The order (most-eager → least)\n\n| Step | Operators | What |\n|---|---|---|\n| 1 | `()` | brackets first, always |\n| 2 | `**` | powers |\n| 3 | `*`, `/`, `%` | multiply, divide, leftover |\n| 4 | `+`, `-`, `.` | add, subtract, concat |\n| 5 | `<`, `>`, `==`, `===`, etc. | comparisons |\n| 6 | `!`, `&&`, `||` | boolean glue (next module) |\n\nSame-step operators go **left to right**. So `10 - 4 - 3` is `(10 - 4) - 3 = 3`.\n\n> 🎯 **Pro habit:** when unsure, add brackets. `(2 + 3) * 4` is always clear.\n\n---\n\n## 🪞 The unary minus\n\n`-5` and `-$x` use the minus sign to flip the sign of one number — that's called the **unary minus**.\n\n| You write | Means |\n|---|---|\n| `-5` | negative five |\n| `-$x` | the opposite of `$x` |\n| `5 - 3` | 5 take away 3 |\n\nPHP figures out which one you mean from context.\n\n---\n\n## 🧠 Quick quiz\n\nWhat does each line print?\n\n| You write | Answer | Why |\n|---|---|---|\n| `echo 10 - 2 * 3;`     | `4`  | `2*3=6`, then `10-6` |\n| `echo (10 - 2) * 3;`   | `24` | brackets force subtract first |\n| `echo 2 ** 3 + 1;`     | `9`  | `**` before `+` |\n| `echo 20 % 7 % 3;`     | `0`  | left-to-right: `20%7=6`, then `6%3=0` |\n| `echo 8 / 2 * 2;`      | `8`  | same level, left-to-right |\n\n---\n\n## ✍️ \"Tax + tip\" example\n\n```php\n$price = 12;\n$tax = $price * 0.08;\n$tip = $price * 0.15;\n$total = $price + $tax + $tip;\necho $total;    // 13.76\n```\n\nThat's how every real program works: small expressions feeding into bigger ones.\n\n---\n\n## 🔗 Watch `.` (concat) vs `+` (math)\n\nIn PHP, `.` glues strings; `+` does math. Don't mix them up:\n\n| You write | Result |\n|---|---|\n| `\"5\" + 3` | `8` (math) |\n| `\"5\" . 3` | `\"53\"` (text) |\n| `\"hello\" . \" \" . \"world\"` | `\"hello world\"` |\n| `\"hello\" + \" \" + \"world\"` | `0` 💥 (PHP tries math, fails) |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 📐 Predict expression results using order of operations.\n- 🪞 Use brackets to force the order you want.\n- ✍️ Build small calculators (totals, percentages, averages).\n- 🚀 Final step: convert temperatures or compute a bill. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Order of operations matters 📐: brackets first, then powers, then `* / %`, then `+ -`. When in doubt, add brackets — clarity beats cleverness.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Whole-number division",
+      "instructions": "Echo `intdiv(17, 5)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv"
+        ],
+        "exclude": [
+          "3"
+        ],
+        "message": "Use intdiv."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remainder",
+      "instructions": "Echo `17 % 5`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "Use %."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Power",
+      "instructions": "Echo `3 ** 4`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "81",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "exclude": [
+          "81"
+        ],
+        "message": "Use **."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Round to 2 places",
+      "instructions": "Echo `round(3.14159, 2)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "3.14159"
+        ],
+        "message": "Use round(x, 2)."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Absolute value",
+      "instructions": "Echo `abs(-7)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "abs",
+          "-7"
+        ],
+        "message": "Use abs(-7)."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Precedence",
+      "instructions": "Echo `2 + 3 * 4` (let PHP decide the order).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "2",
+          "3",
+          "4",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Parentheses",
+      "instructions": "Echo `(2 + 3) * 4`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(",
+          ")",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "20"
+        ],
+        "message": "Use parentheses."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Even test",
+      "instructions": "Show `10 % 2 == 0` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "message": "Show the expression."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Big power",
+      "instructions": "Echo `2 ** 16`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "65536",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "exclude": [
+          "65536"
+        ],
+        "message": "Use **."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Whole division",
+      "instructions": "Echo `intdiv(100, 7)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Use intdiv."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Leftover",
+      "instructions": "Echo `100 % 7`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "Use %."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Round a price",
+      "instructions": "Echo `round(19.99)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "19.99"
+        ],
+        "message": "Use round(19.99)."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Mixed expression",
+      "instructions": "Echo `10 + intdiv(20, 3)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "+"
+        ],
+        "exclude": [
+          "16"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Compare a result",
+      "instructions": "Show `intdiv(7, 2) == 3` with `var_export()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "=="
+        ],
+        "message": "Show the expression."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: seconds to clock",
+      "instructions": "`$total = 3725;`. Echo hours, minutes, seconds (three lines) using `intdiv` and `%`.",
+      "starterCode": "$total = 3725;\n// hours, minutes, seconds\n",
+      "expectedOutput": "1\n2\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "%"
+        ],
+        "message": "Use intdiv and % on $total."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: divisible by 7",
+      "instructions": "`$n = 84;`. Show `true` if divisible by 7, else `false`.",
+      "starterCode": "$n = 84;\n// var_export divisibility by 7\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "message": "Show $n % 7 == 0."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: rounded average",
+      "instructions": "Echo the average of 7, 8 and 10, rounded to 1 decimal place.",
+      "starterCode": "// rounded average to 1 dp\n",
+      "expectedOutput": "8.3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "/"
+        ],
+        "message": "round(sum/3, 1)."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: distance",
+      "instructions": "`$a = 3;` and `$b = 9;`. Echo the absolute difference with `abs()`.",
+      "starterCode": "$a = 3;\n$b = 9;\n// absolute difference\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "abs",
+          "-"
+        ],
+        "exclude": [
+          "6"
+        ],
+        "message": "Use abs($a - $b)."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: powers of two",
+      "instructions": "Echo `2 ** 1`, `2 ** 2`, `2 ** 3` on three lines.",
+      "starterCode": "// powers of 2\n",
+      "expectedOutput": "2\n4\n8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "message": "Three ** expressions."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: change maker",
+      "instructions": "`$cents = 87;`. Echo whole quarters (`intdiv` by 25), then leftover cents (`% 25`).",
+      "starterCode": "$cents = 87;\n// quarters, then leftover\n",
+      "expectedOutput": "3\n12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv",
+          "%"
+        ],
+        "message": "Use intdiv by 25 and % 25."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

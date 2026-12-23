@@ -1,0 +1,111 @@
+{
+  "uid": "zr_f61ba0fd1382315fdd0a",
+  "moduleId": "zr_7dfa26f4798e654e816d",
+  "title": "Merge Sort",
+  "slug": "js-sorting-algorithms/merge-sort/merge-sort",
+  "description": "# Merge Sort\n\nImplement **merge sort**: split, sort each half, and merge. Return the sorted list.\n\n**Examples:**\n- `mergeSort([5, 2, 9, 1, 5, 6])` → `[1, 2, 5, 5, 6, 9]`\n- `mergeSort([3, 3, 3])` → `[3, 3, 3]`\n- `mergeSort([42])` → `[42]`\n\n_Implement the function `mergeSort` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function mergeSort(nums) {\n  // Return nums sorted from smallest to largest.\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          9,
+          1,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        5,
+        5,
+        6,
+        9
+      ],
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        3
+      ],
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          42
+        ]
+      ],
+      "expected": [
+        42
+      ],
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          -3,
+          10,
+          -1,
+          0,
+          4
+        ]
+      ],
+      "expected": [
+        -3,
+        -1,
+        0,
+        4,
+        10
+      ],
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "mergeSort",
+  "visibleTestCount": 3,
+  "topic": "sorting"
+}

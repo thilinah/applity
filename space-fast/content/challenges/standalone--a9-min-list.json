@@ -1,0 +1,68 @@
+{
+  "uid": "zr_378e8ea2193972de41f8",
+  "moduleId": null,
+  "title": "Smallest in the list",
+  "slug": "standalone/a9-min-list",
+  "description": "Return the smallest number in `numbers`. The list is never empty.\n\n**Examples:**\n- `smallest([3, 7, 1, 9]) → 1`\n\n_Implement the function `smallest` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def smallest(numbers):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          3,
+          7,
+          1,
+          9
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          -1,
+          -5,
+          -3
+        ]
+      ],
+      "expected": -5
+    },
+    {
+      "args": [
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          100,
+          50,
+          200,
+          25
+        ]
+      ],
+      "expected": 25
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 34,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "smallest",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

@@ -1,0 +1,355 @@
+{
+  "uid": "zr_f604f3e36aba33f2d083",
+  "moduleId": "zr_700d43396593cc135c6f",
+  "title": "Sets & Nested Data",
+  "slug": "python-adventures-kids/collections/sets-and-nested-data",
+  "content": "# 🎯 Sets & Nested Data — Removing duplicates, building castles\n\n## 🟢 Sets — a list with no duplicates\n\nA **set** is like a list, but it **automatically removes duplicates** and doesn't keep order.\n\n```python\nnumbers = [1, 2, 2, 3, 3, 3, 4]\nunique = set(numbers)\nprint(unique)        # {1, 2, 3, 4}   (curly braces, no duplicates!)\n```\n\nSets use **curly braces** `{ }` — same shape as dicts, but with single values inside, not key:value pairs.\n\n```python\nfruits = {\"apple\", \"banana\", \"cherry\"}\nprint(\"apple\" in fruits)    # True\nprint(\"kiwi\" in fruits)     # False\n```\n\nThe `in` check on a set is **lightning fast** — way faster than checking a list. That's the main reason coders use sets.\n\n| Operation | List | Set |\n|---|---|---|\n| Keep duplicates? | yes | no |\n| Keep order? | yes | no |\n| Fast `in` check? | slow for big lists | super fast 🚀 |\n\n---\n\n## 🛠️ Sets: add, remove, math\n\n```python\ns = {1, 2, 3}\ns.add(4)              # {1, 2, 3, 4}\ns.remove(2)           # {1, 3, 4}\n```\n\nSets also do **set math** — union, intersection, difference:\n\n```python\na = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)    # union — everything in either: {1, 2, 3, 4, 5}\nprint(a & b)    # intersection — in both: {3}\nprint(a - b)    # difference — in a but not b: {1, 2}\n```\n\nCoding-class example: find the names that show up in *both* a list of \"did homework\" and \"did the bonus.\"\n\n---\n\n## 🏰 Nested data — building bigger structures\n\nThe real power comes when you put lists, dicts, and sets **inside each other**.\n\n### List of dicts (the most common!)\n\n```python\nstudents = [\n    {\"name\": \"Sam\",  \"score\": 85},\n    {\"name\": \"Lila\", \"score\": 92},\n    {\"name\": \"Theo\", \"score\": 71}\n]\n```\n\nEach item in the list is a dict. You loop and pluck values:\n\n```python\nfor s in students:\n    print(s[\"name\"], \"got\", s[\"score\"])\n```\n\nOutput:\n```\nSam got 85\nLila got 92\nTheo got 71\n```\n\n> 🪆 **Read it as English:** \"for each student in the students list, print their name and score.\" Nested data is just nouns and verbs.\n\n### Dict of lists\n\n```python\nclasses = {\n    \"math\":    [\"Sam\", \"Lila\"],\n    \"science\": [\"Theo\", \"Sam\"]\n}\nprint(classes[\"math\"])      # ['Sam', 'Lila']\nprint(classes[\"math\"][0])   # 'Sam'\n```\n\nThe double brackets read as: *\"get the math list, then the first item in it.\"*\n\n### Dict of dicts\n\n```python\nscores = {\n    \"Sam\":  {\"math\": 85, \"science\": 90},\n    \"Lila\": {\"math\": 92, \"science\": 88},\n}\nprint(scores[\"Sam\"][\"math\"])    # 85\n```\n\n---\n\n## 🧠 Reading nested data — the key skill\n\nThe trick is to **read the brackets left to right** and ask yourself, *\"after this step, what kind of thing am I holding?\"*\n\nFor `scores[\"Sam\"][\"math\"]`:\n\n1. `scores` → a dict\n2. `scores[\"Sam\"]` → the dict `{\"math\": 85, \"science\": 90}`\n3. `scores[\"Sam\"][\"math\"]` → 85\n\nPause at each step. Identify what you have. Then take the next.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🟢 Make sets, add, remove, check membership.\n- ➕ Use set math to combine and compare sets.\n- 🏰 Build lists of dicts and read values out of them.\n- 🚀 Final step: build a list of student records and report the top scorer. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Sets remove duplicates automatically and check *is this in?* really fast 🟢. Nested data is just lists of dicts, dicts of lists — read it left to right.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Unique count",
+      "instructions": "Create `nums = [1, 2, 2, 3, 3, 3]`. Print `len(set(nums))`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "len"
+        ],
+        "message": "Use len(set(nums))."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sorted set",
+      "instructions": "Create `s = {3, 1, 2}`. Print `sorted(s)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted"
+        ],
+        "message": "Use sorted(s)."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Intersection",
+      "instructions": "Create `a = {1, 2, 3}` and `b = {2, 3, 4}`. Print `sorted(a & b)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "&",
+          "sorted"
+        ],
+        "message": "Use a & b."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Union",
+      "instructions": "Create `a = {1, 2}` and `b = {2, 3}`. Print `sorted(a | b)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "|",
+          "sorted"
+        ],
+        "message": "Use a | b."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Set membership",
+      "instructions": "Create `s = {\"a\", \"b\", \"c\"}`. Print whether `\"b\" in s`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Unique names",
+      "instructions": "Create `names = [\"Sam\", \"Ana\", \"Sam\"]`. Print the number of unique names.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "len"
+        ],
+        "message": "Use len(set(names))."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Difference",
+      "instructions": "Create `a = {1, 2, 3, 4}` and `b = {2, 4}`. Print `sorted(a - b)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "-",
+          "sorted"
+        ],
+        "message": "Use a - b."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "List of dicts",
+      "instructions": "Create `students = [{\"name\": \"Sam\", \"grade\": 90}, {\"name\": \"Ana\", \"grade\": 80}]`. Loop and print each name and grade.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Sam 90\nAna 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "name",
+          "grade"
+        ],
+        "message": "Index each dict by key."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Average a list",
+      "instructions": "Create `grades = [80, 90, 100]`. Print `sum(grades) / len(grades)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "90.0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sum",
+          "len",
+          "/"
+        ],
+        "message": "Sum / count."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Dict of lists",
+      "instructions": "Create `teams = {\"red\": [\"a\", \"b\"], \"blue\": [\"c\"]}`. Print the red team list.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "['a', 'b']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "teams"
+        ],
+        "message": "Look up teams[\"red\"]."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Nested index",
+      "instructions": "Create `grid = [[1, 2], [3, 4]]`. Print `grid[1][0]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "grid"
+        ],
+        "message": "Index twice: [1][0]."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Set from a string",
+      "instructions": "Print the number of unique letters in `\"banana\"` using `set`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "len"
+        ],
+        "message": "Use len(set(\"banana\"))."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Common letters",
+      "instructions": "Create `a = \"abcd\"` and `b = \"bcef\"`. Print the sorted common letters with `sorted(set(a) & set(b))`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "['b', 'c']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "&",
+          "sorted"
+        ],
+        "message": "Intersect the two sets."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Sum a grid",
+      "instructions": "Create `rows = [[1, 2], [3, 4]]` and `total = 0`. Add every number with nested loops. Print total.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total"
+        ],
+        "message": "Nested loop over rows."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: common elements",
+      "instructions": "Given `a = [1, 2, 3, 4]` and `b = [3, 4, 5, 6]`, print the sorted list of values in both.",
+      "starterCode": "a = [1, 2, 3, 4]\nb = [3, 4, 5, 6]\n# print sorted common elements\n",
+      "expectedOutput": "[3, 4]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "sorted"
+        ],
+        "message": "Use set(a) & set(b)."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: unique words",
+      "instructions": "Given `words = [\"a\", \"b\", \"a\", \"c\", \"b\"]`, print how many unique words there are.",
+      "starterCode": "words = [\"a\", \"b\", \"a\", \"c\", \"b\"]\n# print the unique count\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "len"
+        ],
+        "message": "Use len(set(words))."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: student averages",
+      "instructions": "Given `students = [{\"name\": \"Sam\", \"grades\": [80, 100]}, {\"name\": \"Ana\", \"grades\": [70, 90]}]`, print each name and their average grade.",
+      "starterCode": "students = [{\"name\": \"Sam\", \"grades\": [80, 100]}, {\"name\": \"Ana\", \"grades\": [70, 90]}]\n# print name and average\n",
+      "expectedOutput": "Sam 90.0\nAna 80.0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "sum",
+          "len"
+        ],
+        "message": "Average each student's grades."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: total of a grid",
+      "instructions": "Given `grid = [[1, 2, 3], [4, 5, 6]]`, add every number with nested loops and print the total.",
+      "starterCode": "grid = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\n# sum every number\n",
+      "expectedOutput": "21",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total"
+        ],
+        "message": "Nested loop, accumulate."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: unique sorted",
+      "instructions": "Given `nums = [4, 2, 4, 1, 2, 3]`, print the unique values in sorted order.",
+      "starterCode": "nums = [4, 2, 4, 1, 2, 3]\n# print sorted unique values\n",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "set",
+          "sorted"
+        ],
+        "message": "sorted(set(nums))."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: menu lookup",
+      "instructions": "Given `menu = {\"coffee\": 3, \"tea\": 2, \"cake\": 5}`, print the price of `\"cake\"`, then the total of all prices.",
+      "starterCode": "menu = {\"coffee\": 3, \"tea\": 2, \"cake\": 5}\n# print cake price, then total\n",
+      "expectedOutput": "5\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "menu",
+          "values"
+        ],
+        "message": "Look up cake, then sum values."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

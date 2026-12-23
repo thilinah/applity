@@ -1,0 +1,9 @@
+{
+  "uid": "zr_c0a5678903d8b7ff79dc",
+  "courseId": "zr_a7bb5711e3196b5f7228",
+  "title": "Module 3: Queues",
+  "slug": "js-data-structures/queues",
+  "description": "🍦 First In, First Out. The structure behind printer queues, ticket systems, and matchmaking. Built from arrays with push/shift.",
+  "quickReference": "",
+  "sortOrder": 3
+}

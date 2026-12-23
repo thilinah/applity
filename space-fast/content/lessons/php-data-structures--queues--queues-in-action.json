@@ -1,0 +1,45 @@
+{
+  "uid": "zr_1579640442ae2abf20fd",
+  "moduleId": "zr_10c94851a5b6c8499a75",
+  "title": "Queues in action — Hot Potato",
+  "slug": "php-data-structures/queues/queues-in-action",
+  "content": "# 🥔 Hot Potato!\n\nTime for a classic queue puzzle. Kids stand in a circle and pass a hot potato. Every **N** passes, whoever is holding it is **out**. Last one standing wins!\n\nIn code: the kids are a queue. Each \"pass\" means take the front kid and put them at the back. After N passes, dequeue someone — they're out.\n",
+  "starterCode": "",
+  "coachTip": "Hot potato 🥔 — pass N times, eliminate the kid holding it, repeat. The queue is the circle of kids; passing is move-from-front-to-back!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pass once",
+      "instructions": "Move the front person to the back of the queue (one \"pass\").",
+      "starterCode": "<?php\n$kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\n$kids[] = array_shift($kids);  // one pass\necho json_encode($kids);\n",
+      "expectedOutput": "[\"Sam\",\"Theo\",\"Mia\",\"Alex\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Pass N times, then eliminate",
+      "instructions": "After N passes, the kid at the front is OUT. Try N=3 on 4 kids.",
+      "starterCode": "<?php\n$kids = [\"Alex\", \"Sam\", \"Theo\", \"Mia\"];\n$N = 3;\nfor ($i = 0; $i < $N; $i++) {\n    $kids[] = array_shift($kids);\n}\n$out = array_shift($kids);\necho \"Out: \" . $out . \"\\n\";\necho \"Remaining: \" . json_encode($kids);\n",
+      "expectedOutput": "Out: Alex\nRemaining: [\"Sam\",\"Theo\",\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Play the whole game",
+      "instructions": "Keep going until only one kid is left.",
+      "starterCode": "<?php\nfunction hotPotato(array $names, int $n): string {\n    $q = $names;\n    while (count($q) > 1) {\n        for ($i = 0; $i < $n; $i++) {\n            $q[] = array_shift($q);\n        }\n        array_shift($q);  // eliminate\n    }\n    return $q[0];\n}\n\necho \"Winner: \" . hotPotato([\"Alex\", \"Sam\", \"Theo\", \"Mia\"], 3);\n",
+      "expectedOutput": "Winner: Mia",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

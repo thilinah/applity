@@ -1,0 +1,13 @@
+{
+  "uid": "zr_7ab92c7f21b1d5368c0c",
+  "title": "JavaScript Programming Basics",
+  "slug": "js-zero-to-algorithms",
+  "description": "A complete first-programming course in modern JavaScript, no experience needed. Build from console.log and variables up through functions, recursion, searching, sorting algorithms, and data structures like stacks and queues. Every lesson has 20 hands-on challenges that get progressively harder, ending with a program you must write to advance.",
+  "coverImage": null,
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 10,
+  "sortOrder": 2,
+  "difficulty": "BEGINNER"
+}
