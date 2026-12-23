@@ -1,0 +1,366 @@
+{
+  "uid": "zr_76f45aad8ab91c93ea19",
+  "moduleId": "zr_da35c41556817e4372ca",
+  "title": "if / else",
+  "slug": "php-zero-to-algorithms/conditionals-1/if-else",
+  "content": "# 🛤️ if / else — Letting your program choose\n\n## 🛣️ Picture two roads\n\nUntil now every line ran no matter what. `if` lets your program **make a choice**:\n\n- If it's raining → take an umbrella ☔\n- Otherwise → wear sunglasses 🕶️\n\n```php\n$n = 7;\nif ($n % 2 == 0) {\n    echo \"even\\n\";\n} else {\n    echo \"odd\\n\";\n}\n```\n\nThe output is **odd**, because 7 leaves a leftover of 1 when divided by 2.\n\nRead it as English: *\"If n's remainder when divided by 2 is 0, print 'even'. Otherwise, print 'odd'.\"*\n\nPHP groups lines with **curly braces** `{ }`. Everything inside the `{ ... }` belongs to that branch. Indenting is just to make it readable — the braces are what actually matters.\n\n---\n\n## ⚖️ `=` vs `==` vs `===`\n\nPHP has **two** \"equal\" operators:\n\n| Symbol | Means | Example |\n|---|---|---|\n| `=` | assign — put value into box | `$score = 10;` |\n| `==` | \"loosely equal\" | `$x == \"5\"` (true even if `$x` is the number 5) |\n| `===` | \"exactly equal\" — same value **and** same type | `$x === 5` (only true if `$x` is the number 5) |\n\n> 🎯 **Use `===` whenever you can.** It avoids weird surprises like `\"0\" == false` being true. The strict version (`===`) is what most pro PHP coders use.\n\nThe classic bug: writing `if ($score = 10)` instead of `if ($score == 10)`. That assigns 10 to `$score` and the `if` always runs. PHP allows it, so you have to be careful.\n\n---\n\n## 🔎 Comparison operators\n\n| Symbol | Means | Example | Answer |\n|---|---|---|---|\n| `==`  | loose equal | `5 == \"5\"` | `true` |\n| `===` | strict equal | `5 === \"5\"` | `false` (different types) |\n| `!=`  | not equal | `5 != 3` | `true` |\n| `!==` | not strictly equal | `5 !== \"5\"` | `true` |\n| `<`   | less than | `3 < 5` | `true` |\n| `>`   | greater than | `5 > 3` | `true` |\n| `<=`  | less than or equal | `5 <= 5` | `true` |\n| `>=`  | greater than or equal | `5 >= 6` | `false` |\n\n---\n\n## 🌳 `else` — the \"otherwise\" branch\n\n`else` runs only when the `if` condition is **false**:\n\n```php\n$age = 12;\nif ($age >= 13) {\n    echo \"teen\\n\";\n} else {\n    echo \"kid\\n\";\n}\n```\n\nSince 12 isn't ≥ 13, it prints `kid`.\n\nThere's never an `else` without an `if` first.\n\n---\n\n## ✂️ Many lines inside an `if`\n\n```php\n$score = 85;\nif ($score >= 60) {\n    echo \"Passed! 🎉\\n\";\n    echo \"Score: $score\\n\";\n    echo \"Great work!\\n\";\n}\necho \"Done\\n\";\n```\n\nAll three echos inside the braces run together. The \"Done\" line runs no matter what.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔍 Use `===` to check exact equality.\n- ☀️ Use `<`, `>`, `<=`, `>=` to compare numbers.\n- 🛤️ Pick between two messages with `if` / `else`.\n- 🚀 Final step: write a program that decides if a number is positive, negative, or zero. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Time to teach your code to choose 🛤️. `if` runs only when the question is true; `else` covers the rest. Watch out — `=` assigns, `==`/`===` compares.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First decision",
+      "instructions": "Create `$x = 10;`. Using an `if`, echo `big` when `$x` is greater than 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "big",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Use an if with >."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Pass mark",
+      "instructions": "Create `$score = 72;`. If it is at least 50, echo `pass`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Use an if with >=."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Even or odd",
+      "instructions": "Create `$n = 7;`. If even echo `even`, otherwise `odd`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "odd",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use if/else and %."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Hot or cool",
+      "instructions": "Create `$temp = 15;`. If above 25 echo `hot`, otherwise `cool`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "cool",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Use if/else with >."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Secret code",
+      "instructions": "Create `$code = \"1234\";`. If it equals `\"1234\"`, echo `unlocked`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "unlocked",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "=="
+        ],
+        "message": "Compare with ==."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Not equal",
+      "instructions": "Create `$a = 5;`. If not equal to 3, echo `different`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "different",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "!="
+        ],
+        "message": "Use !=."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Negative number",
+      "instructions": "Create `$n = -4;`. If below 0 echo `negative`, otherwise `not negative`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "negative",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "<"
+        ],
+        "message": "Use if/else with <."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Adult or minor",
+      "instructions": "Create `$age = 10;`. If 18 or more echo `adult`, otherwise `minor`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "minor",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Use if/else with >=."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "On the boundary",
+      "instructions": "Create `$score = 50;`. If at least 50 echo `pass`, otherwise `fail`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "pass",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Check the boundary with >=."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Divisible by 3",
+      "instructions": "Create `$n = 9;`. If divisible by 3 echo `yes`, otherwise `no`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "yes",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % to test divisibility."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Bigger of two",
+      "instructions": "Create `$a = 8;` and `$b = 5;`. If `$a` is bigger echo `a bigger`, otherwise `b bigger`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a bigger",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Compare $a and $b."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Admin check",
+      "instructions": "Create `$name = \"admin\";`. If it equals `\"admin\"`, echo `welcome admin`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "welcome admin",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "=="
+        ],
+        "message": "Compare with ==."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Out of stock",
+      "instructions": "Create `$stock = 0;`. If 0 echo `out of stock`, otherwise `available`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "out of stock",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "=="
+        ],
+        "message": "Use if/else with ==."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Distinction",
+      "instructions": "Create `$marks = 85;`. If 80 or more, echo `distinction`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "distinction",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Use an if with >=."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: even checker",
+      "instructions": "Set `$number = 24;`. Echo `even` if even, otherwise `odd`.",
+      "starterCode": "$number = 24;\n// echo \"even\" or \"odd\"\n",
+      "expectedOutput": "even",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use if/else and %."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: weather",
+      "instructions": "Set `$temp = 30;`. Echo `hot` if above 25, otherwise `cool`.",
+      "starterCode": "$temp = 30;\n// echo \"hot\" or \"cool\"\n",
+      "expectedOutput": "hot",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">"
+        ],
+        "message": "Use if/else with >."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: door lock",
+      "instructions": "`$secret = \"open\";` and `$guess = \"open\";`. If they match echo `Access granted`, otherwise `Denied`.",
+      "starterCode": "$secret = \"open\";\n$guess = \"open\";\n// compare and echo\n",
+      "expectedOutput": "Access granted",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "=="
+        ],
+        "message": "Compare $guess and $secret."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: multiple of 5",
+      "instructions": "Set `$n = 35;`. Echo `multiple of 5` if divisible by 5, otherwise `not`.",
+      "starterCode": "$n = 35;\n// check divisibility by 5\n",
+      "expectedOutput": "multiple of 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % 5 in an if."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: voting age",
+      "instructions": "Set `$age = 20;`. Echo `can vote` if 18 or older, otherwise `too young`.",
+      "starterCode": "$age = 20;\n// echo eligibility\n",
+      "expectedOutput": "can vote",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          ">="
+        ],
+        "message": "Use if/else with >=."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: child ticket",
+      "instructions": "Set `$age = 12;`. Echo `Child` if under 13, otherwise `Adult`.",
+      "starterCode": "$age = 12;\n// echo ticket type\n",
+      "expectedOutput": "Child",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "<"
+        ],
+        "message": "Use if/else with <."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

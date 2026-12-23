@@ -1,0 +1,74 @@
+{
+  "uid": "zr_969e31b604621d42c2e0",
+  "challengeId": "zr_881ad56075687ac9da86",
+  "title": "Largest digit",
+  "slug": "js-common-functions/numbers/digit-sum/training",
+  "language": "javascript",
+  "description": "Return the largest digit of a number `n`. e.g. `largestDigit(123)` → `3`.",
+  "intro": "The challenge **sums** a number's digits. Here's the same digit-by-digit loop finding the **biggest** digit. 👇",
+  "summary": "**The idea:** scan the digits, **tracking the best**.\n\n1. Turn the number into its digits.\n2. Keep the biggest seen so far.\n3. Return it.\n\nThe diagram compares each digit to the best. Add the digits into a total instead, and you have summed them.",
+  "segments": [
+    {
+      "code": "function largestDigit(n) {",
+      "explanation": "Defines the function, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "largestDigit",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "123",
+            "type": "number"
+          }
+        ],
+        "output": "biggest digit"
+      }
+    },
+    {
+      "code": "  let biggest = 0;",
+      "explanation": "Track the biggest digit seen, starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "biggest",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "  for (const ch of String(n)) {",
+      "explanation": "Go through each digit of the number (as text).",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "1",
+          "2",
+          "3"
+        ],
+        "label": "each digit of 123"
+      }
+    },
+    {
+      "code": "    const d = Number(ch);\n    if (d > biggest) {\n      biggest = d;\n    }\n  }",
+      "explanation": "If this digit beats the current biggest, it becomes the new biggest.",
+      "visual": {
+        "kind": "compare",
+        "left": "d",
+        "right": "biggest",
+        "op": ">",
+        "win": "left",
+        "result": "keep the bigger"
+      }
+    },
+    {
+      "code": "  return biggest;\n}",
+      "explanation": "Return the biggest digit.",
+      "visual": {
+        "kind": "transform",
+        "from": "biggest",
+        "to": "3",
+        "title": "the largest"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

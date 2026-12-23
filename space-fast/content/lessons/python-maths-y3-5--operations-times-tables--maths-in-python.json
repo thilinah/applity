@@ -1,0 +1,56 @@
+{
+  "uid": "zr_939606bc8180273ee336",
+  "moduleId": "zr_cb84802c03ffee1516b1",
+  "title": "Maths in Python",
+  "slug": "python-maths-y3-5/operations-times-tables/maths-in-python",
+  "content": "# ➕ Maths in Python\n\nPython is a giant calculator. The symbols are mostly what you already know:\n\n| What you say | Python |\n|---|---|\n| plus | `+` |\n| minus | `-` |\n| times | `*` |\n| divide | `/` |\n\nAnd **brackets** `( )` work just like in maths — they go FIRST.\n\n```python\nprint(2 + 3 * 4)        # 14 (× first, then +)\nprint((2 + 3) * 4)      # 20 (brackets first!)\n```\n\nThat's called **order of operations**. Brackets → ×/÷ → +/−.\n",
+  "starterCode": "",
+  "coachTip": "Python is a calculator 🧮! Same `+ - * /` and brackets force order. Try it!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add two numbers",
+      "instructions": "Print the result of 7 + 5.",
+      "starterCode": "# print 7 + 5\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Subtract",
+      "instructions": "Print 20 - 8.",
+      "starterCode": "# print 20 - 8\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Multiply",
+      "instructions": "Print 6 × 7. In Python that's `6 * 7`.",
+      "starterCode": "# print 6 * 7\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Brackets first!",
+      "instructions": "Print `(2 + 3) * 4`. Without brackets the answer is 14 — with brackets, 20.",
+      "starterCode": "# print (2 + 3) * 4\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

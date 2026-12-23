@@ -1,0 +1,100 @@
+{
+  "uid": "zr_320fb7f6d70a73eb08e6",
+  "moduleId": "zr_773d7fd5f51f82efe4c7",
+  "title": "Public vs private — hide the engine",
+  "slug": "php-object-oriented/encapsulation/public-vs-private",
+  "content": "# 🚗 Encapsulation — hide the engine\n\nWhen you drive a car, you don't reach into the engine — you use the **steering wheel, pedals, and indicators**. The engine is hidden because messing with it directly would break things.\n\nThat's **encapsulation**: keep the inner workings hidden, expose a clean *interface*.\n\nPHP has **real** privacy with three keywords:\n\n- `public` — anyone can touch it.\n- `protected` — only this class and its children.\n- `private` — only this class.\n\n```php\nclass BankAccount {\n    private int $balance = 0;          // outside code CAN'T touch this\n    public function deposit(int $a): void { $this->balance += $a; }\n    public function getBalance(): int { return $this->balance; }\n}\n```\n\nWhy does it matter? Because if someone writes `$account->balance = -9999`, your withdraw checks are bypassed and your bank is broken!\n",
+  "starterCode": "",
+  "coachTip": "Encapsulation = hide the internals 🚗. Like a car: you touch the steering wheel, not the engine. `private` in PHP enforces it for real.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "The danger of public state",
+      "instructions": "When `$balance` is public, anyone can break the rules.",
+      "starterCode": "class BankAccount {\n    public int $balance = 0;\n}\n\n$acct = new BankAccount();\n$acct->balance = -9999;     // 😱 nothing stops this!\necho $acct->balance;\n",
+      "expectedOutput": "-9999",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: The danger of public state",
+      "instructions": "When `$balance` is public, anyone can break the rules.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "-9999",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Make balance truly private",
+      "instructions": "Use the `private` keyword and add a `getBalance()` method.",
+      "starterCode": "class BankAccount {\n    private int $balance = 0;\n    public function deposit(int $a): void { $this->balance += $a; }\n    public function getBalance(): int { return $this->balance; }\n}\n\n$acct = new BankAccount();\n$acct->deposit(100);\necho $acct->getBalance();\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Make balance truly private",
+      "instructions": "Use the `private` keyword and add a `getBalance()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A setter with validation",
+      "instructions": "Want to set the balance? Use a method that REJECTS negatives.",
+      "starterCode": "class BankAccount {\n    private int $balance = 0;\n    public function setBalance(int $amount): void {\n        if ($amount < 0) {\n            echo \"Balance can't be negative!\\n\";\n            return;\n        }\n        $this->balance = $amount;\n    }\n    public function getBalance(): int { return $this->balance; }\n}\n\n$acct = new BankAccount();\n$acct->setBalance(50);\n$acct->setBalance(-100);\necho $acct->getBalance();\n",
+      "expectedOutput": "Balance can't be negative!\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A setter with validation",
+      "instructions": "Want to set the balance? Use a method that REJECTS negatives.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Balance can't be negative!\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Method-only API",
+      "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.",
+      "starterCode": "class BankAccount {\n    private int $balance = 0;\n    public function deposit(int $a): void {\n        if ($a < 0) return;\n        $this->balance += $a;\n    }\n    public function withdraw(int $a): void {\n        if ($a < 0 || $a > $this->balance) return;\n        $this->balance -= $a;\n    }\n    public function getBalance(): int { return $this->balance; }\n}\n\n$acct = new BankAccount();\n$acct->deposit(100);\n$acct->withdraw(-50);        // rejected\necho $acct->getBalance();\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Method-only API",
+      "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

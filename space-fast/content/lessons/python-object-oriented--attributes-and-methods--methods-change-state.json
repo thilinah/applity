@@ -1,0 +1,100 @@
+{
+  "uid": "zr_85cc0f64684cd7450600",
+  "moduleId": "zr_699083a1ee3317b7bd80",
+  "title": "Methods that change the object",
+  "slug": "python-object-oriented/attributes-and-methods/methods-change-state",
+  "content": "# 🔄 Methods can change the object\n\nMost methods don't just print things — they **update the object's state**. Think of:\n\n- 📥 `account.deposit(50)` — changes the balance.\n- 🎮 `player.gain_xp(20)` — changes the XP attribute.\n- 🍪 `cookie.eat()` — flags it as eaten.\n\nInside the method we just do `self.attribute = something` to change it. The change sticks because each object remembers its own state.\n",
+  "starterCode": "",
+  "coachTip": "Methods can CHANGE the object's data 🔄: `self.x = something`. That's how a dog earns treats or a player gains XP.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A counter attribute",
+      "instructions": "Add a `treats` attribute starting at 0, and a `give_treat()` method that adds 1.",
+      "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name\n        self.treats = 0\n    def give_treat(self):\n        self.treats += 1\n\nrex = Dog(\"Rex\")\nrex.give_treat()\nprint(rex.treats)\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A counter attribute",
+      "instructions": "Add a `treats` attribute starting at 0, and a `give_treat()` method that adds 1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Call it several times",
+      "instructions": "Give Rex 3 treats. Print the total.",
+      "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name\n        self.treats = 0\n    def give_treat(self):\n        self.treats += 1\n\nrex = Dog(\"Rex\")\nrex.give_treat()\nrex.give_treat()\nrex.give_treat()\nprint(rex.name, \"has\", rex.treats, \"treats\")\n",
+      "expectedOutput": "Rex has 3 treats",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Call it several times",
+      "instructions": "Give Rex 3 treats. Print the total.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex has 3 treats",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A method that returns a boolean",
+      "instructions": "`is_happy()` returns True if treats > 0.",
+      "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name; self.treats = 0\n    def give_treat(self): self.treats += 1\n    def is_happy(self):\n        return self.treats > 0\n\nrex = Dog(\"Rex\")\nprint(rex.is_happy())\nrex.give_treat()\nprint(rex.is_happy())\n",
+      "expectedOutput": "False\nTrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A method that returns a boolean",
+      "instructions": "`is_happy()` returns True if treats > 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "False\nTrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Two dogs, independent state",
+      "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.",
+      "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name; self.treats = 0\n    def give_treat(self): self.treats += 1\n\nrex = Dog(\"Rex\")\nbella = Dog(\"Bella\")\nfor _ in range(2): rex.give_treat()\nfor _ in range(5): bella.give_treat()\nprint(rex.treats, bella.treats)\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Two dogs, independent state",
+      "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

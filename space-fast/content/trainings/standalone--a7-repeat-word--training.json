@@ -1,0 +1,39 @@
+{
+  "uid": "zr_61be7e7d3ec568df8c0e",
+  "challengeId": "zr_8f1142226bae5f9a75b8",
+  "title": "Say it twice",
+  "slug": "standalone/a7-repeat-word/training",
+  "language": "python",
+  "description": "Return the word repeated twice. e.g. `twice(\"ha\")` → `\"haha\"`.",
+  "intro": "The challenge sticks a word **3×**. Here's **2×**. 👇",
+  "summary": "**The idea:** repeat a string by multiplying.\n\n1. Return the word times 2.\n\nChange the count to repeat any number of times.",
+  "segments": [
+    {
+      "code": "def twice(s):",
+      "explanation": "Defines `twice`, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "twice",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"ha\"",
+            "type": "text"
+          }
+        ],
+        "output": "s repeated 2×"
+      }
+    },
+    {
+      "code": "    return s * 2",
+      "explanation": "`s * 2` glues two copies together.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"ha\" * 2",
+        "to": "\"haha\"",
+        "label": "double it"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

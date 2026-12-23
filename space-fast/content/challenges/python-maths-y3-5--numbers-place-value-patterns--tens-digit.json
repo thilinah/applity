@@ -1,0 +1,53 @@
+{
+  "uid": "zr_0a88eb30ae69aa72ac86",
+  "moduleId": "zr_3f7304046725a2316377",
+  "title": "The Tens Digit",
+  "slug": "python-maths-y3-5/numbers-place-value-patterns/tens-digit",
+  "description": "# The Tens Digit\n\nReturn the **tens digit** of a whole number `n` (for 347 that is 4).\n\n**Examples:**\n- `tensDigit(347)` → `4`\n- `tensDigit(5)` → `0`\n- `tensDigit(80)` → `8`\n\n_Implement the function `tensDigit` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def tensDigit(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        347
+      ],
+      "expected": 4,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 0,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        80
+      ],
+      "expected": 8,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        1234
+      ],
+      "expected": 3,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        60
+      ],
+      "expected": 6,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 8,
+  "functionName": "tensDigit",
+  "visibleTestCount": 3,
+  "topic": "place value"
+}

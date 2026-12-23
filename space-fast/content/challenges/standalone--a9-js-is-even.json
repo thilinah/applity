@@ -1,0 +1,48 @@
+{
+  "uid": "zr_886657941488ce584154",
+  "moduleId": null,
+  "title": "Is it even? (JS)",
+  "slug": "standalone/a9-js-is-even",
+  "description": "Return `true` if `n` is even.\n\n**Examples:**\n- `isEven(4) → true`\n\n_Implement the function `isEven` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function isEven(n) {\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        -2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        99
+      ],
+      "expected": false
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 32,
+  "language": "javascript",
+  "minAge": 9,
+  "functionName": "isEven",
+  "visibleTestCount": 3,
+  "topic": "conditionals"
+}

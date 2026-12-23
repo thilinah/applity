@@ -1,0 +1,1656 @@
+{
+  "slug": "python-maths-y3-5",
+  "title": "Python: Maths Through Code (Y3–5)",
+  "description": "Learn Year 3–5 maths by writing tiny Python programs. Place value, times tables, fractions, decimals, money, shapes and angles, perimeter and area, time arithmetic, data and chance — every topic backed by code you type yourself. Aligned with the Australian Curriculum (v9).",
+  "language": "python",
+  "difficulty": "BEGINNER",
+  "lockLessons": false,
+  "isPublished": false,
+  "sortOrder": 13,
+  "modules": [
+    {
+      "slug": "numbers-place-value-patterns",
+      "title": "Module 1: Numbers, place value & patterns",
+      "description": "🔢 Big and small numbers, splitting numbers into hundreds/tens/ones with `//` and `%`, and printing number patterns with loops.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "big-and-small",
+          "title": "Big and small numbers",
+          "content": "# 🔢 Big and small numbers\n\nMaths is about numbers — small, big, huge, tiny. Coding is great for working with lots of numbers at once.\n\nToday you'll learn three super-handy Python helpers:\n\n- `print()` — show a number on the screen\n- `max(...)` — find the **biggest** of a few numbers\n- `min(...)` — find the **smallest**\n\nWe'll also compare numbers with `>` (greater than) and `<` (less than). The answer is `True` or `False` — like saying *yes* or *no*.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Hi! 👋 We'll print numbers, compare them with `>`, and find biggest with `max()` and smallest with `min()`. Easy peasy!",
+          "steps": [
+            {
+              "title": "Print a number",
+              "instructions": "Use `print` to show the number 127 on the screen.",
+              "starterCode": "# print 127\n",
+              "expectedOutput": "127",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Bigger or smaller?",
+              "instructions": "Print whether 15 is greater than 9. The answer is `True` or `False`.",
+              "starterCode": "# print 15 > 9\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Find the biggest",
+              "instructions": "`max(a, b, c, ...)` returns the largest. Print the biggest of 7, 12 and 4.",
+              "starterCode": "# print max(7, 12, 4)\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Find the smallest",
+              "instructions": "`min(...)` returns the smallest. Print the smallest of 7, 12 and 4.",
+              "starterCode": "# print min(7, 12, 4)\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "place-value",
+          "title": "Place value — hundreds, tens, ones",
+          "content": "# 🏷️ Place value with `//` and `%`\n\nEvery number is made of **digits**. In `345`:\n\n- `3` is in the **hundreds** place → 300\n- `4` is in the **tens** place → 40\n- `5` is in the **ones** place → 5\n\nPython has two amazing operators that *split numbers apart*:\n\n- `//` — **whole-number divide** (no decimals). `345 // 100 = 3`\n- `%` — **leftover** (modulo). `345 % 10 = 5` (the last digit!)\n\nTogether they let you peel digits off any number.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Place value with code! 🏷️ `345 // 100` = 3 (hundreds), `345 % 10` = 5 (ones). Two tiny operators do all the work.",
+          "steps": [
+            {
+              "title": "Print our number",
+              "instructions": "Print 345 — our example number for this lesson.",
+              "starterCode": "n = 345\n# print n\n",
+              "expectedOutput": "345",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "How many hundreds?",
+              "instructions": "Use `//` (whole-number divide) to find the hundreds digit: `345 // 100`.",
+              "starterCode": "n = 345\n# print n // 100\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "What is the ones digit?",
+              "instructions": "Use `%` (leftover) to find the ones digit: `345 % 10`.",
+              "starterCode": "n = 345\n# print n % 10\n",
+              "expectedOutput": "5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "All three digits at once",
+              "instructions": "Print all three on one line: hundreds, tens, ones. Tip: tens = `(n // 10) % 10`.",
+              "starterCode": "n = 345\n# print n // 100, (n // 10) % 10, n % 10\n",
+              "expectedOutput": "3 4 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "number-patterns",
+          "title": "Number patterns",
+          "content": "# 🔁 Number patterns\n\nA **`for` loop** lets you do something many times without copying and pasting. Watch:\n\n```python\nfor i in range(1, 6):\n    print(i)\n```\n\nThis prints 1, 2, 3, 4, 5 — each on its own line. The numbers go up by 1 each time.\n\n`range` is flexible:\n\n- `range(1, 6)` → 1, 2, 3, 4, 5 (stops *before* 6)\n- `range(2, 11, 2)` → 2, 4, 6, 8, 10 (the **3rd number is the step**)\n- `range(5, 0, -1)` → 5, 4, 3, 2, 1 (counting down — step is negative)\n\nLet's print some patterns!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Patterns with loops! 🔁 `range(start, stop, step)` does the counting for you. Try +2, +5, even backwards!",
+          "steps": [
+            {
+              "title": "Count by 2 to 10",
+              "instructions": "Print 2, 4, 6, 8, 10 using `range(2, 11, 2)`.",
+              "starterCode": "# for i in range(2, 11, 2): print(i)\n",
+              "expectedOutput": "2\n4\n6\n8\n10",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Count by 5 to 25",
+              "instructions": "Print 5, 10, 15, 20, 25.",
+              "starterCode": "# for i in range(5, 26, 5): print(i)\n",
+              "expectedOutput": "5\n10\n15\n20\n25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Countdown from 5",
+              "instructions": "Count DOWN: 5, 4, 3, 2, 1. Use `range(5, 0, -1)`.",
+              "starterCode": "# for i in range(5, 0, -1): print(i)\n",
+              "expectedOutput": "5\n4\n3\n2\n1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "First 5 multiples of 7",
+              "instructions": "Print 7, 14, 21, 28, 35 — the first 5 multiples of 7.",
+              "starterCode": "# for i in range(7, 36, 7): print(i)\n",
+              "expectedOutput": "7\n14\n21\n28\n35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "tens-digit",
+          "title": "The Tens Digit",
+          "description": "# The Tens Digit\n\nReturn the **tens digit** of a whole number `n` (for 347 that is 4).\n\n**Examples:**\n- `tensDigit(347)` → `4`\n- `tensDigit(5)` → `0`\n- `tensDigit(80)` → `8`\n\n_Implement the function `tensDigit` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def tensDigit(n):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                347
+              ],
+              "expected": 4,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": 0,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                80
+              ],
+              "expected": 8,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1234
+              ],
+              "expected": 3,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": 6,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "tensDigit",
+          "visibleTestCount": 3,
+          "topic": "place value",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "The units digit",
+            "intro": "The challenge wants the **tens** digit. Here's the **units** digit — same modulo trick. 👇",
+            "summary": "**The idea:** the **remainder by 10** is the last digit.\n\n1. Take `n % 10`.\n\nThe diagram shows 10 splitting off the final digit. Dividing by 10 first shifts to the next digit along — that is how you reach the tens, hundreds, and so on.",
+            "segments": [
+              {
+                "code": "def onesDigit(n):",
+                "explanation": "Defines `onesDigit`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "onesDigit",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "347",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "units digit"
+                }
+              },
+              {
+                "code": "    return n % 10",
+                "explanation": "`n % 10` is the remainder by 10 — the last digit.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "347 % 10",
+                  "to": "7",
+                  "label": "remainder by 10 = last digit"
+                }
+              }
+            ],
+            "description": "Return the last (units) digit of a whole number `n`. e.g. `onesDigit(347)` → `7`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "operations-times-tables",
+      "title": "Module 2: Operations & times tables",
+      "description": "➕ The four operations, order of operations, multiplication tables in a loop, and a self-marking maths quiz.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "maths-in-python",
+          "title": "Maths in Python",
+          "content": "# ➕ Maths in Python\n\nPython is a giant calculator. The symbols are mostly what you already know:\n\n| What you say | Python |\n|---|---|\n| plus | `+` |\n| minus | `-` |\n| times | `*` |\n| divide | `/` |\n\nAnd **brackets** `( )` work just like in maths — they go FIRST.\n\n```python\nprint(2 + 3 * 4)        # 14 (× first, then +)\nprint((2 + 3) * 4)      # 20 (brackets first!)\n```\n\nThat's called **order of operations**. Brackets → ×/÷ → +/−.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Python is a calculator 🧮! Same `+ - * /` and brackets force order. Try it!",
+          "steps": [
+            {
+              "title": "Add two numbers",
+              "instructions": "Print the result of 7 + 5.",
+              "starterCode": "# print 7 + 5\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Subtract",
+              "instructions": "Print 20 - 8.",
+              "starterCode": "# print 20 - 8\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Multiply",
+              "instructions": "Print 6 × 7. In Python that's `6 * 7`.",
+              "starterCode": "# print 6 * 7\n",
+              "expectedOutput": "42",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Brackets first!",
+              "instructions": "Print `(2 + 3) * 4`. Without brackets the answer is 14 — with brackets, 20.",
+              "starterCode": "# print (2 + 3) * 4\n",
+              "expectedOutput": "20",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "times-tables",
+          "title": "Times tables",
+          "content": "# ✖️ Times tables\n\nKnowing your times tables is a maths superpower. Python can print any one for you in two seconds with a `for` loop.\n\nThe trick is to **multiply the loop variable**:\n\n```python\nfor i in range(1, 6):\n    print(3, \"x\", i, \"=\", 3 * i)\n```\n\nThat prints the 3-times table up to 3 × 5. Change the `3` to any number you like — it's a \"times table machine\"!\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Times tables in 3 lines of code 🚀. Change one number to print any table you want!",
+          "steps": [
+            {
+              "title": "3 times 4",
+              "instructions": "Just multiply once. Print `3 * 4`.",
+              "starterCode": "# print 3 * 4\n",
+              "expectedOutput": "12",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Print the 3-times table",
+              "instructions": "Print 3 × 1 through 3 × 5, each on its own line, in the format `3 x 1 = 3`.",
+              "starterCode": "# for i in range(1, 6):\n#     print(3, \"x\", i, \"=\", 3 * i)\n",
+              "expectedOutput": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Try the 7-times table",
+              "instructions": "Same loop, just change 3 to 7. Up to 7 × 5.",
+              "starterCode": "# for i in range(1, 6):\n#     print(7, \"x\", i, \"=\", 7 * i)\n",
+              "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "A times-table machine",
+              "instructions": "Set `n = 8` then print the 8-times table up to 8 × 5.",
+              "starterCode": "n = 8\n# for i in range(1, 6):\n#     print(n, \"x\", i, \"=\", n * i)\n",
+              "expectedOutput": "8 x 1 = 8\n8 x 2 = 16\n8 x 3 = 24\n8 x 4 = 32\n8 x 5 = 40",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "maths-quiz",
+          "title": "Build a maths quiz",
+          "content": "# 🧠 Build a maths quiz\n\nA computer can mark your answers instantly. Here's the idea:\n\n1. Write down the question and the **correct** answer.\n2. Write down YOUR answer.\n3. Use `==` to compare. Get `True` if you're right, `False` if you're not.\n\n```python\ncorrect = 7\nmy_answer = 7\nprint(correct == my_answer)     # True\n```\n\nThen for a real quiz, we keep a **score** that goes up by 1 every time we're right.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Build a self-marking maths quiz! 🧠 The computer checks your answer in one line: `correct == my_answer`.",
+          "steps": [
+            {
+              "title": "Check one answer",
+              "instructions": "Question: 4 + 3 = ? Correct = 7, my answer = 7. Print whether they match.",
+              "starterCode": "correct = 7\nmy_answer = 7\n# print correct == my_answer\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "A wrong answer",
+              "instructions": "Question: 5 × 5 = ? Correct = 25, my answer = 20. Print the comparison.",
+              "starterCode": "correct = 25\nmy_answer = 20\n# print correct == my_answer\n",
+              "expectedOutput": "False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Mark three questions",
+              "instructions": "Loop through 3 questions and print each result.",
+              "starterCode": "questions = [(\"3+4\", 7), (\"9-5\", 4), (\"6*2\", 12)]\nmy_answers = [7, 4, 11]\n# for i in range(len(questions)):\n#     q, correct = questions[i]\n#     print(q, \"=\", my_answers[i], \"→\", correct == my_answers[i])\n",
+              "expectedOutput": "3+4 = 7 → True\n9-5 = 4 → True\n6*2 = 11 → False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Count the correct ones",
+              "instructions": "Same questions, count how many you got right. Print `Score: 2 / 3`.",
+              "starterCode": "questions = [(\"3+4\", 7), (\"9-5\", 4), (\"6*2\", 12)]\nmy_answers = [7, 4, 11]\nscore = 0\n# for i in range(len(questions)):\n#     q, correct = questions[i]\n#     if correct == my_answers[i]:\n#         score += 1\n# print(\"Score:\", score, \"/\", len(questions))\n",
+              "expectedOutput": "Score: 2 / 3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "times-table",
+          "title": "Times Table",
+          "description": "# Times Table\n\nReturn the times table of `n` from 1 to 12 as a list: `[n*1, n*2, ..., n*12]`.\n\n**Examples:**\n- `timesTable(3)` → `[3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]`\n- `timesTable(5)` → `[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]`\n- `timesTable(10)` → `[10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]`\n\n_Implement the function `timesTable` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def timesTable(n):\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                3
+              ],
+              "expected": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30,
+                33,
+                36
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5
+              ],
+              "expected": [
+                5,
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40,
+                45,
+                50,
+                55,
+                60
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                10
+              ],
+              "expected": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100,
+                110,
+                120
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1
+              ],
+              "expected": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70,
+                77,
+                84
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "timesTable",
+          "visibleTestCount": 3,
+          "topic": "multiplication",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "First five multiples",
+            "intro": "The challenge builds a full **times table** (1–12). Here's the first **five** multiples — same loop. 👇",
+            "summary": "**The idea:** build a list of multiples with a counting loop.\n\n1. Start an empty list.\n2. Loop a counter from 1 to 5.\n3. Append the number times the counter.\n4. Return the list.\n\nThe diagram lists the multiples. Widen the loop's range to make a longer table.",
+            "segments": [
+              {
+                "code": "def firstFive(n):",
+                "explanation": "Defines `firstFive`, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "firstFive",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "3",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[3, 6, 9, 12, 15]"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for i in range(1, 6):\n        result.append(n * i)",
+                "explanation": "For 1 through 5, add `n` times that number.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "n×1",
+                    "n×2",
+                    "n×3",
+                    "n×4",
+                    "n×5"
+                  ],
+                  "label": "multiples 1–5"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the list of multiples.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[3, 6, 9, 12, 15]",
+                  "title": "first five multiples"
+                }
+              }
+            ],
+            "description": "Return the first five multiples of `n` as a list. e.g. `firstFive(3)` → `[3, 6, 9, 12, 15]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fractions-decimals-money",
+      "title": "Module 3: Fractions, decimals & money",
+      "description": "🍰 Fractions (show, simplify, compare), decimals and rounding, and a working shopping cart with discounts.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "fractions",
+          "title": "Fractions in code",
+          "content": "# 🍰 Fractions\n\nA fraction is just two numbers — a **top** (numerator) and a **bottom** (denominator). Like `3/4` (three quarters).\n\nIn code, we store them as two variables:\n\n```python\nnum = 3\nden = 4\nprint(num, \"/\", den)    # 3 / 4\n```\n\nTwo cool tricks coming up:\n\n- **Simplify** a fraction with `math.gcd` (greatest common divisor). `6/8` simplifies to `3/4`.\n- **Compare** fractions by dividing — the bigger decimal is the bigger fraction.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Fractions = top and bottom 🍰. We'll show, simplify, and compare them. `math.gcd` is a magic shrinker!",
+          "steps": [
+            {
+              "title": "Show a fraction",
+              "instructions": "Show `1/4` on the screen as `1 / 4`.",
+              "starterCode": "num = 1\nden = 4\n# print num, \"/\", den\n",
+              "expectedOutput": "1 / 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "As a decimal",
+              "instructions": "Print `1 / 4` as a decimal — just divide.",
+              "starterCode": "# print 1 / 4\n",
+              "expectedOutput": "0.25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Simplify 6/8",
+              "instructions": "Use `math.gcd` to find the biggest number that divides both 6 and 8. Divide top and bottom by it.",
+              "starterCode": "import math\nnum = 6\nden = 8\ng = math.gcd(num, den)\n# print num // g, \"/\", den // g\n",
+              "expectedOutput": "3 / 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Which is bigger?",
+              "instructions": "Compare 1/2 and 2/5 by dividing. Print which is bigger as a `True`/`False`.",
+              "starterCode": "# print 1/2 > 2/5\n",
+              "expectedOutput": "True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "decimals-and-rounding",
+          "title": "Decimals & rounding",
+          "content": "# 🔬 Decimals & rounding\n\nA **decimal** is a number with a point — like `3.5` or `0.25`. They appear whenever a division doesn't go evenly.\n\n```python\nprint(7 / 2)        # 3.5  — half left over\nprint(1 / 3)        # 0.3333333333333333 — never ends!\n```\n\nWhen a decimal goes on forever (or for money) we **round** it to a couple of decimal places with `round`:\n\n```python\nprint(round(1/3, 2))    # 0.33\nprint(round(9.876, 1))  # 9.9\n```\n\nThe second number says **how many decimal places** to keep.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Decimals appear when divisions don't go evenly 🔬. `round(x, 2)` keeps just 2 decimal places — perfect for money.",
+          "steps": [
+            {
+              "title": "A simple division",
+              "instructions": "Print 7 ÷ 2.",
+              "starterCode": "# print 7 / 2\n",
+              "expectedOutput": "3.5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "A neverending decimal",
+              "instructions": "Print 1 ÷ 3. The 3s keep going!",
+              "starterCode": "# print 1 / 3\n",
+              "expectedOutput": "0.3333333333333333",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Round to 2 decimal places",
+              "instructions": "Use `round(x, 2)` to round 1/3 nicely.",
+              "starterCode": "# print round(1 / 3, 2)\n",
+              "expectedOutput": "0.33",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Round to 1 decimal place",
+              "instructions": "Round 9.876 to 1 decimal place.",
+              "starterCode": "# print round(9.876, 1)\n",
+              "expectedOutput": "9.9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "shopping-cart",
+          "title": "Shopping cart & money",
+          "content": "# 🛒 Money & shopping\n\nTime to use everything you've learned for a real-world job: a **shopping cart**.\n\nWe'll add up prices, calculate **change**, and apply a **discount**. Use `sum()` to add a whole list at once.\n\n```python\nprices = [5.50, 3.20, 2.75]\ntotal = sum(prices)         # 11.45\n```\n\nFor discounts, multiply by a decimal: `total * 0.10` is \"ten percent of the total.\"\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Money + code = shopping cart 🛒. `sum(prices)` totals a whole list. `total * 0.10` is 10% off!",
+          "steps": [
+            {
+              "title": "Add three prices",
+              "instructions": "Add 5.50 + 3.20 + 2.75 and print the total.",
+              "starterCode": "# total = 5.50 + 3.20 + 2.75\n# print total\n",
+              "expectedOutput": "11.45",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Total a list with sum()",
+              "instructions": "Same prices but in a list. Use `sum(prices)` to add them all in one go.",
+              "starterCode": "prices = [5.50, 3.20, 2.75]\n# print sum(prices)\n",
+              "expectedOutput": "11.45",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Calculate change",
+              "instructions": "Paid $20, total was $11.45. Print the change.",
+              "starterCode": "paid = 20\ntotal = 11.45\n# print paid - total\n",
+              "expectedOutput": "8.55",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "10% discount",
+              "instructions": "Prices: $10, $5, $5. Take 10% off. Round to 2 decimals.",
+              "starterCode": "prices = [10, 5, 5]\ntotal = sum(prices)\n# discount = total * 0.10\n# final = total - discount\n# print round(final, 2)\n",
+              "expectedOutput": "18.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "bill-total",
+          "title": "Shopping Total",
+          "description": "# Shopping Total\n\nAdd up a list of prices and return the total **rounded to 2 decimal places**.\n\n**Examples:**\n- `billTotal([1.5, 2.25, 0.5])` → `4.25`\n- `billTotal([10.0, 5.5])` → `15.5`\n- `billTotal([0.99, 0.01])` → `1.0`\n\n_Implement the function `billTotal` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def billTotal(prices):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1.5,
+                  2.25,
+                  0.5
+                ]
+              ],
+              "expected": 4.25,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  10.0,
+                  5.5
+                ]
+              ],
+              "expected": 15.5,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  0.99,
+                  0.01
+                ]
+              ],
+              "expected": 1.0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  3.33,
+                  3.33,
+                  3.34
+                ]
+              ],
+              "expected": 10.0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "billTotal",
+          "visibleTestCount": 3,
+          "topic": "money",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "Highest price",
+            "intro": "The challenge **totals** a shopping bill. Here's the same list-then-round, finding the **highest** price. 👇",
+            "summary": "**The idea:** *reduce a list to one value*, then tidy the result.\n\n1. Take the biggest.\n2. Round it to 2 decimals.\n\nThe same reduce-then-round shape works for totals or averages — swap the max for a sum (and divide) as needed.",
+            "segments": [
+              {
+                "code": "def highestPrice(prices):",
+                "explanation": "Defines `highestPrice`, taking a list of `prices`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "highestPrice",
+                  "inputs": [
+                    {
+                      "name": "prices",
+                      "shape": "[1.5, 2.25, 0.5]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "biggest price"
+                }
+              },
+              {
+                "code": "    return round(max(prices), 2)",
+                "explanation": "Take the biggest price and round it to 2 decimals.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "round(max(prices), 2)",
+                  "to": "2.25",
+                  "label": "biggest, rounded"
+                }
+              }
+            ],
+            "description": "Return the largest value in `prices`, rounded to 2 decimals. e.g. `highestPrice([1.5, 2.25, 0.5])` → `2.25`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "shapes-patterns-angles",
+      "title": "Module 4: Shapes, patterns & angles",
+      "description": "🎨 Draw shapes with `print` and `*`, build patterns with nested loops, and explore angles in regular polygons (360 ÷ sides).",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "drawing-with-print",
+          "title": "Drawing with print",
+          "content": "# 🎨 Drawing with print\n\nYou can draw shapes using just `print` and the `*` character. A line of stars is just `*` repeated!\n\n```python\nprint(\"*\" * 5)        # *****\n```\n\nA square is **many lines** of stars — that's a **`for` loop**:\n\n```python\nfor i in range(4):\n    print(\"*\" * 4)\n```\n\nNow you're drawing!\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Draw with code! 🎨 `\"*\" * 5` makes a line; a loop makes many lines. Squares, rectangles, triangles — all yours.",
+          "steps": [
+            {
+              "title": "A line of 5 stars",
+              "instructions": "Print 5 stars in a row.",
+              "starterCode": "# print \"*\" * 5\n",
+              "expectedOutput": "*****",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "A 4 by 4 square",
+              "instructions": "Loop 4 times, each time printing a line of 4 stars.",
+              "starterCode": "# for i in range(4):\n#     print(\"*\" * 4)\n",
+              "expectedOutput": "****\n****\n****\n****",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "A growing triangle",
+              "instructions": "Each line has one more star than the last: 1, 2, 3, 4, 5.",
+              "starterCode": "# for i in range(1, 6):\n#     print(\"*\" * i)\n",
+              "expectedOutput": "*\n**\n***\n****\n*****",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "A rectangle (6 wide, 3 tall)",
+              "instructions": "Set width and height, then loop.",
+              "starterCode": "w = 6\nh = 3\n# for i in range(h):\n#     print(\"*\" * w)\n",
+              "expectedOutput": "******\n******\n******",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "shape-patterns",
+          "title": "Shape patterns",
+          "content": "# 🔷 Shape patterns\n\nYou can make really cool shapes by combining loops and a bit of cleverness.\n\n- **Hollow square**: stars on the edges, spaces inside.\n- **Number triangle**: each row counts 1, 2, 3…\n- **Pyramid**: stars in the middle, spaces on the sides.\n\nThe trick is figuring out **how many stars** and **how many spaces** each line needs.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Get clever with loops 🔷. Mix stars and spaces, count rows, build pyramids — pure pattern joy.",
+          "steps": [
+            {
+              "title": "A hollow square",
+              "instructions": "Top and bottom are full lines (`*****`). Middle lines are a star, 3 spaces, a star.",
+              "starterCode": "# for i in range(5):\n#     if i == 0 or i == 4:\n#         print(\"*\" * 5)\n#     else:\n#         print(\"*\" + \" \" * 3 + \"*\")\n",
+              "expectedOutput": "*****\n*   *\n*   *\n*   *\n*****",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "A number triangle",
+              "instructions": "Row 1 prints 1, row 2 prints 1 2, row 3 prints 1 2 3, etc. Use `\" \".join` to space them out.",
+              "starterCode": "# for i in range(1, 6):\n#     print(\" \".join(str(j) for j in range(1, i + 1)))\n",
+              "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "A pyramid",
+              "instructions": "Stars in the middle, spaces on the sides. Row i has `2*i-1` stars and `rows-i` spaces in front.",
+              "starterCode": "rows = 5\n# for i in range(1, rows + 1):\n#     spaces = \" \" * (rows - i)\n#     stars = \"*\" * (2 * i - 1)\n#     print(spaces + stars)\n",
+              "expectedOutput": "    *\n   ***\n  *****\n *******\n*********",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Upside-down triangle",
+              "instructions": "Start with 5 stars, then 4, then 3, then 2, then 1.",
+              "starterCode": "# for i in range(5, 0, -1):\n#     print(\"*\" * i)\n",
+              "expectedOutput": "*****\n****\n***\n**\n*",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "angles-and-turns",
+          "title": "Angles & turns",
+          "content": "# 📐 Angles & turns\n\nWhen you turn, you turn by an **angle**.\n\n- A **right angle** is 90° (a quarter turn).\n- A **half turn** is 180°.\n- A **full turn** is 360°.\n\nCool maths fact: walking around the edge of a regular shape, every turn at a corner is **the same**. For a regular shape with `n` sides, each turn is:\n\n```\n360 ÷ n\n```\n\nA square has 4 sides → 360 / 4 = **90°** per turn (right angle, makes sense!).\nA pentagon has 5 sides → 360 / 5 = **72°** per turn.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Angles in code 📐! A full turn = 360°. Walk a regular shape with n sides — each turn is 360/n. Try a few!",
+          "steps": [
+            {
+              "title": "Right angle, half turn, full turn",
+              "instructions": "Print 90 180 360 on one line.",
+              "starterCode": "right_angle = 90\nhalf_turn = 180\nfull_turn = 360\n# print right_angle, half_turn, full_turn\n",
+              "expectedOutput": "90 180 360",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "How many right angles in a full turn?",
+              "instructions": "Divide 360 by 90 with `//`.",
+              "starterCode": "# print 360 // 90\n",
+              "expectedOutput": "4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Turn angle for a pentagon",
+              "instructions": "A pentagon has 5 sides. Print the exterior angle (360 / 5).",
+              "starterCode": "sides = 5\n# print 360 // sides\n",
+              "expectedOutput": "72",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Turn angles for shapes with 3 to 8 sides",
+              "instructions": "Loop through 3, 4, 5, 6, 7, 8 sides and print each one's turn angle.",
+              "starterCode": "# for sides in range(3, 9):\n#     print(sides, \"sides:\", 360 // sides, \"degrees turn\")\n",
+              "expectedOutput": "3 sides: 120 degrees turn\n4 sides: 90 degrees turn\n5 sides: 72 degrees turn\n6 sides: 60 degrees turn\n7 sides: 51 degrees turn\n8 sides: 45 degrees turn",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "rect-perimeter",
+          "title": "Rectangle Perimeter",
+          "description": "# Rectangle Perimeter\n\nReturn the perimeter of a rectangle with width `w` and height `h` (the distance all the way around).\n\n**Examples:**\n- `rectanglePerimeter(3, 4)` → `14`\n- `rectanglePerimeter(5, 5)` → `20`\n- `rectanglePerimeter(10, 2)` → `24`\n\n_Implement the function `rectanglePerimeter` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def rectanglePerimeter(w, h):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": 14,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": 20,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                10,
+                2
+              ],
+              "expected": 24,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1,
+                1
+              ],
+              "expected": 4,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                6,
+                9
+              ],
+              "expected": 30,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "rectanglePerimeter",
+          "visibleTestCount": 3,
+          "topic": "shapes",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "Rectangle area",
+            "intro": "The challenge finds the **perimeter**. Here's the **area** — the other rectangle formula. 👇",
+            "summary": "**The idea:** apply the right **formula** to the inputs.\n\n1. Multiply width by height.\n\nOne formula, one return. The perimeter is a different formula on the same inputs.",
+            "segments": [
+              {
+                "code": "def rectangleArea(w, h):",
+                "explanation": "Defines `rectangleArea`, taking width and height.",
+                "visual": {
+                  "kind": "function",
+                  "name": "rectangleArea",
+                  "inputs": [
+                    {
+                      "name": "w",
+                      "shape": "3",
+                      "type": "number"
+                    },
+                    {
+                      "name": "h",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "area"
+                }
+              },
+              {
+                "code": "    return w * h",
+                "explanation": "Multiply them to get the area.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "w × h",
+                  "to": "12",
+                  "label": "area"
+                }
+              }
+            ],
+            "description": "Return the area of a rectangle with width `w` and height `h`. e.g. `rectangleArea(3, 4)` → `12`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "measurement-time",
+      "title": "Module 5: Measurement & time",
+      "description": "📏 Perimeter and area formulas as Python functions, time arithmetic (12h ↔ 24h, durations), and metric unit conversions.",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "perimeter-and-area",
+          "title": "Perimeter & area",
+          "content": "# 📏 Perimeter & area\n\n- **Perimeter** = the *distance around the edge* of a shape. For a rectangle: `2 × (width + height)`.\n- **Area** = the *space inside* a shape. For a rectangle: `width × height`.\n\nFor a triangle, area is half of (base × height):\n\n```\narea = 0.5 × base × height\n```\n\nThese are the formulas your maths teacher gives you. We'll turn each into a tiny Python program — once you've done that, you'll **remember them forever**.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Perimeter = distance around 📏. Area = space inside. Type a formula once and you can use it forever!",
+          "steps": [
+            {
+              "title": "Perimeter of a rectangle",
+              "instructions": "Width = 5, height = 3. Perimeter = 2 × (5 + 3) = 16.",
+              "starterCode": "w = 5\nh = 3\n# print 2 * (w + h)\n",
+              "expectedOutput": "16",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Area of a rectangle",
+              "instructions": "Same rectangle. Area = 5 × 3.",
+              "starterCode": "w = 5\nh = 3\n# print w * h\n",
+              "expectedOutput": "15",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Area of a triangle",
+              "instructions": "Base = 6, height = 4. Area = 0.5 × 6 × 4.",
+              "starterCode": "base = 6\nheight = 4\n# print 0.5 * base * height\n",
+              "expectedOutput": "12.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Bigger or smaller?",
+              "instructions": "A 5×4 rectangle vs a triangle with base 6 and height 8. Print both areas, then which is bigger.",
+              "starterCode": "rect_area = 5 * 4\ntri_area = 0.5 * 6 * 8\n# print rect_area, tri_area\n# print \"Triangle is bigger?\", tri_area > rect_area\n",
+              "expectedOutput": "20 24.0\nTriangle is bigger? True",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "time-arithmetic",
+          "title": "Time arithmetic",
+          "content": "# ⏰ Time\n\nTime has two common formats:\n\n- **12-hour** (3:00 PM) — the way you usually say it\n- **24-hour** (15:00) — the way clocks and timetables show it\n\nTo go from 12h PM to 24h, **add 12**. To go from 24h back to 12h, subtract 12 (when bigger than 12).\n\nFor finding how long between two times, the trick is to **turn each time into total minutes** first, then subtract:\n\n```\n9:15  →  9 × 60 + 15 = 555 minutes since midnight\n10:30 → 10 × 60 + 30 = 630 minutes since midnight\ndiff = 630 - 555 = 75 minutes\n```\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Time problems are easy with `//` and `%` ⏰. Convert everything to minutes first, then subtract.",
+          "steps": [
+            {
+              "title": "3 PM in 24-hour time",
+              "instructions": "3 PM = 3 + 12 = 15:00. Print 15.",
+              "starterCode": "hour_12 = 3\nis_pm = True\n# hour_24 = hour_12 + 12 if is_pm else hour_12\n# print hour_24\n",
+              "expectedOutput": "15",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "15:00 back to 12-hour",
+              "instructions": "If the 24-hour time is bigger than 12, subtract 12 and add PM.",
+              "starterCode": "hour_24 = 15\n# if hour_24 > 12:\n#     print(hour_24 - 12, \"PM\")\n",
+              "expectedOutput": "3 PM",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Minutes between 9:15 and 10:30",
+              "instructions": "Convert each time to total minutes since midnight, then subtract.",
+              "starterCode": "start = 9 * 60 + 15\nend = 10 * 60 + 30\n# print end - start, \"minutes\"\n",
+              "expectedOutput": "75 minutes",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "145 minutes is how many hours and minutes?",
+              "instructions": "Use `//` for whole hours and `%` for the leftover minutes.",
+              "starterCode": "total_minutes = 145\nhours = total_minutes // 60\nminutes = total_minutes % 60\n# print hours, \"hours and\", minutes, \"minutes\"\n",
+              "expectedOutput": "2 hours and 25 minutes",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "length-and-weight",
+          "title": "Length & weight conversions",
+          "content": "# 📐 Length & weight\n\nThe metric system is built on **tens**: 10s, 100s, 1000s. So conversions are *just division or multiplication* by 10, 100, or 1000.\n\n| From | To | Divide by |\n|---|---|---|\n| cm | m | 100 |\n| m | km | 1000 |\n| g | kg | 1000 |\n| mL | L | 1000 |\n\nGoing the other way? **Multiply** instead.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Metric is built on tens 📐! cm → m divide by 100, m → km divide by 1000. Going backwards? Multiply!",
+          "steps": [
+            {
+              "title": "cm to m",
+              "instructions": "250 cm in metres. Divide by 100.",
+              "starterCode": "cm = 250\nm = cm / 100\n# print m, \"m\"\n",
+              "expectedOutput": "2.5 m",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "m to km",
+              "instructions": "1500 m in km. Divide by 1000.",
+              "starterCode": "m = 1500\nkm = m / 1000\n# print km, \"km\"\n",
+              "expectedOutput": "1.5 km",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "g to kg",
+              "instructions": "2750 g in kg. Divide by 1000.",
+              "starterCode": "g = 2750\nkg = g / 1000\n# print kg, \"kg\"\n",
+              "expectedOutput": "2.75 kg",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Total weight of a backpack",
+              "instructions": "Items in grams: 450, 200, 1200, 750. Print total in grams AND in kg.",
+              "starterCode": "weights_g = [450, 200, 1200, 750]\ntotal_g = sum(weights_g)\ntotal_kg = total_g / 1000\n# print total_g, \"g =\", total_kg, \"kg\"\n",
+              "expectedOutput": "2600 g = 2.6 kg",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "minutes-to-hm",
+          "title": "Hours and Minutes",
+          "description": "# Hours and Minutes\n\nConvert a total number of `minutes` into `[hours, minutes]`. For example 135 minutes is `[2, 15]`.\n\n**Examples:**\n- `minutesToHM(135)` → `[2, 15]`\n- `minutesToHM(60)` → `[1, 0]`\n- `minutesToHM(45)` → `[0, 45]`\n\n_Implement the function `minutesToHM` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def minutesToHM(total):\n    return [0, 0]\n",
+          "testCases": [
+            {
+              "args": [
+                135
+              ],
+              "expected": [
+                2,
+                15
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                60
+              ],
+              "expected": [
+                1,
+                0
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                45
+              ],
+              "expected": [
+                0,
+                45
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                125
+              ],
+              "expected": [
+                2,
+                5
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                0
+              ],
+              "expected": [
+                0,
+                0
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "minutesToHM",
+          "visibleTestCount": 3,
+          "topic": "time",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "Inches to feet",
+            "intro": "The challenge converts minutes → [hours, minutes]. Here's the same divide-and-remainder for **inches → [feet, inches]**. 👇",
+            "summary": "**The idea:** split a quantity into whole units and a remainder.\n\n1. Whole units = the amount divided by the unit size (integer division).\n2. Left-over = the remainder by the unit size.\n3. Return both together.\n\nThe diagram shows 12 splitting the inches into feet + remainder. The same divide / remainder pair converts seconds→minutes, minutes→hours, and so on.",
+            "segments": [
+              {
+                "code": "def inchesToFeet(inches):",
+                "explanation": "Defines `inchesToFeet`, taking a number of `inches`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "inchesToFeet",
+                  "inputs": [
+                    {
+                      "name": "inches",
+                      "shape": "30",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[feet, inches]"
+                }
+              },
+              {
+                "code": "    feet = inches // 12",
+                "explanation": "Whole feet = inches divided by 12 (integer division).",
+                "visual": {
+                  "kind": "transform",
+                  "from": "inches // 12",
+                  "to": "2",
+                  "label": "whole feet"
+                }
+              },
+              {
+                "code": "    rem = inches % 12",
+                "explanation": "Left-over inches = the remainder by 12.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "inches % 12",
+                  "to": "6",
+                  "label": "left-over inches"
+                }
+              },
+              {
+                "code": "    return [feet, rem]",
+                "explanation": "Return both in a list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[feet, rem]",
+                  "to": "[2, 6]",
+                  "title": "feet & inches"
+                }
+              }
+            ],
+            "description": "Convert `inches` into `[feet, left-over inches]`. e.g. `inchesToFeet(30)` → `[2, 6]`."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "data-and-chance",
+      "title": "Module 6: Data & chance",
+      "description": "📊 Max, min, mean and range on lists of numbers, ASCII bar charts, and the maths of probability (favourable ÷ total).",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "lists-of-numbers",
+          "title": "Lists of numbers",
+          "content": "# 📊 Lists of numbers\n\nWhen you have a bunch of numbers (test scores, temperatures, ages of your friends), Python's **list** is perfect.\n\nThree super-useful built-ins on a list:\n\n- `max(list)` — biggest\n- `min(list)` — smallest\n- `sum(list)` — adds them all\n\nAnd the **mean** (average) is just **sum ÷ count**:\n\n```python\nscores = [82, 95, 67, 88, 91]\nmean = sum(scores) / len(scores)\n```\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Lists are great for groups of numbers 📊. `max`, `min`, `sum` and `len` do the work — average = sum÷len.",
+          "steps": [
+            {
+              "title": "Highest score",
+              "instructions": "Print the maximum of the scores list.",
+              "starterCode": "scores = [82, 95, 67, 88, 91]\n# print max(scores)\n",
+              "expectedOutput": "95",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Lowest score",
+              "instructions": "Print the minimum.",
+              "starterCode": "scores = [82, 95, 67, 88, 91]\n# print min(scores)\n",
+              "expectedOutput": "67",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Average (mean)",
+              "instructions": "Sum the scores, divide by how many there are.",
+              "starterCode": "scores = [82, 95, 67, 88, 91]\n# mean = sum(scores) / len(scores)\n# print mean\n",
+              "expectedOutput": "84.6",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Range = max − min",
+              "instructions": "The range tells you how spread out the scores are.",
+              "starterCode": "scores = [82, 95, 67, 88, 91]\n# print max(scores) - min(scores)\n",
+              "expectedOutput": "28",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "ascii-bar-chart",
+          "title": "Make a bar chart",
+          "content": "# 📈 ASCII bar chart\n\nYou don't need fancy graphing tools to make a bar chart — Python can draw one with just `*` characters!\n\nA bar that represents the value **7** is just 7 stars in a row:\n\n```python\nprint(\"*\" * 7)     # *******\n```\n\nLoop through a list of values and print one bar per value. Add labels and you've got a real chart your maths teacher would put on the fridge.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Bar charts with just stars! 📈 One * per unit, loop through your data, done. Real graphing in 3 lines of code.",
+          "steps": [
+            {
+              "title": "One bar",
+              "instructions": "Print a bar of 7 stars.",
+              "starterCode": "count = 7\n# print \"*\" * count\n",
+              "expectedOutput": "*******",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Multiple bars",
+              "instructions": "Loop through a list of counts, print one bar each.",
+              "starterCode": "counts = [3, 7, 5, 2]\n# for c in counts:\n#     print(\"*\" * c)\n",
+              "expectedOutput": "***\n*******\n*****\n**",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Bars with day labels",
+              "instructions": "Print each weekday with its bar and the number.",
+              "starterCode": "labels = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\ncounts = [3, 7, 5, 2, 8]\n# for i in range(len(labels)):\n#     print(labels[i], \"|\", \"*\" * counts[i], counts[i])\n",
+              "expectedOutput": "Mon | *** 3\nTue | ******* 7\nWed | ***** 5\nThu | ** 2\nFri | ******** 8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "Which day was biggest?",
+              "instructions": "Use `max` to find the highest count and `.index()` to find which day.",
+              "starterCode": "labels = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\ncounts = [3, 7, 5, 2, 8]\nbiggest = max(counts)\nbest_day = labels[counts.index(biggest)]\n# print \"Best day:\", best_day, \"with\", biggest\n",
+              "expectedOutput": "Best day: Fri with 8",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        },
+        {
+          "slug": "chance-and-probability",
+          "title": "Chance — what is likely?",
+          "content": "# 🎲 Chance & probability\n\nWhen you roll a normal dice, the answer could be any of `[1, 2, 3, 4, 5, 6]` — six **outcomes**.\n\nThe chance of any one outcome is:\n\n```\nchance = favourable_outcomes / total_outcomes\n```\n\nRolling a 6? Favourable = 1 (only one \"6\" on a dice). Total = 6. Chance = 1/6.\nRolling an even number? Favourable = 3 (2, 4, 6). Chance = 3/6 = 1/2.\n\nIf you roll a dice **many times**, you'd expect roughly that proportion to come up:\n\n```\nexpected = total_rolls × chance\n```\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Probability = favourable / total 🎲. Roll a 6? 1/6. Even? 3/6 = 1/2. Run 60 rolls — expect about 10 sixes!",
+          "steps": [
+            {
+              "title": "All the outcomes of a dice",
+              "instructions": "Print the dice outcomes list and how many there are.",
+              "starterCode": "dice = [1, 2, 3, 4, 5, 6]\n# print dice\n# print \"Total outcomes:\", len(dice)\n",
+              "expectedOutput": "[1, 2, 3, 4, 5, 6]\nTotal outcomes: 6",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Chance of rolling a 6",
+              "instructions": "Only one favourable outcome (the 6). Total outcomes = 6. Print the chance.",
+              "starterCode": "favourable = 1\ntotal = 6\n# print favourable / total\n",
+              "expectedOutput": "0.16666666666666666",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 2
+            },
+            {
+              "title": "Chance of rolling an even number",
+              "instructions": "Even numbers on a dice are 2, 4, 6 — that's 3 outcomes out of 6.",
+              "starterCode": "even = [2, 4, 6]\ntotal = 6\n# print len(even) / total\n",
+              "expectedOutput": "0.5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 3
+            },
+            {
+              "title": "How many sixes in 60 rolls?",
+              "instructions": "If you rolled 60 times, you'd EXPECT about 60 × (1/6) sixes.",
+              "starterCode": "rolls = 60\nchance_of_6 = 1 / 6\nexpected = rolls * chance_of_6\n# print expected, \"sixes expected\"\n",
+              "expectedOutput": "10.0 sixes expected",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 4
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "average",
+          "title": "Find the Average",
+          "description": "# Find the Average\n\nReturn the **average (mean)** of a list of numbers, rounded to 2 decimal places.\n\n**Examples:**\n- `average([2, 4, 6])` → `4.0`\n- `average([1, 2, 3, 4])` → `2.5`\n- `average([10, 20, 30, 40])` → `25.0`\n\n_Implement the function `average` in **Python**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "def average(nums):\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  2,
+                  4,
+                  6
+                ]
+              ],
+              "expected": 4.0,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "expected": 2.5,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40
+                ]
+              ],
+              "expected": 25.0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "expected": 5.0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  7,
+                  8
+                ]
+              ],
+              "expected": 7.5,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "average",
+          "visibleTestCount": 3,
+          "topic": "data",
+          "sortOrder": 1,
+          "minAge": 8,
+          "training": {
+            "title": "Split a bill",
+            "intro": "The challenge finds the **average** of a list. Here's the same divide-and-round, splitting a bill. 👇",
+            "summary": "**The idea:** *divide and round*.\n\n1. Divide the total by the number of people.\n2. Round to 2 decimals.\n\nWhenever you need an even share or a mean it is divide-then-round — for an average you would sum a list first, then divide by its length.",
+            "segments": [
+              {
+                "code": "def splitBill(total, people):",
+                "explanation": "Defines `splitBill`, taking a `total` and number of `people`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "splitBill",
+                  "inputs": [
+                    {
+                      "name": "total",
+                      "shape": "100",
+                      "type": "number"
+                    },
+                    {
+                      "name": "people",
+                      "shape": "4",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "each pays"
+                }
+              },
+              {
+                "code": "    return round(total / people, 2)",
+                "explanation": "Divide and round to 2 decimals for each person's share.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "round(total / people, 2)",
+                  "to": "25.0",
+                  "label": "divide & round"
+                }
+              }
+            ],
+            "description": "Split a `total` evenly among `people`, rounded to 2 decimals. e.g. `splitBill(100, 4)` → `25.0`."
+          }
+        }
+      ]
+    }
+  ],
+  "minAge": 8
+}

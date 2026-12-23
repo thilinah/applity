@@ -1,0 +1,100 @@
+{
+  "uid": "zr_0396c89b982f03d23589",
+  "moduleId": "zr_773d7fd5f51f82efe4c7",
+  "title": "Putting it all together — Temperature",
+  "slug": "php-object-oriented/encapsulation/temperature-class",
+  "content": "# 🌡️ Temperature class — encapsulation in action\n\nA Temperature should never go below absolute zero (-273.15 °C). Also, the user might want to read or set it in Celsius **or** Fahrenheit — but we only store ONE value internally to keep things consistent.\n\nThis is *the* classic encapsulation example:\n\n- Store `$celsius` privately.\n- Methods `getCelsius()` / `setCelsius()` read/write with validation.\n- Methods `getFahrenheit()` / `setFahrenheit()` are *computed* from `$celsius`.\n\nSet in Fahrenheit, read in Celsius — magic!\n",
+  "starterCode": "",
+  "coachTip": "Encapsulation in action 🌡️: keep ONE value internally, expose Celsius AND Fahrenheit through methods. No way to set a temperature below absolute zero.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "The Temperature shell",
+      "instructions": "Store `$celsius` privately; expose it via a getter.",
+      "starterCode": "class Temperature {\n    public function __construct(private float $celsius) {}\n\n    public function getCelsius(): float {\n        return $this->celsius;\n    }\n}\n\n$t = new Temperature(25);\necho $t->getCelsius();\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: The Temperature shell",
+      "instructions": "Store `$celsius` privately; expose it via a getter.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).",
+      "starterCode": "class Temperature {\n    public function __construct(private float $celsius) {}\n\n    public function getCelsius(): float { return $this->celsius; }\n\n    public function setCelsius(float $value): void {\n        if ($value < -273.15) {\n            echo \"Below absolute zero — rejected\\n\";\n            return;\n        }\n        $this->celsius = $value;\n    }\n}\n\n$t = new Temperature(25);\n$t->setCelsius(100);\n$t->setCelsius(-500);   // rejected\necho $t->getCelsius();\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Computed Fahrenheit",
+      "instructions": "`getFahrenheit()` derives from `$celsius`.",
+      "starterCode": "class Temperature {\n    public function __construct(private float $celsius) {}\n\n    public function getCelsius(): float { return $this->celsius; }\n\n    public function getFahrenheit(): float {\n        return $this->celsius * 9 / 5 + 32;\n    }\n}\n\n$t = new Temperature(100);\necho $t->getFahrenheit();\n",
+      "expectedOutput": "212",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Computed Fahrenheit",
+      "instructions": "`getFahrenheit()` derives from `$celsius`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "212",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Set via Fahrenheit, read via Celsius",
+      "instructions": "Add `setFahrenheit($f)` that converts to °C and stores it.",
+      "starterCode": "class Temperature {\n    public function __construct(private float $celsius) {}\n\n    public function getCelsius(): float { return $this->celsius; }\n    public function setCelsius(float $v): void {\n        if ($v < -273.15) return;\n        $this->celsius = $v;\n    }\n\n    public function getFahrenheit(): float {\n        return $this->celsius * 9 / 5 + 32;\n    }\n    public function setFahrenheit(float $f): void {\n        $this->setCelsius(($f - 32) * 5 / 9);\n    }\n}\n\n$t = new Temperature(0);\n$t->setFahrenheit(212);\necho $t->getCelsius();\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Set via Fahrenheit, read via Celsius",
+      "instructions": "Add `setFahrenheit($f)` that converts to °C and stores it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

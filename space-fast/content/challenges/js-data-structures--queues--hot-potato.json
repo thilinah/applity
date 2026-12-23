@@ -1,0 +1,78 @@
+{
+  "uid": "zr_b6a5bb323b3929a5394b",
+  "moduleId": "zr_c0a5678903d8b7ff79dc",
+  "title": "Hot Potato",
+  "slug": "js-data-structures/queues/hot-potato",
+  "description": "# Hot Potato\n\nSimulate Hot Potato with a **queue**: pass the potato `k` times (move the front person to the back `k` times), then the front person is out. Repeat until one remains. Return the winner.\n\n**Examples:**\n- `hotPotato([\"a\", \"b\", \"c\", \"d\", \"e\"], 3)` → `\"a\"`\n- `hotPotato([\"x\", \"y\"], 1)` → `\"x\"`\n- `hotPotato([\"jo\"], 5)` → `\"jo\"`\n\n_Implement the function `hotPotato` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function hotPotato(names, k) {\n  // Return the last person remaining.\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        3
+      ],
+      "expected": "a",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "x",
+          "y"
+        ],
+        1
+      ],
+      "expected": "x",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "jo"
+        ],
+        5
+      ],
+      "expected": "jo",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        0
+      ],
+      "expected": "c",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          "p",
+          "q",
+          "r",
+          "s"
+        ],
+        2
+      ],
+      "expected": "p",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "hotPotato",
+  "visibleTestCount": 3,
+  "topic": "queues"
+}

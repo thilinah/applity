@@ -1,0 +1,9 @@
+{
+  "uid": "zr_d83897843407fbc27d2f",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 4: Numbers and math",
+  "slug": "python-common-functions/numbers",
+  "description": "Operators, the number-crunching built-ins, and the math module.",
+  "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```python\n+ - * /  //  %  **\nint(x), float(x), round(x, 2), abs(x)\nmin(xs), max(xs), sum(xs), pow(a, b), divmod(a, b)\nimport math\nmath.sqrt(x), math.floor(x), math.ceil(x), math.pi\n```",
+  "sortOrder": 4
+}

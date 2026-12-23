@@ -1,0 +1,93 @@
+{
+  "uid": "zr_aed897cdeb6eee8e1828",
+  "moduleId": "zr_d6c29bdb842ca6ba29e7",
+  "title": "Computer Price",
+  "slug": "js-object-oriented/composition/computer-price",
+  "description": "# Computer Price\n\nA computer **has** parts. Each part is `[\"name\", price]`. Return the total price of all parts.\n\n**Examples:**\n- `computerPrice([[\"cpu\", 200], [\"gpu\", 500]])` → `700`\n- `computerPrice([[\"ram\", 80], [\"ram\", 80], [\"ssd\", 120]])` → `280`\n- `computerPrice([])` → `0`\n\n_Implement the function `computerPrice` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function computerPrice(parts) {\n  // Total the part prices.\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            "cpu",
+            200
+          ],
+          [
+            "gpu",
+            500
+          ]
+        ]
+      ],
+      "expected": 700,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          [
+            "ram",
+            80
+          ],
+          [
+            "ram",
+            80
+          ],
+          [
+            "ssd",
+            120
+          ]
+        ]
+      ],
+      "expected": 280,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          [
+            "case",
+            60
+          ]
+        ]
+      ],
+      "expected": 60,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          [
+            "cpu",
+            150
+          ],
+          [
+            "gpu",
+            0
+          ],
+          [
+            "psu",
+            90
+          ]
+        ]
+      ],
+      "expected": 240,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "computerPrice",
+  "visibleTestCount": 3,
+  "topic": "composition"
+}

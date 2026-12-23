@@ -1,0 +1,56 @@
+{
+  "uid": "zr_c103303e5bc0873060e6",
+  "moduleId": "zr_f62f9c2500fd76d21e27",
+  "title": "Walking the tree (recursion!)",
+  "slug": "php-data-structures/trees/walking-the-tree",
+  "content": "# 🚶 Walking a tree\n\nTo do anything useful with a tree — print everything, count everything, find a node — you need to **walk** it: visit every node from the root downwards.\n\nA tree's shape is naturally recursive (\"a tree is a node with children, which are themselves trees\"). So our walk function is recursive too: visit the current node, then ask each child to do the same.\n",
+  "starterCode": "",
+  "coachTip": "Walking a tree = visit a node, then ask each child to do the same 🚶. Recursion 🌀 fits trees perfectly because trees ARE recursive.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print every node",
+      "instructions": "Walk the tree, printing each name. Use recursion.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\nfunction printTree(Node $node): void {\n    echo $node->name . \"\\n\";\n    foreach ($node->children as $child) {\n        printTree($child);\n    }\n}\n\n$root = new Node(\"root\");\nforeach ([\"A\", \"B\"] as $n) {\n    $child = new Node($n);\n    $child->addChild(new Node($n . \"1\"));\n    $root->addChild($child);\n}\nprintTree($root);\n",
+      "expectedOutput": "root\nA\nA1\nB\nB1",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Count every node",
+      "instructions": "Return 1 (for me) + count of every child's subtree.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\nfunction countNodes(Node $node): int {\n    $total = 1;\n    foreach ($node->children as $child) {\n        $total += countNodes($child);\n    }\n    return $total;\n}\n\n$root = new Node(\"root\");\nforeach ([\"A\", \"B\", \"C\"] as $n) {\n    $root->addChild(new Node($n));\n}\necho countNodes($root);\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count leaves only",
+      "instructions": "A leaf is a node with no children. Count them recursively.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\nfunction leaves(Node $node): int {\n    if (count($node->children) === 0) return 1;\n    $total = 0;\n    foreach ($node->children as $c) $total += leaves($c);\n    return $total;\n}\n\n$root = new Node(\"R\");\nforeach ([\"A\", \"B\"] as $n) {\n    $child = new Node($n);\n    $child->addChild(new Node($n . \"1\"));\n    $child->addChild(new Node($n . \"2\"));\n    $root->addChild($child);\n}\necho leaves($root);\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find a node by name",
+      "instructions": "Search the tree for a name, return true/false.",
+      "starterCode": "<?php\nclass Node {\n    public string $name;\n    public array $children = [];\n    public function __construct(string $name) { $this->name = $name; }\n    public function addChild(Node $c): void { $this->children[] = $c; }\n}\n\nfunction contains(Node $node, string $target): bool {\n    if ($node->name === $target) return true;\n    foreach ($node->children as $c) {\n        if (contains($c, $target)) return true;\n    }\n    return false;\n}\n\n$root = new Node(\"Music\");\n$pop = new Node(\"Pop\");\n$pop->addChild(new Node(\"Espresso\"));\n$root->addChild($pop);\necho (contains($root, \"Espresso\") ? \"true\" : \"false\") . \"\\n\";\necho contains($root, \"Rap\") ? \"true\" : \"false\";\n",
+      "expectedOutput": "true\nfalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

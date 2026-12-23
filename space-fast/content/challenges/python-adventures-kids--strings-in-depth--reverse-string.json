@@ -1,0 +1,53 @@
+{
+  "uid": "zr_0fbcd464c8c4de2f3179",
+  "moduleId": "zr_a91cb934ea9fdcbc78b3",
+  "title": "Reverse a String",
+  "slug": "python-adventures-kids/strings-in-depth/reverse-string",
+  "description": "# Reverse a String\n\nReturn the string `s` reversed.\n\n**Examples:**\n- `reverseString(\"hello\")` → `\"olleh\"`\n- `reverseString(\"abc\")` → `\"cba\"`\n- `reverseString(\"\")` → `\"\"`\n\n_Implement the function `reverseString` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def reverseString(s):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "olleh",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": "cba",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "racecar"
+      ],
+      "expected": "racecar",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "reverseString",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

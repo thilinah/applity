@@ -1,0 +1,349 @@
+{
+  "uid": "zr_a84745d365afdfb0dd72",
+  "moduleId": "zr_1e58420e7b7e9f0c4d73",
+  "title": "Sorting Algorithms",
+  "slug": "python-adventures-kids/searching-and-sorting/sorting-algorithms",
+  "content": "# 🔢 Sorting Algorithms — Putting things in order\n\n## 🎴 Why we sort\n\nSorting is one of the most useful things computers do: order names alphabetically, rank scores from highest to lowest, line up dates from earliest to latest. There are **lots** of algorithms (recipes) to sort a list. We'll meet three of the classic ones.\n\nBut first: the **easy way** in Python.\n\n```python\nnums = [4, 1, 3, 2, 5]\nnums.sort()\nprint(nums)            # [1, 2, 3, 4, 5]\n```\n\nOr to get a sorted **copy** without changing the original:\n\n```python\nnums = [4, 1, 3, 2, 5]\nprint(sorted(nums))    # [1, 2, 3, 4, 5]\nprint(nums)            # [4, 1, 3, 2, 5]  (unchanged)\n```\n\nSo why learn the algorithms? Because:\n1. They teach you how to *think* about ordering.\n2. They build the foundation for understanding speed (Big-O).\n3. They're a coder rite of passage. 🏆\n\n---\n\n## 🫧 Bubble Sort — the \"swap-the-pair\" recipe\n\n**Idea:** walk through the list. If two next-door numbers are in the wrong order, swap them. Repeat until no swaps happen. Big numbers \"bubble\" to the right.\n\n```python\ndef bubble_sort(items):\n    n = len(items)\n    for i in range(n):\n        for j in range(n - 1):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n    return items\n\nprint(bubble_sort([5, 2, 4, 1, 3]))    # [1, 2, 3, 4, 5]\n```\n\nTrace one pass on `[5, 2, 4, 1, 3]`:\n\n- Compare 5 & 2 → swap → `[2, 5, 4, 1, 3]`\n- Compare 5 & 4 → swap → `[2, 4, 5, 1, 3]`\n- Compare 5 & 1 → swap → `[2, 4, 1, 5, 3]`\n- Compare 5 & 3 → swap → `[2, 4, 1, 3, 5]`\n\nAfter one pass, the **biggest** has bubbled to the end. Repeat n times.\n\n> 🫧 **Easy to understand, slow on big lists.** Bubble sort is everyone's first sort algorithm because it's the simplest.\n\n---\n\n## 🎯 Selection Sort — find the smallest, move it\n\n**Idea:** find the smallest item, swap it to position 0. Then find the smallest *of the rest*, swap it to position 1. Repeat.\n\n```python\ndef selection_sort(items):\n    n = len(items)\n    for i in range(n):\n        smallest = i\n        for j in range(i + 1, n):\n            if items[j] < items[smallest]:\n                smallest = j\n        items[i], items[smallest] = items[smallest], items[i]\n    return items\n```\n\nTrace on `[5, 2, 4, 1, 3]`:\n\n| After round | List |\n|---|---|\n| 1 (smallest 1 → pos 0) | `[1, 2, 4, 5, 3]` |\n| 2 (smallest 2 → pos 1) | `[1, 2, 4, 5, 3]` |\n| 3 (smallest 3 → pos 2) | `[1, 2, 3, 5, 4]` |\n| 4 (smallest 4 → pos 3) | `[1, 2, 3, 4, 5]` |\n\n---\n\n## ✋ Insertion Sort — the \"card-player\" recipe\n\n**Idea:** how you sort cards in your hand. Take one card at a time and insert it into the correct spot among the already-sorted cards on the left.\n\n```python\ndef insertion_sort(items):\n    for i in range(1, len(items)):\n        current = items[i]\n        j = i - 1\n        while j >= 0 and items[j] > current:\n            items[j + 1] = items[j]\n            j -= 1\n        items[j + 1] = current\n    return items\n```\n\nInsertion sort is the **fastest** of the three for almost-sorted lists.\n\n---\n\n## ⏱️ How they compare\n\n| Sort | Speed (rough) | Easy to read? |\n|---|---|---|\n| Bubble | slow (n²) | very easy |\n| Selection | slow (n²) | easy |\n| Insertion | sometimes fast (n² worst, near-n best) | medium |\n| Python's `.sort()` | fast (n log n) | not for kids — uses *Timsort* |\n\nFor a list of 1,000 numbers, bubble sort does **a million** comparisons. Python's built-in does about **10,000**. That's why pros use the built-in.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🫧 Run a bubble sort and watch it work.\n- 🎯 Implement selection sort.\n- ✋ Implement insertion sort.\n- ⚖️ Compare them on small lists you make yourself.\n- 🚀 Final step: pick the right algorithm for a \"nearly-sorted\" list. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Sorting puts things in order 🔢. Bubble, selection, insertion — all simple, all slow on big lists. Real coders use the built-in; you're learning *why*.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write bubble sort",
+      "instructions": "Write `bubble_sort(values)` that returns a new sorted list. Print `bubble_sort([5, 2, 8, 1])`.",
+      "starterCode": "# write bubble_sort, then print bubble_sort([5, 2, 8, 1])\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for"
+        ],
+        "message": "Swap adjacent out-of-order pairs with nested loops."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Use bubble sort",
+      "instructions": "Use the provided `bubble_sort` on `[9, 3, 7, 1, 5]`. Print the result.",
+      "starterCode": "def bubble_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n    return items\n\n# print bubble_sort([9, 3, 7, 1, 5])\n",
+      "expectedOutput": "[1, 3, 5, 7, 9]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubble_sort"
+        ],
+        "message": "[1, 3, 5, 7, 9]."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Bubble sort again",
+      "instructions": "Use `bubble_sort` on `[3, 2, 1]`. Print the result.",
+      "starterCode": "def bubble_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n    return items\n\n# print bubble_sort([3, 2, 1])\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubble_sort"
+        ],
+        "message": "[1, 2, 3]."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Write selection sort",
+      "instructions": "Write `selection_sort(values)` (repeatedly pick the smallest remaining). Print `selection_sort([5, 2, 8, 1])`.",
+      "starterCode": "# write selection_sort, then print selection_sort([5, 2, 8, 1])\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for"
+        ],
+        "message": "Find the min index, then swap it into place."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Use selection sort",
+      "instructions": "Use the provided `selection_sort` on `[4, 1, 3, 2]`. Print the result.",
+      "starterCode": "def selection_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        min_i = i\n        for j in range(i + 1, n):\n            if items[j] < items[min_i]:\n                min_i = j\n        items[i], items[min_i] = items[min_i], items[i]\n    return items\n\n# print selection_sort([4, 1, 3, 2])\n",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "selection_sort"
+        ],
+        "message": "[1, 2, 3, 4]."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Write insertion sort",
+      "instructions": "Write `insertion_sort(values)` (insert each item into the sorted left part). Print `insertion_sort([5, 2, 8, 1])`.",
+      "starterCode": "# write insertion_sort, then print insertion_sort([5, 2, 8, 1])\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "while"
+        ],
+        "message": "Shift bigger items right, then drop the key in."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Use insertion sort",
+      "instructions": "Use the provided `insertion_sort` on `[10, 5, 8]`. Print the result.",
+      "starterCode": "def insertion_sort(values):\n    items = list(values)\n    for i in range(1, len(items)):\n        key = items[i]\n        j = i - 1\n        while j >= 0 and items[j] > key:\n            items[j + 1] = items[j]\n            j = j - 1\n        items[j + 1] = key\n    return items\n\n# print insertion_sort([10, 5, 8])\n",
+      "expectedOutput": "[5, 8, 10]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "insertion_sort"
+        ],
+        "message": "[5, 8, 10]."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "One bubble pass swap",
+      "instructions": "Create `items = [3, 1, 2]`. If items[0] > items[1], swap them. Print items.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 3, 2]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Only the first two are compared."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Built-in sorted",
+      "instructions": "Print `sorted([5, 2, 8, 1])`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted"
+        ],
+        "message": "Use sorted()."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sort descending",
+      "instructions": "Print `sorted([5, 2, 8, 1], reverse=True)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[8, 5, 2, 1]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted",
+          "reverse"
+        ],
+        "message": "Use reverse=True."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Min via loop",
+      "instructions": "Find the smallest value in `[4, 9, 2, 7]` with a loop (no `min()`) and print it.",
+      "starterCode": "nums = [4, 9, 2, 7]\n# print the smallest (no min)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "<"
+        ],
+        "exclude": [
+          "min("
+        ],
+        "message": "Track the smallest so far."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Bubble sort a pair",
+      "instructions": "Use `bubble_sort` on `[2, 1]`. Print the result.",
+      "starterCode": "def bubble_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n    return items\n\n# print bubble_sort([2, 1])\n",
+      "expectedOutput": "[1, 2]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubble_sort"
+        ],
+        "message": "[1, 2]."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Swap two indexes",
+      "instructions": "Create `lst = [1, 2, 3, 4]`. Swap index 0 and index 3, then print the list.",
+      "starterCode": "lst = [1, 2, 3, 4]\n# swap index 0 and 3\n",
+      "expectedOutput": "[4, 2, 3, 1]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "lst[0]",
+          "lst[3]"
+        ],
+        "message": "[4, 2, 3, 1]."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Sort strings",
+      "instructions": "Print `sorted([\"banana\", \"apple\", \"cherry\"])`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "['apple', 'banana', 'cherry']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted"
+        ],
+        "message": "Strings sort alphabetically."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: bubble sort a list",
+      "instructions": "Complete `bubble_sort` and print the sorted version of `[38, 27, 43, 3, 9]`.",
+      "starterCode": "def bubble_sort(values):\n    items = list(values)\n    \n\nprint(bubble_sort([38, 27, 43, 3, 9]))\n",
+      "expectedOutput": "[3, 9, 27, 38, 43]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for"
+        ],
+        "message": "[3, 9, 27, 38, 43]."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: selection sort a list",
+      "instructions": "Use `selection_sort` on `[64, 25, 12, 22, 11]` and print the result.",
+      "starterCode": "def selection_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        min_i = i\n        for j in range(i + 1, n):\n            if items[j] < items[min_i]:\n                min_i = j\n        items[i], items[min_i] = items[min_i], items[i]\n    return items\n\n# print selection_sort([64, 25, 12, 22, 11])\n",
+      "expectedOutput": "[11, 12, 22, 25, 64]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "selection_sort"
+        ],
+        "message": "[11, 12, 22, 25, 64]."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: insertion sort a list",
+      "instructions": "Use `insertion_sort` on `[9, 3, 7, 1, 5]` and print the result.",
+      "starterCode": "def insertion_sort(values):\n    items = list(values)\n    for i in range(1, len(items)):\n        key = items[i]\n        j = i - 1\n        while j >= 0 and items[j] > key:\n            items[j + 1] = items[j]\n            j = j - 1\n        items[j + 1] = key\n    return items\n\n# print insertion_sort([9, 3, 7, 1, 5])\n",
+      "expectedOutput": "[1, 3, 5, 7, 9]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "insertion_sort"
+        ],
+        "message": "[1, 3, 5, 7, 9]."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: is it sorted?",
+      "instructions": "Given `nums = [1, 2, 3, 5, 4]`, print `True` if it is sorted ascending, else `False`. Compare each pair with a loop.",
+      "starterCode": "nums = [1, 2, 3, 5, 4]\nis_sorted = True\n# check each adjacent pair\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Set the flag False if a pair is out of order."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: sort then smallest",
+      "instructions": "Sort `[5, 2, 8, 1]` (any way) and print the smallest value (the first after sorting).",
+      "starterCode": "# sort, then print the smallest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted"
+        ],
+        "message": "sorted(...)[0]."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: bubble sort 3 numbers",
+      "instructions": "Use `bubble_sort` on `[3, 1, 2]` and print the result.",
+      "starterCode": "def bubble_sort(values):\n    items = list(values)\n    n = len(items)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n    return items\n\n# print bubble_sort([3, 1, 2])\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubble_sort"
+        ],
+        "message": "[1, 2, 3]."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

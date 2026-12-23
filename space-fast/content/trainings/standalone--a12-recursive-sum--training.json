@@ -1,0 +1,49 @@
+{
+  "uid": "zr_dd876ce70f3d8e27b9bd",
+  "challengeId": "zr_0218ef0b0b1a0cfe2eb8",
+  "title": "Recursive length",
+  "slug": "standalone/a12-recursive-sum/training",
+  "language": "python",
+  "description": "Return the length of the list `items` using recursion. e.g. `rlen([1,2,3,4])` → `4`.",
+  "intro": "The challenge sums a list with **recursion**. Here's the same recursion **counting** items. 👇",
+  "summary": "**The idea:** **recursion** over a list.\n\n1. Base case: an empty list has length 0.\n2. Otherwise: 1 plus the length of the rest.\n\nThe expansion in the diagram is the calls unrolling. Add each value instead of 1 to sum the list recursively.",
+  "segments": [
+    {
+      "code": "def rlen(items):",
+      "explanation": "Defines the function, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "rlen",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[1, 2, 3, 4]",
+            "type": "list"
+          }
+        ],
+        "output": "length"
+      }
+    },
+    {
+      "code": "    if not items:\n        return 0",
+      "explanation": "Base case: empty list has length 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "rlen([])",
+        "to": "0",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "    return 1 + rlen(items[1:])",
+      "explanation": "1 (this item) plus the length of the rest.",
+      "visual": {
+        "kind": "recursion",
+        "expansion": "1 + 1 + 1 + 1",
+        "result": 4,
+        "base": "one per item"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_5fb90d2f73a940688276",
+  "moduleId": "zr_e6fda482d771b9a09866",
+  "title": "When lists shine (and when they don't)",
+  "slug": "python-data-structures/lists/when-lists-shine",
+  "content": "# ⚖️ Fast at the back, slow at the front\n\nLists in Python (and arrays in most languages) are stored in a continuous block of memory. That makes them:\n\n- ✅ **Instant** for adding to the END (`.append`) or reading by index (`my_list[100]`)\n- ❌ **Slow** for adding to the START (everything has to shift over)\n- ❌ **Slow** for searching by value (you have to scan)\n\nWhen you need fast front-add or fast lookup, you reach for **other structures** — which is exactly what the rest of this course is about!\n",
+  "starterCode": "",
+  "coachTip": "Lists are fast at the END but slow at the FRONT 🐢. That's exactly why other data structures exist — they make different jobs fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a big list with append",
+      "instructions": "Build a list of 10 numbers using `.append` in a loop and print its length.",
+      "starterCode": "nums = []\nfor i in range(10):\n    nums.append(i)\nprint(len(nums))\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Build a big list with append",
+      "instructions": "Build a list of 10 numbers using `.append` in a loop and print its length.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Insert at the front is slower",
+      "instructions": "Build the same 10 numbers by `.insert(0, i)` instead. Same result, much more work behind the scenes for big lists!",
+      "starterCode": "nums = []\nfor i in range(10):\n    nums.insert(0, i)\nprint(nums)\n",
+      "expectedOutput": "[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Insert at the front is slower",
+      "instructions": "Build the same 10 numbers by `.insert(0, i)` instead. Same result, much more work behind the scenes for big lists!\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Search with 'in'",
+      "instructions": "Check whether a value is in the list with the `in` keyword. Print True/False.",
+      "starterCode": "nums = [3, 7, 9, 12, 5]\n# print whether 9 is in nums\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Search with 'in'",
+      "instructions": "Check whether a value is in the list with the `in` keyword. Print True/False.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [3, 7, 9, 12, 5]\n# print whether 9 is in nums\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Highest score",
+      "instructions": "Use `max()` to print the highest score in a list.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# print the max\n",
+      "expectedOutput": "95",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Highest score",
+      "instructions": "Use `max()` to print the highest score in a list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "scores = [82, 95, 67, 88, 91]\n# print the max\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "95",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

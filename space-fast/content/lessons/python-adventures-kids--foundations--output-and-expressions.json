@@ -1,0 +1,392 @@
+{
+  "uid": "zr_6af041ef627ddac9a091",
+  "moduleId": "zr_52f15a93679971603a4b",
+  "title": "Output & Expressions",
+  "slug": "python-adventures-kids/foundations/output-and-expressions",
+  "content": "# 🎯 Output & Expressions — Tell the computer what to show\n\n## 🌟 Welcome, future coder!\n\nPretend you have a tiny robot friend who lives inside your computer. 🤖 You can ask that robot to do *anything* — print messages, do math, even play games — but only if you speak its language.\n\nThat language is called **Python**, and today you'll learn its very first magic word:\n\n> **print**\n\nSay it out loud: *\"print.\"* That single word is how you tell the robot, *\"Hey — show this on the screen!\"*\n\n---\n\n## 🖨️ `print()` — your robot's voice\n\nHere's how you use it:\n\n```python\nprint(\"Hello, world!\")\nprint(2 + 3)\n```\n\nBefore you run that, take a guess. **What will the screen show?**\n\n…\n\nIt'll show **two lines**:\n```\nHello, world!\n5\n```\n\nThe robot read your code from top to bottom, one line at a time, just like you read a book. 📖 First it shouted *Hello, world!*, then it figured out that *2 + 3 = 5* and shouted **5**.\n\n> 🍰 **Recipe rule:** Code runs top to bottom, never skipping. Imagine a cake recipe that said *\"Step 3: stir. Step 1: crack the eggs.\"* — total chaos. Python won't get confused like that. It reads in order, every time.\n\nWhatever you put **inside the round brackets** `( )` is what the robot shows. If you put words in quotes `\"...\"`, the robot shows the words exactly. If you put math, the robot does the math first, then shows the answer.\n\n---\n\n## 🧮 Python is a calculator — but with super-powers\n\nGrab a real calculator and look at the buttons. You'll see `+`, `-`, `×`, `÷`. Python has all of those, *plus* three super-powers that calculators usually don't show off.\n\nHere are the four you already know:\n\n| Math word | Python | Example | Answer |\n|---|---|---|---|\n| plus      | `+` | `3 + 4`   | `7` |\n| minus     | `-` | `10 - 6`  | `4` |\n| times     | `*` | `5 * 6`   | `30` |\n| divide    | `/` | `20 / 4`  | `5.0` ⚠️ |\n\nDid you spot the surprise in the last row? `20 / 4` is **`5.0`**, not just `5`. Hold that thought — we'll come back to it. First, meet the three super-powers.\n\n---\n\n## 🦸 Super-power #1 — `//` Whole-number division (the \"cookie split\")\n\nPicture this: you've got **17 cookies** 🍪 and **5 friends** sharing them. How many *whole* cookies does each friend get?\n\nYou'd give out 3, 3, 3, 3, 3 — that's 15 cookies. Two are left on the plate. 🥲\n\nEach friend gets **3 whole cookies**. That's what `//` does:\n\n```python\nprint(17 // 5)   # 3\n```\n\n`//` says: *\"Throw away the leftovers. Just tell me the whole-number answer.\"*\n\n| You write | Means | Answer |\n|---|---|---|\n| `17 // 5` | 17 cookies split between 5 friends | `3` |\n| `20 // 4` | 20 cookies, 4 friends, splits evenly | `5` |\n| `7 // 2`  | 7 cookies, 2 friends | `3` |\n\n---\n\n## 🦸 Super-power #2 — `%` The remainder (the \"leftovers\")\n\nNow what about the **2 cookies** that didn't get shared? Those are the **leftovers**. In Python, `%` (called *modulo*, but you can just call it \"the leftovers\") tells you exactly how many are left.\n\n```python\nprint(17 % 5)   # 2\n```\n\n| You write | Means | Answer |\n|---|---|---|\n| `17 % 5` | leftover after splitting 17 between 5 | `2` |\n| `12 % 4` | 12 splits perfectly into 4 (3 each) | `0` |\n| `11 % 3` | 11 = 3 × 3 + 2 | `2` |\n\n> 🤯 **Mini-trick:** `%` is a secret odd/even detector!\n> - Every **even** number `% 2` is **`0`** (no leftover, because evens split in half perfectly).\n> - Every **odd** number `% 2` is **`1`** (one always left over).\n>\n> Try these in your head:\n> - `8 % 2` → `0`\n> - `9 % 2` → `1`\n> - `100 % 2` → `0`\n>\n> Easy!\n\n---\n\n## 🦸 Super-power #3 — `**` Powers (multiply by itself)\n\nYou probably know that `2 × 2 = 4`. And `2 × 2 × 2 = 8`. And `2 × 2 × 2 × 2 = 16`. Writing those by hand gets boring fast. 😴\n\nSo coders invented a shortcut: `**`, which means *\"to the power of\"*.\n\n```python\nprint(2 ** 10)   # 1024\n```\n\nThat line says, *\"two, times itself, ten times.\"* The answer is **1024** — a number you'll see *everywhere* in computers (it's why your phone has memory in \"GB\" — gigabytes — which is built on powers of 2).\n\n| You write | What it means | Answer |\n|---|---|---|\n| `3 ** 2` | 3 × 3 | `9` |\n| `5 ** 3` | 5 × 5 × 5 | `125` |\n| `2 ** 8` | 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 | `256` |\n| `10 ** 6` | 10 × 10 × 10 × 10 × 10 × 10 | `1000000` 😲 |\n\n> 🧠 **Did you know?** A chessboard has 64 squares. If you put 1 grain of rice on the first, 2 on the second, 4 on the third (doubling each time), the last square needs `2 ** 63` grains — more than all the rice in the world! Powers grow *fast.*\n\n---\n\n## 🎯 The \"`5.0` surprise\" — solved!\n\nBack to the strange thing: `20 / 4` gave us `5.0`, not `5`. Why the dot zero?\n\nHere's the deal: Python has **two** divide buttons.\n\n- `/` is the **\"give me an exact answer with decimals\"** divider. It never throws away a leftover. So even when the answer is a whole number, it writes `.0` to remind you, *\"yep, this is a decimal.\"*\n- `//` is the **\"whole number only, please\"** divider. The one you used for the cookies.\n\n| Operator | Type of answer | Example | Answer |\n|---|---|---|---|\n| `/`  | Always decimal | `8 / 2`    | `4.0` |\n| `//` | Always whole   | `8 // 2`   | `4` |\n| `/`  | Decimal again  | `10 / 4`   | `2.5` |\n| `//` | Whole + leftover | `10 // 4` | `2` |\n\nQuick check — what would each of these print?\n\n| You write | Answer |\n|---|---|\n| `print(9 / 3)`   | `3.0` |\n| `print(9 // 3)`  | `3` |\n| `print(10 / 3)`  | `3.333…` |\n| `print(10 // 3)` | `3` |\n\nNotice the pattern: `//` always drops the decimal part.\n\n---\n\n## 📋 What you'll do in this lesson\n\nYou'll work through **20 little steps**, each one a tiny program. For each step you'll:\n\n1. ▶️ **Read** a small program and try to guess what it prints.\n2. 🏃 **Run** it to check — were you right?\n3. ✍️ **Tweak it or write your own** to make a different answer appear.\n4. 🚀 The **last few steps** ask you to write a program from scratch. Solving the final one unlocks the next lesson!\n\n---\n\n## 💡 Three things to remember\n\n- 🖨️ `print(...)` shows whatever is inside the brackets.\n- 🧮 `+` `-` `*` `/` are the same as on a calculator; `//`, `%`, and `**` are Python's bonus super-powers.\n- 🤝 `/` always gives a decimal. `//` gives a whole number. `%` gives the leftover.\n\n**It's totally fine to forget some of this!** Coders use `/` vs `//` wrong all the time. The trick is to *try it and see*. That's exactly what the next 20 steps are for. Let's go! 💪\n",
+  "starterCode": "",
+  "coachTip": "This lesson is all about showing things on the screen 🖨️. Words go in quotes, numbers don't — and the computer does maths too. Try `2 + 3` and see!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Say hello",
+      "instructions": "Use `print()` to display this exact message:\n\n**Hello, world!**",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hello, world!",
+      "hint": "print(\"Hello, world!\")  -- keep the quotes.",
+      "codeCheck": {},
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Print a number",
+      "instructions": "Numbers do not need quotes. Print the number **42**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "42",
+      "hint": "print(42)",
+      "codeCheck": {},
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add",
+      "instructions": "Using the `+` operator, print the result of adding **8** and **5**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "print(8 + 5)",
+      "codeCheck": {
+        "include": [
+          "8",
+          "5",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Add 8 and 5 with + in your code — do not just print 13."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Let Python decide the order",
+      "instructions": "Using `*` and `-`, print the result of **10 minus 3 times 2**. Let Python apply the normal order of operations (do not add parentheses).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "3 * 2 happens first, so the answer is 4.",
+      "codeCheck": {
+        "include": [
+          "10",
+          "3",
+          "2",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "4"
+        ],
+        "message": "Write the expression 10 - 3 * 2 — do not just print 4."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Make 17",
+      "instructions": "Using the three numbers **7**, **5** and **2** with `+` and `*` (and NO parentheses), write an expression that prints **17**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "17",
+      "hint": "5 * 2 = 10, then + 7.",
+      "codeCheck": {
+        "include": [
+          "7",
+          "5",
+          "2",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "Build 17 from 7, 5 and 2 using + and * — do not just print 17."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Make 24 with parentheses",
+      "instructions": "Now use the same three numbers **7**, **5** and **2**, but add parentheses `( )` so the answer becomes **24**. You may use `(`, `)`, `+` and `*`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "Force the addition to happen first: (7 + 5) * 2.",
+      "codeCheck": {
+        "include": [
+          "7",
+          "5",
+          "2",
+          "(",
+          ")",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "24"
+        ],
+        "message": "Use 7, 5, 2 with parentheses, + and * to make 24 — do not just print 24."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Divide",
+      "instructions": "Using the `/` operator, print **10 divided by 4**. (Notice division always gives a decimal.)",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2.5",
+      "hint": "print(10 / 4) -> 2.5",
+      "codeCheck": {
+        "include": [
+          "10",
+          "4",
+          "/"
+        ],
+        "exclude": [
+          "2.5"
+        ],
+        "message": "Divide 10 by 4 with / — do not just print 2.5."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Whole part only",
+      "instructions": "Using `//`, print how many **whole** times 5 fits into 17.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "// throws away the remainder.",
+      "codeCheck": {
+        "include": [
+          "17",
+          "5",
+          "//"
+        ],
+        "exclude": [
+          "3"
+        ],
+        "message": "Use // on 17 and 5 — do not just print 3."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "The remainder",
+      "instructions": "Using `%`, print the **remainder** when 17 is divided by 5.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "17 % 5 is what is left over: 2.",
+      "codeCheck": {
+        "include": [
+          "17",
+          "5",
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "Use % on 17 and 5 — do not just print 2."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Power",
+      "instructions": "Using the power operator `**`, print **2 to the power of 10**.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1024",
+      "hint": "print(2 ** 10)",
+      "codeCheck": {
+        "include": [
+          "2",
+          "10",
+          "**"
+        ],
+        "exclude": [
+          "1024"
+        ],
+        "message": "Use ** to compute the power — do not just print 1024."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Label a value",
+      "instructions": "In a single `print()`, show the text `Sum:` and the result of `2 + 3` so the output is **Sum: 5**. (Separate them with a comma so Python adds the space.)",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Sum: 5",
+      "hint": "print(\"Sum:\", 2 + 3)",
+      "codeCheck": {
+        "include": [
+          "Sum",
+          "2",
+          "3",
+          "+"
+        ],
+        "message": "Print the text and the calculation 2 + 3 — do not just print \"Sum: 5\"."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Dashes between items",
+      "instructions": "Print the three letters `a`, `b`, `c` separated by a dash, so the output is **a-b-c**. Use the `sep` option.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "print(\"a\", \"b\", \"c\", sep=\"-\")",
+      "codeCheck": {
+        "include": [
+          "sep",
+          "a",
+          "b",
+          "c"
+        ],
+        "message": "Use the sep option — do not just print \"a-b-c\"."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Keep it on one line",
+      "instructions": "Print `Loading` and then `done` on the SAME line, so the output reads **Loading...done**. Use `end=\"...\"` on the first print.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Loading...done",
+      "hint": "print(\"Loading\", end=\"...\") then print(\"done\").",
+      "codeCheck": {
+        "include": [
+          "end",
+          "Loading",
+          "done"
+        ],
+        "message": "Use end=\"...\" on the first print — do not just print the whole line."
+      },
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Bigger calculation",
+      "instructions": "Print the result of **100 minus 6 times 7**, letting Python do the multiplication first.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "58",
+      "hint": "6 * 7 = 42, then 100 - 42.",
+      "codeCheck": {
+        "include": [
+          "100",
+          "6",
+          "7",
+          "-",
+          "*"
+        ],
+        "exclude": [
+          "58"
+        ],
+        "message": "Write the expression 100 - 6 * 7 — do not just print 58."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Two lines",
+      "instructions": "Use two `print()` calls to output exactly:\n```\nLine one\nLine two\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Line one\nLine two",
+      "hint": "One print() per line.",
+      "codeCheck": {},
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Average of three",
+      "instructions": "Print the average of **6, 10 and 8**: add them up, then divide by 3. Use parentheses so the addition happens before the division.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "8.0",
+      "hint": "(6 + 10 + 8) / 3 -> 8.0",
+      "codeCheck": {
+        "include": [
+          "6",
+          "10",
+          "8",
+          "/",
+          "+"
+        ],
+        "exclude": [
+          "8.0"
+        ],
+        "message": "Add the three numbers and divide by 3 — do not just print 8.0."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Minutes and seconds",
+      "instructions": "A timer shows `seconds = 200`. Print the whole **minutes**, then on the next line the **leftover seconds**.",
+      "starterCode": "seconds = 200\n# print whole minutes, then leftover seconds\n",
+      "expectedOutput": "3\n20",
+      "hint": "Use // 60 and % 60.",
+      "codeCheck": {
+        "include": [
+          "//",
+          "%",
+          "60"
+        ],
+        "message": "Compute the values with // and % on seconds — do not just print the numbers."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Cartons of eggs",
+      "instructions": "You have `eggs = 30` and pack `per_carton = 12`. Print how many **full cartons** you can fill, then on the next line how many **eggs are left over**.",
+      "starterCode": "eggs = 30\nper_carton = 12\n# full cartons, then leftover eggs\n",
+      "expectedOutput": "2\n6",
+      "hint": "// for full cartons, % for leftovers.",
+      "codeCheck": {
+        "include": [
+          "//",
+          "%"
+        ],
+        "message": "Use // and % on the variables — do not just print the numbers."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Stationery bill",
+      "instructions": "A shop has 3 pens at 4 each and 2 books at 9 each. Print the pen cost, then the book cost, then the total (three lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12\n18\n30",
+      "hint": "Costs are 12 and 18; total 30.",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Calculate the costs with * and + — do not just print the numbers."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Shop totals",
+      "instructions": "A shop sells pens at 3 each and erasers at 2 each. A customer buys 7 pens and 4 erasers. Print the pen cost, the eraser cost, then the grand total (three lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "21\n8\n29",
+      "hint": "Expected: 21, 8, 29.",
+      "codeCheck": {
+        "include": [
+          "*",
+          "+"
+        ],
+        "message": "Calculate with * and + — do not just print the numbers."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

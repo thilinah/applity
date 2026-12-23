@@ -1,0 +1,140 @@
+{
+  "uid": "zr_6551fa834ac9e3de4623",
+  "moduleId": "zr_2b94892aa990bc9a3cce",
+  "title": "Reduce and sort",
+  "slug": "js-common-functions/array-methods/reduce-sort",
+  "content": "# Fold and reorder\n\nReduce a whole array to one value, or sort a copy with a comparator.",
+  "starterCode": "",
+  "coachTip": "`reduce` is the general tool behind sum, product, and counts.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Sum",
+      "instructions": "Print the sum of `nums` with `reduce`.\n\n**Expected output:**\n```\n20\n```",
+      "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "reduce((s, n) => s + n, 0)",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Product",
+      "instructions": "Print the product of `nums` with `reduce`.\n\n**Expected output:**\n```\n24\n```",
+      "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "24",
+      "hint": "reduce((p, n) => p * n, 1)",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort ascending",
+      "instructions": "Print a numeric-sorted copy of `data` as JSON.\n\n**Expected output:**\n```\n[2,3,10]\n```",
+      "starterCode": "const data = [3, 10, 2];\n// Write your code here\n",
+      "expectedOutput": "[2,3,10]",
+      "hint": "[...data].sort((a, b) => a - b)",
+      "codeCheck": {
+        "include": [
+          ".sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sort by length",
+      "instructions": "Print `words` sorted by length as JSON.\n\n**Expected output:**\n```\n[\"fig\",\"pear\",\"apple\"]\n```",
+      "starterCode": "const words = [\"pear\", \"fig\", \"apple\"];\n// Write your code here\n",
+      "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+      "hint": "sort((a, b) => a.length - b.length)",
+      "codeCheck": {
+        "include": [
+          ".length"
+        ],
+        "message": "Make sure your code actually uses `length` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Min",
+      "instructions": "Print the smallest of `nums` using `Math.min(...nums)`.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "Math.min(...nums)",
+      "codeCheck": {
+        "include": [
+          "Math.min("
+        ],
+        "message": "Make sure your code actually uses `Math.min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Max",
+      "instructions": "Print the largest of `nums` using `Math.max(...nums)`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "Math.max(...nums)",
+      "codeCheck": {
+        "include": [
+          "Math.max("
+        ],
+        "message": "Make sure your code actually uses `Math.max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse copy",
+      "instructions": "Print a reversed copy of `nums` as JSON (don't mutate it).\n\n**Expected output:**\n```\n[3,2,1]\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[3,2,1]",
+      "hint": "[...nums].reverse()",
+      "codeCheck": {
+        "include": [
+          ".reverse("
+        ],
+        "message": "Make sure your code actually uses `reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Join",
+      "instructions": "Print `words` joined by `-`.\n\n**Expected output:**\n```\nlearn-js-fast\n```",
+      "starterCode": "const words = [\"learn\", \"js\", \"fast\"];\n// Write your code here\n",
+      "expectedOutput": "learn-js-fast",
+      "hint": "words.join(\"-\")",
+      "codeCheck": {
+        "include": [
+          ".join("
+        ],
+        "message": "Make sure your code actually uses `join` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

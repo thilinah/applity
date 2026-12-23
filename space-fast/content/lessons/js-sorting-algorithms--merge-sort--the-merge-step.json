@@ -1,0 +1,56 @@
+{
+  "uid": "zr_7e9708de23515900d22f",
+  "moduleId": "zr_7dfa26f4798e654e816d",
+  "title": "The merge step",
+  "slug": "js-sorting-algorithms/merge-sort/the-merge-step",
+  "content": "# 🔗 The merge step\n\nSplitting was easy. The clever part is **merging** two already-sorted arrays back into one sorted array.\n\nThe trick: use **two pointers**, one on each array. Compare the items they point at, pick the smaller, advance that pointer. Repeat until one array runs out — then add the leftovers from the other.\n",
+  "starterCode": "",
+  "coachTip": "Merge takes two already-sorted arrays and weaves them into one sorted array 🔗. Use two pointers and compare the front of each.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Trying with concat",
+      "instructions": "Could we just glue the two halves together with `concat`? Let's see — it doesn't actually sort them!",
+      "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconsole.log(JSON.stringify(left.concat(right)));\n",
+      "expectedOutput": "[1,4,7,2,3,8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Two-pointer merge",
+      "instructions": "Walk pointers `i` on left and `j` on right. Take the smaller, advance that pointer.",
+      "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconst merged = [];\nlet i = 0, j = 0;\nwhile (i < left.length && j < right.length) {\n  if (left[i] <= right[j]) {\n    merged.push(left[i]);\n    i += 1;\n  } else {\n    merged.push(right[j]);\n    j += 1;\n  }\n}\nconsole.log(JSON.stringify(merged));\n",
+      "expectedOutput": "[1,2,3,4,7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add the leftovers",
+      "instructions": "One array runs out before the other. Add whatever's left.",
+      "starterCode": "const left = [1, 4, 7];\nconst right = [2, 3, 8];\nconst merged = [];\nlet i = 0, j = 0;\nwhile (i < left.length && j < right.length) {\n  if (left[i] <= right[j]) { merged.push(left[i]); i += 1; }\n  else { merged.push(right[j]); j += 1; }\n}\nwhile (i < left.length) { merged.push(left[i]); i += 1; }\nwhile (j < right.length) { merged.push(right[j]); j += 1; }\nconsole.log(JSON.stringify(merged));\n",
+      "expectedOutput": "[1,2,3,4,7,8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Wrap it in merge()",
+      "instructions": "Move it into a function `merge(left, right)` and test.",
+      "starterCode": "function merge(left, right) {\n  const merged = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) { merged.push(left[i]); i += 1; }\n    else { merged.push(right[j]); j += 1; }\n  }\n  while (i < left.length) { merged.push(left[i]); i += 1; }\n  while (j < right.length) { merged.push(right[j]); j += 1; }\n  return merged;\n}\n\nconsole.log(JSON.stringify(merge([1, 5, 9], [2, 4, 6])));\n",
+      "expectedOutput": "[1,2,4,5,6,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

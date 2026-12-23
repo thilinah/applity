@@ -1,0 +1,61 @@
+{
+  "uid": "zr_b47ad2f4a8cb6951d89b",
+  "challengeId": "zr_7814d1a72a2270321bdb",
+  "title": "Warehouse stock",
+  "slug": "js-object-oriented/attributes-and-methods/bank-account/training",
+  "language": "javascript",
+  "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`.",
+  "intro": "The challenge tracks a **bank balance**. Here's the same running-total idea for **warehouse stock** — a remove that would go negative is ignored. 👇",
+  "summary": "**The idea:** apply a sequence of operations to a **running value**, guarding the invalid ones.\n\n1. Start the value at 0.\n2. For each operation, add, or remove only if it will not go negative.\n3. Return the final value.\n\nThe diagram shows each op nudging the total. A bank balance is the same with deposits and withdrawals.",
+  "segments": [
+    {
+      "code": "function stockLevel(ops) {",
+      "explanation": "Defines the function, taking a list of `ops`.",
+      "visual": {
+        "kind": "function",
+        "name": "stockLevel",
+        "inputs": [
+          {
+            "name": "ops",
+            "shape": "[[\"add\",100],…]",
+            "type": "list"
+          }
+        ],
+        "output": "final stock"
+      }
+    },
+    {
+      "code": "  let stock = 0;",
+      "explanation": "The running value, starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "0",
+        "label": "start at 0"
+      }
+    },
+    {
+      "code": "  for (const op of ops) {\n    const action = op[0];\n    const n = op[1];\n    if (action === \"add\") {\n      stock += n;\n    } else if (action === \"remove\") {\n      if (stock - n >= 0) {\n        stock -= n;\n      }\n    }\n  }",
+      "explanation": "For each op, read its action and amount; add, or remove only if it won't go below 0.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "+100",
+          "-30"
+        ],
+        "label": "apply each op in order"
+      }
+    },
+    {
+      "code": "  return stock;\n}",
+      "explanation": "Return the final value.",
+      "visual": {
+        "kind": "transform",
+        "from": "stock",
+        "to": "70",
+        "title": "final stock"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

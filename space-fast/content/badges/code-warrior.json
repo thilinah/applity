@@ -1,0 +1,10 @@
+{
+  "uid": "zr_808b4a58c11fbb9f9aa2",
+  "name": "Code Warrior",
+  "description": "Earn 500 XP",
+  "icon": "trophy",
+  "criteria": {
+    "type": "xp_earned",
+    "count": 500
+  }
+}

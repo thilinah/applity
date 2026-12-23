@@ -1,0 +1,53 @@
+{
+  "uid": "zr_cbec3feb258b5b3f58f0",
+  "moduleId": "zr_e073de7114c42e08874a",
+  "title": "Balanced Brackets",
+  "slug": "php-data-structures/stacks/balanced-brackets",
+  "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced. Handles `()`, `[]`, `{}`. Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function isBalanced($s) {\n  // Return true if brackets are balanced.\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "()[]{}"
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "([{}])"
+      ],
+      "expected": true,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "(]"
+      ],
+      "expected": false,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "(("
+      ],
+      "expected": false,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "isBalanced",
+  "visibleTestCount": 3,
+  "topic": "stacks"
+}

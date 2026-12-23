@@ -1,0 +1,53 @@
+{
+  "uid": "zr_53529f1496bc7dfad8c4",
+  "moduleId": null,
+  "title": "Longest common subsequence length",
+  "slug": "standalone/a15-lcs",
+  "description": "Return the LENGTH of the longest common subsequence of strings `a` and `b`.\n\n**Examples:**\n- `lcs(\"abcde\", \"ace\") → 3`\n\n_Implement the function `lcs` in **Python**. Return the right value — don't print._",
+  "difficulty": "HARD",
+  "starterCode": "def lcs(a, b):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "abcde",
+        "ace"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "abc",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "abc",
+        "def"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "",
+        "abc"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "AGGTAB",
+        "GXTXAYB"
+      ],
+      "expected": 4
+    }
+  ],
+  "maxScore": 120,
+  "sortOrder": 92,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "lcs",
+  "visibleTestCount": 3,
+  "topic": "dp"
+}

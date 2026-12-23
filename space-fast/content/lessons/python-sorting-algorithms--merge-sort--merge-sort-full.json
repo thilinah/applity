@@ -1,0 +1,100 @@
+{
+  "uid": "zr_87350dc6fcffb112bc57",
+  "moduleId": "zr_ce3baf5d67a2fa076c6b",
+  "title": "The recursive merge sort",
+  "slug": "python-sorting-algorithms/merge-sort/merge-sort-full",
+  "content": "# 🪞 The recursive merge sort\n\nTime to combine **split** + **merge** into one elegant function.\n\nThe trick is **recursion**: `merge_sort` calls itself on each half. Each half is smaller, so each recursive call is a smaller problem — until we reach lists of size 1 (the base case), which are sorted by definition.\n\nThis is your first real algorithm that calls itself. It looks magical when it works! 🪄\n",
+  "starterCode": "",
+  "coachTip": "Recursion! `merge_sort` calls itself on each half 🪞. Base case: a list of 1 is already sorted. Then merge the halves back.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Base case: size 1",
+      "instructions": "If the list has 0 or 1 items, return it unchanged (it's already sorted).",
+      "starterCode": "def merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    return nums  # we'll fix this for bigger lists next\n\nprint(merge_sort([7]))\nprint(merge_sort([]))\n",
+      "expectedOutput": "[7]\n[]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Base case: size 1",
+      "instructions": "If the list has 0 or 1 items, return it unchanged (it's already sorted).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[7]\n[]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Recursive split",
+      "instructions": "For bigger lists: split, sort each half by *calling merge_sort on it*, then merge.",
+      "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    left = merge_sort(nums[:mid])\n    right = merge_sort(nums[mid:])\n    return merge(left, right)\n\nprint(merge_sort([5, 2, 8, 1]))\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Recursive split",
+      "instructions": "For bigger lists: split, sort each half by *calling merge_sort on it*, then merge.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 5, 8]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Test on a longer list",
+      "instructions": "9 items, fully mixed.",
+      "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))\n\nprint(merge_sort([9, 4, 7, 1, 8, 3, 2, 6, 5]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Test on a longer list",
+      "instructions": "9 items, fully mixed.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sort strings too",
+      "instructions": "Same algorithm works on anything that supports `<=`. Try sorting names.",
+      "starterCode": "def merge(left, right):\n    merged = []; i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    merged.extend(left[i:]); merged.extend(right[j:])\n    return merged\n\ndef merge_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))\n\nprint(merge_sort([\"Theo\", \"Sam\", \"Lila\", \"Mia\"]))\n",
+      "expectedOutput": "['Lila', 'Mia', 'Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Sort strings too",
+      "instructions": "Same algorithm works on anything that supports `<=`. Try sorting names.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Lila', 'Mia', 'Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

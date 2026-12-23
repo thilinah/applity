@@ -1,0 +1,140 @@
+{
+  "uid": "zr_52954311a2d68ca0286b",
+  "moduleId": "zr_462952ad52296ba784a5",
+  "title": "Destructuring and multiple returns",
+  "slug": "php-common-functions/sets-and-destructuring/destructuring",
+  "content": "# List destructuring\n\nPull values out of arrays into variables — and return several at once.",
+  "starterCode": "",
+  "coachTip": "A function can return an array, and the caller destructures it with `[$a, $b] = ...`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "List destructuring",
+      "instructions": "Destructure `[10, 20]` into `$x` and `$y`, then print `$x` then `$y` on separate lines.\n\n**Expected output:**\n```\n10\n20\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10\n20",
+      "hint": "[$x, $y] = [10, 20];",
+      "codeCheck": {
+        "include": [
+          "[$x, $y]"
+        ],
+        "message": "Make sure your code actually uses `[$x, $y]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Destructure by key",
+      "instructions": "Destructure the `\"name\"` key of the array into `$name`, then print it.\n\n**Expected output:**\n```\nAda\n```",
+      "starterCode": "$rec = [\"name\" => \"Ada\", \"age\" => 36];\n// Write your code here\n",
+      "expectedOutput": "Ada",
+      "hint": "[\"name\" => $name] = $rec;",
+      "codeCheck": {
+        "include": [
+          "\"name\" => $name"
+        ],
+        "message": "Make sure your code actually uses `\"name\" => $name` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Swap two variables",
+      "instructions": "Swap `$a` and `$b` using list assignment, then print `\"$a $b\"`.\n\n**Expected output:**\n```\n2 1\n```",
+      "starterCode": "$a = 1;\n$b = 2;\n// Write your code here\n",
+      "expectedOutput": "2 1",
+      "hint": "[$a, $b] = [$b, $a];",
+      "codeCheck": {
+        "include": [
+          "[$a, $b] = [$b, $a]"
+        ],
+        "message": "Make sure your code actually uses `[$a, $b] = [$b, $a]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Skip an element",
+      "instructions": "From `[1, 2, 3]`, capture only the middle value into `$mid` and print it.\n\n**Expected output:**\n```\n2\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "Leave the slot empty to skip it: [, $mid, ].",
+      "codeCheck": {
+        "include": [
+          "[, $mid"
+        ],
+        "message": "Make sure your code actually uses `[, $mid` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Length of an array",
+      "instructions": "Print how many items are in `$t`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "$t = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "count($t)",
+      "codeCheck": {
+        "include": [
+          "count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Return multiple values",
+      "instructions": "Define `minMax($xs)` returning `[min($xs), max($xs)]`; call on `$data`, destructure, print `$lo` then `$hi`.\n\n**Expected output:**\n```\n1\n9\n```",
+      "starterCode": "$data = [4, 9, 1];\n// Write your code here\n",
+      "expectedOutput": "1\n9",
+      "hint": "return [min($xs), max($xs)];",
+      "codeCheck": {
+        "include": [
+          "return [min($xs), max($xs)]"
+        ],
+        "message": "Make sure your code actually uses `return [min($xs), max($xs)]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Destructure in a loop",
+      "instructions": "Loop over `$pairs` (list of `[name, age]`) destructuring each, and print `name age` per line.\n\n**Expected output:**\n```\nMo 30\nJo 25\n```",
+      "starterCode": "$pairs = [[\"Mo\", 30], [\"Jo\", 25]];\n// Write your code here\n",
+      "expectedOutput": "Mo 30\nJo 25",
+      "hint": "foreach ($pairs as [$name, $age])",
+      "codeCheck": {
+        "include": [
+          "[$name, $age]"
+        ],
+        "message": "Make sure your code actually uses `[$name, $age]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Swap items in an array",
+      "instructions": "Print `[$pair[1], $pair[0]]` as JSON — the pair swapped.\n\n**Expected output:**\n```\n[\"b\",\"a\"]\n```",
+      "starterCode": "$pair = [\"a\", \"b\"];\n// Write your code here\n",
+      "expectedOutput": "[\"b\",\"a\"]",
+      "hint": "[$pair[1], $pair[0]]",
+      "codeCheck": {
+        "include": [
+          "$pair["
+        ],
+        "message": "Make sure your code actually uses `$pair[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

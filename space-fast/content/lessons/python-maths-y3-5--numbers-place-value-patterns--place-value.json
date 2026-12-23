@@ -1,0 +1,56 @@
+{
+  "uid": "zr_ad33eecbdfaa647b7e89",
+  "moduleId": "zr_3f7304046725a2316377",
+  "title": "Place value — hundreds, tens, ones",
+  "slug": "python-maths-y3-5/numbers-place-value-patterns/place-value",
+  "content": "# 🏷️ Place value with `//` and `%`\n\nEvery number is made of **digits**. In `345`:\n\n- `3` is in the **hundreds** place → 300\n- `4` is in the **tens** place → 40\n- `5` is in the **ones** place → 5\n\nPython has two amazing operators that *split numbers apart*:\n\n- `//` — **whole-number divide** (no decimals). `345 // 100 = 3`\n- `%` — **leftover** (modulo). `345 % 10 = 5` (the last digit!)\n\nTogether they let you peel digits off any number.\n",
+  "starterCode": "",
+  "coachTip": "Place value with code! 🏷️ `345 // 100` = 3 (hundreds), `345 % 10` = 5 (ones). Two tiny operators do all the work.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print our number",
+      "instructions": "Print 345 — our example number for this lesson.",
+      "starterCode": "n = 345\n# print n\n",
+      "expectedOutput": "345",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "How many hundreds?",
+      "instructions": "Use `//` (whole-number divide) to find the hundreds digit: `345 // 100`.",
+      "starterCode": "n = 345\n# print n // 100\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "What is the ones digit?",
+      "instructions": "Use `%` (leftover) to find the ones digit: `345 % 10`.",
+      "starterCode": "n = 345\n# print n % 10\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "All three digits at once",
+      "instructions": "Print all three on one line: hundreds, tens, ones. Tip: tens = `(n // 10) % 10`.",
+      "starterCode": "n = 345\n# print n // 100, (n // 10) % 10, n % 10\n",
+      "expectedOutput": "3 4 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

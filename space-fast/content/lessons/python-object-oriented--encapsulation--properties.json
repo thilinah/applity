@@ -1,0 +1,100 @@
+{
+  "uid": "zr_8df20390adef62f626d6",
+  "moduleId": "zr_c6102f3043a7edbece4c",
+  "title": "Properties — the Pythonic way",
+  "slug": "python-object-oriented/encapsulation/properties",
+  "content": "# 🐍 Properties — `@property`\n\nWriting `acct.get_balance()` everywhere is ugly. Python has a neat trick: the `@property` decorator lets a **method look like an attribute**.\n\n```python\n@property\ndef balance(self):\n    return self._balance\n```\n\nNow `acct.balance` *calls the method* automatically. Cleaner to read, and you keep all the protection of encapsulation.\n\nYou can also write a *setter property* with `@balance.setter` that validates before changing.\n",
+  "starterCode": "",
+  "coachTip": "`@property` makes a method look like an attribute 🐍. Read `acct.balance` cleanly — but a method runs behind the scenes to protect the data.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A read-only property",
+      "instructions": "Use `@property` so `balance` reads like an attribute but actually runs the method.",
+      "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def deposit(self, a): self._balance += a\n\n    @property\n    def balance(self):\n        return self._balance\n\nacct = BankAccount()\nacct.deposit(75)\nprint(acct.balance)   # no brackets!\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A read-only property",
+      "instructions": "Use `@property` so `balance` reads like an attribute but actually runs the method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A setter property with validation",
+      "instructions": "Add a setter that rejects negative values.",
+      "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n\n    @property\n    def balance(self): return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            print(\"Rejected\")\n            return\n        self._balance = value\n\nacct = BankAccount()\nacct.balance = 50    # uses setter\nacct.balance = -10   # rejected\nprint(acct.balance)\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A setter property with validation",
+      "instructions": "Add a setter that rejects negative values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A computed property",
+      "instructions": "`full_name` is computed from first + last each time.",
+      "starterCode": "class Person:\n    def __init__(self, first, last):\n        self.first = first; self.last = last\n\n    @property\n    def full_name(self):\n        return self.first + \" \" + self.last\n\np = Person(\"Sam\", \"Lee\")\nprint(p.full_name)\np.last = \"Park\"\nprint(p.full_name)\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A computed property",
+      "instructions": "`full_name` is computed from first + last each time.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Truly read-only property",
+      "instructions": "Without a setter, the property is read-only. Trying to assign crashes.",
+      "starterCode": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    @property\n    def area(self):\n        return 3.14159 * self.radius * self.radius\n\nc = Circle(5)\nprint(round(c.area, 2))\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Truly read-only property",
+      "instructions": "Without a setter, the property is read-only. Trying to assign crashes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

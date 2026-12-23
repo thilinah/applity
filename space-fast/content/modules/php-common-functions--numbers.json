@@ -1,0 +1,9 @@
+{
+  "uid": "zr_99ddb0696f50fac466f8",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 4: Numbers and math",
+  "slug": "php-common-functions/numbers",
+  "description": "Arithmetic operators and PHP's built-in math functions.",
+  "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```php\n+ - * /  intdiv(a, b)  %  **\nintval($s), floatval($s), round($x, 2), abs($x)\nmin($a), max($a), array_sum($a), pow(a, b)\nsqrt($x), floor($x), ceil($x), M_PI\n```",
+  "sortOrder": 4
+}

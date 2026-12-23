@@ -1,0 +1,140 @@
+{
+  "uid": "zr_ea5f0b801fc39ac68d65",
+  "moduleId": "zr_b396755c7c14872b3192",
+  "title": "Transforming strings",
+  "slug": "php-common-functions/strings/transforming-strings",
+  "content": "# Cleaning and changing text\n\nThese functions return a **new** string.",
+  "starterCode": "",
+  "coachTip": "Booleans are printed with `json_encode` since `echo false` shows nothing.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Lowercase",
+      "instructions": "Print `$text` in all lowercase.\n\n**Expected output:**\n```\nhello world\n```",
+      "starterCode": "$text = \"HELLO World\";\n// Write your code here\n",
+      "expectedOutput": "hello world",
+      "hint": "strtolower($text)",
+      "codeCheck": {
+        "include": [
+          "strtolower("
+        ],
+        "message": "Make sure your code actually uses `strtolower` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Uppercase",
+      "instructions": "Print `$text` in all uppercase.\n\n**Expected output:**\n```\nHELLO WORLD\n```",
+      "starterCode": "$text = \"hello world\";\n// Write your code here\n",
+      "expectedOutput": "HELLO WORLD",
+      "hint": "strtoupper($text)",
+      "codeCheck": {
+        "include": [
+          "strtoupper("
+        ],
+        "message": "Make sure your code actually uses `strtoupper` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Title case",
+      "instructions": "Print `$text` with each word capitalised using `ucwords`.\n\n**Expected output:**\n```\nAda Lovelace\n```",
+      "starterCode": "$text = \"ada lovelace\";\n// Write your code here\n",
+      "expectedOutput": "Ada Lovelace",
+      "hint": "ucwords($text)",
+      "codeCheck": {
+        "include": [
+          "ucwords("
+        ],
+        "message": "Make sure your code actually uses `ucwords` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Trim",
+      "instructions": "Print `$raw` with surrounding whitespace removed.\n\n**Expected output:**\n```\nhello@example.com\n```",
+      "starterCode": "$raw = \"   hello@example.com  \";\n// Write your code here\n",
+      "expectedOutput": "hello@example.com",
+      "hint": "trim($raw)",
+      "codeCheck": {
+        "include": [
+          "trim("
+        ],
+        "message": "Make sure your code actually uses `trim` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Replace",
+      "instructions": "Replace every `/` in `$path` with `.` and print it.\n\n**Expected output:**\n```\na.b.c.d\n```",
+      "starterCode": "$path = \"a/b/c/d\";\n// Write your code here\n",
+      "expectedOutput": "a.b.c.d",
+      "hint": "str_replace(\"/\", \".\", $path)",
+      "codeCheck": {
+        "include": [
+          "str_replace("
+        ],
+        "message": "Make sure your code actually uses `str_replace` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count occurrences",
+      "instructions": "Print how many times `\"a\"` appears in `$word` using `substr_count`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "$word = \"banana\";\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "substr_count($word, \"a\")",
+      "codeCheck": {
+        "include": [
+          "substr_count("
+        ],
+        "message": "Make sure your code actually uses `substr_count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Contains?",
+      "instructions": "Print whether `$sentence` contains `\"cat\"` (use `json_encode` for the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$sentence = \"the cat sat\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "str_contains($sentence, \"cat\")",
+      "codeCheck": {
+        "include": [
+          "str_contains("
+        ],
+        "message": "Make sure your code actually uses `str_contains` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Find a position",
+      "instructions": "Print the index where `\"sat\"` starts in `$sentence` using `strpos`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "$sentence = \"the cat sat\";\n// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "strpos($sentence, \"sat\")",
+      "codeCheck": {
+        "include": [
+          "strpos("
+        ],
+        "message": "Make sure your code actually uses `strpos` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

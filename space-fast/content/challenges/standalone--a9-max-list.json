@@ -1,0 +1,68 @@
+{
+  "uid": "zr_aaf3325b5cfb113abceb",
+  "moduleId": null,
+  "title": "Biggest in the list",
+  "slug": "standalone/a9-max-list",
+  "description": "Return the largest number in `numbers`. The list is never empty.\n\n**Examples:**\n- `biggest([3, 7, 1, 9]) → 9`\n\n_Implement the function `biggest` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def biggest(numbers):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          3,
+          7,
+          1,
+          9
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          -1,
+          -5,
+          -3
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "args": [
+        [
+          100,
+          50,
+          200,
+          25
+        ]
+      ],
+      "expected": 200
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 22,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "biggest",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

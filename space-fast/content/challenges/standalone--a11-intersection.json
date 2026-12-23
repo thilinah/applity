@@ -1,0 +1,97 @@
+{
+  "uid": "zr_2e0c9e8a278e729b2410",
+  "moduleId": null,
+  "title": "Common items",
+  "slug": "standalone/a11-intersection",
+  "description": "Return a SORTED list of items that appear in BOTH lists (no duplicates).\n\n**Examples:**\n- `common([1,2,3], [2,3,4]) → [2, 3]`\n\n_Implement the function `common` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def common(a, b):\n    return []\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 69,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "common",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

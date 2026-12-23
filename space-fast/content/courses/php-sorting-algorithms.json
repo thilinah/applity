@@ -1,0 +1,13 @@
+{
+  "uid": "zr_a2dfa9c12c0424aea592",
+  "title": "PHP: Sorting Algorithms",
+  "slug": "php-sorting-algorithms",
+  "description": "Learn how computers put things in order with PHP. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
+  "coverImage": null,
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 11,
+  "sortOrder": 30,
+  "difficulty": "ADVANCED"
+}

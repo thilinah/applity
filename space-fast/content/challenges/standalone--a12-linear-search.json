@@ -1,0 +1,71 @@
+{
+  "uid": "zr_683ca48a91d51fecf50d",
+  "moduleId": null,
+  "title": "Linear search",
+  "slug": "standalone/a12-linear-search",
+  "description": "Return the index of `target` in `items`, or -1 if not present. Use a linear scan.\n\n**Examples:**\n- `linear_search([3,1,4,1,5], 4) → 2`\n\n_Implement the function `linear_search` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def linear_search(items, target):\n    return -1\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          4,
+          1,
+          5
+        ],
+        4
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [],
+        7
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        99
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        "c"
+      ],
+      "expected": 2
+    }
+  ],
+  "maxScore": 44,
+  "sortOrder": 72,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "linear_search",
+  "visibleTestCount": 3,
+  "topic": "algorithms"
+}

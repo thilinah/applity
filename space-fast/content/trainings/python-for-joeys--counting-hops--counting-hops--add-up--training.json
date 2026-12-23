@@ -1,0 +1,44 @@
+{
+  "uid": "zr_15935503cdacda833e64",
+  "challengeId": "zr_ff3bd580106cbe626e7f",
+  "title": "Multiply two numbers",
+  "slug": "python-for-joeys/counting-hops/counting-hops/add-up/training",
+  "language": "python",
+  "description": "Return `a` multiplied by `b`. e.g. `times(2, 3)` → `6`.",
+  "intro": "Joey's `addUp` adds two numbers. Here's the same idea **multiplying**. 👇",
+  "summary": "**The idea:** a single **arithmetic expression**, returned.\n\n1. Multiply the two inputs and return.\n\nNothing else needed. Swapping the operator turns this into add, subtract, and so on.",
+  "segments": [
+    {
+      "code": "def times(a, b):",
+      "explanation": "Defines `times`, taking two numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "times",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "2",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "a × b"
+      }
+    },
+    {
+      "code": "    return a * b",
+      "explanation": "Multiply them and return the result.",
+      "visual": {
+        "kind": "transform",
+        "from": "a × b",
+        "to": "6",
+        "label": "multiply"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,59 @@
+{
+  "uid": "zr_22541de33f50ccb622be",
+  "challengeId": "zr_725009962eced0f0e57c",
+  "title": "Square: area & perimeter",
+  "slug": "python-object-oriented/classes-and-objects/rectangle-class/training",
+  "language": "python",
+  "description": "Given a square's `side`, return `[area, perimeter]`. e.g. `squareStats(5)` → `[25, 20]`.",
+  "intro": "The challenge models a **rectangle** and returns [area, perimeter]. Here's the **square** version (one side) — same idea, simpler. 👇",
+  "summary": "**The idea:** compute several derived values and **return them together**.\n\n1. Work out each value from the input.\n2. Return them in a list.\n\nThe diagram shows both results coming out. A rectangle is the same idea with two different sides.",
+  "segments": [
+    {
+      "code": "def squareStats(side):",
+      "explanation": "Defines the function, taking the `side` length.",
+      "visual": {
+        "kind": "function",
+        "name": "squareStats",
+        "inputs": [
+          {
+            "name": "side",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "[area, perimeter]"
+      }
+    },
+    {
+      "code": "    area = side * side",
+      "explanation": "Compute the area — side times side.",
+      "visual": {
+        "kind": "transform",
+        "from": "side × side",
+        "to": "25",
+        "label": "area"
+      }
+    },
+    {
+      "code": "    perimeter = 4 * side",
+      "explanation": "Compute the perimeter — four sides.",
+      "visual": {
+        "kind": "transform",
+        "from": "4 × side",
+        "to": "20",
+        "label": "perimeter"
+      }
+    },
+    {
+      "code": "    return [area, perimeter]",
+      "explanation": "Return both values together in a list.",
+      "visual": {
+        "kind": "transform",
+        "from": "[area, perimeter]",
+        "to": "[25, 20]",
+        "title": "return both"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,350 @@
+{
+  "uid": "zr_bbc1a38bfd1274d40a9a",
+  "moduleId": "zr_db0b724275423c0a5ee7",
+  "title": "Stacks (LIFO)",
+  "slug": "python-adventures-kids/data-structures/stacks",
+  "content": "# 🥞 Stacks (LIFO) — Pancake-stack data\n\n## 🥞 The pancake-stack idea\n\nPicture a stack of pancakes. 🥞 You can only do two things:\n\n- **Push** a new pancake on top.\n- **Pop** the top pancake off.\n\nYou **can't** grab one from the middle. The only one you can touch is the top.\n\nThat's a **stack** — and it has a fancy nickname: **LIFO**, *Last In, First Out*. Whatever you pushed in **last** is the **first** thing to come out.\n\n---\n\n## 📦 In Python — a list does the job\n\nPython doesn't have a special \"stack\" type because a list is already perfect for it:\n\n| Operation | Stack term | Python list method |\n|---|---|---|\n| Push | put on top | `.append(x)` |\n| Pop | take off top | `.pop()` |\n| Peek | look but don't take | `stack[-1]` |\n| Is empty? | nothing left? | `len(stack) == 0` |\n\n```python\nstack = []\n\nstack.append(\"🥞\")     # push\nstack.append(\"🥬\")\nstack.append(\"🧀\")\n\nprint(stack)           # ['🥞', '🥬', '🧀']\nprint(stack[-1])       # '🧀'   (peek)\n\ntop = stack.pop()      # pop\nprint(top)             # '🧀'\nprint(stack)           # ['🥞', '🥬']\n```\n\nLIFO in action: the cheese (added last) came off first.\n\n---\n\n## 🪞 Real-life stacks\n\nStacks are *everywhere* in computing:\n\n- ⏪ **Undo** in your text editor. Every action gets pushed. Hit Ctrl+Z and the top one pops.\n- 🌐 The **Back button** in your browser. Each page push'd; Back pops.\n- ⚙️ The **call stack** — every function call you make is a push, every `return` is a pop. That's how Python remembers where to go after a function ends.\n\n---\n\n## 🧩 Solving a real puzzle — balanced brackets\n\nA classic stack problem: are the brackets in this string balanced?\n\n- `\"(())\"` ✅\n- `\"((())\"` ❌\n- `\"()(())\"` ✅\n- `\")(\"` ❌\n\n**Algorithm:** push every `(`. Every time you see `)`, pop a `(`. If you try to pop when the stack is empty, you have unbalanced brackets. If at the end the stack still has stuff, also unbalanced.\n\n```python\ndef balanced(s):\n    stack = []\n    for ch in s:\n        if ch == \"(\":\n            stack.append(ch)\n        elif ch == \")\":\n            if len(stack) == 0:\n                return False\n            stack.pop()\n    return len(stack) == 0\n\nprint(balanced(\"(())\"))      # True\nprint(balanced(\"((())\"))     # False\nprint(balanced(\")(\"))        # False\n```\n\n> 🪄 **Why a stack solves this:** the **last** unmatched `(` is always the one a new `)` should match. That's literally what a stack remembers.\n\n---\n\n## ⚠️ Pop from empty = crash\n\nIf you call `.pop()` on an empty list, Python raises `IndexError`. Always check `len(stack) > 0` first when you're not sure.\n\n---\n\n## ⏱️ Speed\n\nPush and pop on a Python list are both **O(1)** — instant, regardless of stack size. That's why lists are excellent stacks.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🥞 Build a stack from a Python list.\n- ⏯️ Push, pop, peek.\n- 🧩 Use a stack to check balanced brackets.\n- ↩️ Implement a simple \"undo\" simulator.\n- 🚀 Final step: reverse a string using only stack operations. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Stacks = pancakes 🥞. **L**ast **I**n, **F**irst **O**ut. Push on top, pop from top. Great for undo, browser back, and the function call stack.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Push and pop",
+      "instructions": "Create `stack = []`. Push 1, 2, 3 with `.append()`. Print `stack.pop()`, then print the stack.",
+      "starterCode": "stack = []\n# push 1,2,3 then pop and print\n",
+      "expectedOutput": "3\n[1, 2]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "pop() removes the last item, 3."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Peek the top",
+      "instructions": "Create `stack = [1, 2, 3]`. Print the top item without removing it (`stack[-1]`).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Use stack[-1]."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "LIFO order",
+      "instructions": "Create `stack = []`. Push `\"a\"` then `\"b\"`. Pop twice, printing each (last in comes out first).",
+      "starterCode": "stack = []\n# push a, b; pop twice\n",
+      "expectedOutput": "b\na",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "b then a."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Empty check",
+      "instructions": "Create `stack = [1]`. Pop the item, then print whether the stack is now empty.",
+      "starterCode": "stack = [1]\n# pop, then print whether empty\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop",
+          "len"
+        ],
+        "message": "len(stack) == 0 is True."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Push then pop one",
+      "instructions": "Create `stack = []`. Push 5 and 10. Pop once, then print the stack.",
+      "starterCode": "stack = []\n# push 5, 10; pop; print stack\n",
+      "expectedOutput": "[5]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "[5] remains."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Size",
+      "instructions": "Create `stack = [1, 2, 3, 4]`. Print its size with `len()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Use len(stack)."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Build a stack",
+      "instructions": "Start `stack = []`. Push 1, 2, 3 in a loop over `range(1, 4)`. Print the stack.",
+      "starterCode": "stack = []\n# push 1,2,3 in a loop\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "for"
+        ],
+        "message": "[1, 2, 3]."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Pop all",
+      "instructions": "Create `stack = [1, 2, 3]`. While it is not empty, pop and print (3, 2, 1).",
+      "starterCode": "stack = [1, 2, 3]\n# pop everything (LIFO)\n",
+      "expectedOutput": "3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop"
+        ],
+        "message": "Pops come out 3, 2, 1."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Peek after push",
+      "instructions": "Create `stack = []`. Push `\"a\"` then `\"b\"`. Print the top with `stack[-1]`.",
+      "starterCode": "stack = []\n# push a, b; print the top\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "[-1]"
+        ],
+        "message": "Top is \"b\"."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum the stack",
+      "instructions": "Create `stack = []`. Push 1, 2, 3, 4 in a loop. Print `sum(stack)`.",
+      "starterCode": "stack = []\n# push 1..4 then print the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "sum"
+        ],
+        "message": "1+2+3+4 = 10."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Empty stack check",
+      "instructions": "Create `stack = []`. Print whether it is empty (`len(stack) == 0`).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "True for an empty stack."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Top after operations",
+      "instructions": "Create `stack = []`. Push 1, 2, 3. Pop once. Push 9. Print the top (`stack[-1]`).",
+      "starterCode": "stack = []\n# push 1,2,3; pop; push 9; print top\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop",
+          "[-1]"
+        ],
+        "message": "Top is 9."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Items left",
+      "instructions": "Create `stack = [1, 2, 3, 4, 5]`. Pop twice, then print how many items remain.",
+      "starterCode": "stack = [1, 2, 3, 4, 5]\n# pop twice, print remaining count\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop",
+          "len"
+        ],
+        "message": "3 remain."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Reverse with a stack",
+      "instructions": "Push the characters of `\"abc\"` onto a stack, then pop them all into a string. Print it (reversed).",
+      "starterCode": "stack = []\n# push chars of \"abc\", then pop them into a string\n",
+      "expectedOutput": "cba",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "Popping reverses the order: cba."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: balanced brackets",
+      "instructions": "Use a stack to check whether `s = \"(()())\"` is balanced. Push on `\"(\"`, pop on `\")\"`; print `True` if every `)` matched and the stack is empty at the end, else `False`.",
+      "starterCode": "s = \"(()())\"\nstack = []\n# check the brackets are balanced\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "Balanced -> True."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: unbalanced brackets",
+      "instructions": "Use the same stack idea on `s = \"(()\"`. Print `True` or `False` (this one is not balanced).",
+      "starterCode": "s = \"(()\"\nstack = []\n# check the brackets\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "Left over \"(\" -> False."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: reverse a word",
+      "instructions": "Use a stack to reverse `word = \"code\"`. Print the reversed string.",
+      "starterCode": "word = \"code\"\nstack = []\n# reverse using a stack\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "edoc."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: undo count",
+      "instructions": "Actions `[\"type\", \"type\", \"undo\", \"type\"]`: push for `\"type\"`, pop for `\"undo\"`. Print how many items remain on the stack.",
+      "starterCode": "actions = [\"type\", \"type\", \"undo\", \"type\"]\nstack = []\n# push on type, pop on undo, print count\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop",
+          "len"
+        ],
+        "message": "2 remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: pop two",
+      "instructions": "Create `stack = [10, 20, 30]`. Pop two items, then print the stack.",
+      "starterCode": "stack = [10, 20, 30]\n# pop two, print the stack\n",
+      "expectedOutput": "[10]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop"
+        ],
+        "message": "[10] remains."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: matching pairs",
+      "instructions": "Use a stack to check `s = \"()()\"` is balanced. Print `True` or `False`.",
+      "starterCode": "s = \"()()\"\nstack = []\n# check balance\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop"
+        ],
+        "message": "True."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "uid": "zr_958ea3d94fc22383a9d6",
+  "challengeId": "zr_ccf796737e8910f9990c",
+  "title": "Keep the positives",
+  "slug": "php-common-functions/arrays/keep-the-evens/training",
+  "language": "php",
+  "description": "Return a new list of just the positive numbers from `numbers`, in order. e.g. `positives([1, -2, 3, -4])` → `[1, 3]`.",
+  "intro": "The challenge keeps the **even** numbers. Here's the same filter keeping the **positive** numbers. 👇",
+  "summary": "**The idea:** *filter* — build a new list of the items that pass a test.\n\n1. Start an empty list.\n2. Walk the input; keep the items that pass (here, > 0).\n3. Return the kept items.\n\nThe highlighted cells in the diagram were kept. Change the test to filter anything.",
+  "segments": [
+    {
+      "code": "function positives($nums) {",
+      "explanation": "Defines the function, taking a list `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "positives",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[1, -2, 3, -4]",
+            "type": "list"
+          }
+        ],
+        "output": "kept numbers"
+      }
+    },
+    {
+      "code": "  $result = [];",
+      "explanation": "Start an empty list for the keepers.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "  foreach ($nums as $n) {\n    if ($n > 0) {\n      $result[] = $n;\n    }\n  }",
+      "explanation": "Look at each number; if it's greater than 0, add it to the list.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "1",
+          "-2",
+          "3",
+          "-4"
+        ],
+        "highlight": [
+          0,
+          2
+        ],
+        "counter": "kept: 1, 3"
+      }
+    },
+    {
+      "code": "  return $result;\n}",
+      "explanation": "Return the kept numbers.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[1, 3]",
+        "title": "the keepers"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

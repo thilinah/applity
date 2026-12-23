@@ -1,0 +1,400 @@
+{
+  "uid": "zr_f499643a0e2159b67bab",
+  "moduleId": "zr_0f741e683e377657573e",
+  "title": "Operators in Depth",
+  "slug": "python-adventures-kids/data-types-operators/operators-in-depth",
+  "content": "# 🧮 Operators in Depth — The order of operations (BIDMAS for code)\n\n## 📐 You already know this from maths\n\nIn a maths class your teacher probably said something like, *\"do brackets first, then multiplying, then adding.\"* That same rule applies in Python.\n\n```python\nprint(2 + 3 * 4)         # 14, not 20\nprint((2 + 3) * 4)       # 20\n```\n\nIn the first line, Python does `3 * 4 = 12` first, then adds 2 → **14**. In the second, the brackets force `2 + 3 = 5` first, then `5 * 4 = 20`.\n\n---\n\n## 🏆 The full order (from most-eager to least-eager)\n\n| Step | Operators | What |\n|---|---|---|\n| 1 | `()`         | brackets first, always |\n| 2 | `**`         | powers |\n| 3 | `*`, `/`, `//`, `%` | multiply, divide, floor-div, leftover |\n| 4 | `+`, `-`    | add, subtract |\n| 5 | `<`, `>`, `==`, etc. | comparisons (give True/False) |\n| 6 | `not`, `and`, `or` | boolean glue (next module) |\n\nIf two operators are on the same step, Python goes **left to right**. So `10 - 4 - 3` is `(10 - 4) - 3 = 3`, not `10 - (4 - 3) = 9`.\n\n> 🎯 **Pro habit:** when you're not sure, add brackets. `(2 + 3) * 4` is always clear. Coders prefer \"obvious\" over \"clever.\"\n\n---\n\n## 🪞 The unary minus\n\n`-5` and `-x` use a minus sign that doesn't subtract anything — it just flips the sign. That's called the **unary minus**.\n\n| You write | What it means |\n|---|---|\n| `-5`    | the number negative five |\n| `-x`    | the opposite of `x` |\n| `5 - 3` | 5 take away 3 |\n\nPython figures out which one you mean from context.\n\n---\n\n## 🪜 Powers run right-to-left\n\nA weird detail: `**` is the only operator that goes **right to left**.\n\n```python\nprint(2 ** 3 ** 2)       # 512\n```\n\nWhy 512? Because Python evaluates it as `2 ** (3 ** 2) = 2 ** 9 = 512`, not `(2 ** 3) ** 2 = 64`.\n\nYou'll almost never write nested powers in real code, but it's good to know.\n\n---\n\n## 🧠 Quick quiz\n\nWhat does each line print? Try it in your head first.\n\n| You write | Prediction | Why |\n|---|---|---|\n| `print(10 - 2 * 3)`     | `4` | `*` first: `2*3=6`, then `10-6=4` |\n| `print((10 - 2) * 3)`   | `24` | brackets force the subtract first |\n| `print(2 ** 3 + 1)`     | `9` | `**` before `+`: `2**3=8`, then `+1` |\n| `print(20 % 7 % 3)`     | `0` | left-to-right: `20%7=6`, then `6%3=0` |\n| `print(8 / 2 * 2)`      | `8.0` | `/` and `*` same level, left-to-right |\n\nThat last one is famous! Many adults get it wrong because they assume the `*` after the `/` should go first. It doesn't — same-level operators go left-to-right.\n\n---\n\n## ✍️ Combining — the \"tax + tip\" example\n\n```python\nprice = 12\ntax = price * 0.08\ntip = price * 0.15\ntotal = price + tax + tip\nprint(total)    # 13.76\n```\n\nNotice how each step uses the previous results. That's how *every* real program works — small pieces, then combine.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 📐 Predict expression results using the order of operations.\n- 🪞 Use brackets to force the order you want.\n- ✍️ Build small calculators (totals, percentages, averages).\n- 🚀 Final step: convert temperatures or compute a shopping bill. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Order of operations matters 📐: brackets first, then powers, then `* / %`, then `+ -`. When in doubt, add brackets — clarity beats cleverness.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Floor division",
+      "instructions": "Print `17 // 5`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "17",
+          "5",
+          "//"
+        ],
+        "exclude": [
+          "3"
+        ],
+        "message": "Use //."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remainder",
+      "instructions": "Print `17 % 5`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "17",
+          "5",
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "Use %."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Power",
+      "instructions": "Print `3 ** 4`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "81",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "3",
+          "4",
+          "**"
+        ],
+        "exclude": [
+          "81"
+        ],
+        "message": "Use **."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Round to 2 places",
+      "instructions": "Print `round(3.14159, 2)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "3.14159"
+        ],
+        "message": "Use round(x, 2)."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Absolute value",
+      "instructions": "Print `abs(-7)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "abs",
+          "-7"
+        ],
+        "message": "Use abs(-7)."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Precedence",
+      "instructions": "Print `2 + 3 * 4` (let Python decide the order).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "2",
+          "3",
+          "4",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Parentheses",
+      "instructions": "Print `(2 + 3) * 4`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(",
+          ")",
+          "+",
+          "*"
+        ],
+        "exclude": [
+          "20"
+        ],
+        "message": "Use parentheses."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Even test",
+      "instructions": "Print whether `10 % 2 == 0`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the expression."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Big power",
+      "instructions": "Print `2 ** 16`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "65536",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "exclude": [
+          "65536"
+        ],
+        "message": "Use **."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Whole division",
+      "instructions": "Print `100 // 7`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "100",
+          "7",
+          "//"
+        ],
+        "exclude": [
+          "14"
+        ],
+        "message": "Use //."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Leftover",
+      "instructions": "Print `100 % 7`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "100",
+          "7",
+          "%"
+        ],
+        "exclude": [
+          "2"
+        ],
+        "message": "Use %."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Round a price",
+      "instructions": "Print `round(19.99)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "19.99"
+        ],
+        "message": "Use round(19.99)."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Mixed expression",
+      "instructions": "Print `10 + 20 // 3`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "//",
+          "+"
+        ],
+        "exclude": [
+          "16"
+        ],
+        "message": "Write the expression."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Compare a result",
+      "instructions": "Print whether `7 // 2 == 3`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "//",
+          "=="
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Print the expression."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: seconds to clock",
+      "instructions": "Set `total = 3725`. Print hours, minutes, seconds on three lines using `//` and `%`.",
+      "starterCode": "total = 3725\n# hours, minutes, seconds\n",
+      "expectedOutput": "1\n2\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "//",
+          "%"
+        ],
+        "message": "Use // and % on total."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: divisible by 7",
+      "instructions": "Set `n = 84`. Print `True` if `n` is divisible by 7, else `False` (use `%`).",
+      "starterCode": "n = 84\n# divisible by 7?\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "%",
+          "=="
+        ],
+        "exclude": [
+          "True",
+          "False"
+        ],
+        "message": "Print n % 7 == 0."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: rounded average",
+      "instructions": "Print the average of 7, 8 and 10, rounded to 1 decimal place using `round(..., 1)`.",
+      "starterCode": "# rounded average to 1 dp\n",
+      "expectedOutput": "8.3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "/"
+        ],
+        "message": "round(sum/3, 1)."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: distance",
+      "instructions": "You have `a = 3` and `b = 9`. Print the absolute difference using `abs()`.",
+      "starterCode": "a = 3\nb = 9\n# absolute difference\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "abs",
+          "-"
+        ],
+        "exclude": [
+          "6"
+        ],
+        "message": "Use abs(a - b)."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: powers of two",
+      "instructions": "Print `2 ** 1`, `2 ** 2`, `2 ** 3` on three lines.",
+      "starterCode": "# powers of 2\n",
+      "expectedOutput": "2\n4\n8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "**"
+        ],
+        "message": "Three ** expressions."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: change maker",
+      "instructions": "You owe `cents = 87`. Print how many whole 25s (quarters) fit, then the leftover cents.",
+      "starterCode": "cents = 87\n# quarters, then leftover\n",
+      "expectedOutput": "3\n12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "//",
+          "%"
+        ],
+        "message": "Use // 25 and % 25."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

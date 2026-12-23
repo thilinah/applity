@@ -1,0 +1,100 @@
+{
+  "uid": "zr_298f81942a6d96679d3c",
+  "moduleId": "zr_ed786b4746143810abda",
+  "title": "The queue idea (FIFO)",
+  "slug": "python-data-structures/queues/queue-idea",
+  "content": "# 🍦 Queues — First In, First Out\n\nA queue is exactly what it sounds like: a **line at the shop**. The person who got there FIRST is served FIRST. Nobody likes queue-jumpers!\n\nNickname: **FIFO** — *First In, First Out*. The opposite of a stack.\n\nReal-world examples:\n\n- 🍦 **Line at the canteen** — first in line gets served first.\n- 🖨️ **Print queue** — pages print in the order they were sent.\n- 🎮 **Online matchmaking** — first player who clicked \"Find Match\" gets matched first.\n- 🐦 **Notifications** — usually shown oldest-first (or newest, depending on the app!).\n",
+  "starterCode": "",
+  "coachTip": "Queues = line at the shop 🍦. First In, First Out. Used by printers, ticket systems, matchmaking — anywhere fairness matters.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Join the line",
+      "instructions": "Use a list. `.append` adds to the back of the line.",
+      "starterCode": "queue = []\nqueue.append(\"Alex\")\nqueue.append(\"Sam\")\nqueue.append(\"Theo\")\nprint(queue)\n",
+      "expectedOutput": "['Alex', 'Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Join the line",
+      "instructions": "Use a list. `.append` adds to the back of the line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "queue = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Alex', 'Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Who is next?",
+      "instructions": "The front of the line is `queue[0]`. Print it.",
+      "starterCode": "queue = [\"Alex\", \"Sam\", \"Theo\"]\n# print the next person to be served\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Who is next?",
+      "instructions": "The front of the line is `queue[0]`. Print it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "queue = [\"Alex\", \"Sam\", \"Theo\"]\n# print the next person to be served\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Serve the front",
+      "instructions": "Use `.pop(0)` to remove and return the front person. Print them and the remaining queue.",
+      "starterCode": "queue = [\"Alex\", \"Sam\", \"Theo\"]\nnext_person = queue.pop(0)\nprint(\"Now serving:\", next_person)\nprint(\"Remaining:\", queue)\n",
+      "expectedOutput": "Now serving: Alex\nRemaining: ['Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Serve the front",
+      "instructions": "Use `.pop(0)` to remove and return the front person. Print them and the remaining queue.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "queue = [\"Alex\", \"Sam\", \"Theo\"]\nnext_person = queue.pop(0)\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Now serving: Alex\nRemaining: ['Sam', 'Theo']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Why we'll use deque",
+      "instructions": "`pop(0)` works but is slow on big queues — Python has to shift everyone. The `deque` from `collections` is built for fast both-ends access.",
+      "starterCode": "from collections import deque\nqueue = deque([\"Alex\", \"Sam\", \"Theo\"])\nqueue.append(\"Mia\")          # join back of line\nfirst = queue.popleft()      # serve front — FAST\nprint(first)\nprint(list(queue))\n",
+      "expectedOutput": "Alex\n['Sam', 'Theo', 'Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Why we'll use deque",
+      "instructions": "`pop(0)` works but is slow on big queues — Python has to shift everyone. The `deque` from `collections` is built for fast both-ends access.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\nqueue = deque([\"Alex\", \"Sam\", \"Theo\"])\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Alex\n['Sam', 'Theo', 'Mia']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

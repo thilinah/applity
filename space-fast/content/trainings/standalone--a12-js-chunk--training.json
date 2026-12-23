@@ -1,0 +1,62 @@
+{
+  "uid": "zr_6343a4c5ec55639b6326",
+  "challengeId": "zr_92b1bc1e7781ef2c8383",
+  "title": "Group into pairs",
+  "slug": "standalone/a12-js-chunk/training",
+  "language": "javascript",
+  "description": "Split `items` into groups of two (the last may be one). e.g. `pairs([1,2,3,4,5])` → `[[1,2],[3,4],[5]]`.",
+  "intro": "The challenge chunks by a given **size**. Here's the fixed case — **pairs** of 2. 👇",
+  "summary": "**The idea:** step through in **fixed-size groups**.\n\n1. Walk the array two indices at a time.\n2. Slice out each group (the last may be short).\n\nUse a size parameter for the step to chunk into any size.",
+  "segments": [
+    {
+      "code": "function pairs(items) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "pairs",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[1,2,3,4,5]",
+            "type": "list"
+          }
+        ],
+        "output": "array of pairs"
+      }
+    },
+    {
+      "code": "  const result = [];",
+      "explanation": "Start an empty array.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty array"
+      }
+    },
+    {
+      "code": "  for (let i = 0; i < items.length; i += 2) {\n    result.push(items.slice(i, i + 2));\n  }",
+      "explanation": "Step by 2, slicing out each pair.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "[1,2]",
+          "[3,4]",
+          "[5]"
+        ],
+        "label": "groups of 2"
+      }
+    },
+    {
+      "code": "  return result;\n}",
+      "explanation": "Return the grouped array.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[[1,2],[3,4],[5]]",
+        "title": "pairs"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

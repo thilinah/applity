@@ -1,0 +1,48 @@
+{
+  "uid": "zr_5ff89146f0b56348424f",
+  "moduleId": null,
+  "title": "Hex string to int",
+  "slug": "standalone/a15-hex-to-int",
+  "description": "Parse a hexadecimal string (e.g. \"1A\", \"ff\", \"deadBEEF\") and return the integer value. No leading 0x/0X.\n\n**Examples:**\n- `hex_to_int(\"1A\") → 26`\n\n_Implement the function `hex_to_int` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def hex_to_int(s):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "1A"
+      ],
+      "expected": 26
+    },
+    {
+      "args": [
+        "ff"
+      ],
+      "expected": 255
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "100"
+      ],
+      "expected": 256
+    },
+    {
+      "args": [
+        "deadbeef"
+      ],
+      "expected": 3735928559
+    }
+  ],
+  "maxScore": 50,
+  "sortOrder": 99,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "hex_to_int",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

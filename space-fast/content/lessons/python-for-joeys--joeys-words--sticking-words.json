@@ -1,0 +1,76 @@
+{
+  "uid": "zr_e7bf26cf552ccbe8fc3c",
+  "moduleId": "zr_38907a376564133cd6c3",
+  "title": "Sticking words together 🔗",
+  "slug": "python-for-joeys/joeys-words/sticking-words",
+  "content": "# 🔗 Stick words together\n\nUse **+** to glue words, and **\\*** to repeat them! 🦘",
+  "starterCode": "",
+  "coachTip": "+ glues words. * repeats them. Try \"🦘\" * 3! 🦘",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Joey hops",
+      "instructions": "Stick the words together to show **Joey hops**.\n\n```python\nprint(\"Joey\" + \" \" + \"hops\")\n```\n\n**Python should show:**\n```\nJoey hops\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Joey hops",
+      "hint": "print(\"Joey\" + \" \" + \"hops\")",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Use `+` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Three kangaroos",
+      "instructions": "Show **three kangaroos** in a row using `*`.\n\n```python\nprint(\"🦘\" * 3)\n```\n\n**Python should show:**\n```\n🦘🦘🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘🦘🦘",
+      "hint": "print(\"🦘\" * 3)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Say hi with a box",
+      "instructions": "Put **Joey** in a box called `name`, then print **Hi Joey** using an f-string.\n\n```python\nname = \"Joey\"\nprint(f\"Hi {name}\")\n```\n\n**Python should show:**\n```\nHi Joey\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hi Joey",
+      "hint": "print(f\"Hi {name}\")",
+      "codeCheck": {
+        "include": [
+          "f\""
+        ],
+        "message": "Use `f\"` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Five stars",
+      "instructions": "Show **five stars** in a row using `*`.\n\n**Python should show:**\n```\n⭐⭐⭐⭐⭐\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "⭐⭐⭐⭐⭐",
+      "hint": "print(\"⭐\" * 5)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

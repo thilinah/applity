@@ -1,0 +1,69 @@
+{
+  "uid": "zr_d6737b63d719b0489bbe",
+  "challengeId": "zr_53017ad0cb4c21c13c31",
+  "title": "Quick sort",
+  "slug": "php-sorting-algorithms/quick-sort/quick-sort/training",
+  "language": "php",
+  "description": "Sort `nums` largest-first using quick sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`.",
+  "intro": "The challenge is **quick sort** (ascending). Here's the same pivot-partition-recurse producing **descending** order. 👇",
+  "summary": "**The idea:** **quick sort** = pick a pivot, partition, recurse.\n\n1. Base case: 0/1 item is sorted.\n2. Pick a pivot, then split the rest into the two sides relative to it.\n3. Recurse on each side and join with the pivot in the middle.\n\nThe diagram shows the partition. Which side gets the bigger values decides the sort direction.",
+  "segments": [
+    {
+      "code": "function quickSortDesc($nums) {",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "quickSortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "  if (count($nums) <= 1) {\n    return $nums;\n  }",
+      "explanation": "**Base case**: 0 or 1 items is already sorted.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "len ≤ 1?",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "  $pivot = $nums[0];",
+      "explanation": "Pick the first item as the **pivot**.",
+      "visual": {
+        "kind": "transform",
+        "from": "pivot",
+        "to": "nums[0] = 5",
+        "label": "pick a pivot"
+      }
+    },
+    {
+      "code": "  $rest = array_slice($nums, 1);\n  $bigger = array_values(array_filter($rest, fn($x) => $x >= $pivot));\n  $smaller = array_values(array_filter($rest, fn($x) => $x < $pivot));",
+      "explanation": "Partition the rest: items **≥ pivot** go left (bigger), items **< pivot** go right.",
+      "visual": {
+        "kind": "transform",
+        "from": "rest",
+        "to": "≥5 | <5",
+        "label": "partition around pivot"
+      }
+    },
+    {
+      "code": "  return array_merge(quickSortDesc($bigger), [$pivot], quickSortDesc($smaller));\n}",
+      "explanation": "Recurse on each side and join: bigger + pivot + smaller.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[9, 5, 2, 1]",
+        "label": "bigger + pivot + smaller"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

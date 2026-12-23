@@ -1,0 +1,60 @@
+{
+  "uid": "zr_29ba9858de575737f51f",
+  "challengeId": "zr_683ca48a91d51fecf50d",
+  "title": "Contains the value?",
+  "slug": "standalone/a12-linear-search/training",
+  "language": "python",
+  "description": "Return `True` if `target` is in `items` (linear scan). e.g. `containsValue([3,1,4], 4)` → `True`.",
+  "intro": "The challenge returns the **index** (or -1). Here's a yes/no — does it **contain** the value? 👇",
+  "summary": "**The idea:** a linear **scan** with an early exit.\n\n1. Return true the moment you find the target.\n2. False if the scan finishes without it.\n\nReturn the index instead of true for a search.",
+  "segments": [
+    {
+      "code": "def containsValue(items, target):",
+      "explanation": "Defines the function, taking a list and a target.",
+      "visual": {
+        "kind": "function",
+        "name": "containsValue",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[3, 1, 4]",
+            "type": "list"
+          },
+          {
+            "name": "target",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    for x in items:\n        if x == target:\n            return True",
+      "explanation": "Return true the moment we find it.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "3",
+          "1",
+          "4"
+        ],
+        "highlight": [
+          2
+        ],
+        "counter": "found 4"
+      }
+    },
+    {
+      "code": "    return False",
+      "explanation": "Never found → false.",
+      "visual": {
+        "kind": "transform",
+        "from": "not found",
+        "to": "False",
+        "title": "absent"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

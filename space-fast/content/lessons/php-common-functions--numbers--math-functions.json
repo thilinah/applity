@@ -1,0 +1,140 @@
+{
+  "uid": "zr_c791df95b04a97502937",
+  "moduleId": "zr_99ddb0696f50fac466f8",
+  "title": "Built-in math functions",
+  "slug": "php-common-functions/numbers/math-functions",
+  "content": "# Math functions\n\nThese ship with PHP — no import needed.",
+  "starterCode": "",
+  "coachTip": "`min`/`max` accept an array or several arguments.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Smallest",
+      "instructions": "Print the smallest number in `$temps` with `min`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "$temps = [14, 9, 21, 17];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "min($temps)",
+      "codeCheck": {
+        "include": [
+          "min("
+        ],
+        "message": "Make sure your code actually uses `min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Largest",
+      "instructions": "Print the largest number in `$temps` with `max`.\n\n**Expected output:**\n```\n21\n```",
+      "starterCode": "$temps = [14, 9, 21, 17];\n// Write your code here\n",
+      "expectedOutput": "21",
+      "hint": "max($temps)",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Total",
+      "instructions": "Print the sum of `$nums` with `array_sum`.\n\n**Expected output:**\n```\n60\n```",
+      "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "60",
+      "hint": "array_sum($nums)",
+      "codeCheck": {
+        "include": [
+          "array_sum("
+        ],
+        "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Power with pow",
+      "instructions": "Print `pow(2, 8)`.\n\n**Expected output:**\n```\n256\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "256",
+      "hint": "pow(2, 8)",
+      "codeCheck": {
+        "include": [
+          "pow("
+        ],
+        "message": "Make sure your code actually uses `pow` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Square root",
+      "instructions": "Print `sqrt(144)`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "sqrt(144)",
+      "codeCheck": {
+        "include": [
+          "sqrt("
+        ],
+        "message": "Make sure your code actually uses `sqrt` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Round down",
+      "instructions": "Print `floor(4.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "floor always rounds down.",
+      "codeCheck": {
+        "include": [
+          "floor("
+        ],
+        "message": "Make sure your code actually uses `floor` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Round up",
+      "instructions": "Print `ceil(4.1)`.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "ceil always rounds up.",
+      "codeCheck": {
+        "include": [
+          "ceil("
+        ],
+        "message": "Make sure your code actually uses `ceil` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Circle area",
+      "instructions": "Print the area of a circle with radius `$r`, to 2 decimals, using `M_PI`.\n\n**Expected output:**\n```\n12.57\n```",
+      "starterCode": "$r = 2;\n// Write your code here\n",
+      "expectedOutput": "12.57",
+      "hint": "M_PI * $r ** 2",
+      "codeCheck": {
+        "include": [
+          "M_PI"
+        ],
+        "message": "Make sure your code actually uses `M_PI` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

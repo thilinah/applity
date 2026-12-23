@@ -1,0 +1,45 @@
+{
+  "uid": "zr_f74ed62a1f3cc0ae5872",
+  "moduleId": "zr_be1de36131d698a4dc05",
+  "title": "Why learn the algorithms?",
+  "slug": "php-sorting-algorithms/why-sort/why-learn-algorithms",
+  "content": "# 🧠 Why learn the algorithms?\n\nPHP already sorts perfectly. So why bother building the algorithms ourselves?\n\n- 🏗️ **They teach you how to think.** Algorithm = recipe. Coding is just writing recipes.\n- 🪜 **They show how computers really work.** Every fast app uses these ideas.\n- 🏆 **They're a coder rite of passage.** Job interviews still ask about them.\n\nIn the next 5 modules you'll write **bubble**, **selection**, **insertion**, **merge** and **quick** sort with your own hands. By the end you'll *get* why \"fast\" really matters when there are a million items to sort.\n",
+  "starterCode": "",
+  "coachTip": "PHP sorts for us 🪄 — but soon YOU'LL write each algorithm yourself. It's a coder rite of passage!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A 100-number sort",
+      "instructions": "Run this. PHP sorts 100 numbers in a blink — even though we have no idea HOW.",
+      "starterCode": "$nums = range(100, 1);   // 100 down to 1\nsort($nums);\necho \"[\" . implode(\", \", array_slice($nums, 0, 5)) . \"] ... [\" . implode(\", \", array_slice($nums, -5)) . \"]\";\n",
+      "expectedOutput": "[1, 2, 3, 4, 5] ... [96, 97, 98, 99, 100]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A 1000-number sort",
+      "instructions": "Same trick with 1000 numbers. Still instant.",
+      "starterCode": "$nums = range(1000, 1);\nsort($nums);\necho count($nums) . \" sorted; first: \" . $nums[0] . \" last: \" . $nums[count($nums) - 1];\n",
+      "expectedOutput": "1000 sorted; first: 1 last: 1000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Preview: how many comparisons?",
+      "instructions": "Bubble sort on n items uses roughly n×n comparisons. For 1000 items that's a million! Quick sort uses only ~10,000. Print the difference.",
+      "starterCode": "$n = 1000;\n$bubble = $n * $n;\n$quick = $n * 10;             // rough O(n log n) ≈ n × log2(n)\necho $bubble . \" vs \" . $quick;\n",
+      "expectedOutput": "1000000 vs 10000",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

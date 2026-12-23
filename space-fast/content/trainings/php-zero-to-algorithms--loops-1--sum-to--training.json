@@ -1,0 +1,83 @@
+{
+  "uid": "zr_d361449c927eb25d1608",
+  "challengeId": "zr_92387d588c91f7b56020",
+  "title": "Add a range of numbers",
+  "slug": "php-zero-to-algorithms/loops-1/sum-to/training",
+  "language": "php",
+  "description": "Return the sum of every whole number from `a` to `b` (inclusive). e.g. `addRange(3, 6)` → `18`.",
+  "intro": "The challenge sums `1…n`. Here's a **more general** cousin — summing `a` to `b` — same accumulator loop. 👇",
+  "summary": "**The idea:** combine many values into one with an **accumulator**.\n\n1. Start a total at the base value (0 for adding).\n2. Loop over exactly the values you need.\n3. Fold each one into the total.\n4. Return it after the loop.\n\nPicture a bucket you drop each number into (the diagram above). The same recipe covers summing, multiplying or counting — only the start value and per-item step change.",
+  "segments": [
+    {
+      "code": "function addRange($a, $b) {",
+      "explanation": "Defines `addRange`, taking a start `$a` and end `$b`.",
+      "visual": {
+        "kind": "function",
+        "name": "addRange",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "6",
+            "type": "number"
+          }
+        ],
+        "output": "total"
+      }
+    },
+    {
+      "code": "  $total = 0;",
+      "explanation": "An **accumulator** starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "0",
+        "title": "start the counter"
+      }
+    },
+    {
+      "code": "  for ($i = $a; $i <= $b; $i++) {",
+      "explanation": "Loop `$i` from `$a` up to and including `$b`.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "label": "a = 3 … b = 6"
+      }
+    },
+    {
+      "code": "    $total += $i;\n  }",
+      "explanation": "Add each number onto the running total.",
+      "visual": {
+        "kind": "accumulate",
+        "items": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "op": "+",
+        "start": 0,
+        "result": 18
+      }
+    },
+    {
+      "code": "  return $total;\n}",
+      "explanation": "Return the sum once the loop ends.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "18"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_0f20383b08f030812fdc",
+  "moduleId": "zr_c18c25833bbf880775a8",
+  "title": "Build a Stack class",
+  "slug": "js-data-structures/stacks/building-stack-class",
+  "content": "# 🏗️ Wrap it in a class\n\nUsing an array directly works, but real codebases wrap data structures in **classes** so the operations have proper names — `push`, `pop`, `peek`, `isEmpty`.\n\nThis way nobody using your Stack can accidentally do weird array things like `stack[5]` or `stack.unshift(x)` that break the LIFO rule.\n",
+  "starterCode": "",
+  "coachTip": "Wrap the array in a class 🏗️ so the API is clean: push, pop, peek, isEmpty. No funny business with random indexes.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Stack class",
+      "instructions": "Make a class with an empty `items` array and a method `isEmpty()` that returns whether the stack is empty.",
+      "starterCode": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() {\n    return this.items.length === 0;\n  }\n}\n\nconst s = new Stack();\nconsole.log(s.isEmpty());\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add push() and peek()",
+      "instructions": "Add methods to push a value to the top and peek at the top without removing.",
+      "starterCode": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  isEmpty() { return this.items.length === 0; }\n  push(x) { this.items.push(x); }\n  peek() { return this.items[this.items.length - 1]; }\n}\n\nconst s = new Stack();\ns.push(\"🥞\"); s.push(\"🧀\");\nconsole.log(s.peek());\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add pop()",
+      "instructions": "Add a `pop()` method that removes and returns the top item.",
+      "starterCode": "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  peek() { return this.items[this.items.length - 1]; }\n  pop() { return this.items.pop(); }\n  isEmpty() { return this.items.length === 0; }\n}\n\nconst s = new Stack();\ns.push(1); s.push(2); s.push(3);\nconsole.log(s.pop());\nconsole.log(s.pop());\n",
+      "expectedOutput": "3\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Use it as an Undo stack",
+      "instructions": "Use the Stack to record edits, then \"undo\" twice.",
+      "starterCode": "class Stack {\n  constructor() { this.items = []; }\n  push(x) { this.items.push(x); }\n  pop() { return this.items.pop(); }\n}\n\nconst undo = new Stack();\nundo.push(\"typed 'hello'\");\nundo.push(\"typed ' world'\");\nundo.push(\"typed '!'\");\nconsole.log(\"Undo:\", undo.pop());\nconsole.log(\"Undo:\", undo.pop());\n",
+      "expectedOutput": "Undo: typed '!'\nUndo: typed ' world'",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

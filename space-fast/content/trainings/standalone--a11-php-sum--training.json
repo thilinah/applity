@@ -1,0 +1,66 @@
+{
+  "uid": "zr_a2a16d679a84a20889bf",
+  "challengeId": "zr_84da2f6f4377e7643ce1",
+  "title": "Sum the positives",
+  "slug": "standalone/a11-php-sum/training",
+  "language": "php",
+  "description": "Return the sum of just the positive numbers in `numbers`. e.g. `sumPositives([1, -2, 3])` → `4`.",
+  "intro": "The challenge sums **all** numbers. Here's the sum of just the **positive** ones. 👇",
+  "summary": "**The idea:** *accumulate with a filter*.\n\n1. Start a total at 0.\n2. Add each number, but only the positive ones.\n3. Return the total.\n\nThe highlighted cells in the diagram were added. Drop the filter to sum everything.",
+  "segments": [
+    {
+      "code": "function sumPositives($numbers) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "sumPositives",
+        "inputs": [
+          {
+            "name": "numbers",
+            "shape": "[1, -2, 3]",
+            "type": "list"
+          }
+        ],
+        "output": "sum of positives"
+      }
+    },
+    {
+      "code": "  $total = 0;",
+      "explanation": "An accumulator from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "  foreach ($numbers as $n) {\n    if ($n > 0) {\n      $total += $n;\n    }\n  }",
+      "explanation": "Add each positive number.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "1",
+          "-2",
+          "3"
+        ],
+        "highlight": [
+          0,
+          2
+        ],
+        "counter": "keep positives"
+      }
+    },
+    {
+      "code": "  return $total;\n}",
+      "explanation": "Return the total.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "4",
+        "title": "sum"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

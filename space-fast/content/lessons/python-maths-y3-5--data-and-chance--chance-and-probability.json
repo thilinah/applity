@@ -1,0 +1,56 @@
+{
+  "uid": "zr_dc8f429f3dc004105748",
+  "moduleId": "zr_cd29fecd87126fbc0221",
+  "title": "Chance — what is likely?",
+  "slug": "python-maths-y3-5/data-and-chance/chance-and-probability",
+  "content": "# 🎲 Chance & probability\n\nWhen you roll a normal dice, the answer could be any of `[1, 2, 3, 4, 5, 6]` — six **outcomes**.\n\nThe chance of any one outcome is:\n\n```\nchance = favourable_outcomes / total_outcomes\n```\n\nRolling a 6? Favourable = 1 (only one \"6\" on a dice). Total = 6. Chance = 1/6.\nRolling an even number? Favourable = 3 (2, 4, 6). Chance = 3/6 = 1/2.\n\nIf you roll a dice **many times**, you'd expect roughly that proportion to come up:\n\n```\nexpected = total_rolls × chance\n```\n",
+  "starterCode": "",
+  "coachTip": "Probability = favourable / total 🎲. Roll a 6? 1/6. Even? 3/6 = 1/2. Run 60 rolls — expect about 10 sixes!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "All the outcomes of a dice",
+      "instructions": "Print the dice outcomes list and how many there are.",
+      "starterCode": "dice = [1, 2, 3, 4, 5, 6]\n# print dice\n# print \"Total outcomes:\", len(dice)\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6]\nTotal outcomes: 6",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Chance of rolling a 6",
+      "instructions": "Only one favourable outcome (the 6). Total outcomes = 6. Print the chance.",
+      "starterCode": "favourable = 1\ntotal = 6\n# print favourable / total\n",
+      "expectedOutput": "0.16666666666666666",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Chance of rolling an even number",
+      "instructions": "Even numbers on a dice are 2, 4, 6 — that's 3 outcomes out of 6.",
+      "starterCode": "even = [2, 4, 6]\ntotal = 6\n# print len(even) / total\n",
+      "expectedOutput": "0.5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "How many sixes in 60 rolls?",
+      "instructions": "If you rolled 60 times, you'd EXPECT about 60 × (1/6) sixes.",
+      "starterCode": "rolls = 60\nchance_of_6 = 1 / 6\nexpected = rolls * chance_of_6\n# print expected, \"sixes expected\"\n",
+      "expectedOutput": "10.0 sixes expected",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "uid": "zr_42cdec295fd6e931a608",
+  "title": "JavaScript: Common Functions",
+  "slug": "js-common-functions",
+  "description": "A practical tour of the JavaScript methods you use every day — for strings, arrays, objects, numbers, sets, and the essential array methods. Every step is a hands-on task: read the goal, write the code, run it.",
+  "coverImage": null,
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 14,
+  "sortOrder": 15,
+  "difficulty": "BEGINNER"
+}

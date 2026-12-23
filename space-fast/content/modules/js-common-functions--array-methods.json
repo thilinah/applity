@@ -1,0 +1,9 @@
+{
+  "uid": "zr_2b94892aa990bc9a3cce",
+  "courseId": "zr_42cdec295fd6e931a608",
+  "title": "Module 6: Essential array methods",
+  "slug": "js-common-functions/array-methods",
+  "description": "The functional toolkit — map, filter, reduce, and friends.",
+  "quickReference": "# 🛠️ Array Methods — Quick Reference\n\n```javascript\narr.map(fn), arr.filter(fn), arr.find(fn), arr.findIndex(fn)\narr.some(fn), arr.every(fn), arr.includes(x)\narr.reduce((acc, x) => ..., init)\n[...arr].sort((a,b)=>a-b), arr.flat(), arr.flatMap(fn)\n```",
+  "sortOrder": 6
+}

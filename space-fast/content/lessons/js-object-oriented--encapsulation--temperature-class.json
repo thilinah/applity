@@ -1,0 +1,100 @@
+{
+  "uid": "zr_b981929d352491cf6bb4",
+  "moduleId": "zr_4781c9f3a7892d33f04d",
+  "title": "Putting it all together — Temperature",
+  "slug": "js-object-oriented/encapsulation/temperature-class",
+  "content": "# 🌡️ Temperature class — encapsulation in action\n\nA Temperature should never go below absolute zero (-273.15 °C). Also, the user might want to read or set it in Celsius **or** Fahrenheit — but we only store ONE value internally to keep things consistent.\n\nThis is *the* classic encapsulation example:\n\n- Store `#celsius` privately.\n- Getter/setter `celsius` read/write with validation.\n- Getter/setter `fahrenheit` are *computed* from `#celsius`.\n\nSet in Fahrenheit, read in Celsius — magic!\n",
+  "starterCode": "",
+  "coachTip": "Encapsulation in action 🌡️: keep ONE value internally, expose Celsius AND Fahrenheit as getters. No way to set a temperature below absolute zero.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "The Temperature shell",
+      "instructions": "Store `#celsius` privately; expose it via a getter.",
+      "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) {\n    this.#celsius = c;\n  }\n\n  get celsius() {\n    return this.#celsius;\n  }\n}\n\nconst t = new Temperature(25);\nconsole.log(t.celsius);\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: The Temperature shell",
+      "instructions": "Store `#celsius` privately; expose it via a getter.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).",
+      "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n\n  set celsius(value) {\n    if (value < -273.15) {\n      console.log(\"Below absolute zero — rejected\");\n      return;\n    }\n    this.#celsius = value;\n  }\n}\n\nconst t = new Temperature(25);\nt.celsius = 100;\nt.celsius = -500;   // rejected\nconsole.log(t.celsius);\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Computed Fahrenheit",
+      "instructions": "Getter `fahrenheit` derives from `#celsius`.",
+      "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n\n  get fahrenheit() {\n    return this.#celsius * 9 / 5 + 32;\n  }\n}\n\nconst t = new Temperature(100);\nconsole.log(t.fahrenheit);\n",
+      "expectedOutput": "212",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Computed Fahrenheit",
+      "instructions": "Getter `fahrenheit` derives from `#celsius`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "212",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Set via Fahrenheit, read via Celsius",
+      "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.",
+      "starterCode": "class Temperature {\n  #celsius;\n  constructor(c) { this.#celsius = c; }\n\n  get celsius() { return this.#celsius; }\n  set celsius(v) {\n    if (v < -273.15) return;\n    this.#celsius = v;\n  }\n\n  get fahrenheit() {\n    return this.#celsius * 9 / 5 + 32;\n  }\n  set fahrenheit(f) {\n    this.celsius = (f - 32) * 5 / 9;\n  }\n}\n\nconst t = new Temperature(0);\nt.fahrenheit = 212;\nconsole.log(t.celsius);\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Set via Fahrenheit, read via Celsius",
+      "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "uid": "zr_318dd7f8ba80994bb51e",
+  "moduleId": "zr_bcb9656c51389dd3046b",
+  "title": "Greeting",
+  "slug": "js-zero-to-algorithms/foundations/greeting",
+  "description": "# Greeting\n\nReturn the string `Hello, NAME!` for the given `name`.\n\n**Examples:**\n- `greeting(\"World\")` → `\"Hello, World!\"`\n- `greeting(\"Ada\")` → `\"Hello, Ada!\"`\n- `greeting(\"Sam\")` → `\"Hello, Sam!\"`\n\n_Implement the function `greeting` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function greeting(name) {\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "World"
+      ],
+      "expected": "Hello, World!",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "Ada"
+      ],
+      "expected": "Hello, Ada!",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "Sam"
+      ],
+      "expected": "Hello, Sam!",
+      "label": "example 3"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "greeting",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

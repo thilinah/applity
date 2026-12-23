@@ -1,0 +1,350 @@
+{
+  "uid": "zr_164dc6c81b1d9c6de0eb",
+  "moduleId": "zr_5b5a1cd42d73b6f2c01e",
+  "title": "Stacks (LIFO)",
+  "slug": "php-zero-to-algorithms/data-structures/stacks",
+  "content": "# 🥞 Stacks (LIFO) — Pancake-stack data\n\n## 🥞 The pancake-stack idea\n\nA stack of pancakes. 🥞 You can only:\n\n- **Push** a new pancake on top.\n- **Pop** the top pancake off.\n\nYou **can't** grab from the middle. Only the top is reachable.\n\nThat's a **stack** — also called **LIFO**: *Last In, First Out*. Whatever you pushed in **last** is the **first** out.\n\n---\n\n## 📦 In PHP — an array does the job\n\n| Operation | Stack term | PHP function |\n|---|---|---|\n| Push | put on top | `array_push($s, $x)` or `$s[] = $x;` |\n| Pop | take off top | `array_pop($s)` |\n| Peek | look but don't take | `end($s)` |\n| Is empty? | nothing left? | `count($s) === 0` |\n\n```php\n$stack = [];\n\n$stack[] = \"🥞\";\n$stack[] = \"🥬\";\n$stack[] = \"🧀\";\n\nprint_r($stack);       // [🥞, 🥬, 🧀]\necho end($stack);      // 🧀  (peek)\n\n$top = array_pop($stack);\necho $top;             // 🧀\nprint_r($stack);       // [🥞, 🥬]\n```\n\nLIFO in action: cheese in last, cheese out first.\n\n---\n\n## 🪞 Real-life stacks\n\n- ⏪ **Undo** in your editor — every action pushed; Ctrl+Z pops the top.\n- 🌐 The **Back button** in your browser — pages pushed; Back pops.\n- ⚙️ The **call stack** — every function call is a push, every `return` is a pop.\n\n---\n\n## 🧩 Solving a puzzle — balanced brackets\n\nAre the brackets in this string balanced?\n\n- `\"(())\"`   ✅\n- `\"((())\"`  ❌\n- `\"()(())\"` ✅\n- `\")(\"`     ❌\n\n**Algorithm:** push every `(`. Every `)` pops one. If you try to pop when empty, unbalanced. If at the end stuff is left, unbalanced.\n\n```php\nfunction balanced($s) {\n    $stack = [];\n    for ($i = 0; $i < strlen($s); $i++) {\n        $ch = $s[$i];\n        if ($ch === \"(\") {\n            $stack[] = $ch;\n        } elseif ($ch === \")\") {\n            if (count($stack) === 0) {\n                return false;\n            }\n            array_pop($stack);\n        }\n    }\n    return count($stack) === 0;\n}\n\nvar_dump(balanced(\"(())\"));      // bool(true)\nvar_dump(balanced(\"((())\"));     // bool(false)\nvar_dump(balanced(\")(\"));        // bool(false)\n```\n\n> 🪄 **Why a stack solves this:** the **last** unmatched `(` is always the one a new `)` should match. That's literally what a stack remembers.\n\n---\n\n## ⚠️ Pop from empty\n\n`array_pop` on an empty array returns `null` (no crash, but you'll get nothing useful). Always check size first when in doubt.\n\n---\n\n## ⏱️ Speed\n\n`array_push` and `array_pop` are both **O(1)** — instant, regardless of stack size. Arrays are excellent stacks.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🥞 Build a stack from a PHP array.\n- ⏯️ Push, pop, peek.\n- 🧩 Use a stack to check balanced brackets.\n- ↩️ Implement a simple \"undo\" simulator.\n- 🚀 Final step: reverse a string using only stack operations. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Stacks = pancakes 🥞. **L**ast **I**n, **F**irst **O**ut. Push on top, pop from top. Great for undo, browser back, and the function call stack.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Push and pop",
+      "instructions": "Create `$stack = [];`. Push 1, 2, 3 with `$stack[] = ...`. Echo `array_pop($stack)`, then echo the stack joined by `, `.",
+      "starterCode": "$stack = [];\n// push 1,2,3 then pop and echo\n",
+      "expectedOutput": "3\n1, 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "array_pop removes the last item, 3."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Peek the top",
+      "instructions": "Create `$stack = [1, 2, 3];`. Echo the top with `end($stack)` (without removing it).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "end"
+        ],
+        "message": "Use end($stack)."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "LIFO order",
+      "instructions": "Create `$stack = [];`. Push `\"a\"` then `\"b\"`. Pop twice, echoing each.",
+      "starterCode": "$stack = [];\n// push a, b; pop twice\n",
+      "expectedOutput": "b\na",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "b then a."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Empty check",
+      "instructions": "Create `$stack = [1];`. Pop the item, then show whether the stack is empty.",
+      "starterCode": "$stack = [1];\n// pop, then show whether empty\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_pop",
+          "count"
+        ],
+        "message": "count($stack) == 0 is true."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Push then pop one",
+      "instructions": "Create `$stack = [];`. Push 5 and 10. Pop once, then echo the stack joined by `, `.",
+      "starterCode": "$stack = [];\n// push 5, 10; pop; echo stack\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "5 remains."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Size",
+      "instructions": "Create `$stack = [1, 2, 3, 4];`. Echo its size.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use count($stack)."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Build a stack",
+      "instructions": "Start `$stack = [];`. Push 1, 2, 3 in a loop. Echo it joined by `, `.",
+      "starterCode": "$stack = [];\n// push 1,2,3 in a loop\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "for"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Pop all",
+      "instructions": "Create `$stack = [1, 2, 3];`. While not empty, pop and echo (3, 2, 1).",
+      "starterCode": "$stack = [1, 2, 3];\n// pop everything (LIFO)\n",
+      "expectedOutput": "3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "array_pop"
+        ],
+        "message": "Pops come out 3, 2, 1."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Peek after push",
+      "instructions": "Create `$stack = [];`. Push `\"a\"` then `\"b\"`. Echo the top with `end($stack)`.",
+      "starterCode": "$stack = [];\n// push a, b; echo the top\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "end"
+        ],
+        "message": "Top is \"b\"."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum the stack",
+      "instructions": "Create `$stack = [];`. Push 1, 2, 3, 4 in a loop. Echo `array_sum($stack)`.",
+      "starterCode": "$stack = [];\n// push 1..4 then echo the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_sum"
+        ],
+        "message": "1+2+3+4 = 10."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Empty stack check",
+      "instructions": "Create `$stack = [];`. Show whether it is empty (`count($stack) == 0`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "True for an empty stack."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Top after operations",
+      "instructions": "Create `$stack = [];`. Push 1, 2, 3. Pop once. Push 9. Echo the top with `end($stack)`.",
+      "starterCode": "$stack = [];\n// push 1,2,3; pop; push 9; echo top\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop",
+          "end"
+        ],
+        "message": "Top is 9."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Items left",
+      "instructions": "Create `$stack = [1, 2, 3, 4, 5];`. Pop twice, then echo how many remain.",
+      "starterCode": "$stack = [1, 2, 3, 4, 5];\n// pop twice, echo remaining count\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_pop",
+          "count"
+        ],
+        "message": "3 remain."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Reverse with a stack",
+      "instructions": "Push the characters of `\"abc\"` onto a stack, then pop them all into a string. Echo it (reversed).",
+      "starterCode": "$s = \"abc\";\n$stack = [];\n// push chars of \"abc\", then pop them into a string\n",
+      "expectedOutput": "cba",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "Popping reverses the order: cba."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: balanced brackets",
+      "instructions": "Use a stack to check whether `$s = \"(()())\"` is balanced. Push on `\"(\"`, pop on `\")\"`; show `true`/`false`.",
+      "starterCode": "$s = \"(()())\";\n$stack = [];\n// check the brackets are balanced\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "Balanced -> true."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: unbalanced brackets",
+      "instructions": "Use the same stack idea on `$s = \"(()\"`. Show `true`/`false` (this one is not balanced).",
+      "starterCode": "$s = \"(()\";\n$stack = [];\n// check the brackets\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "Left over \"(\" -> false."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: reverse a word",
+      "instructions": "Use a stack to reverse `$word = \"code\"`. Echo the reversed string.",
+      "starterCode": "$word = \"code\";\n$stack = [];\n// reverse using a stack\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "edoc."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: undo count",
+      "instructions": "Actions `[\"type\", \"type\", \"undo\", \"type\"]`: push for `\"type\"`, pop for `\"undo\"`. Echo how many items remain.",
+      "starterCode": "$actions = [\"type\", \"type\", \"undo\", \"type\"];\n$stack = [];\n// push on type, pop on undo, echo count\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop",
+          "count"
+        ],
+        "message": "2 remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: pop two",
+      "instructions": "Create `$stack = [10, 20, 30];`. Pop two items, then echo the stack joined by `, `.",
+      "starterCode": "$stack = [10, 20, 30];\n// pop two, echo the stack\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_pop"
+        ],
+        "message": "10 remains."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: matching pairs",
+      "instructions": "Use a stack to check `$s = \"()()\"` is balanced. Show `true`/`false`.",
+      "starterCode": "$s = \"()()\";\n$stack = [];\n// check balance\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[]",
+          "array_pop"
+        ],
+        "message": "true."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

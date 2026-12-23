@@ -1,0 +1,83 @@
+{
+  "uid": "zr_624eb3e4a5f8a530c671",
+  "challengeId": "zr_04e366d64e8e1a1f4d22",
+  "title": "Insertion sort",
+  "slug": "php-sorting-algorithms/insertion-sort/insertion-sort/training",
+  "language": "php",
+  "description": "Sort `nums` largest-first using insertion sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`.",
+  "intro": "The challenge is **insertion sort** (ascending). Here's the same algorithm sorting **descending**. 👇",
+  "summary": "**The idea:** **insertion sort** grows a sorted part one item at a time.\n\n1. Take each item as a key.\n2. Shift the already-sorted items aside until the key's slot appears.\n3. Drop the key in.\n\nThe diagram shows items being inserted in order. Reverse the shift condition to sort the other way.",
+  "segments": [
+    {
+      "code": "function insertionSortDesc($nums) {",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "insertionSortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "  $arr = $nums;",
+      "explanation": "Copy the list to work on.",
+      "visual": {
+        "kind": "transform",
+        "from": "arr",
+        "to": "copy of nums",
+        "label": "work on a copy"
+      }
+    },
+    {
+      "code": "  for ($i = 1; $i < count($arr); $i++) {\n    $key = $arr[$i];\n    $j = $i - 1;",
+      "explanation": "Take each item (the `key`) and look at the sorted part to its left.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          5,
+          2,
+          9,
+          1
+        ],
+        "label": "insert items one by one"
+      }
+    },
+    {
+      "code": "    while ($j >= 0 && $arr[$j] < $key) {\n      $arr[$j + 1] = $arr[$j];\n      $j -= 1;\n    }",
+      "explanation": "Shift items right while they are **smaller** than the key (so bigger stays left).",
+      "visual": {
+        "kind": "transform",
+        "from": "shift",
+        "to": "while arr[j] < key",
+        "label": "make room for the key"
+      }
+    },
+    {
+      "code": "    $arr[$j + 1] = $key;\n  }",
+      "explanation": "Drop the key into the gap.",
+      "visual": {
+        "kind": "transform",
+        "from": "key",
+        "to": "→ slot",
+        "label": "drop it in place"
+      }
+    },
+    {
+      "code": "  return $arr;\n}",
+      "explanation": "Return the sorted copy.",
+      "visual": {
+        "kind": "transform",
+        "from": "arr",
+        "to": "[9, 5, 2, 1]",
+        "label": "sorted high→low"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

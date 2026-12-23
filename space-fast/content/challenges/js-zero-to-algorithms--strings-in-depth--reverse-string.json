@@ -1,0 +1,53 @@
+{
+  "uid": "zr_48488f7bcbea6fa0ea91",
+  "moduleId": "zr_a63d4214c140c8cb3e92",
+  "title": "Reverse a String",
+  "slug": "js-zero-to-algorithms/strings-in-depth/reverse-string",
+  "description": "# Reverse a String\n\nReturn the string `s` reversed.\n\n**Examples:**\n- `reverseString(\"hello\")` → `\"olleh\"`\n- `reverseString(\"abc\")` → `\"cba\"`\n- `reverseString(\"\")` → `\"\"`\n\n_Implement the function `reverseString` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function reverseString(s) {\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "olleh",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": "cba",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "racecar"
+      ],
+      "expected": "racecar",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "reverseString",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_e9911932922d99507813",
+  "moduleId": "zr_b1b36c5bb54bcd52920e",
+  "title": "The recursive sort",
+  "slug": "python-sorting-algorithms/quick-sort/quick-sort-recursive",
+  "content": "# 🪞 The recursive sort\n\nThe two groups (`smaller` and `bigger`) aren't sorted yet — but we have a tool for sorting any list: **`quick_sort` itself!** Just call it on each group.\n\nBase case (the part that stops the recursion): an empty list or a list with one item is already sorted. Done!\n",
+  "starterCode": "",
+  "coachTip": "The smaller and bigger groups need sorting — just call quick_sort on each 🪞. Base case: empty/single-item lists are already sorted.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add the base case",
+      "instructions": "If the list has 0 or 1 items, return it.",
+      "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    return nums  # we'll add the recursion next\n\nprint(quick_sort([7]))\nprint(quick_sort([]))\n",
+      "expectedOutput": "[7]\n[]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Add the base case",
+      "instructions": "If the list has 0 or 1 items, return it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[7]\n[]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Recursive call on both halves",
+      "instructions": "Glue: `quick_sort(smaller) + [pivot] + quick_sort(bigger)`.",
+      "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    smaller = [x for x in rest if x < pivot]\n    bigger  = [x for x in rest if x >= pivot]\n    return quick_sort(smaller) + [pivot] + quick_sort(bigger)\n\nprint(quick_sort([5, 2, 8, 1, 9, 3]))\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Recursive call on both halves",
+      "instructions": "Glue: `quick_sort(smaller) + [pivot] + quick_sort(bigger)`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 5, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Tricky list with duplicates and a negative",
+      "instructions": "Quick sort handles duplicates fine because of the `>=` split.",
+      "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([3, -1, 4, 1, 5, 9, 2, 6, 5, 3, 5]))\n",
+      "expectedOutput": "[-1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Tricky list with duplicates and a negative",
+      "instructions": "Quick sort handles duplicates fine because of the `>=` split.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[-1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sort words too",
+      "instructions": "Strings compare alphabetically with `<` and `>=`, so quick_sort works on words straight away.",
+      "starterCode": "def quick_sort(items):\n    if len(items) <= 1:\n        return items\n    pivot = items[0]\n    rest = items[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([\"banana\", \"apple\", \"cherry\", \"date\"]))\n",
+      "expectedOutput": "['apple', 'banana', 'cherry', 'date']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Sort words too",
+      "instructions": "Strings compare alphabetically with `<` and `>=`, so quick_sort works on words straight away.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['apple', 'banana', 'cherry', 'date']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

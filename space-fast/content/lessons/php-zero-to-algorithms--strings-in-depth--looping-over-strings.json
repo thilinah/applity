@@ -1,0 +1,363 @@
+{
+  "uid": "zr_8535574206f57c6a791f",
+  "moduleId": "zr_7bb4c0d7e035e5e44abd",
+  "title": "Looping over Strings",
+  "slug": "php-zero-to-algorithms/strings-in-depth/looping-over-strings",
+  "content": "# 🔁 Looping over Strings — Letter by letter\n\n## 🧵 A string is a sequence\n\nYou can loop through a string one character at a time using `for` and an index:\n\n```php\n$text = \"hello\";\nfor ($i = 0; $i < strlen($text); $i++) {\n    echo $text[$i] . \"\\n\";\n}\n```\n\nOutput:\n```\nh\ne\nl\nl\no\n```\n\nRead it: *\"start at 0; while we haven't reached the end; print the letter at position i.\"*\n\n---\n\n## 🔢 Counting things\n\nThe accumulator pattern works perfectly here. Count vowels:\n\n```php\n$text = \"apply the magic\";\n$count = 0;\nfor ($i = 0; $i < strlen($text); $i++) {\n    $ch = $text[$i];\n    if (in_array($ch, [\"a\", \"e\", \"i\", \"o\", \"u\"])) {\n        $count++;\n    }\n}\necho $count;    // 5\n```\n\n`in_array($needle, $haystack)` asks, *\"is `$needle` inside the array `$haystack`?\"* — returns true or false.\n\n> 🧠 You can also use `str_contains(\"aeiou\", $ch)` for a single-letter check — shorter and clear.\n\n---\n\n## 🔠 Build a new string\n\n```php\n$text = \"applity\";\n$upper = \"\";\nfor ($i = 0; $i < strlen($text); $i++) {\n    $upper .= strtoupper($text[$i]);\n}\necho $upper;    // APPLITY\n```\n\n`strtoupper($text)` is shorter, of course. But the pattern is useful when you want to skip or transform some characters:\n\n```php\n$text = \"Applity Rocks!\";\n$letters_only = \"\";\nfor ($i = 0; $i < strlen($text); $i++) {\n    $ch = $text[$i];\n    if (ctype_alpha($ch)) {     // is it a letter?\n        $letters_only .= $ch;\n    }\n}\necho $letters_only;    // ApplityRocks\n```\n\n---\n\n## 🧪 Useful \"is-this-a-…?\" functions\n\n| Function | Asks |\n|---|---|\n| `ctype_alpha($ch)` | letter? |\n| `ctype_digit($ch)` | digit? |\n| `ctype_space($ch)` | whitespace? |\n| `ctype_upper($ch)` | UPPERCASE letter? |\n| `ctype_lower($ch)` | lowercase letter? |\n\nEach returns `true` or `false` — fits naturally into `if`.\n\n---\n\n## ⏪ Reverse-print a string\n\n```php\n$text = \"applity\";\nfor ($i = strlen($text) - 1; $i >= 0; $i--) {\n    echo $text[$i];\n}\necho \"\\n\";\n```\n\nOr use `strrev`:\n\n```php\necho strrev(\"applity\");    // ytilppa\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔁 Loop through every letter.\n- 🧮 Count vowels, digits, capital letters.\n- 🪞 Build new strings character by character.\n- 🚀 Final step: write a small \"rate this username\" program. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "A string is a sequence — loop through it letter by letter 🔁. Great for counting vowels, building new strings, or filtering characters.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print each character",
+      "instructions": "Loop the characters of `\"abc\"` and echo each.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Index each character."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Build uppercase",
+      "instructions": "`$word = \"hello\";` and `$result = \"\";`. For each char, append its upper version. Echo result.",
+      "starterCode": "$word = \"hello\";\n$result = \"\";\n// build the uppercase version\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "strtoupper"
+        ],
+        "message": "Append strtoupper of each char."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count the a's",
+      "instructions": "`$text = \"banana\";` and `$count = 0;`. Count the `\"a\"` letters. Echo count.",
+      "starterCode": "$text = \"banana\";\n$count = 0;\n// count the a letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when the char is \"a\"."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length via loop",
+      "instructions": "Count the characters in `\"python\"` with a `while` loop and `isset` (no `strlen`). Echo the count.",
+      "starterCode": "$s = \"python\";\n$count = 0;\n$i = 0;\n// count characters without strlen\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "isset"
+        ],
+        "exclude": [
+          "strlen"
+        ],
+        "message": "Use isset($s[$i]) to detect the end."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Index loop",
+      "instructions": "Loop `$i` over the indexes of `\"cat\"` and echo `\"cat\"[$i]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "c\na\nt",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "strlen"
+        ],
+        "message": "Use range 0..strlen-1."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reverse build",
+      "instructions": "`$word = \"code\";` and `$rev = \"\";`. For each char, put it at the FRONT of rev. Echo rev.",
+      "starterCode": "$word = \"code\";\n$rev = \"\";\n// build the reversed string\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "."
+        ],
+        "message": "$rev = char . $rev each pass."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count vowels",
+      "instructions": "Count the vowels in `\"education\"` and echo the count.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Count vowels in a loop."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Keep consonants",
+      "instructions": "`$word = \"apple\";` and `$result = \"\";`. Append each char UNLESS it is a vowel. Echo result.",
+      "starterCode": "$word = \"apple\";\n$result = \"\";\n// keep only consonants\n",
+      "expectedOutput": "ppl",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "!"
+        ],
+        "message": "Skip vowels with !str_contains."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Double each char",
+      "instructions": "`$word = \"ab\";` and `$result = \"\";`. For each char, append it twice. Echo result.",
+      "starterCode": "$word = \"ab\";\n$result = \"\";\n// double each character\n",
+      "expectedOutput": "aabb",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "."
+        ],
+        "message": "Append the char twice."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Count uppercase",
+      "instructions": "`$s = \"PyThOn\";` and `$count = 0;`. Count the uppercase letters with `ctype_upper`. Echo count.",
+      "starterCode": "$s = \"PyThOn\";\n$count = 0;\n// count uppercase letters\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "ctype_upper"
+        ],
+        "message": "Use ctype_upper."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Join with dashes",
+      "instructions": "`$word = \"abc\";` and `$result = \"\";`. Append each char then `\"-\"`. Echo `trim($result, \"-\")`.",
+      "starterCode": "$word = \"abc\";\n$result = \"\";\n// build \"a-b-c\"\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "."
+        ],
+        "message": "Append char and a dash, then trim."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum the digits",
+      "instructions": "`$s = \"1234\";` and `$total = 0;`. For each char, add `(int)$s[$i]`. Echo total.",
+      "starterCode": "$s = \"1234\";\n$total = 0;\n// add up the digits\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "(int)",
+          "+="
+        ],
+        "message": "Cast each char with (int)."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "First vowel",
+      "instructions": "`$word = \"crystal\";`. Loop; echo the first vowel then break.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "if"
+        ],
+        "message": "Break at the first vowel."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Dots to spaces",
+      "instructions": "`$s = \"a.b.c\";` and `$result = \"\";`. For each char, append it but turn `\".\"` into `\" \"`. Echo result.",
+      "starterCode": "$s = \"a.b.c\";\n$result = \"\";\n// turn dots into spaces\n",
+      "expectedOutput": "a b c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "else"
+        ],
+        "message": "Replace dots while building."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: reverse with a loop",
+      "instructions": "Reverse `$word = \"python\"` WITHOUT `strrev` by building it in a loop. Echo it.",
+      "starterCode": "$word = \"python\";\n$rev = \"\";\n// reverse using a loop (no strrev)\n",
+      "expectedOutput": "nohtyp",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "."
+        ],
+        "exclude": [
+          "strrev"
+        ],
+        "message": "Build it in a loop — no strrev."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: count a letter",
+      "instructions": "Count how many times `\"s\"` appears in `\"mississippi\"` using a loop. Echo the count.",
+      "starterCode": "$word = \"mississippi\";\n$count = 0;\n// count the s letters\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Count when the char is \"s\"."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: uppercase it",
+      "instructions": "Build the uppercase version of `$word = \"robot\"` by looping and appending `strtoupper`. Echo it.",
+      "starterCode": "$word = \"robot\";\n$result = \"\";\n// build the uppercase version\n",
+      "expectedOutput": "ROBOT",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "strtoupper"
+        ],
+        "message": "Append strtoupper."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: sum the digits",
+      "instructions": "Add up the digits in `$s = \"54321\"` (cast each with `(int)`) and echo the total.",
+      "starterCode": "$s = \"54321\";\n$total = 0;\n// sum the digits\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "(int)",
+          "+="
+        ],
+        "message": "(int) each char."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: keep the digits",
+      "instructions": "`$s = \"a1b2c3\";` and `$digits = \"\";`. Append a char only if it is a digit (`ctype_digit`). Echo digits.",
+      "starterCode": "$s = \"a1b2c3\";\n$digits = \"\";\n// keep only the digits\n",
+      "expectedOutput": "123",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "ctype_digit"
+        ],
+        "message": "Use ctype_digit."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: count words",
+      "instructions": "Count the words in `$sentence = \"I am learning Python\"` by counting spaces and adding 1. Echo the count.",
+      "starterCode": "$sentence = \"I am learning Python\";\n$spaces = 0;\n// words = spaces + 1\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Words = spaces + 1."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

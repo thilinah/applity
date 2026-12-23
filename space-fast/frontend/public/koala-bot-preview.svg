@@ -1,0 +1,144 @@
+<svg viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bodyShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="headShine" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- floating code symbols -->
+  <text x="20"  y="60"  font-family="ui-monospace, monospace" font-size="14" fill="#a5b4fc" opacity="0.8">&lt;/&gt;</text>
+  <text x="245" y="50"  font-family="ui-monospace, monospace" font-size="16" fill="#22d3ee" opacity="0.85">{ }</text>
+  <text x="14"  y="180" font-family="ui-monospace, monospace" font-size="14" fill="#f472b6" opacity="0.7">$_</text>
+  <text x="252" y="190" font-family="ui-monospace, monospace" font-size="14" fill="#86efac" opacity="0.7">()</text>
+
+  <!-- antennae -->
+  <line x1="98"  y1="50" x2="86"  y2="14" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="142" y1="50" x2="154" y2="14" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 86 6 L 88 13 L 95 14 L 88 16 L 86 23 L 84 16 L 77 14 L 84 13 Z" fill="#fbbf24"/>
+  <circle cx="154" cy="12" r="5.5" fill="#22d3ee"/>
+  <circle cx="153" cy="10" r="1.6" fill="#ecfeff"/>
+
+  <!-- headphone band -->
+  <path d="M 60 95 Q 140 38 220 95" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 60 95 Q 140 42 220 95" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- left ear -->
+  <circle cx="56"  cy="108" r="34" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
+  <circle cx="56"  cy="108" r="22" fill="#fbcfe8"/>
+  <circle cx="56"  cy="108" r="11" fill="#f9a8d4" opacity="0.7"/>
+  <circle cx="56"  cy="108" r="3"  fill="#1e293b"/>
+  <circle cx="49"  cy="103" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="62"  cy="103" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="49"  cy="113" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="62"  cy="113" r="1.3" fill="#475569" opacity="0.6"/>
+
+  <!-- right ear -->
+  <circle cx="224" cy="108" r="34" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
+  <circle cx="224" cy="108" r="22" fill="#fbcfe8"/>
+  <circle cx="224" cy="108" r="11" fill="#f9a8d4" opacity="0.7"/>
+  <circle cx="224" cy="108" r="3"  fill="#1e293b"/>
+  <circle cx="217" cy="103" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="230" cy="103" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="217" cy="113" r="1.3" fill="#475569" opacity="0.6"/>
+  <circle cx="230" cy="113" r="1.3" fill="#475569" opacity="0.6"/>
+
+  <!-- head -->
+  <rect x="56" y="72" width="168" height="146" rx="68" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+  <rect x="56" y="72" width="168" height="146" rx="68" fill="url(#headShine)"/>
+
+  <!-- head bolts -->
+  <circle cx="76"  cy="90"  r="2.8" fill="#475569"/>
+  <circle cx="204" cy="90"  r="2.8" fill="#475569"/>
+  <circle cx="76"  cy="200" r="2.8" fill="#475569"/>
+  <circle cx="204" cy="200" r="2.8" fill="#475569"/>
+
+  <!-- face patch -->
+  <ellipse cx="140" cy="148" rx="70" ry="52" fill="#e2e8f0"/>
+
+  <!-- eyebrows -->
+  <path d="M 92 122 Q 104 116 116 122" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 164 122 Q 176 116 188 122" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- eyes -->
+  <circle cx="104" cy="140" r="9.5" fill="#0f172a"/>
+  <circle cx="176" cy="140" r="9.5" fill="#0f172a"/>
+  <circle cx="107" cy="136" r="3"   fill="white"/>
+  <circle cx="179" cy="136" r="3"   fill="white"/>
+  <circle cx="101" cy="143" r="1.3" fill="white" opacity="0.85"/>
+  <circle cx="173" cy="143" r="1.3" fill="white" opacity="0.85"/>
+
+  <!-- cheek blush + sparkle -->
+  <circle cx="84"  cy="172" r="8" fill="#fda4af" opacity="0.75"/>
+  <circle cx="196" cy="172" r="8" fill="#fda4af" opacity="0.75"/>
+  <path d="M 84 165 L 85 169 L 89 170 L 85 171 L 84 175 L 83 171 L 79 170 L 83 169 Z" fill="#fff" opacity="0.7"/>
+  <path d="M 196 165 L 197 169 L 201 170 L 197 171 L 196 175 L 195 171 L 191 170 L 195 169 Z" fill="#fff" opacity="0.7"/>
+
+  <!-- nose -->
+  <ellipse cx="140" cy="172" rx="20" ry="15" fill="#0f172a"/>
+  <ellipse cx="134" cy="166" rx="5.5" ry="3.5" fill="#475569"/>
+  <circle  cx="133" cy="176" r="1.5" fill="#1e293b"/>
+  <circle  cx="147" cy="176" r="1.5" fill="#1e293b"/>
+
+  <!-- mouth + tooth -->
+  <path d="M 122 196 Q 140 212 158 196" stroke="#475569" stroke-width="2.5" fill="#fda4af"/>
+  <rect x="137" y="198" width="6" height="6" rx="1" fill="white" stroke="#475569" stroke-width="1"/>
+
+  <!-- bow tie -->
+  <path d="M 120 232 L 100 222 L 100 244 Z" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/>
+  <path d="M 160 232 L 180 222 L 180 244 Z" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/>
+  <rect x="132" y="226" width="16" height="14" rx="3" fill="#0891b2" stroke="#0e7490" stroke-width="1.5"/>
+  <circle cx="140" cy="233" r="2" fill="#ecfeff"/>
+
+  <!-- body -->
+  <rect x="58" y="240" width="164" height="76" rx="26" fill="#a5b4fc" stroke="#4338ca" stroke-width="2.5"/>
+  <rect x="58" y="240" width="164" height="38" rx="26" fill="url(#bodyShine)"/>
+
+  <!-- belly terminal screen -->
+  <rect x="92" y="252" width="96" height="36" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="100" y="275" font-family="ui-monospace, monospace" font-size="14" fill="#22d3ee">&lt;/&gt;</text>
+  <text x="135" y="275" font-family="ui-monospace, monospace" font-size="14" fill="#bbf7d0">{ }</text>
+  <circle cx="180" cy="258" r="2" fill="#22c55e"/>
+
+  <!-- chest LED -->
+  <circle cx="140" cy="302" r="9"   fill="#22c55e"/>
+  <circle cx="138" cy="300" r="2.8" fill="#bbf7d0"/>
+
+  <!-- rivets -->
+  <circle cx="70"  cy="280" r="2" fill="#4338ca" opacity="0.7"/>
+  <circle cx="210" cy="280" r="2" fill="#4338ca" opacity="0.7"/>
+
+  <!-- arms + paws -->
+  <rect x="34"  y="246" width="18" height="52" rx="9" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <circle cx="43"  cy="304" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <circle cx="38"  cy="300" r="1.5" fill="#475569"/>
+  <circle cx="48"  cy="300" r="1.5" fill="#475569"/>
+  <circle cx="43"  cy="308" r="1.5" fill="#475569"/>
+
+  <rect x="228" y="246" width="18" height="52" rx="9" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <circle cx="237" cy="304" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <circle cx="232" cy="300" r="1.5" fill="#475569"/>
+  <circle cx="242" cy="300" r="1.5" fill="#475569"/>
+  <circle cx="237" cy="308" r="1.5" fill="#475569"/>
+
+  <!-- eucalyptus leaf -->
+  <g transform="rotate(-22 32 318)">
+    <ellipse cx="32" cy="318" rx="18" ry="8" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
+    <line x1="14" y1="318" x2="50" y2="318" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 24 314 Q 28 320 24 322" stroke="#16a34a" stroke-width="0.8" fill="none"/>
+    <path d="M 36 314 Q 40 320 36 322" stroke="#16a34a" stroke-width="0.8" fill="none"/>
+  </g>
+
+  <!-- legs + sneakers -->
+  <rect x="100" y="316" width="20" height="14" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <path d="M 92 332 Q 96 322 110 322 L 124 322 Q 128 332 124 336 L 92 336 Q 90 334 92 332 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>
+  <line x1="98" y1="330" x2="120" y2="330" stroke="#fff" stroke-width="1.2"/>
+
+  <rect x="160" y="316" width="20" height="14" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <path d="M 152 332 Q 156 322 170 322 L 184 322 Q 188 332 184 336 L 152 336 Q 150 334 152 332 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>
+  <line x1="158" y1="330" x2="180" y2="330" stroke="#fff" stroke-width="1.2"/>
+</svg>

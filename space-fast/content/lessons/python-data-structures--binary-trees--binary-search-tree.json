@@ -1,0 +1,100 @@
+{
+  "uid": "zr_e0ab80a8f0bf0e965c08",
+  "moduleId": "zr_d99f0553565a5241b89d",
+  "title": "The Binary Search Tree",
+  "slug": "python-data-structures/binary-trees/binary-search-tree",
+  "content": "# 🔎 Binary Search Tree (BST)\n\nNow a special binary tree with a magic rule:\n\n> For every node: everything in the **left** subtree is **smaller**, everything in the **right** subtree is **bigger**.\n\nSounds simple but it's hugely powerful. Searching is like the *\"higher / lower\"* number-guessing game — every comparison eliminates half the tree. That makes BST searches **really fast** even for huge trees.\n\nWe're going to build one by inserting values one at a time.\n",
+  "starterCode": "",
+  "coachTip": "BST rule: left subtree < node < right subtree 🔎. That ordering lets you search by playing higher/lower — half the tree dropped each step!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert one value",
+      "instructions": "Manually insert 10 (root), then 5 (smaller → goes left), then 15 (bigger → right).",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\nroot = BinaryNode(10)\nroot.left = BinaryNode(5)\nroot.right = BinaryNode(15)\nprint(root.left.value, root.value, root.right.value)\n",
+      "expectedOutput": "5 10 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Insert one value",
+      "instructions": "Manually insert 10 (root), then 5 (smaller → goes left), then 15 (bigger → right).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "5 10 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Write an insert function",
+      "instructions": "Recursive insert: if smaller, go left; if bigger, go right.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, value):\n    if value < node.value:\n        if node.left is None: node.left = BinaryNode(value)\n        else: insert(node.left, value)\n    else:\n        if node.right is None: node.right = BinaryNode(value)\n        else: insert(node.right, value)\n\nroot = BinaryNode(10)\ninsert(root, 5)\ninsert(root, 15)\ninsert(root, 3)\nprint(root.left.left.value)\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Write an insert function",
+      "instructions": "Recursive insert: if smaller, go left; if bigger, go right.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Build a BST from a list",
+      "instructions": "Insert several values and print a couple of positions.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, value):\n    if value < node.value:\n        if node.left is None: node.left = BinaryNode(value)\n        else: insert(node.left, value)\n    else:\n        if node.right is None: node.right = BinaryNode(value)\n        else: insert(node.right, value)\n\nvalues = [50, 30, 70, 20, 40, 60, 80]\nroot = BinaryNode(values[0])\nfor v in values[1:]:\n    insert(root, v)\nprint(root.left.value, root.right.value)\nprint(root.left.left.value, root.left.right.value)\n",
+      "expectedOutput": "30 70\n20 40",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Build a BST from a list",
+      "instructions": "Insert several values and print a couple of positions.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "30 70\n20 40",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "In-order walk gives sorted output!",
+      "instructions": "Walk left, print self, walk right. That's BST magic — output is sorted.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, value):\n    if value < node.value:\n        if node.left is None: node.left = BinaryNode(value)\n        else: insert(node.left, value)\n    else:\n        if node.right is None: node.right = BinaryNode(value)\n        else: insert(node.right, value)\n\ndef in_order(node, out):\n    if node is None: return\n    in_order(node.left, out)\n    out.append(node.value)\n    in_order(node.right, out)\n\nvalues = [50, 30, 70, 20, 40, 60, 80]\nroot = BinaryNode(values[0])\nfor v in values[1:]:\n    insert(root, v)\nresult = []\nin_order(root, result)\nprint(result)\n",
+      "expectedOutput": "[20, 30, 40, 50, 60, 70, 80]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: In-order walk gives sorted output!",
+      "instructions": "Walk left, print self, walk right. That's BST magic — output is sorted.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[20, 30, 40, 50, 60, 70, 80]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

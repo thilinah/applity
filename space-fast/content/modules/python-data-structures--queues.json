@@ -1,0 +1,9 @@
+{
+  "uid": "zr_ed786b4746143810abda",
+  "courseId": "zr_c7cd81df895341459ad8",
+  "title": "Module 3: Queues",
+  "slug": "python-data-structures/queues",
+  "description": "🍦 First In, First Out. The structure behind printer queues, ticket systems, and matchmaking. Built from `collections.deque`.",
+  "quickReference": "",
+  "sortOrder": 3
+}

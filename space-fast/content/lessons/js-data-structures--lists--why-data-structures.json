@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b6de9e476800c38a1c69",
+  "moduleId": "zr_68088c4b3ba27ac07f94",
+  "title": "Why data structures? Meet the array",
+  "slug": "js-data-structures/lists/why-data-structures",
+  "content": "# 📦 Why data structures?\n\nEvery program ever written needs to **store and organise data**. But not all data is the same shape — a shopping list, a phone's photo album, a Snapchat friend network, and a Google Maps route are all \"data,\" but they need totally different containers.\n\nThat's what **data structures** are: different ways to store data, each great at one kind of job.\n\n| Real-world thing | Best data structure | We'll meet it in… |\n|---|---|---|\n| 🎵 Spotify playlist | Array | Module 1 (today!) |\n| ⏪ Browser Back button | Stack | Module 2 |\n| 🍦 Line at the ice-cream shop | Queue | Module 3 |\n| 📂 Computer folders & files | Tree | Module 4 |\n| 🏆 Tournament brackets | Binary tree | Module 5 |\n| 👥 Instagram follower network | Graph | Module 6 |\n\nThe simplest and most-used data structure is the **array** (Python calls it a *list*). Let's start there.\n",
+  "starterCode": "",
+  "coachTip": "An array is the simplest container in JavaScript 📋. Think shopping list, playlist, photo album — anything ordered. We'll meet 5 other structures across the course.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a playlist",
+      "instructions": "Make an array of your favourite songs and print it as JSON so the brackets show up.",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print the playlist using JSON.stringify\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "First and last song",
+      "instructions": "Print the first song (index 0) and the last (`playlist[playlist.length - 1]`).",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print the first song\n// print the last song\n",
+      "expectedOutput": "Espresso\nAs It Was",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "How many songs?",
+      "instructions": "Use `.length` to print the length of the playlist.",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// print playlist.length\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add a song",
+      "instructions": "Use `.push()` to add `\"Anti-Hero\"` to the end. Print the new playlist as JSON.",
+      "starterCode": "const playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// push \"Anti-Hero\", then print with JSON.stringify\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"Flowers\",\"As It Was\",\"Anti-Hero\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "uid": "zr_54c0e5d82cdd9d5a53bc",
+  "moduleId": "zr_5cf52702eedc2e9a87fe",
+  "title": "Modifying associative arrays",
+  "slug": "php-common-functions/assoc-arrays/modifying-assoc",
+  "content": "# Updating a map\n\nAssign to add or overwrite, merge to combine, `unset` to remove.",
+  "starterCode": "",
+  "coachTip": "A new key inserts; an existing key overwrites.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add a key",
+      "instructions": "Set `$scores[\"jo\"] = 5`, then print `$scores` as JSON.\n\n**Expected output:**\n```\n{\"sam\":1,\"jo\":5}\n```",
+      "starterCode": "$scores = [\"sam\" => 1];\n// Write your code here\n",
+      "expectedOutput": "{\"sam\":1,\"jo\":5}",
+      "hint": "$scores[\"jo\"] = 5",
+      "codeCheck": {
+        "include": [
+          "$scores["
+        ],
+        "message": "Make sure your code actually uses `$scores[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Overwrite a key",
+      "instructions": "Set `$scores[\"sam\"] = 2`, then print `$scores` as JSON.\n\n**Expected output:**\n```\n{\"sam\":2}\n```",
+      "starterCode": "$scores = [\"sam\" => 1];\n// Write your code here\n",
+      "expectedOutput": "{\"sam\":2}",
+      "hint": "$scores[\"sam\"] = 2",
+      "codeCheck": {
+        "include": [
+          "$scores["
+        ],
+        "message": "Make sure your code actually uses `$scores[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Merge",
+      "instructions": "Merge `[\"b\" => 2]` into `$base` with `array_merge`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+      "starterCode": "$base = [\"a\" => 1];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":1,\"b\":2}",
+      "hint": "array_merge($base, [\"b\" => 2])",
+      "codeCheck": {
+        "include": [
+          "array_merge("
+        ],
+        "message": "Make sure your code actually uses `array_merge` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Remove a key",
+      "instructions": "Remove the `\"y\"` key from `$d` with `unset`, then print it as JSON.\n\n**Expected output:**\n```\n{\"x\":1}\n```",
+      "starterCode": "$d = [\"x\" => 1, \"y\" => 2];\n// Write your code here\n",
+      "expectedOutput": "{\"x\":1}",
+      "hint": "unset($d[\"y\"])",
+      "codeCheck": {
+        "include": [
+          "unset("
+        ],
+        "message": "Make sure your code actually uses `unset` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Tally with ??",
+      "instructions": "Increment `$counts[\"a\"]` twice using `($counts[\"a\"] ?? 0) + 1`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":2}\n```",
+      "starterCode": "$counts = [];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":2}",
+      "hint": "($counts[\"a\"] ?? 0) + 1",
+      "codeCheck": {
+        "include": [
+          "?? 0"
+        ],
+        "message": "Make sure your code actually uses `?? 0` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Build in a loop",
+      "instructions": "Map each name in `$names` to its length, then print as JSON.\n\n**Expected output:**\n```\n{\"Mo\":2,\"Ada\":3}\n```",
+      "starterCode": "$names = [\"Mo\", \"Ada\"];\n// Write your code here\n",
+      "expectedOutput": "{\"Mo\":2,\"Ada\":3}",
+      "hint": "$lengths[$n] = strlen($n)",
+      "codeCheck": {
+        "include": [
+          "strlen("
+        ],
+        "message": "Make sure your code actually uses `strlen` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Combine keys and values",
+      "instructions": "Build a map from `$keys` and `$vals` with `array_combine`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+      "starterCode": "$keys = [\"a\", \"b\"];\n$vals = [1, 2];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":1,\"b\":2}",
+      "hint": "array_combine($keys, $vals)",
+      "codeCheck": {
+        "include": [
+          "array_combine("
+        ],
+        "message": "Make sure your code actually uses `array_combine` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Flip keys and values",
+      "instructions": "Print `array_flip($m)` as JSON.\n\n**Expected output:**\n```\n{\"1\":\"a\",\"2\":\"b\"}\n```",
+      "starterCode": "$m = [\"a\" => 1, \"b\" => 2];\n// Write your code here\n",
+      "expectedOutput": "{\"1\":\"a\",\"2\":\"b\"}",
+      "hint": "array_flip swaps keys and values.",
+      "codeCheck": {
+        "include": [
+          "array_flip("
+        ],
+        "message": "Make sure your code actually uses `array_flip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_77ceb08d31f6bfdccf80",
+  "moduleId": "zr_2ed4c61bd83d06041e33",
+  "title": "super() — calling the parent",
+  "slug": "python-object-oriented/inheritance/super-call",
+  "content": "# 🪜 `super()` — let the parent do its job\n\nSometimes the child class wants to *add* extra setup on top of what the parent does — not replace it. That's what `super()` is for: *\"call the parent's version of this method first, then I'll add my bit.\"*\n\n```python\nclass Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4)        # let Vehicle set wheels=4\n        self.fuel = fuel           # then add my own\n```\n\nThis is how real codebases stack behaviour: `ElectricCar` builds on `Car` which builds on `Vehicle`. Each level adds a little.\n",
+  "starterCode": "",
+  "coachTip": "`super()` 🪜 calls the parent's version of a method. Use it in __init__ to let the parent set up first, then add your own bits.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Vehicle parent",
+      "instructions": "Vehicle stores wheels.",
+      "starterCode": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nv = Vehicle(2)\nprint(v.wheels)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Vehicle parent",
+      "instructions": "Vehicle stores wheels.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Car uses super().__init__()",
+      "instructions": "Car calls Vehicle's __init__ with wheels=4, then adds its own `fuel`.",
+      "starterCode": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4)\n        self.fuel = fuel\n\nc = Car(\"petrol\")\nprint(c.wheels, c.fuel)\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Car uses super().__init__()",
+      "instructions": "Car calls Vehicle's __init__ with wheels=4, then adds its own `fuel`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Override + call super",
+      "instructions": "Override a method but still use the parent's result.",
+      "starterCode": "class Animal:\n    def describe(self):\n        return \"I am an animal\"\n\nclass Dog(Animal):\n    def describe(self):\n        return super().describe() + \" (a dog)\"\n\nprint(Dog().describe())\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Override + call super",
+      "instructions": "Override a method but still use the parent's result.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Three-level chain",
+      "instructions": "ElectricCar inherits Car inherits Vehicle.",
+      "starterCode": "class Vehicle:\n    def __init__(self, wheels): self.wheels = wheels\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4); self.fuel = fuel\nclass ElectricCar(Car):\n    def __init__(self, battery_kwh):\n        super().__init__(\"electric\")\n        self.battery_kwh = battery_kwh\n\ntesla = ElectricCar(75)\nprint(tesla.wheels, tesla.fuel, tesla.battery_kwh)\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Three-level chain",
+      "instructions": "ElectricCar inherits Car inherits Vehicle.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

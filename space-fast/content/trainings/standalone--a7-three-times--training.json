@@ -1,0 +1,39 @@
+{
+  "uid": "zr_ed0f9e544e59c6f4a60c",
+  "challengeId": "zr_d791b35101047ecf24fe",
+  "title": "Four times",
+  "slug": "standalone/a7-three-times/training",
+  "language": "python",
+  "description": "Return `n` times 4. e.g. `quadruple(4)` → `16`.",
+  "intro": "The challenge **triples** (×3). Here's ×4. 👇",
+  "summary": "**The idea:** one multiply, returned.\n\n1. Multiply the input by 4.\n\nChange the factor for any scaling.",
+  "segments": [
+    {
+      "code": "def quadruple(n):",
+      "explanation": "Defines `quadruple`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "quadruple",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "n × 4"
+      }
+    },
+    {
+      "code": "    return n * 4",
+      "explanation": "Multiply by 4 and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "n × 4",
+        "to": "16",
+        "label": "times four"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_e21d751d2c12e3f8fb90",
+  "moduleId": "zr_e073de7114c42e08874a",
+  "title": "The stack idea (LIFO)",
+  "slug": "php-data-structures/stacks/stack-idea",
+  "content": "# 🥞 Stacks — Last In, First Out\n\nImagine a stack of pancakes. You can only **add a pancake to the top**, and you can only **eat the top pancake**. You can't grab one from the middle without making a mess. 🥞\n\nThat's a **stack**. The nickname is **LIFO** — *Last In, First Out*. Whatever you pushed in last is the first thing to come out.\n\nYou use stacks every day without realising:\n\n- ⏪ **Ctrl+Z** in your editor — every action you do gets pushed on a stack; Undo pops the top one off.\n- 🌐 **Browser Back button** — every page you visit is pushed; Back pops you back one.\n- ⚙️ **Function calls in code** — every time a function calls another, the call gets pushed on the \"call stack.\"\n\nIn PHP we just use an array — `$stack[] = $x` is push, `array_pop($stack)` is pop.\n",
+  "starterCode": "",
+  "coachTip": "Stacks = pancakes 🥞. Last In, First Out. Used everywhere: Undo, browser Back, function calls. In PHP, an array does the job.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Push three pancakes",
+      "instructions": "Start with an empty array. Push `\"🥞\"`, `\"🥬\"`, `\"🧀\"`. Print the stack as JSON.",
+      "starterCode": "<?php\n$stack = [];\n$stack[] = \"🥞\";\n$stack[] = \"🥬\";\n$stack[] = \"🧀\";\necho json_encode($stack);\n",
+      "expectedOutput": "[\"🥞\",\"🥬\",\"🧀\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Peek the top",
+      "instructions": "The top is `end($stack)` — look but don't take.",
+      "starterCode": "<?php\n$stack = [\"🥞\", \"🥬\", \"🧀\"];\n// echo the top of the stack without removing it\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Pop the top",
+      "instructions": "Use `array_pop($stack)` to remove and return the top. Print what came off, then print the stack as JSON.",
+      "starterCode": "<?php\n$stack = [\"🥞\", \"🥬\", \"🧀\"];\n$top = array_pop($stack);\necho $top . \"\\n\";\necho json_encode($stack);\n",
+      "expectedOutput": "🧀\n[\"🥞\",\"🥬\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Browser Back simulator",
+      "instructions": "Visit three pages by pushing. Then click Back twice (`array_pop` twice). Print which page you're on (the top).",
+      "starterCode": "<?php\n$history = [];\n$history[] = \"home\";\n$history[] = \"about\";\n$history[] = \"contact\";\narray_pop($history);        // back\narray_pop($history);        // back\necho end($history);\n",
+      "expectedOutput": "home",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

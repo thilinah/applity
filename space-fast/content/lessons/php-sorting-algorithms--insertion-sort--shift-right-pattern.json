@@ -1,0 +1,56 @@
+{
+  "uid": "zr_9954302d9b14afbf9b0c",
+  "moduleId": "zr_888ef435081ef6a7ee0e",
+  "title": "The shift-right pattern",
+  "slug": "php-sorting-algorithms/insertion-sort/shift-right-pattern",
+  "content": "# ➡️ The shift-right pattern\n\nPHP's `array_splice()` is doing a lot of work for us behind the scenes. To understand the real algorithm we'll do it by hand: **shift the bigger numbers right** to make room, then drop the new value into the gap.\n\nThis is the engine room of insertion sort. Once you've done it for one card, you do it for every card.\n",
+  "starterCode": "",
+  "coachTip": "To insert without `array_splice()` we shift the big numbers right one slot ➡️, then drop the new value into the gap.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Shift one item right",
+      "instructions": "Position 4 is empty (`0`). Copy `$nums[3]` into `$nums[4]` to shift it right. Print.",
+      "starterCode": "$nums = [1, 4, 7, 9, 0];   // last slot is a placeholder\n$nums[4] = $nums[3];\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 4, 7, 9, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Shift only the bigger ones",
+      "instructions": "Walk left from the end. While the item is bigger than 5, shift it right.",
+      "starterCode": "$nums = [1, 4, 7, 9, 0];   // placeholder at end\n$newValue = 5;\n$i = 3;\nwhile ($i >= 0 && $nums[$i] > $newValue) {\n    $nums[$i + 1] = $nums[$i];\n    $i -= 1;\n}\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 4, 7, 7, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Drop the new value in",
+      "instructions": "After the loop, `$i + 1` is the gap. Put `$newValue` there.",
+      "starterCode": "$nums = [1, 4, 7, 9, 0];\n$newValue = 5;\n$i = 3;\nwhile ($i >= 0 && $nums[$i] > $newValue) {\n    $nums[$i + 1] = $nums[$i];\n    $i -= 1;\n}\n$nums[$i + 1] = $newValue;\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 4, 5, 7, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Do the same on a tiny list",
+      "instructions": "Treat `$nums[0]` as already sorted. Insert `$nums[1]` into the right spot.",
+      "starterCode": "$nums = [3, 1];\n$current = $nums[1];\n$i = 0;\nwhile ($i >= 0 && $nums[$i] > $current) {\n    $nums[$i + 1] = $nums[$i];\n    $i -= 1;\n}\n$nums[$i + 1] = $current;\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

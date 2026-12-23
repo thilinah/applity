@@ -1,0 +1,83 @@
+{
+  "uid": "zr_17c93b2d22f64bdc9523",
+  "challengeId": "zr_77c4af0436b2a7ef3b4a",
+  "title": "Count the digits",
+  "slug": "js-zero-to-algorithms/loops-2/count-vowels/training",
+  "language": "javascript",
+  "description": "Return how many digit characters are in the string `s`. e.g. `countDigits(\"a1b2c\")` → `2`.",
+  "intro": "The challenge counts vowels. Here's the same **scan-and-count** for a different target — digit characters. 👇",
+  "summary": "**The idea:** *scan and count* — look at each character and tally the ones you want.\n\n1. Start a counter at 0.\n2. Walk each character.\n3. If it passes the test (here, it is a digit), add one.\n4. Return the count.\n\nThe highlighted cells in the diagram are the ones counted. Change the test to count anything (vowels, spaces, …).",
+  "segments": [
+    {
+      "code": "function countDigits(s) {",
+      "explanation": "Defines `countDigits`, taking a string `s`.",
+      "visual": {
+        "kind": "function",
+        "name": "countDigits",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"a1b2c\"",
+            "type": "text"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "  let count = 0;",
+      "explanation": "A counter starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "  for (const ch of s) {",
+      "explanation": "`for...of` walks through each character of the string.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "a",
+          "1",
+          "b",
+          "2",
+          "c"
+        ],
+        "highlight": [],
+        "title": "look at each character"
+      }
+    },
+    {
+      "code": "    if (\"0123456789\".includes(ch)) {\n      count += 1;\n    }\n  }",
+      "explanation": "`includes` is true when the character is one of the digits. If so, add one.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "a",
+          "1",
+          "b",
+          "2",
+          "c"
+        ],
+        "highlight": [
+          1,
+          3
+        ],
+        "counter": "digits found: 2"
+      }
+    },
+    {
+      "code": "  return count;\n}",
+      "explanation": "Return how many digits we found.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "2"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

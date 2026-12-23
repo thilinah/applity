@@ -1,0 +1,100 @@
+{
+  "uid": "zr_a68a451f1e24aca4b056",
+  "moduleId": "zr_5acc1f6b7fd183281ee3",
+  "title": "A real example — BankAccount",
+  "slug": "php-object-oriented/attributes-and-methods/bank-account",
+  "content": "# 💳 BankAccount\n\nLet's apply everything: build a small `BankAccount` class with:\n\n- A property `$balance` (starts at 0).\n- A method `deposit($amount)` — adds to balance.\n- A method `withdraw($amount)` — subtracts, but only if there's enough.\n\nA BankAccount is just an object that **knows** its balance and **can** deposit / withdraw. This pattern is used in every banking app you've ever opened.\n",
+  "starterCode": "",
+  "coachTip": "Time for a real example — BankAccount 💳. State = balance; methods = deposit / withdraw. Same pattern every banking app uses.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Create the class",
+      "instructions": "BankAccount with a `$balance` starting at 0.",
+      "starterCode": "class BankAccount {\n    public int $balance = 0;\n}\n\n$acct = new BankAccount();\necho $acct->balance;\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Create the class",
+      "instructions": "BankAccount with a `$balance` starting at 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add deposit()",
+      "instructions": "Method to deposit money — adds to balance.",
+      "starterCode": "class BankAccount {\n    public int $balance = 0;\n    public function deposit(int $amount): void {\n        $this->balance += $amount;\n    }\n}\n\n$acct = new BankAccount();\n$acct->deposit(50);\n$acct->deposit(30);\necho $acct->balance;\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Add deposit()",
+      "instructions": "Method to deposit money — adds to balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add withdraw() with a check",
+      "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.",
+      "starterCode": "class BankAccount {\n    public int $balance = 0;\n    public function deposit(int $a): void { $this->balance += $a; }\n    public function withdraw(int $a): void {\n        if ($a > $this->balance) {\n            echo \"Insufficient funds\\n\";\n            return;\n        }\n        $this->balance -= $a;\n    }\n}\n\n$acct = new BankAccount();\n$acct->deposit(100);\n$acct->withdraw(40);\necho $acct->balance, \"\\n\";\n$acct->withdraw(200);\necho $acct->balance;\n",
+      "expectedOutput": "60\nInsufficient funds\n60",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add withdraw() with a check",
+      "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "60\nInsufficient funds\n60",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Transaction history",
+      "instructions": "Add a `$history` array. Every deposit and withdraw appends a record.",
+      "starterCode": "class BankAccount {\n    public int $balance = 0;\n    public array $history = [];\n    public function deposit(int $a): void {\n        $this->balance += $a;\n        $this->history[] = [\"deposit\", $a];\n    }\n    public function withdraw(int $a): void {\n        if ($a > $this->balance) return;\n        $this->balance -= $a;\n        $this->history[] = [\"withdraw\", $a];\n    }\n}\n\n$acct = new BankAccount();\n$acct->deposit(100);\n$acct->withdraw(30);\n$acct->deposit(50);\necho $acct->balance, \"\\n\";\necho json_encode($acct->history);\n",
+      "expectedOutput": "120\n[[\"deposit\",100],[\"withdraw\",30],[\"deposit\",50]]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Transaction history",
+      "instructions": "Add a `$history` array. Every deposit and withdraw appends a record.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "120\n[[\"deposit\",100],[\"withdraw\",30],[\"deposit\",50]]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "uid": "zr_fa3421a9c3339629f5f9",
+  "moduleId": "zr_bef74031b47af5bbcb20",
+  "title": "The Math object",
+  "slug": "js-common-functions/numbers/math-object",
+  "content": "# Math\n\nThe global `Math` object holds the number-crunching helpers.",
+  "starterCode": "",
+  "coachTip": "Spread an array into `Math.min` / `Math.max` with `...`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Smallest",
+      "instructions": "Print the smallest value in `temps` using `Math.min(...temps)`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "const temps = [14, 9, 21, 17];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "Math.min(...temps)",
+      "codeCheck": {
+        "include": [
+          "Math.min("
+        ],
+        "message": "Make sure your code actually uses `Math.min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Largest",
+      "instructions": "Print the largest value in `temps` using `Math.max(...temps)`.\n\n**Expected output:**\n```\n21\n```",
+      "starterCode": "const temps = [14, 9, 21, 17];\n// Write your code here\n",
+      "expectedOutput": "21",
+      "hint": "Math.max(...temps)",
+      "codeCheck": {
+        "include": [
+          "Math.max("
+        ],
+        "message": "Make sure your code actually uses `Math.max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Total",
+      "instructions": "Print the sum of `nums` using `reduce`.\n\n**Expected output:**\n```\n60\n```",
+      "starterCode": "const nums = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "60",
+      "hint": "reduce((s, n) => s + n, 0)",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Square root",
+      "instructions": "Print `Math.sqrt(144)`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "Math.sqrt(144)",
+      "codeCheck": {
+        "include": [
+          "Math.sqrt("
+        ],
+        "message": "Make sure your code actually uses `Math.sqrt` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Power",
+      "instructions": "Print `Math.pow(2, 8)`.\n\n**Expected output:**\n```\n256\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "256",
+      "hint": "Math.pow(2, 8)",
+      "codeCheck": {
+        "include": [
+          "Math.pow("
+        ],
+        "message": "Make sure your code actually uses `Math.pow` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Round up",
+      "instructions": "Print `Math.ceil(4.1)`.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "Math.ceil always rounds up.",
+      "codeCheck": {
+        "include": [
+          "Math.ceil("
+        ],
+        "message": "Make sure your code actually uses `Math.ceil` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Round down",
+      "instructions": "Print `Math.floor(4.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "Math.floor always rounds down.",
+      "codeCheck": {
+        "include": [
+          "Math.floor("
+        ],
+        "message": "Make sure your code actually uses `Math.floor` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Circle area",
+      "instructions": "Print the area of a circle with radius `r`, to 2 decimals, using `Math.PI`.\n\n**Expected output:**\n```\n12.57\n```",
+      "starterCode": "const r = 2;\n// Write your code here\n",
+      "expectedOutput": "12.57",
+      "hint": "Math.PI * r ** 2",
+      "codeCheck": {
+        "include": [
+          "Math.PI"
+        ],
+        "message": "Make sure your code actually uses `Math.PI` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

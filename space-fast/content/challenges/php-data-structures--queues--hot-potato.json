@@ -1,0 +1,78 @@
+{
+  "uid": "zr_90e098f5010b8f1a270a",
+  "moduleId": "zr_10c94851a5b6c8499a75",
+  "title": "Hot Potato",
+  "slug": "php-data-structures/queues/hot-potato",
+  "description": "# Hot Potato\n\nSimulate Hot Potato with a **queue**: pass the potato `k` times (move the front person to the back `k` times), then the front person is out. Repeat until one remains. Return the winner.\n\n**Examples:**\n- `hotPotato([\"a\", \"b\", \"c\", \"d\", \"e\"], 3)` → `\"a\"`\n- `hotPotato([\"x\", \"y\"], 1)` → `\"x\"`\n- `hotPotato([\"jo\"], 5)` → `\"jo\"`\n\n_Implement the function `hotPotato` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function hotPotato($names, $k) {\n  // Return the last person remaining.\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        3
+      ],
+      "expected": "a",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "x",
+          "y"
+        ],
+        1
+      ],
+      "expected": "x",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          "jo"
+        ],
+        5
+      ],
+      "expected": "jo",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        0
+      ],
+      "expected": "c",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          "p",
+          "q",
+          "r",
+          "s"
+        ],
+        2
+      ],
+      "expected": "p",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "hotPotato",
+  "visibleTestCount": 3,
+  "topic": "queues"
+}

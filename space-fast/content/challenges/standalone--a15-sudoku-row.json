@@ -1,0 +1,98 @@
+{
+  "uid": "zr_461038c75d23edd1a69a",
+  "moduleId": null,
+  "title": "Sudoku row validity",
+  "slug": "standalone/a15-sudoku-row",
+  "description": "Given a list of 9 entries (each either a digit 1–9 or 0 for empty), return `True` if the non-zero digits are all distinct.\n\n**Examples:**\n- `valid_row([5,3,0,0,7,0,0,0,0]) → True`\n- `valid_row([5,5,0,0,7,0,0,0,0]) → False`\n\n_Implement the function `valid_row` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def valid_row(row):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          3,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          1
+        ]
+      ],
+      "expected": false
+    }
+  ],
+  "maxScore": 85,
+  "sortOrder": 100,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "valid_row",
+  "visibleTestCount": 3,
+  "topic": "arrays"
+}

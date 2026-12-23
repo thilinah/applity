@@ -1,0 +1,39 @@
+{
+  "uid": "zr_88c0dfe978a6b19f7b74",
+  "moduleId": "zr_44ba0eeb459fcf64f2e5",
+  "title": "Say Hi to a Friend",
+  "slug": "python-for-joeys/say-hello/say-hello/say-hi",
+  "description": "# 🏆 Joey's Challenge: Say Hi to a Friend\n\nJoey wants to say hi! Return the words **Hi, NAME!** for whatever `name` you get.\n\n**Examples:**\n- `greet(\"Joey\")` → `\"Hi, Joey!\"`\n- `greet(\"Sam\")` → `\"Hi, Sam!\"`\n- `greet(\"Ada\")` → `\"Hi, Ada!\"`\n\n_Fill in the function `greet` and **return** the answer (don't print it)._",
+  "difficulty": "EASY",
+  "starterCode": "def greet(name):\n    # Return \"Hi, \" then the name then \"!\"\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "Joey"
+      ],
+      "expected": "Hi, Joey!",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "Sam"
+      ],
+      "expected": "Hi, Sam!",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "Ada"
+      ],
+      "expected": "Hi, Ada!",
+      "label": "example 3"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 6,
+  "functionName": "greet",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

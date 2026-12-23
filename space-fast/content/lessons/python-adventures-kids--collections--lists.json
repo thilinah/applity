@@ -1,0 +1,353 @@
+{
+  "uid": "zr_47264c5e885833a81162",
+  "moduleId": "zr_700d43396593cc135c6f",
+  "title": "Lists",
+  "slug": "python-adventures-kids/collections/lists",
+  "content": "# 📋 Lists — A box that holds many things\n\n## 🎒 A backpack of values\n\nSo far each variable held **one** value. A **list** is a single variable that holds **many** values in order.\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits)         # ['apple', 'banana', 'cherry']\nprint(fruits[0])      # apple\nprint(fruits[1])      # banana\nprint(len(fruits))    # 3\n```\n\nLists use **square brackets** and the items are separated by commas. The items can be any type — strings, numbers, even other lists.\n\n```python\nmixed = [\"Sam\", 12, True, 3.14]\n```\n\n---\n\n## 🔢 Index, slice, same as strings\n\nEverything you learned about indexing strings works for lists too:\n\n| You write | Result |\n|---|---|\n| `fruits[0]`  | `\"apple\"` |\n| `fruits[-1]` | `\"cherry\"` |\n| `fruits[0:2]` | `[\"apple\", \"banana\"]` |\n| `fruits[::-1]` | reversed list |\n\n---\n\n## ✍️ Changing items — lists are **mutable**\n\nUnlike strings, you *can* change a list item in place:\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfruits[1] = \"kiwi\"\nprint(fruits)    # ['apple', 'kiwi', 'cherry']\n```\n\n> 🪄 *Mutable* means \"changeable.\" Strings are immutable; lists are mutable. Big difference.\n\n---\n\n## ➕ Add and remove\n\n| Method | What it does | Example |\n|---|---|---|\n| `.append(x)` | add to the end | `fruits.append(\"plum\")` |\n| `.insert(i, x)` | insert at position `i` | `fruits.insert(0, \"fig\")` |\n| `.remove(x)` | remove first matching `x` | `fruits.remove(\"kiwi\")` |\n| `.pop()` | remove and return the last item | `last = fruits.pop()` |\n\n```python\nshopping = []                  # empty list\nshopping.append(\"bread\")\nshopping.append(\"milk\")\nshopping.append(\"eggs\")\nprint(shopping)                # ['bread', 'milk', 'eggs']\nshopping.remove(\"milk\")\nprint(shopping)                # ['bread', 'eggs']\n```\n\n---\n\n## 🔁 Looping over a list\n\nSame pattern as strings — no `range` needed:\n\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor f in fruits:\n    print(f, \"is yummy 🍓\")\n```\n\nOutput:\n```\napple is yummy 🍓\nbanana is yummy 🍓\ncherry is yummy 🍓\n```\n\nCombine with the accumulator pattern to do real work:\n\n```python\nprices = [3, 4, 2, 6, 1]\ntotal = 0\nfor p in prices:\n    total += p\nprint(total)    # 16\n```\n\n---\n\n## 🧮 Built-in helpers\n\nPython comes with a few functions that work on any list:\n\n| Function | What it does | Example |\n|---|---|---|\n| `len(list)` | count items | `len(prices)` → 5 |\n| `sum(list)` | sum numbers | `sum(prices)` → 16 |\n| `max(list)` | biggest | `max(prices)` → 6 |\n| `min(list)` | smallest | `min(prices)` → 1 |\n| `sorted(list)` | sorted copy | `sorted(prices)` → `[1,2,3,4,6]` |\n\n> 🛟 **`sum` saves you the accumulator pattern** for the simple case. `sum([3,4,2,6,1])` is the same as the loop above.\n\n---\n\n## ⚠️ Lists are shared — watch out\n\nWhen you assign a list, you don't get a copy; you get a **second name for the same list**.\n\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)    # [1, 2, 3, 4]  😲\nprint(b)    # [1, 2, 3, 4]\n```\n\nTo get a real copy, use `a.copy()` or `a[:]`.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🎒 Make a list and read items by index.\n- ➕ Add and remove items.\n- 🔁 Loop through to count / sum / find the biggest.\n- 🚀 Final step: process a list of scores and report the highest, lowest, and average. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "One variable, many values = a list 📋. Indexes start at 0, you can add and remove items, and you can loop through them all.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Show a list",
+      "instructions": "Create `nums = [10, 20, 30]` and print the whole list.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[10, 20, 30]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "nums"
+        ],
+        "message": "print(nums)."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "First item",
+      "instructions": "Create `nums = [10, 20, 30]`. Print `nums[0]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Use nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Last item",
+      "instructions": "Create `nums = [10, 20, 30]`. Print `nums[-1]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Use nums[-1]."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length",
+      "instructions": "Create `nums = [4, 8, 15, 16]`. Print `len(nums)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Use len(nums)."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Append",
+      "instructions": "Create `items = [\"a\"]`. Append `\"b\"`, then print the list.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "['a', 'b']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append"
+        ],
+        "message": "Use .append(\"b\")."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Loop and print",
+      "instructions": "Loop over `[1, 2, 3]` and print each item.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "for x in the list."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Loop and square",
+      "instructions": "Loop over `[1, 2, 3]` and print each item squared.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n4\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Print x * x."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Membership",
+      "instructions": "Create `inv = [\"sword\", \"shield\"]`. Print whether `\"shield\" in inv`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Change an item",
+      "instructions": "Create `nums = [1, 2, 3]`. Set `nums[0] = 99`, then print the list.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[99, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Assign to nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum builtin",
+      "instructions": "Create `nums = [3, 7, 2]`. Print `sum(nums)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sum"
+        ],
+        "message": "Use sum(nums)."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sorted",
+      "instructions": "Create `nums = [3, 1, 2]`. Print `sorted(nums)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sorted"
+        ],
+        "message": "Use sorted(nums)."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Max and min",
+      "instructions": "Create `nums = [4, 9, 2]`. Print `max(nums)` then `min(nums)` (two lines).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "9\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "max",
+          "min"
+        ],
+        "message": "Use max and min."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Slice a list",
+      "instructions": "Create `nums = [10, 20, 30, 40]`. Print `nums[1:3]`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "[20, 30]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[1:3]"
+        ],
+        "message": "Use the slice [1:3]."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Count occurrences",
+      "instructions": "Create `letters = [\"a\", \"b\", \"a\", \"c\", \"a\"]`. Print `letters.count(\"a\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use .count(\"a\")."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: biggest without max",
+      "instructions": "Given `nums = [4, 9, 2, 7]`, find the biggest with a loop (no `max()`) and print it.",
+      "starterCode": "nums = [4, 9, 2, 7]\n# print the largest (no max)\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "max("
+        ],
+        "message": "Track the biggest in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: sum a list",
+      "instructions": "Given `nums = [3, 7, 2, 8]`, add them with a loop (no `sum()`) and print the total.",
+      "starterCode": "nums = [3, 7, 2, 8]\ntotal = 0\n# print the total (no sum)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total",
+          "+"
+        ],
+        "exclude": [
+          "sum("
+        ],
+        "message": "Accumulate in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: build a list",
+      "instructions": "Create an empty list `squares = []`. Append `i * i` for `i` in `range(1, 5)`. Print squares.",
+      "starterCode": "squares = []\n# append squares of 1..4\n",
+      "expectedOutput": "[1, 4, 9, 16]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "for"
+        ],
+        "message": "Append i * i each pass."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: only evens",
+      "instructions": "Given `nums = [1, 2, 3, 4, 5, 6]`, print each even number on its own line.",
+      "starterCode": "nums = [1, 2, 3, 4, 5, 6]\n# print only the evens\n",
+      "expectedOutput": "2\n4\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "%"
+        ],
+        "message": "Print when n % 2 == 0."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: count big",
+      "instructions": "Given `nums = [4, 11, 7, 20, 3]`, count how many are greater than 5 and print the count.",
+      "starterCode": "nums = [4, 11, 7, 20, 3]\ncount = 0\n# count values > 5\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          ">"
+        ],
+        "message": "Count with a loop and an if."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: shopping list",
+      "instructions": "Start `cart = [\"milk\"]`. Append `\"eggs\"` and `\"bread\"`. Print how many items, then print the list.",
+      "starterCode": "cart = [\"milk\"]\n# add eggs and bread, print count then list\n",
+      "expectedOutput": "3\n['milk', 'eggs', 'bread']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "len"
+        ],
+        "message": "Append both, then print len and the list."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

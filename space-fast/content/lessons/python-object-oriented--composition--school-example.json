@@ -1,0 +1,100 @@
+{
+  "uid": "zr_7f9f79a49b6f89cfcc8f",
+  "moduleId": "zr_97acc9b48688da406232",
+  "title": "A School example — composition all the way down",
+  "slug": "python-object-oriented/composition/school-example",
+  "content": "# 🏫 A School example\n\nA `School` HAS classrooms. A `Classroom` HAS students. A `Student` HAS a name and a grade. Composition all the way down!\n\nReal apps work this way: small classes glued together by larger classes. Each level adds a bit of behaviour — a Student knows its own grade, a Classroom can compute its average, a School can count all students across every classroom.\n",
+  "starterCode": "",
+  "coachTip": "A School 🏫 HAS Classrooms HAS Students — composition all the way down. Each class does its own small job, the bigger ones glue them.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Student class",
+      "instructions": "Student with name and grade.",
+      "starterCode": "class Student:\n    def __init__(self, name, grade):\n        self.name = name; self.grade = grade\n\ns = Student(\"Sam\", 88)\nprint(s.name, s.grade)\n",
+      "expectedOutput": "Sam 88",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Student class",
+      "instructions": "Student with name and grade.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Sam 88",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Classroom holds students",
+      "instructions": "Classroom has a list of Students.",
+      "starterCode": "class Student:\n    def __init__(self, name, grade):\n        self.name = name; self.grade = grade\n\nclass Classroom:\n    def __init__(self, room):\n        self.room = room\n        self.students = []\n    def add(self, student):\n        self.students.append(student)\n\nc = Classroom(\"A-101\")\nc.add(Student(\"Sam\", 88))\nc.add(Student(\"Lila\", 92))\nprint(c.room, \"has\", len(c.students), \"students\")\n",
+      "expectedOutput": "A-101 has 2 students",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Classroom holds students",
+      "instructions": "Classroom has a list of Students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "A-101 has 2 students",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "School holds classrooms",
+      "instructions": "School with a list of Classroom objects.",
+      "starterCode": "class Student:\n    def __init__(self, n, g): self.name = n; self.grade = g\nclass Classroom:\n    def __init__(self, r): self.room = r; self.students = []\n    def add(self, s): self.students.append(s)\nclass School:\n    def __init__(self, name): self.name = name; self.classrooms = []\n    def add(self, c): self.classrooms.append(c)\n\nsch = School(\"Applity Academy\")\nc1 = Classroom(\"A-101\"); c1.add(Student(\"Sam\", 88))\nc2 = Classroom(\"B-202\"); c2.add(Student(\"Lila\", 92)); c2.add(Student(\"Theo\", 75))\nsch.add(c1); sch.add(c2)\nprint(sch.name, \"—\", len(sch.classrooms), \"classrooms\")\n",
+      "expectedOutput": "Applity Academy — 2 classrooms",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: School holds classrooms",
+      "instructions": "School with a list of Classroom objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Applity Academy — 2 classrooms",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count all students across the whole school",
+      "instructions": "Method on School that loops through classrooms and totals students.",
+      "starterCode": "class Student:\n    def __init__(self, n, g): self.name = n; self.grade = g\nclass Classroom:\n    def __init__(self, r): self.room = r; self.students = []\n    def add(self, s): self.students.append(s)\nclass School:\n    def __init__(self, name): self.name = name; self.classrooms = []\n    def add(self, c): self.classrooms.append(c)\n    def total_students(self):\n        return sum(len(c.students) for c in self.classrooms)\n\nsch = School(\"Applity Academy\")\nfor room in [\"A-101\", \"B-202\", \"C-303\"]:\n    c = Classroom(room)\n    for n in [\"Sam\", \"Lila\", \"Theo\"]: c.add(Student(n, 90))\n    sch.add(c)\nprint(\"Total students:\", sch.total_students())\n",
+      "expectedOutput": "Total students: 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Count all students across the whole school",
+      "instructions": "Method on School that loops through classrooms and totals students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Total students: 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

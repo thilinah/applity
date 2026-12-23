@@ -1,0 +1,53 @@
+{
+  "uid": "zr_e28ca83c2753502e1078",
+  "moduleId": "zr_db0b724275423c0a5ee7",
+  "title": "Balanced Brackets",
+  "slug": "python-adventures-kids/data-structures/balanced-brackets",
+  "description": "# Balanced Brackets\n\nUse a **stack** to decide whether the brackets in `s` are balanced (`()`, `[]`, `{}`). Return `true`/`false`.\n\n**Examples:**\n- `isBalanced(\"()[]{}\")` → `true`\n- `isBalanced(\"([{}])\")` → `true`\n- `isBalanced(\"(]\")` → `false`\n\n_Implement the function `isBalanced` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def isBalanced(s):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "()[]{}"
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "([{}])"
+      ],
+      "expected": true,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "(]"
+      ],
+      "expected": false,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "(("
+      ],
+      "expected": false,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "isBalanced",
+  "visibleTestCount": 3,
+  "topic": "stacks"
+}

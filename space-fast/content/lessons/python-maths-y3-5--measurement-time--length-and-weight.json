@@ -1,0 +1,56 @@
+{
+  "uid": "zr_0f540d7330218c14a107",
+  "moduleId": "zr_6b8a7470fa0648e7623c",
+  "title": "Length & weight conversions",
+  "slug": "python-maths-y3-5/measurement-time/length-and-weight",
+  "content": "# 📐 Length & weight\n\nThe metric system is built on **tens**: 10s, 100s, 1000s. So conversions are *just division or multiplication* by 10, 100, or 1000.\n\n| From | To | Divide by |\n|---|---|---|\n| cm | m | 100 |\n| m | km | 1000 |\n| g | kg | 1000 |\n| mL | L | 1000 |\n\nGoing the other way? **Multiply** instead.\n",
+  "starterCode": "",
+  "coachTip": "Metric is built on tens 📐! cm → m divide by 100, m → km divide by 1000. Going backwards? Multiply!",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "cm to m",
+      "instructions": "250 cm in metres. Divide by 100.",
+      "starterCode": "cm = 250\nm = cm / 100\n# print m, \"m\"\n",
+      "expectedOutput": "2.5 m",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "m to km",
+      "instructions": "1500 m in km. Divide by 1000.",
+      "starterCode": "m = 1500\nkm = m / 1000\n# print km, \"km\"\n",
+      "expectedOutput": "1.5 km",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "g to kg",
+      "instructions": "2750 g in kg. Divide by 1000.",
+      "starterCode": "g = 2750\nkg = g / 1000\n# print kg, \"kg\"\n",
+      "expectedOutput": "2.75 kg",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Total weight of a backpack",
+      "instructions": "Items in grams: 450, 200, 1200, 750. Print total in grams AND in kg.",
+      "starterCode": "weights_g = [450, 200, 1200, 750]\ntotal_g = sum(weights_g)\ntotal_kg = total_g / 1000\n# print total_g, \"g =\", total_kg, \"kg\"\n",
+      "expectedOutput": "2600 g = 2.6 kg",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

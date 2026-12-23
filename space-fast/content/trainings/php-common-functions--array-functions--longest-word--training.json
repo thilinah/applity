@@ -1,0 +1,62 @@
+{
+  "uid": "zr_f083c4bee18ade9e35be",
+  "challengeId": "zr_1a12bd2f28ffefe4f9fb",
+  "title": "Shortest word",
+  "slug": "php-common-functions/array-functions/longest-word/training",
+  "language": "php",
+  "description": "Return the shortest word in the list (first one on a tie). e.g. `shortestWord([\"pear\",\"fig\",\"apple\"])` → `\"fig\"`.",
+  "intro": "The challenge finds the **longest** word. Here's the same track-the-best loop for the **shortest**. 👇",
+  "summary": "**The idea:** *track the best* across a list.\n\n1. Assume the first word wins.\n2. Compare each word; keep whichever is shorter (a strict < keeps the first on a tie).\n3. Return the best.\n\nThe diagram walks the words. Flip the comparison to find the longest.",
+  "segments": [
+    {
+      "code": "function shortestWord($words) {",
+      "explanation": "Defines the function, taking a list of `words`.",
+      "visual": {
+        "kind": "function",
+        "name": "shortestWord",
+        "inputs": [
+          {
+            "name": "words",
+            "shape": "[\"pear\",\"fig\",…]",
+            "type": "list"
+          }
+        ],
+        "output": "a word"
+      }
+    },
+    {
+      "code": "  $best = $words[0];",
+      "explanation": "Assume the first word is the shortest, to start.",
+      "visual": {
+        "kind": "transform",
+        "from": "best",
+        "to": "\"pear\"",
+        "title": "assume first"
+      }
+    },
+    {
+      "code": "  foreach ($words as $w) {\n    if (strlen($w) < strlen($best)) {\n      $best = $w;\n    }\n  }",
+      "explanation": "For each word, if it's shorter than the current best, it becomes the new best.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "pear",
+          "fig",
+          "apple"
+        ],
+        "label": "check each word"
+      }
+    },
+    {
+      "code": "  return $best;\n}",
+      "explanation": "Return the shortest word found.",
+      "visual": {
+        "kind": "transform",
+        "from": "best",
+        "to": "\"fig\"",
+        "title": "the shortest"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

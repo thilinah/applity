@@ -1,0 +1,100 @@
+{
+  "uid": "zr_e7cfbb049580f39cf4fd",
+  "moduleId": "zr_d99f0553565a5241b89d",
+  "title": "The binary tree idea",
+  "slug": "python-data-structures/binary-trees/binary-tree-idea",
+  "content": "# 🏆 Binary trees — exactly two children\n\nA **binary tree** is a tree where every node has at most **two** children, usually called `left` and `right`.\n\nYou see binary trees everywhere:\n\n- 🏆 **Tournament brackets** — each match has 2 earlier matches feeding into it.\n- 🤔 **\"20 Questions\"** — each yes/no answer takes you left or right.\n- 📂 **Decision flowcharts** — every choice has two paths.\n\nWe'll build a tiny binary tree node first, then turn it into something *really* useful: a **Binary Search Tree** in the next lesson.\n",
+  "starterCode": "",
+  "coachTip": "A binary tree gives each node at most 2 children: left and right 🏆. Tournament brackets and 20-Questions are binary trees in disguise!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A BinaryNode class",
+      "instructions": "Each node has a value, a left, and a right (both start as `None`).",
+      "starterCode": "class BinaryNode:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\nroot = BinaryNode(10)\nprint(root.value, root.left, root.right)\n",
+      "expectedOutput": "10 None None",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A BinaryNode class",
+      "instructions": "Each node has a value, a left, and a right (both start as `None`).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "10 None None",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add two children",
+      "instructions": "Set `root.left` and `root.right` to new nodes.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\nroot = BinaryNode(10)\nroot.left = BinaryNode(5)\nroot.right = BinaryNode(15)\nprint(root.left.value, root.right.value)\n",
+      "expectedOutput": "5 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Add two children",
+      "instructions": "Set `root.left` and `root.right` to new nodes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "5 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Three-level tree",
+      "instructions": "Build a small tree of 7 nodes and print the root's grandchildren values.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\nroot = BinaryNode(1)\nroot.left = BinaryNode(2); root.right = BinaryNode(3)\nroot.left.left = BinaryNode(4); root.left.right = BinaryNode(5)\nroot.right.left = BinaryNode(6); root.right.right = BinaryNode(7)\nprint(root.left.left.value, root.right.right.value)\n",
+      "expectedOutput": "4 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Three-level tree",
+      "instructions": "Build a small tree of 7 nodes and print the root's grandchildren values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count nodes recursively",
+      "instructions": "Same recursion pattern as last module — but with `left` and `right` instead of a list.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef count(node):\n    if node is None:\n        return 0\n    return 1 + count(node.left) + count(node.right)\n\nroot = BinaryNode(1)\nroot.left = BinaryNode(2); root.right = BinaryNode(3)\nroot.left.left = BinaryNode(4)\nprint(count(root))\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Count nodes recursively",
+      "instructions": "Same recursion pattern as last module — but with `left` and `right` instead of a list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_90dcb7bf5f9febd6a368",
+  "courseId": "zr_a2dfa9c12c0424aea592",
+  "title": "Module 5: Merge Sort",
+  "slug": "php-sorting-algorithms/merge-sort",
+  "description": "🪓 Divide and conquer. Split the array in half, sort each half, then merge them. Much faster than bubble sort on big arrays!",
+  "quickReference": "",
+  "sortOrder": 5
+}

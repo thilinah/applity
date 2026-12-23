@@ -1,0 +1,64 @@
+{
+  "uid": "zr_e3959931cee07bb95f15",
+  "challengeId": "zr_ea45baa7a15a51e1ffec",
+  "title": "Euclid’s step count",
+  "slug": "standalone/a11-gcd/training",
+  "language": "python",
+  "description": "Return how many rounds Euclid's algorithm takes for `a` and `b`. e.g. `countRemainders(12, 18)` → `3`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** **Euclid's method** repeatedly replaces `(a, b)` with `(b, a % b)`.\n\n1. Loop while `b` isn't 0.\n2. Each round, swap in the remainder.\n3. Count the rounds.\n\nThe numbers shrink fast. The **gcd** is the last non-zero `a` when `b` reaches 0 — return that instead of the step count.",
+  "segments": [
+    {
+      "code": "def countRemainders(a, b):",
+      "explanation": "Defines the function, taking two numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "countRemainders",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "12",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "18",
+            "type": "number"
+          }
+        ],
+        "output": "step count"
+      }
+    },
+    {
+      "code": "    steps = 0",
+      "explanation": "Count the rounds, from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "steps",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    while b != 0:\n        a, b = b, a % b\n        steps += 1",
+      "explanation": "Each round: replace `(a, b)` with `(b, a % b)`.",
+      "visual": {
+        "kind": "transform",
+        "from": "(a, b)",
+        "to": "(b, a % b)",
+        "label": "Euclid step"
+      }
+    },
+    {
+      "code": "    return steps",
+      "explanation": "Return the number of rounds.",
+      "visual": {
+        "kind": "transform",
+        "from": "steps",
+        "to": "3",
+        "title": "rounds"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

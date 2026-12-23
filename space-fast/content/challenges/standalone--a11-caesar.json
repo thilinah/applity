@@ -1,0 +1,53 @@
+{
+  "uid": "zr_98633565a40fce7fa335",
+  "moduleId": null,
+  "title": "Caesar cipher (+3)",
+  "slug": "standalone/a11-caesar",
+  "description": "Shift each LOWERCASE letter in `s` by `shift` positions forward (wrap z→a). Leave non-lowercase characters unchanged.\n\n**Examples:**\n- `caesar(\"abc\", 3) → \"def\"`\n- `caesar(\"xyz\", 1) → \"yza\"`\n\n_Implement the function `caesar` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def caesar(s, shift):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "abc",
+        3
+      ],
+      "expected": "def"
+    },
+    {
+      "args": [
+        "xyz",
+        1
+      ],
+      "expected": "yza"
+    },
+    {
+      "args": [
+        "hello",
+        0
+      ],
+      "expected": "hello"
+    },
+    {
+      "args": [
+        "",
+        5
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "hello, world!",
+        1
+      ],
+      "expected": "ifmmp, xpsme!"
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 58,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "caesar",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

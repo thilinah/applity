@@ -1,0 +1,56 @@
+{
+  "uid": "zr_bc23db79fdb11b06fbed",
+  "moduleId": "zr_8a1cf2ed71aea290f56d",
+  "title": "Build a Graph class",
+  "slug": "js-data-structures/graphs/graph-class",
+  "content": "# 🏗️ A clean Graph API\n\nSame idea as before: wrap the object in a class so the moves have names — `addPerson`, `addFriendship`, `friendsOf`.\n\nBonus: `addFriendship` should add the edge in **both directions** automatically so we don't forget. (For follower graphs you'd skip that — those are *directed* graphs where A→B doesn't mean B→A.)\n",
+  "starterCode": "",
+  "coachTip": "Wrap the object in a Graph class 🏗️ so `addFriendship` handles both directions automatically. No more one-sided friendships!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Graph class",
+      "instructions": "Class with an internal `people` object mapping name → array of friends.",
+      "starterCode": "class Graph {\n  constructor() {\n    this.people = {};\n  }\n  addPerson(name) {\n    if (!(name in this.people)) {\n      this.people[name] = [];\n    }\n  }\n}\n\nconst g = new Graph();\ng.addPerson(\"Alex\");\nconsole.log(JSON.stringify(g.people));\n",
+      "expectedOutput": "{\"Alex\":[]}",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "addFriendship works both ways",
+      "instructions": "Add an edge from a → b AND b → a.",
+      "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(name) {\n    if (!(name in this.people)) this.people[name] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a);\n    this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Sam\");\nconsole.log(JSON.stringify(g.people[\"Alex\"]));\nconsole.log(JSON.stringify(g.people[\"Sam\"]));\n",
+      "expectedOutput": "[\"Sam\"]\n[\"Alex\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "friendsOf helper",
+      "instructions": "Method to get someone's friend array.",
+      "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(n) {\n    if (!(n in this.people)) this.people[n] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a); this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n  friendsOf(name) {\n    return this.people[name] || [];\n  }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Sam\");\ng.addFriendship(\"Alex\", \"Mia\");\ng.addFriendship(\"Sam\", \"Theo\");\nconsole.log(JSON.stringify(g.friendsOf(\"Alex\")));\nconsole.log(JSON.stringify(g.friendsOf(\"Sam\")));\n",
+      "expectedOutput": "[\"Sam\",\"Mia\"]\n[\"Alex\",\"Theo\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count of mutual friends",
+      "instructions": "How many people are friends with BOTH Alex and Sam?",
+      "starterCode": "class Graph {\n  constructor() { this.people = {}; }\n  addPerson(n) {\n    if (!(n in this.people)) this.people[n] = [];\n  }\n  addFriendship(a, b) {\n    this.addPerson(a); this.addPerson(b);\n    if (!this.people[a].includes(b)) this.people[a].push(b);\n    if (!this.people[b].includes(a)) this.people[b].push(a);\n  }\n  friendsOf(n) { return this.people[n] || []; }\n}\n\nconst g = new Graph();\ng.addFriendship(\"Alex\", \"Mia\");\ng.addFriendship(\"Alex\", \"Theo\");\ng.addFriendship(\"Sam\", \"Mia\");\ng.addFriendship(\"Sam\", \"Lila\");\nconst aSet = new Set(g.friendsOf(\"Alex\"));\nconst mutual = g.friendsOf(\"Sam\").filter(p => aSet.has(p));\nmutual.sort();\nconsole.log(JSON.stringify(mutual));\n",
+      "expectedOutput": "[\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

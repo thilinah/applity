@@ -1,0 +1,13 @@
+{
+  "uid": "zr_a7bb5711e3196b5f7228",
+  "title": "JavaScript: Data Structures",
+  "slug": "js-data-structures",
+  "description": "Meet the classic data structures: arrays, stacks, queues, trees, binary search trees, and graphs. Each one is tied to something you already use every day — Spotify playlists, Ctrl+Z, lining up at the canteen, file folders, tournament brackets, Instagram followers. Build them from scratch in JavaScript.",
+  "coverImage": null,
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 11,
+  "sortOrder": 21,
+  "difficulty": "INTERMEDIATE"
+}

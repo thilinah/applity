@@ -1,0 +1,56 @@
+{
+  "uid": "zr_c96fe058d47c8234bec5",
+  "moduleId": "zr_be1de36131d698a4dc05",
+  "title": "PHP's sort tools",
+  "slug": "php-sorting-algorithms/why-sort/python-sort-tools",
+  "content": "# 🪄 PHP's sort tools\n\nPHP gives you a whole family of sort functions, plus tricks to sort by anything you like.\n\n| Tool | What it does |\n|---|---|\n| `sort($arr)` | sorts in place (changes the original), returns bool |\n| `rsort($arr)` | sort in reverse (biggest → smallest) |\n| `usort($arr, $cmp)` | sort with a custom compare function |\n\n`sort()` mutates the array directly. To keep both copies, copy first: `$copy = $nums; sort($copy);`.\n\n⚠️ All of PHP's sort functions return `true`/`false`, **not** the sorted array! The sort happens \"in place\".\n",
+  "starterCode": "",
+  "coachTip": "PHP sorts in place 🧊 — `sort()` changes the array directly. Copy first to keep both, and use `usort` to sort by anything you like.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Copy first to keep the original",
+      "instructions": "Copy the array, sort the copy. Print the original first, then the sorted copy.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$sortedNums = $nums;\nsort($sortedNums);\n// echo the original on one line, sortedNums on the next, joined by commas\n",
+      "expectedOutput": "5, 2, 8, 1, 9, 3\n1, 2, 3, 5, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sort by length",
+      "instructions": "Use `usort` with a compare function that returns `strlen($a) - strlen($b)` to sort by length.",
+      "starterCode": "$words = [\"sun\", \"octopus\", \"cat\", \"tomato\"];\n// usort by length, then echo implode(\", \", $words)\n",
+      "expectedOutput": "sun, cat, tomato, octopus",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort pairs by the second item",
+      "instructions": "Each item is a `[name, age]` array. Sort by age (the index-1 item).",
+      "starterCode": "$people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// usort by $p[1], then print each pair as \"name:age\" joined by commas\n// Tip: usort($people, fn($a, $b) => $a[1] - $b[1]);\n$out = [];\nforeach ($people as $p) { $out[] = $p[0] . \":\" . $p[1]; }\necho implode(\", \", $out);\n",
+      "expectedOutput": "Lila:9, Sam:12, Theo:15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse-sort the same pairs",
+      "instructions": "Flip the compare to `$b[1] - $a[1]` for oldest first.",
+      "starterCode": "$people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// usort by age, oldest first\n$out = [];\nforeach ($people as $p) { $out[] = $p[0] . \":\" . $p[1]; }\necho implode(\", \", $out);\n",
+      "expectedOutput": "Theo:15, Sam:12, Lila:9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

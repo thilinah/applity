@@ -1,0 +1,140 @@
+{
+  "uid": "zr_bced0b30e8ac526438f5",
+  "moduleId": "zr_b233038d27f6618bb8bf",
+  "title": "Tuples: fixed records",
+  "slug": "python-common-functions/sets-and-tuples/tuples",
+  "content": "# Tuples\n\nLike a list, but **immutable**. Great for fixed records and returning several values.",
+  "starterCode": "",
+  "coachTip": "Tuples can be unpacked into several variables at once.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Create and index",
+      "instructions": "Print the first item (index 0) of the tuple `point`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "point = (3, 4)\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "point[0]",
+      "codeCheck": {
+        "include": [
+          "point["
+        ],
+        "message": "Make sure your code actually uses `point[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Last item",
+      "instructions": "Print the last item of `rgb` using a negative index.\n\n**Expected output:**\n```\n0\n```",
+      "starterCode": "rgb = (255, 128, 0)\n# Write your code here\n",
+      "expectedOutput": "0",
+      "hint": "rgb[-1]",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Make sure your code actually uses `[-1]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Unpack a tuple",
+      "instructions": "Unpack `pair` into `x` and `y`, then print `x` then `y`.\n\n**Expected output:**\n```\n10\n20\n```",
+      "starterCode": "pair = (10, 20)\n# Write your code here\n",
+      "expectedOutput": "10\n20",
+      "hint": "x, y = pair",
+      "codeCheck": {
+        "include": [
+          "x, y ="
+        ],
+        "message": "Make sure your code actually uses `x, y =` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Swap two variables",
+      "instructions": "Swap `a` and `b` using tuple assignment, then print `a` and `b`.\n\n**Expected output:**\n```\n2 1\n```",
+      "starterCode": "a = 1\nb = 2\n# Write your code here\n",
+      "expectedOutput": "2 1",
+      "hint": "a, b = b, a",
+      "codeCheck": {
+        "include": [
+          "a, b = b, a"
+        ],
+        "message": "Make sure your code actually uses `a, b = b, a` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Length of a tuple",
+      "instructions": "Print how many items are in `t`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "t = (1, 2, 3, 4)\n# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "len(t)",
+      "codeCheck": {
+        "include": [
+          "len("
+        ],
+        "message": "Make sure your code actually uses `len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Return multiple values",
+      "instructions": "Define `min_max(xs)` returning `min(xs), max(xs)`; call it on `data`, unpack, and print `lo` then `hi`.\n\n**Expected output:**\n```\n1\n9\n```",
+      "starterCode": "data = [4, 9, 1]\n# Write your code here\n",
+      "expectedOutput": "1\n9",
+      "hint": "return min(xs), max(xs)",
+      "codeCheck": {
+        "include": [
+          "return min(xs), max(xs)"
+        ],
+        "message": "Make sure your code actually uses `return min(xs), max(xs)` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count in a tuple",
+      "instructions": "Print how many times `1` appears in the tuple `bits`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "bits = (1, 0, 1, 1, 0)\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "bits.count(1)",
+      "codeCheck": {
+        "include": [
+          ".count("
+        ],
+        "message": "Make sure your code actually uses `count` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Loop tuple pairs",
+      "instructions": "Loop over `pairs` (a list of tuples) and print each `name` and `age`.\n\n**Expected output:**\n```\nMo 30\nJo 25\n```",
+      "starterCode": "pairs = [(\"Mo\", 30), (\"Jo\", 25)]\n# Write your code here\n",
+      "expectedOutput": "Mo 30\nJo 25",
+      "hint": "for name, age in pairs:",
+      "codeCheck": {
+        "include": [
+          "for "
+        ],
+        "message": "Make sure your code actually uses `for` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

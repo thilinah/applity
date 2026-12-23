@@ -1,0 +1,100 @@
+{
+  "uid": "zr_5276c3267b843389c597",
+  "moduleId": "zr_773d7fd5f51f82efe4c7",
+  "title": "Getters and setters — the PHP way",
+  "slug": "php-object-oriented/encapsulation/properties",
+  "content": "# ✨ Getters and setters in PHP\n\nPHP doesn't have a built-in `@property` decorator like Python or `get/set` syntax like JS. Instead, the standard pattern is:\n\n- Keep the data `private`.\n- Expose it via plain methods named `getX()` and `setX(...)`.\n\nThat gives you full control: every read and write goes through code you wrote, so you can validate, log, or compute on the fly.\n\nFor *truly* immutable properties, PHP 8.1 added `readonly`:\n\n```php\nclass Point {\n    public function __construct(\n        public readonly int $x,\n        public readonly int $y,\n    ) {}\n}\n```\n\nA `readonly` property can be set once in the constructor and never again.\n",
+  "starterCode": "",
+  "coachTip": "PHP getters/setters ✨: keep the data `private`, expose `getX()` / `setX()` methods. Use `readonly` for properties that should never change.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A read-only getter",
+      "instructions": "Keep `$balance` private; expose it via `getBalance()`.",
+      "starterCode": "class BankAccount {\n    private int $balance = 0;\n    public function deposit(int $a): void { $this->balance += $a; }\n\n    public function getBalance(): int {\n        return $this->balance;\n    }\n}\n\n$acct = new BankAccount();\n$acct->deposit(75);\necho $acct->getBalance();\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A read-only getter",
+      "instructions": "Keep `$balance` private; expose it via `getBalance()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A setter with validation",
+      "instructions": "Add `setBalance($value)` that rejects negative values.",
+      "starterCode": "class BankAccount {\n    private int $balance = 0;\n\n    public function getBalance(): int { return $this->balance; }\n\n    public function setBalance(int $value): void {\n        if ($value < 0) {\n            echo \"Rejected\\n\";\n            return;\n        }\n        $this->balance = $value;\n    }\n}\n\n$acct = new BankAccount();\n$acct->setBalance(50);    // works\n$acct->setBalance(-10);   // rejected\necho $acct->getBalance();\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A setter with validation",
+      "instructions": "Add `setBalance($value)` that rejects negative values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A computed getter",
+      "instructions": "`getFullName()` is computed from first + last each time it's called.",
+      "starterCode": "class Person {\n    public function __construct(\n        public string $first,\n        public string $last,\n    ) {}\n\n    public function getFullName(): string {\n        return $this->first . \" \" . $this->last;\n    }\n}\n\n$p = new Person(\"Sam\", \"Lee\");\necho $p->getFullName(), \"\\n\";\n$p->last = \"Park\";\necho $p->getFullName();\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A computed getter",
+      "instructions": "`getFullName()` is computed from first + last each time it's called.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "A readonly property",
+      "instructions": "Make `$radius` truly immutable with PHP 8.1 `readonly`.",
+      "starterCode": "class Circle {\n    public function __construct(public readonly float $radius) {}\n\n    public function getArea(): float {\n        return 3.14159 * $this->radius * $this->radius;\n    }\n}\n\n$c = new Circle(5);\necho number_format($c->getArea(), 2);\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: A readonly property",
+      "instructions": "Make `$radius` truly immutable with PHP 8.1 `readonly`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

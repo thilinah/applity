@@ -1,0 +1,48 @@
+{
+  "uid": "zr_99c64ca7370093462207",
+  "moduleId": null,
+  "title": "Is it prime? (JS)",
+  "slug": "standalone/a11-js-is-prime",
+  "description": "Return `true` if `n` is prime.\n\n**Examples:**\n- `isPrime(7) → true`\n\n_Implement the function `isPrime` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function isPrime(n) {\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        7
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        97
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 63,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "isPrime",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

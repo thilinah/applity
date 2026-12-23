@@ -1,0 +1,50 @@
+{
+  "uid": "zr_b13b0fdd13872889c2f7",
+  "challengeId": "zr_1a34bf56c4ad742d1bb8",
+  "title": "Recursive sum",
+  "slug": "python-adventures-kids/reading-code-recursion/factorial/training",
+  "language": "python",
+  "description": "Return the sum `1 + 2 + … + n` using recursion. e.g. `sumToRec(4)` → `10`.",
+  "intro": "The challenge is recursive factorial. Here's the same **recursion** shape adding numbers instead of multiplying. 👇",
+  "summary": "**The idea:** **recursion** — solve a big case by trusting a smaller one.\n\n1. Find the base case that needs no work (an empty / zero input).\n2. Build this answer from the next-smaller call.\n\nEach call peels off one piece and hands the rest onward, until the base case stops it — the expansion in the diagram is the calls unrolling. Always ask: what is the simplest case, and how do I build on the next one down?",
+  "segments": [
+    {
+      "code": "def sumToRec(n):",
+      "explanation": "Defines `sumToRec`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "sumToRec",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "1 + … + n"
+      }
+    },
+    {
+      "code": "    if n == 0:\n        return 0",
+      "explanation": "The **base case** stops the recursion: the sum down to 0 is 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "sumToRec(0)",
+        "to": "0",
+        "label": "base case",
+        "title": "the stopping point"
+      }
+    },
+    {
+      "code": "    return n + sumToRec(n - 1)",
+      "explanation": "The **recursive step**: add `n` to the sum of everything below it.",
+      "visual": {
+        "kind": "recursion",
+        "expansion": "4 + 3 + 2 + 1",
+        "result": 10,
+        "base": "each call adds n, then shrinks n by 1 until 0"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

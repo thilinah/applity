@@ -1,0 +1,350 @@
+{
+  "uid": "zr_8334d0a6a36b3d23e505",
+  "moduleId": "zr_a63d4214c140c8cb3e92",
+  "title": "Indexing & Slicing",
+  "slug": "js-zero-to-algorithms/strings-in-depth/indexing-and-slicing",
+  "content": "# 🔢 Indexing & Slicing — Picking letters from a word\n\n## 🪪 Each letter has a number\n\nA string is a sequence of characters, each with a **position number** called an **index**. Surprise:\n\n🚨 **Counting starts at 0, not 1.** 🚨\n\nIn the word `\"applity\"`:\n\n| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| Letter | a | p | p | l | i | t | y |\n\nTo grab one letter, use **square brackets**:\n\n```javascript\nconst word = \"applity\";\nconsole.log(word[0]);    // a\nconsole.log(word[4]);    // i\nconsole.log(word[6]);    // y\n```\n\n> 🤯 **Why start at 0?** It's how computers store data in memory. Feels weird at first; becomes natural fast.\n\n---\n\n## ↩️ \"Last letter\" the JS way\n\nJS strings don't support negative indexes like `word[-1]`. To get the last letter, use `word.length - 1`:\n\n```javascript\nconst word = \"applity\";\nconsole.log(word[word.length - 1]);    // y\nconsole.log(word[word.length - 2]);    // t\n```\n\nOr use the modern `.at()` method, which DOES allow negatives:\n\n```javascript\nconsole.log(word.at(-1));    // y\nconsole.log(word.at(-2));    // t\n```\n\n`.at()` is the friendlier modern way.\n\n---\n\n## ✂️ Slicing — `.slice(start, end)`\n\nA **slice** grabs a chunk. `word.slice(start, end)` goes from `start` *up to but not including* `end`.\n\n```javascript\nconst word = \"applity\";\nconsole.log(word.slice(0, 3));    // app\nconsole.log(word.slice(3, 7));    // lity\nconsole.log(word.slice(2, 5));    // pli\n```\n\nWhy \"up to but not including\"? Math: `slice(0, 3)` gives exactly 3 letters. `slice(2, 5)` gives 3 letters too (5 - 2 = 3).\n\n### Shortcuts\n\n| You write | Meaning | Result |\n|---|---|---|\n| `word.slice(0, 3)` | from 0 to 3 | `\"app\"` |\n| `word.slice(3)` | from 3 to end | `\"lity\"` |\n| `word.slice(-3)` | last 3 letters | `\"ity\"` |\n| `word.slice()` | whole string | `\"applity\"` |\n\n`.slice` accepts negative numbers too — counted from the end.\n\n---\n\n## 📏 `.length` — how many characters?\n\n```javascript\nconsole.log(\"applity\".length);    // 7\n```\n\n`.length` is a **property**, not a function — no brackets.\n\n---\n\n## 🔁 Reversing — a one-liner\n\nJS strings don't have a built-in reverse, but you can do it with arrays:\n\n```javascript\nconst reversed = \"applity\".split(\"\").reverse().join(\"\");\nconsole.log(reversed);    // ytilppa\n```\n\nRead it as: *\"split into letters, reverse the array, join back into a string.\"*\n\n---\n\n## ⚠️ Out of range\n\nIf you ask for a letter that doesn't exist:\n\n```javascript\nconsole.log(\"hi\"[5]);    // undefined  (no crash)\n```\n\n`.slice` is even kinder — gives back what it can:\n\n```javascript\nconsole.log(\"hi\".slice(0, 100));    // \"hi\"\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔢 Grab letters by index (and with `.at(-1)` for the last).\n- ✂️ Cut chunks with `.slice`.\n- 🔁 Reverse a string in one line.\n- 🚀 Final step: build initials from a person's name. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Letters in a string have positions called *indexes* 🔢 — and counting starts at **0**. Slicing grabs a chunk: start, up to (but not including) end.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First character",
+      "instructions": "`let s = \"PYTHON\";`. Log the first character with `s[0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "P",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Use s[0]."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Last character",
+      "instructions": "`let s = \"PYTHON\";`. Log the last character with `s.at(-1)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "N",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "at(-1)"
+        ],
+        "message": "Use s.at(-1)."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Slice the front",
+      "instructions": "`let s = \"PYTHON\";`. Log the first three letters with `s.slice(0, 3)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "PYT",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "exclude": [
+          "PYT"
+        ],
+        "message": "Use s.slice(0, 3)."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse it",
+      "instructions": "`let s = \"PYTHON\";`. Log it reversed with `s.split(\"\").reverse().join(\"\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "NOHTYP",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "reverse"
+        ],
+        "message": "split, reverse, join."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Middle slice",
+      "instructions": "Log `\"dragon\".slice(2, 5)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ago",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "exclude": [
+          "ago"
+        ],
+        "message": "Use slice, not the literal."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last three",
+      "instructions": "Log the last three characters of `\"computer\"` with `slice(-3)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ter",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "exclude": [
+          "ter"
+        ],
+        "message": "Use slice(-3)."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Index 1",
+      "instructions": "Log the character at index 1 of `\"hello\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "e",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[1]"
+        ],
+        "message": "Use [1]."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Up to index",
+      "instructions": "Log `\"banana\".slice(0, 3)` (the first three).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ban",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Use slice(0, 3)."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "From index",
+      "instructions": "Log `\"banana\".slice(3)` (from index 3 to the end).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ana",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Use slice(3)."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Every other (loop)",
+      "instructions": "JS has no step-slice, so loop: for `i` from 0, step 2, append `\"abcdef\"[i]`. Log the result.",
+      "starterCode": "let s = \"abcdef\";\nlet r = \"\";\n// take every second character\n",
+      "expectedOutput": "ace",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Step the index by 2."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Last via length",
+      "instructions": "`let w = \"python\";`. Log the last char using `w[w.length - 1]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "n",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length",
+          "-"
+        ],
+        "message": "Index with w.length - 1."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Two slices",
+      "instructions": "`let s = \"ABCDEF\";`. Log `s.slice(0, 2)` then `s.slice(4, 6)` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "AB\nEF",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Two slice calls."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "First plus last",
+      "instructions": "`let s = \"robot\";`. Log `s[0] + s.at(-1)` (first and last joined).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "rt",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "at(-1)",
+          "+"
+        ],
+        "message": "Join s[0] and s.at(-1)."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Reverse a word",
+      "instructions": "Log `\"stressed\"` reversed via split/reverse/join.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "desserts",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "reverse"
+        ],
+        "message": "split, reverse, join."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: char report",
+      "instructions": "`let word = \"rocket\";`. Log the first character, last character, and reversed word (three lines).",
+      "starterCode": "let word = \"rocket\";\n// first, last, reversed\n",
+      "expectedOutput": "r\nt\ntekcor",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "at(-1)",
+          "reverse"
+        ],
+        "message": "Three lines: [0], at(-1), reversed."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: middle three",
+      "instructions": "Log `\"abcdef\".slice(1, 4)`.",
+      "starterCode": "// log \"abcdef\".slice(1, 4)\n",
+      "expectedOutput": "bcd",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Use slice(1, 4)."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: pick two",
+      "instructions": "`let name = \"Ada Lovelace\";`. Log `name[0]` then `name[4]` (two lines).",
+      "starterCode": "let name = \"Ada Lovelace\";\n// log name[0] then name[4]\n",
+      "expectedOutput": "A\nL",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[4]"
+        ],
+        "message": "Index 0 then 4."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: reverse then first",
+      "instructions": "`let s = \"level\";`. Log it reversed, then its first character (two lines).",
+      "starterCode": "let s = \"level\";\n// reversed, then first char\n",
+      "expectedOutput": "level\nl",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "reverse",
+          "[0]"
+        ],
+        "message": "reversed then [0]."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: every other letter",
+      "instructions": "Log every second letter of `\"computer\"` with a loop (step 2).",
+      "starterCode": "let s = \"computer\";\nlet r = \"\";\n// every second character\n",
+      "expectedOutput": "cmue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Step by 2."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: last two",
+      "instructions": "`let s = \"hello\";`. Log the last two characters with `s.slice(-2)`.",
+      "starterCode": "let s = \"hello\";\n// log the last two characters\n",
+      "expectedOutput": "lo",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Use s.slice(-2)."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

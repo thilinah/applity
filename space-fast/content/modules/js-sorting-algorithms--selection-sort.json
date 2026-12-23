@@ -1,0 +1,9 @@
+{
+  "uid": "zr_009fa08894f15fbd5f92",
+  "courseId": "zr_9156c82bf07efe5f738e",
+  "title": "Module 3: Selection Sort",
+  "slug": "js-sorting-algorithms/selection-sort",
+  "description": "🎯 Find the smallest each round and slide it to the front. Slow on big lists but uses fewer swaps than bubble sort.",
+  "quickReference": "",
+  "sortOrder": 3
+}

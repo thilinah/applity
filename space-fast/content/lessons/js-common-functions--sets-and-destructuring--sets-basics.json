@@ -1,0 +1,140 @@
+{
+  "uid": "zr_86d0f399e6000001e8dc",
+  "moduleId": "zr_f0fe7f739b558b7f3512",
+  "title": "Sets: unique values",
+  "slug": "js-common-functions/sets-and-destructuring/sets-basics",
+  "content": "# Sets\n\nA `Set` holds **unique** values; membership tests are fast.",
+  "starterCode": "",
+  "coachTip": "`[...new Set(arr)]` dedups an array.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Dedup",
+      "instructions": "Print `JSON.stringify([...new Set(tags)])`.\n\n**Expected output:**\n```\n[\"a\",\"b\",\"c\"]\n```",
+      "starterCode": "const tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\n// Write your code here\n",
+      "expectedOutput": "[\"a\",\"b\",\"c\"]",
+      "hint": "[...new Set(tags)]",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add",
+      "instructions": "Add `3` to `s`, then print `JSON.stringify([...s])`.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+      "starterCode": "const s = new Set([1, 2]);\n// Write your code here\n",
+      "expectedOutput": "[1,2,3]",
+      "hint": "s.add(3)",
+      "codeCheck": {
+        "include": [
+          ".add("
+        ],
+        "message": "Make sure your code actually uses `add` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Has",
+      "instructions": "Print whether `allowed` has `\"admin\"`.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const allowed = new Set([\"admin\", \"editor\"]);\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "allowed.has(\"admin\")",
+      "codeCheck": {
+        "include": [
+          ".has("
+        ],
+        "message": "Make sure your code actually uses `has` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Size",
+      "instructions": "Print the number of unique items in `s`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "const s = new Set([1, 2, 2, 3]);\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "s.size",
+      "codeCheck": {
+        "include": [
+          ".size"
+        ],
+        "message": "Make sure your code actually uses `size` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Delete",
+      "instructions": "Delete `2` from `s`, then print `JSON.stringify([...s])`.\n\n**Expected output:**\n```\n[1,3]\n```",
+      "starterCode": "const s = new Set([1, 2, 3]);\n// Write your code here\n",
+      "expectedOutput": "[1,3]",
+      "hint": "s.delete(2)",
+      "codeCheck": {
+        "include": [
+          ".delete("
+        ],
+        "message": "Make sure your code actually uses `delete` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count unique",
+      "instructions": "Print how many unique values are in `nums` using a Set.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "const nums = [1, 2, 2, 3, 3, 3];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "new Set(nums).size",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Union",
+      "instructions": "Print the union of `a` and `b` as a JSON array.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+      "starterCode": "const a = [1, 2, 3];\nconst b = [3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3,4]",
+      "hint": "[...new Set([...a, ...b])]",
+      "codeCheck": {
+        "include": [
+          "new Set("
+        ],
+        "message": "Make sure your code actually uses `new Set` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Intersection",
+      "instructions": "Print items of `a` that the set `b` also has, as JSON.\n\n**Expected output:**\n```\n[2,3]\n```",
+      "starterCode": "const a = [1, 2, 3];\nconst b = new Set([2, 3, 4]);\n// Write your code here\n",
+      "expectedOutput": "[2,3]",
+      "hint": "a.filter(x => b.has(x))",
+      "codeCheck": {
+        "include": [
+          ".has("
+        ],
+        "message": "Make sure your code actually uses `has` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

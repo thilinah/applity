@@ -1,0 +1,13 @@
+{
+  "uid": "zr_9156c82bf07efe5f738e",
+  "title": "JavaScript: Sorting Algorithms",
+  "slug": "js-sorting-algorithms",
+  "description": "Learn how computers put things in order with JavaScript. From bubble sort to quick sort, you'll build each classic algorithm step by step — and find out why 'fast' really means something when there are a million items to sort.",
+  "coverImage": null,
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 11,
+  "sortOrder": 20,
+  "difficulty": "ADVANCED"
+}

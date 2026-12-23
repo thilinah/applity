@@ -1,0 +1,63 @@
+{
+  "uid": "zr_071d2683b98b19feb86e",
+  "challengeId": "zr_fef102966c24ec14c290",
+  "title": "A line of dashes",
+  "slug": "python-for-joeys/picture-fun/picture-fun/stars/training",
+  "language": "python",
+  "description": "Return a string of `n` dashes. e.g. `dashes(4)` → `\"----\"`.",
+  "intro": "Joey's `stars` draws stars. Here's the same line-building with **dashes**. 👇",
+  "summary": "**The idea:** build a string by repeating a character.\n\n1. Start with an empty string.\n2. Add the character n times in a loop.\n3. Return it.\n\nThe diagram shows the line growing. (Most languages also let you multiply a string by n.)",
+  "segments": [
+    {
+      "code": "def dashes(n):",
+      "explanation": "Defines `dashes`, taking a number `n`.",
+      "visual": {
+        "kind": "function",
+        "name": "dashes",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "\"----\""
+      }
+    },
+    {
+      "code": "    result = \"\"",
+      "explanation": "Start with an empty string.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"\"",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "    for i in range(n):\n        result += \"-\"",
+      "explanation": "Add a dash `n` times.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "label": "add a dash n times"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the finished line.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"----\"",
+        "title": "n dashes"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

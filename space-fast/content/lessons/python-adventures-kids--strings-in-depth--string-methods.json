@@ -1,0 +1,354 @@
+{
+  "uid": "zr_8b04d60c038617294907",
+  "moduleId": "zr_a91cb934ea9fdcbc78b3",
+  "title": "String Methods",
+  "slug": "python-adventures-kids/strings-in-depth/string-methods",
+  "content": "# 🪄 String Methods — Tricks attached to strings\n\n## 📞 The dot `.` — \"do this thing to me\"\n\nA **method** is a function attached to a value. You call it with a dot:\n\n```python\nprint(\"hello\".upper())     # HELLO\nprint(\"HELLO\".lower())     # hello\n```\n\nRead that as: *\"take the string `\"hello\"` and ask it to .upper itself.\"* The string knows how to do it.\n\nStrings come with dozens of methods built in. Here are the ones you'll use *constantly*:\n\n| Method | What it does | Example | Result |\n|---|---|---|---|\n| `.upper()`  | SHOUT | `\"hi\".upper()` | `\"HI\"` |\n| `.lower()`  | whisper | `\"HI\".lower()` | `\"hi\"` |\n| `.strip()`  | trim spaces from ends | `\"  hi  \".strip()` | `\"hi\"` |\n| `.title()`  | Capitalise Each Word | `\"applity rocks\".title()` | `\"Applity Rocks\"` |\n| `.replace(old, new)` | swap text | `\"cat\".replace(\"c\", \"b\")` | `\"bat\"` |\n| `.count(x)` | how many times `x` appears | `\"banana\".count(\"a\")` | `3` |\n| `.startswith(x)` | does it begin with `x`? | `\"hello\".startswith(\"he\")` | `True` |\n| `.endswith(x)` | does it end with `x`? | `\"hello\".endswith(\"lo\")` | `True` |\n\n---\n\n## 🧹 Cleaning user input\n\nReal text from people is messy. `.strip()` and `.lower()` together are the cleaner combo:\n\n```python\nraw = \"   YES   \"\nclean = raw.strip().lower()\nprint(clean)         # \"yes\"\n```\n\nThe dots **chain**. Read left to right: take `raw`, strip the spaces, then lower the result.\n\n> 🧼 **Pro tip:** before comparing user input, almost always do `.strip().lower()`. It catches the *\"why didn't 'YES ' match?!\"* bugs.\n\n---\n\n## 🪓 `.split()` — break a string into pieces\n\n`.split()` chops a string at every space (by default) and gives you a **list** of pieces.\n\n```python\nsentence = \"the quick brown fox\"\nwords = sentence.split()\nprint(words)         # ['the', 'quick', 'brown', 'fox']\nprint(len(words))    # 4\n```\n\nYou can split on a different separator:\n\n```python\ndate = \"2026-05-29\"\nparts = date.split(\"-\")\nprint(parts)         # ['2026', '05', '29']\n```\n\n---\n\n## 🔗 `.join()` — stick pieces back together\n\nThe reverse of `.split()`. You write the **glue string** first, then `.join(list)`:\n\n```python\nparts = [\"2026\", \"05\", \"29\"]\nprint(\"-\".join(parts))     # \"2026-05-29\"\nprint(\" \".join([\"hi\", \"there\"]))    # \"hi there\"\n```\n\n| Glue | Pieces | Result |\n|---|---|---|\n| `\"-\"` | `[\"a\", \"b\", \"c\"]` | `\"a-b-c\"` |\n| `\" \"` | `[\"hi\", \"there\"]` | `\"hi there\"` |\n| `\"\"`  | `[\"x\", \"y\", \"z\"]` | `\"xyz\"` |\n\n---\n\n## ⚠️ Methods don't change the original\n\nA crucial point: strings are **immutable**. Methods give you a *new* string, they don't modify the old one.\n\n```python\nname = \"sam\"\nname.upper()         # returns \"SAM\" — but we threw it away!\nprint(name)          # still \"sam\"\n```\n\nYou have to save the result:\n\n```python\nname = name.upper()\nprint(name)          # \"SAM\"\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔠 Use `.upper`, `.lower`, `.title` to change case.\n- 🧹 Clean dirty input with `.strip`.\n- 🔄 Use `.replace` to swap text.\n- 🪓 `.split` and `.join` to chop and rebuild.\n- 🚀 Final step: take a messy name like `\"   alice JONES  \"` and tidy it to `\"Alice Jones\"`. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Strings come with built-in tricks 🪄: change case, trim spaces, replace, split, join. They return *new* strings — remember to save the result!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Upper",
+      "instructions": "Print `\"hello\".upper()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "upper"
+        ],
+        "exclude": [
+          "HELLO"
+        ],
+        "message": "Use .upper()."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Lower",
+      "instructions": "Print `\"HELLO\".lower()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "hello",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "lower"
+        ],
+        "exclude": [
+          "hello"
+        ],
+        "message": "Use .lower()."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Replace",
+      "instructions": "Print `\"cat\".replace(\"c\", \"b\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "bat",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "exclude": [
+          "bat"
+        ],
+        "message": "Use .replace()."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Split",
+      "instructions": "Print `\"a,b,c\".split(\",\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "['a', 'b', 'c']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "split"
+        ],
+        "message": "Use .split(\",\")."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Contains",
+      "instructions": "Print whether `\"y\" in \"Python\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count method",
+      "instructions": "Print `\"banana\".count(\"a\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use .count(\"a\")."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Strip spaces",
+      "instructions": "Print `\"  hi  \".strip()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "hi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strip"
+        ],
+        "message": "Use .strip()."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Starts with",
+      "instructions": "Print whether `\"hello\".startswith(\"he\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "startswith"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use .startswith()."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Find index",
+      "instructions": "Print `\"hello\".find(\"l\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "find"
+        ],
+        "message": "Use .find(\"l\")."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Upper a name",
+      "instructions": "Create `name = \"ada\"`. Print `name.upper()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ADA",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "upper"
+        ],
+        "message": "Use name.upper()."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Replace spaces",
+      "instructions": "Print `\"a b c\".replace(\" \", \"-\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a-b-c",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "message": "Replace spaces with dashes."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Length of upper",
+      "instructions": "Print `len(\"hello\".upper())`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len",
+          "upper"
+        ],
+        "message": "Combine len and .upper()."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Capitalize",
+      "instructions": "Print `\"hello world\".capitalize()`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hello world",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "capitalize"
+        ],
+        "message": "Use .capitalize()."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Replace a word",
+      "instructions": "Print `\"I like cats\".replace(\"cats\", \"dogs\")`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "I like dogs",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "message": "Replace \"cats\" with \"dogs\"."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: count vowels",
+      "instructions": "Count the vowels in `word = \"programming\"` (a vowel is one of `aeiou`) and print the count.",
+      "starterCode": "word = \"programming\"\ncount = 0\n# count the vowels\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "count"
+        ],
+        "message": "Loop and count vowels."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: shout it",
+      "instructions": "Create `s = \"be quiet\"`. Print it in all capitals using `.upper()`.",
+      "starterCode": "s = \"be quiet\"\n# print it shouting\n",
+      "expectedOutput": "BE QUIET",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "upper"
+        ],
+        "message": "Use s.upper()."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: censor a word",
+      "instructions": "Create `s = \"I love spam\"`. Replace `\"spam\"` with `\"***\"` and print.",
+      "starterCode": "s = \"I love spam\"\n# censor \"spam\"\n",
+      "expectedOutput": "I love ***",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "replace"
+        ],
+        "message": "Use .replace()."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: count spaces",
+      "instructions": "Create `s = \"a b c d\"`. Print how many spaces it has using `.count(\" \")`.",
+      "starterCode": "s = \"a b c d\"\n# count the spaces\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use .count(\" \")."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: is it there?",
+      "instructions": "Create `s = \"teamwork\"`. Print whether `\"work\"` is in it.",
+      "starterCode": "s = \"teamwork\"\n# is \"work\" inside?\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "in"
+        ],
+        "exclude": [
+          "True"
+        ],
+        "message": "Use the in operator."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: clean and upper",
+      "instructions": "Create `s = \"  hello  \"`. Strip the spaces and print it in upper case (chain `.strip().upper()`).",
+      "starterCode": "s = \"  hello  \"\n# strip then upper\n",
+      "expectedOutput": "HELLO",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strip",
+          "upper"
+        ],
+        "message": "Chain .strip().upper()."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

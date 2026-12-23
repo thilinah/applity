@@ -1,0 +1,57 @@
+{
+  "uid": "zr_0504b5f6470a840a38cc",
+  "challengeId": "zr_53529f1496bc7dfad8c4",
+  "title": "Common prefix length",
+  "slug": "standalone/a15-lcs/training",
+  "language": "python",
+  "description": "Return the length of the common prefix of strings `a` and `b`. e.g. `commonPrefixLen(\"abcde\", \"abxyz\")` → `2`.",
+  "intro": "Here's a **simpler, related** problem that uses the same starting idea. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** compare two strings **position by position** from the start.\n\n1. Walk an index forward while both strings still match.\n2. Stop at the first difference (or the end of either).\n3. Return how far you got.\n\nThe longest common **subsequence** allows gaps (skipping characters in either string), so it needs a DP grid comparing every pair of positions — far more than a shared prefix.",
+  "segments": [
+    {
+      "code": "def commonPrefixLen(a, b):",
+      "explanation": "Defines the function, taking two strings.",
+      "visual": {
+        "kind": "function",
+        "name": "commonPrefixLen",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "\"abcde\"",
+            "type": "text"
+          },
+          {
+            "name": "b",
+            "shape": "\"abxyz\"",
+            "type": "text"
+          }
+        ],
+        "output": "length"
+      }
+    },
+    {
+      "code": "    i = 0\n    while i < len(a) and i < len(b) and a[i] == b[i]:\n        i += 1",
+      "explanation": "Advance while both strings match.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "a=a",
+          "b=b",
+          "c≠x"
+        ],
+        "label": "match until differ"
+      }
+    },
+    {
+      "code": "    return i",
+      "explanation": "Return the matched length.",
+      "visual": {
+        "kind": "transform",
+        "from": "i",
+        "to": "2",
+        "title": "prefix length"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

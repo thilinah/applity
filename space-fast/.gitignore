@@ -1,0 +1,10 @@
+.spacefast/
+.spacepress/
+node_modules/
+dist/
+.sp/*
+!.sp/sync-base.json
+.spacefast/state.json
+/.spacefast-*
+.spacefast/.spacefast-*
+.spacefast/.space-link-*.tmp

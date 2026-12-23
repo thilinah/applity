@@ -1,0 +1,350 @@
+{
+  "uid": "zr_31996bbbeaa9ed4f7a80",
+  "moduleId": "zr_824f19d50a0a4c2dd2b0",
+  "title": "Stacks (LIFO)",
+  "slug": "js-zero-to-algorithms/data-structures/stacks",
+  "content": "# 🥞 Stacks (LIFO) — Pancake-stack data\n\n## 🥞 The pancake-stack idea\n\nA stack of pancakes. 🥞 You can only:\n\n- **Push** a new pancake on top.\n- **Pop** the top pancake off.\n\nYou **can't** grab from the middle. Only the top is reachable.\n\nThat's a **stack** — nickname **LIFO**: *Last In, First Out*. Whatever you pushed in **last** comes out **first**.\n\n---\n\n## 📦 In JS — an array does the job\n\n```javascript\nconst stack = [];\n\nstack.push(\"🥞\");      // push\nstack.push(\"🥬\");\nstack.push(\"🧀\");\n\nconsole.log(stack);            // [🥞, 🥬, 🧀]\nconsole.log(stack.at(-1));     // 🧀  (peek)\n\nconst top = stack.pop();\nconsole.log(top);              // 🧀\nconsole.log(stack);            // [🥞, 🥬]\n```\n\n| Operation | Stack term | JS method |\n|---|---|---|\n| Push | put on top | `.push(x)` |\n| Pop | take off top | `.pop()` |\n| Peek | look but don't take | `stack.at(-1)` |\n| Is empty? | nothing left? | `stack.length === 0` |\n\nLIFO in action: cheese last in, cheese first out.\n\n---\n\n## 🪞 Real-life stacks\n\n- ⏪ **Undo** in your editor — every action pushed; Ctrl+Z pops.\n- 🌐 The **Back button** in your browser — pages pushed; Back pops.\n- ⚙️ The **call stack** — every function call pushed, every `return` pops.\n\n---\n\n## 🧩 Solving a puzzle — balanced brackets\n\nAre the brackets balanced?\n\n- `\"(())\"`   ✅\n- `\"((())\"`  ❌\n- `\"()(())\"` ✅\n- `\")(\"`     ❌\n\n**Algorithm:** push every `(`. Every `)` pops one. If you try to pop when empty, unbalanced. If at the end the stack still has stuff, unbalanced.\n\n```javascript\nfunction balanced(s) {\n    const stack = [];\n    for (const ch of s) {\n        if (ch === \"(\") {\n            stack.push(ch);\n        } else if (ch === \")\") {\n            if (stack.length === 0) return false;\n            stack.pop();\n        }\n    }\n    return stack.length === 0;\n}\n\nconsole.log(balanced(\"(())\"));      // true\nconsole.log(balanced(\"((())\"));     // false\nconsole.log(balanced(\")(\"));        // false\n```\n\n> 🪄 **Why a stack solves this:** the **last** unmatched `(` is always the one a new `)` should match. That's literally what a stack remembers.\n\n---\n\n## ⚠️ Pop from empty\n\n`.pop()` on an empty array returns `undefined` (no crash). Always check `stack.length` if you're unsure.\n\n---\n\n## ⏱️ Speed\n\n`.push` and `.pop` are both **O(1)** — instant. Arrays are excellent stacks.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🥞 Build a stack from a JS array.\n- ⏯️ Push, pop, peek.\n- 🧩 Use a stack to check balanced brackets.\n- ↩️ Implement a simple \"undo\" simulator.\n- 🚀 Final step: reverse a string using only stack operations. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Stacks = pancakes 🥞. **L**ast **I**n, **F**irst **O**ut. Push on top, pop from top. Great for undo, browser back, and the function call stack.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Push and pop",
+      "instructions": "Create `let stack = [];`. Push 1, 2, 3 with `.push()`. Log `stack.pop()`, then log the stack joined by `, `.",
+      "starterCode": "let stack = [];\n// push 1,2,3 then pop and log\n",
+      "expectedOutput": "3\n1, 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "pop removes the last item, 3."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Peek the top",
+      "instructions": "Create `let stack = [1, 2, 3];`. Log the top with `stack.at(-1)` (without removing it).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "at(-1)"
+        ],
+        "message": "Use stack.at(-1)."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "LIFO order",
+      "instructions": "Create `let stack = [];`. Push `\"a\"` then `\"b\"`. Pop twice, logging each.",
+      "starterCode": "let stack = [];\n// push a, b; pop twice\n",
+      "expectedOutput": "b\na",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "b then a."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Empty check",
+      "instructions": "Create `let stack = [1];`. Pop the item, then log whether the stack is empty.",
+      "starterCode": "let stack = [1];\n// pop, then log whether empty\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop",
+          "length"
+        ],
+        "message": "stack.length === 0 is true."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Push then pop one",
+      "instructions": "Create `let stack = [];`. Push 5 and 10. Pop once, then log the stack joined by `, `.",
+      "starterCode": "let stack = [];\n// push 5, 10; pop; log stack\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "5 remains."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Size",
+      "instructions": "Create `let stack = [1, 2, 3, 4];`. Log its size.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "message": "Use stack.length."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Build a stack",
+      "instructions": "Start `let stack = [];`. Push 1, 2, 3 in a loop. Log it joined by `, `.",
+      "starterCode": "let stack = [];\n// push 1,2,3 in a loop\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "for"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Pop all",
+      "instructions": "Create `let stack = [1, 2, 3];`. While not empty, pop and log (3, 2, 1).",
+      "starterCode": "let stack = [1, 2, 3];\n// pop everything (LIFO)\n",
+      "expectedOutput": "3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop"
+        ],
+        "message": "Pops come out 3, 2, 1."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Peek after push",
+      "instructions": "Create `let stack = [];`. Push `\"a\"` then `\"b\"`. Log the top with `stack.at(-1)`.",
+      "starterCode": "let stack = [];\n// push a, b; log the top\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "at(-1)"
+        ],
+        "message": "Top is \"b\"."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum the stack",
+      "instructions": "Create `let stack = [];`. Push 1, 2, 3, 4 in a loop. Sum it with a loop and log the total.",
+      "starterCode": "let stack = [];\n// push 1..4 then log the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "+="
+        ],
+        "message": "1+2+3+4 = 10."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Empty stack check",
+      "instructions": "Create `let stack = [];`. Log whether it is empty (`stack.length === 0`).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "message": "True for an empty stack."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Top after operations",
+      "instructions": "Create `let stack = [];`. Push 1, 2, 3. Pop once. Push 9. Log the top with `stack.at(-1)`.",
+      "starterCode": "let stack = [];\n// push 1,2,3; pop; push 9; log top\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop",
+          "at(-1)"
+        ],
+        "message": "Top is 9."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Items left",
+      "instructions": "Create `let stack = [1, 2, 3, 4, 5];`. Pop twice, then log how many remain.",
+      "starterCode": "let stack = [1, 2, 3, 4, 5];\n// pop twice, log remaining count\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop",
+          "length"
+        ],
+        "message": "3 remain."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Reverse with a stack",
+      "instructions": "Push the characters of `\"abc\"` onto a stack, then pop them all into a string. Log it (reversed).",
+      "starterCode": "let s = \"abc\";\nlet stack = [];\n// push chars of \"abc\", then pop into a string\n",
+      "expectedOutput": "cba",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "Popping reverses the order: cba."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: balanced brackets",
+      "instructions": "Use a stack to check whether `let s = \"(()())\";` is balanced. Push on `\"(\"`, pop on `\")\"`; log `true`/`false`.",
+      "starterCode": "let s = \"(()())\";\nlet stack = [];\n// check the brackets are balanced\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "Balanced -> true."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: unbalanced brackets",
+      "instructions": "Use the same stack idea on `let s = \"(()\";`. Log `true`/`false` (this one is not balanced).",
+      "starterCode": "let s = \"(()\";\nlet stack = [];\n// check the brackets\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "Left over \"(\" -> false."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: reverse a word",
+      "instructions": "Use a stack to reverse `let word = \"code\";`. Log the reversed string.",
+      "starterCode": "let word = \"code\";\nlet stack = [];\n// reverse using a stack\n",
+      "expectedOutput": "edoc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "edoc."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: undo count",
+      "instructions": "Actions `[\"type\", \"type\", \"undo\", \"type\"]`: push for `\"type\"`, pop for `\"undo\"`. Log how many items remain.",
+      "starterCode": "let actions = [\"type\", \"type\", \"undo\", \"type\"];\nlet stack = [];\n// push on type, pop on undo, log count\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop",
+          "length"
+        ],
+        "message": "2 remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: pop two",
+      "instructions": "Create `let stack = [10, 20, 30];`. Pop two items, then log the stack joined by `, `.",
+      "starterCode": "let stack = [10, 20, 30];\n// pop two, log the stack\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop"
+        ],
+        "message": "10 remains."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: matching pairs",
+      "instructions": "Use a stack to check `let s = \"()()\";` is balanced. Log `true`/`false`.",
+      "starterCode": "let s = \"()()\";\nlet stack = [];\n// check balance\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "pop"
+        ],
+        "message": "true."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

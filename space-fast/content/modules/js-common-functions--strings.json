@@ -1,0 +1,9 @@
+{
+  "uid": "zr_6f2953894b6d248d04e6",
+  "courseId": "zr_42cdec295fd6e931a608",
+  "title": "Module 1: Strings",
+  "slug": "js-common-functions/strings",
+  "description": "Text is everywhere — names, messages, URLs. Master the everyday string tools.",
+  "quickReference": "# 🔤 Strings — Quick Reference\n\n```javascript\ns.length, `${a}${b}`, \"a\" + \"b\", \"ab\".repeat(3)\ns[0], s.at(-1), s.slice(1, 4)\ns.toLowerCase(), s.toUpperCase(), s.trim()\ns.replaceAll(a, b), s.includes(x), s.indexOf(x)\ns.split(\",\"), arr.join(\"-\")\ns.startsWith(p), s.endsWith(q)\n```",
+  "sortOrder": 1
+}

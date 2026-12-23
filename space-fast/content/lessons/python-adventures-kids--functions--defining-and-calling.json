@@ -1,0 +1,358 @@
+{
+  "uid": "zr_d854c9f009a83491aa09",
+  "moduleId": "zr_e2f63cfd8ad72b9044ad",
+  "title": "Defining & Calling",
+  "slug": "python-adventures-kids/functions/defining-and-calling",
+  "content": "# 🧰 Defining & Calling — Build your own commands\n\n## 🎁 Why functions exist\n\nSo far you've used built-in helpers like `print` and `len`. They're called **functions** — little tools that do a job. The brilliant thing about Python is: you can **build your own** functions.\n\nWhy bother? Because when you find yourself writing the same thing again and again, you can bundle it up once and **give it a name**. Then anywhere you need it, just call the name.\n\n```python\ndef greet(name):\n    print(f\"Hi, {name}! 👋\")\n\ngreet(\"Sam\")\ngreet(\"Lila\")\ngreet(\"Robo-pal\")\n```\n\nOutput:\n```\nHi, Sam! 👋\nHi, Lila! 👋\nHi, Robo-pal! 👋\n```\n\nThree lines of work, written **once**.\n\n---\n\n## 🛠️ The recipe\n\nA function definition has these parts:\n\n```\ndef    name (   parameters   ):\n   body\n   body\n   …\n```\n\n| Piece | What it is | In our example |\n|---|---|---|\n| `def` | tells Python, \"I'm making a function\" | `def` |\n| name | what to call your function | `greet` |\n| `( ... )` | the inputs the function expects | `(name)` |\n| `:` | end of the definition line | `:` |\n| body | the indented lines that do the work | `print(f\"Hi, {name}! 👋\")` |\n\n**Calling** a function (using it) is just typing its name + brackets: `greet(\"Sam\")`.\n\n> 🧠 **Defining ≠ Calling.** Writing `def greet(name):` builds the tool. Writing `greet(\"Sam\")` actually uses it. A function you define but never call does nothing.\n\n---\n\n## 📨 Inputs (parameters) and outputs (return)\n\nFunctions can take **inputs** (called *parameters*) and give back an **output** (using `return`).\n\n```python\ndef double(n):\n    return n * 2\n\nanswer = double(7)\nprint(answer)         # 14\nprint(double(5) + 1)  # 11\n```\n\n`return` says, *\"this is the value I hand back.\"* You can use the result in another expression, store it in a variable, anything.\n\n| With print | With return |\n|---|---|\n| `print(double(7))` | works fine |\n| `x = double(7)` | only works with `return` |\n| math: `double(7) + 1` | only works with `return` |\n\nIf a function only prints and doesn't return, the result vanishes — you can't combine it with anything.\n\n---\n\n## 🧪 A \"real\" function\n\nLet's write a function that says whether a number is even:\n\n```python\ndef is_even(n):\n    return n % 2 == 0\n\nprint(is_even(8))     # True\nprint(is_even(7))     # False\n```\n\nNotice the return value isn't text — it's a **boolean**. That makes it usable in an `if`:\n\n```python\nif is_even(10):\n    print(\"10 is even\")\n```\n\n---\n\n## 🧱 Multiple parameters\n\nJust separate them with commas:\n\n```python\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))     # 7\nprint(add(100, 22))  # 122\n```\n\nThe order matters — `add(3, 4)` is \"a=3, b=4\", not the other way.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🧰 Define functions with `def`.\n- 📨 Use parameters to pass inputs.\n- ↩️ Use `return` to send a value back.\n- 🚀 Final step: write a function that solves a small puzzle and use it twice. Solving it unlocks the next lesson!\n\n> 💡 **A function should do ONE thing well.** If yours is doing three different jobs, split it into three.\n",
+  "starterCode": "",
+  "coachTip": "Build your own commands with `function` 🧰. Parameters are inputs; `return` sends a value back. A good function does ONE thing well.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Define and call",
+      "instructions": "Define a function `greet()` that prints `Hello!`. Then call it.",
+      "starterCode": "# define greet(), then call it\n",
+      "expectedOutput": "Hello!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "Define with def, then call greet()."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A parameter",
+      "instructions": "Define `greet(name)` that prints `Hi ` + name. Call `greet(\"Sam\")`.",
+      "starterCode": "# define greet(name), then call it\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "Use a parameter and call it."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Return a sum",
+      "instructions": "Define `add(a, b)` that returns a + b. Print `add(3, 4)`.",
+      "starterCode": "# define add, print add(3, 4)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Use return inside the function."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Double",
+      "instructions": "Define `double(n)` that returns n * 2. Print `double(5)`.",
+      "starterCode": "# define double, print double(5)\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Return n * 2."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Area",
+      "instructions": "Define `area(w, h)` that returns w * h. Print `area(4, 5)`.",
+      "starterCode": "# define area, print area(4, 5)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Return w * h."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Call twice",
+      "instructions": "Define `cheer()` that prints `Go!`. Call it twice.",
+      "starterCode": "# define cheer, call twice\n",
+      "expectedOutput": "Go!\nGo!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "Call the function on two lines."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Greet two people",
+      "instructions": "Define `greet(name)` that prints `Hi ` + name. Call it for `\"Ann\"` and `\"Ben\"`.",
+      "starterCode": "# define greet, call for Ann and Ben\n",
+      "expectedOutput": "Hi Ann\nHi Ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "Call greet twice with different names."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Square return",
+      "instructions": "Define `square(n)` that returns n * n. Print `square(6)`.",
+      "starterCode": "# define square, print square(6)\n",
+      "expectedOutput": "36",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Return n * n."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Subtract",
+      "instructions": "Define `sub(a, b)` that returns a - b. Print `sub(10, 3)`.",
+      "starterCode": "# define sub, print sub(10, 3)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "-"
+        ],
+        "message": "Return a - b."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Store the result",
+      "instructions": "Define `add(a, b)` returning a + b. Store `add(2, 5)` in `result` and print result.",
+      "starterCode": "# define add, store result, print it\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "result"
+        ],
+        "message": "Store the returned value."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Two-parameter greeting",
+      "instructions": "Define `greet(greeting, name)` returning greeting + \", \" + name. Print `greet(\"Hi\", \"Sam\")`.",
+      "starterCode": "# two-parameter greeting\n",
+      "expectedOutput": "Hi, Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Join greeting and name."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Triple",
+      "instructions": "Define `triple(n)` returning n * 3. Print `triple(4)`.",
+      "starterCode": "# define triple, print triple(4)\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Return n * 3."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Bigger of two",
+      "instructions": "Define `bigger(a, b)` that returns the larger of a and b. Print `bigger(7, 3)`.",
+      "starterCode": "# define bigger(a, b)\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "if"
+        ],
+        "message": "Use an if to compare."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Make a label",
+      "instructions": "Define `make_label(name)` returning \"Hello \" + name + \"!\". Print `make_label(\"Maya\")`.",
+      "starterCode": "# define make_label\n",
+      "expectedOutput": "Hello Maya!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Build and return the text."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: is_even",
+      "instructions": "Define `is_even(n)` returning True/False. Print `is_even(4)` then `is_even(7)` (two lines).",
+      "starterCode": "# define is_even, test 4 and 7\n",
+      "expectedOutput": "True\nFalse",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "%"
+        ],
+        "message": "Return n % 2 == 0."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: cube",
+      "instructions": "Define `cube(n)` returning n * n * n. Print `cube(3)`.",
+      "starterCode": "# define cube, print cube(3)\n",
+      "expectedOutput": "27",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Return n * n * n."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: greet many",
+      "instructions": "Define `greet(name)` that prints `Welcome ` + name. Call it for `\"A\"`, `\"B\"`, `\"C\"`.",
+      "starterCode": "# define greet, call for A, B, C\n",
+      "expectedOutput": "Welcome A\nWelcome B\nWelcome C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "Call greet three times."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: perimeter",
+      "instructions": "Define `perimeter(w, h)` returning 2 * (w + h). Print `perimeter(3, 5)`.",
+      "starterCode": "# define perimeter\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Return 2 * (w + h)."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: shout",
+      "instructions": "Define `shout(word)` returning word.upper(). Print `shout(\"hi\")`.",
+      "starterCode": "# define shout\n",
+      "expectedOutput": "HI",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "upper"
+        ],
+        "message": "Return word.upper()."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: add three",
+      "instructions": "Define `add3(a, b, c)` returning a + b + c. Print `add3(2, 3, 4)`.",
+      "starterCode": "# define add3\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "+"
+        ],
+        "message": "Return a + b + c."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

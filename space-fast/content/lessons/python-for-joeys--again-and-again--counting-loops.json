@@ -1,0 +1,76 @@
+{
+  "uid": "zr_8d71b85f3fdefd110826",
+  "moduleId": "zr_1df280a908e857fc6517",
+  "title": "Counting with loops 🔢",
+  "slug": "python-for-joeys/again-and-again/counting-loops",
+  "content": "# 🔢 Loops can count!\n\n`range(1, 6)` counts **1, 2, 3, 4, 5**. Print `i` to see each number!",
+  "starterCode": "",
+  "coachTip": "range(1, 6) gives 1, 2, 3, 4, 5. Print i to show each one. 🦘",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Count to five",
+      "instructions": "Use a loop to print the numbers **1 2 3 4 5** (each on its own line).\n\n```python\nfor i in range(1, 6):\n    print(i)\n```\n\n**Python should show:**\n```\n1\n2\n3\n4\n5\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "for i in range(1, 6):  then  print(i)",
+      "codeCheck": {
+        "include": [
+          "range"
+        ],
+        "message": "Use `range` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Count to three",
+      "instructions": "Use a loop to print **1 2 3** (each on its own line).\n\n**Python should show:**\n```\n1\n2\n3\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "for i in range(1, 4):  then  print(i)",
+      "codeCheck": {
+        "include": [
+          "range"
+        ],
+        "message": "Use `range` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count to ten",
+      "instructions": "Use a loop to print the numbers **1 to 10** (each on its own line).\n\n**Python should show:**\n```\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+      "hint": "for i in range(1, 11):  then  print(i)",
+      "codeCheck": {
+        "include": [
+          "range"
+        ],
+        "message": "Use `range` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Numbered hops",
+      "instructions": "Use a loop to print **Hop 1**, **Hop 2**, **Hop 3** (each on its own line).\n\n```python\nfor i in range(1, 4):\n    print(f\"Hop {i}\")\n```\n\n**Python should show:**\n```\nHop 1\nHop 2\nHop 3\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hop 1\nHop 2\nHop 3",
+      "hint": "for i in range(1, 4):  then  print(f\"Hop {i}\")",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

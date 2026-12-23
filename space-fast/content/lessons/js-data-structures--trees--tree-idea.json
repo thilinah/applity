@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b6aa7b8cb804bdefc400",
+  "moduleId": "zr_1aac80743c63492acaf7",
+  "title": "The tree idea",
+  "slug": "js-data-structures/trees/tree-idea",
+  "content": "# 🌳 Trees — branching data\n\nSo far our structures have been **linear** — one item after another. But lots of real data isn't linear:\n\n- 📁 **Folders on your computer**: each folder can contain other folders, which contain other folders…\n- 🧬 **A family tree**: each person can have multiple children.\n- 🏢 **An organization chart**: each manager has people reporting to them.\n- 🏆 **A tournament bracket**: each match has two earlier matches feeding into it.\n\nThat branching shape is called a **tree**. The terms:\n\n- 🌱 **Root** — the top node (e.g. the top folder)\n- 🪵 **Parent / child** — a node and the ones directly below it\n- 🍂 **Leaf** — a node with no children\n\nIn JavaScript we can build a tree with nested **objects and arrays**.\n",
+  "starterCode": "",
+  "coachTip": "Trees branch out 🌳 — folders, family trees, tournament brackets. Root at the top, leaves at the bottom. We'll build one!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A tiny tree as an object",
+      "instructions": "A folder with two files inside.",
+      "starterCode": "const folder = {\n  name: \"Music\",\n  children: [\"song1.mp3\", \"song2.mp3\"]\n};\nconsole.log(folder.name);\nconsole.log(JSON.stringify(folder.children));\n",
+      "expectedOutput": "Music\n[\"song1.mp3\",\"song2.mp3\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A folder inside a folder",
+      "instructions": "Nest an object inside the `children` array — that's a sub-folder.",
+      "starterCode": "const pictures = {\n  name: \"Pictures\",\n  children: [\n    \"selfie.jpg\",\n    { name: \"Holiday\", children: [\"beach.jpg\", \"sunset.jpg\"] }\n  ]\n};\nconsole.log(pictures.children[1].name);\n",
+      "expectedOutput": "Holiday",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "How many top-level items?",
+      "instructions": "Count the items directly inside the root folder.",
+      "starterCode": "const pictures = {\n  name: \"Pictures\",\n  children: [\"selfie.jpg\", { name: \"Holiday\", children: [] }, \"cat.jpg\"]\n};\n// print the number of items in pictures.children\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reach a deep file",
+      "instructions": "Print the path to the second beach photo.",
+      "starterCode": "const tree = {\n  name: \"root\",\n  children: [\n    { name: \"Holiday\", children: [\n      { name: \"Beach\", children: [\"wave.jpg\", \"sunset.jpg\"] }\n    ]}\n  ]\n};\nconsole.log(tree.children[0].children[0].children[1]);\n",
+      "expectedOutput": "sunset.jpg",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

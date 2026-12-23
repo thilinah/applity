@@ -1,0 +1,352 @@
+{
+  "uid": "zr_b1530396be35884c142f",
+  "moduleId": "zr_b95fd7a525ea453f2480",
+  "title": "Nested Loops",
+  "slug": "python-adventures-kids/loops-2/nested-loops",
+  "content": "# 🪆 Nested Loops — A loop inside a loop\n\n## 🗓️ The grid pattern\n\nA nested loop is exactly what it sounds like: a loop **inside** another loop. They're how you walk through grids: a chessboard, a calendar, a multiplication table, the seats in a cinema.\n\n```python\nfor row in range(1, 4):\n    for col in range(1, 4):\n        print(row, col)\n```\n\nOutput:\n```\n1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n3 1\n3 2\n3 3\n```\n\nThe **outer loop** picks the row. For each row, the **inner loop** runs all the way through the columns. So 3 rows × 3 columns = **9 lines** total.\n\n---\n\n## 🧮 Multiplication table\n\nThe most famous nested-loop example:\n\n```python\nfor a in range(1, 6):\n    for b in range(1, 6):\n        print(a * b, end=\"\\t\")\n    print()\n```\n\nThat prints a 5×5 multiplication table:\n\n```\n1   2   3   4   5\n2   4   6   8   10\n3   6   9   12  15\n4   8   12  16  20\n5   10  15  20  25\n```\n\nA couple of things to notice:\n\n- `end=\"\\t\"` makes `print` use a **tab** instead of a newline, so the numbers line up.\n- The lonely `print()` after the inner loop adds a newline at the end of each row.\n\n---\n\n## 🏗️ Picture-style nested loops\n\nWant to draw a triangle? Use the outer loop for rows and `*` count = row number.\n\n```python\nfor i in range(1, 6):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\n```\n\nOutput:\n```\n*\n**\n***\n****\n*****\n```\n\nThe inner loop's range depends on the outer loop's variable `i`. That's where nested loops shine — the inner depends on the outer.\n\n---\n\n## ⚠️ Watch the cost — they multiply!\n\nIf the outer loop runs 100 times and the inner runs 100 times, the inside runs **100 × 100 = 10,000 times**. That's still fast on a computer, but if both are a million, that's a *trillion* operations. 😬\n\n**Rule of thumb:** nested loops are fine for small things (grids, tables, the squares of a chessboard). Be careful with huge data.\n\n---\n\n## 🐛 The classic bug — reusing variable names\n\n```python\n# 🚫 Bug: outer and inner both called `i`\nfor i in range(3):\n    for i in range(2):\n        print(i)\n    print(\"outer i =\", i)\n```\n\nThe inner loop **overwrites** the outer `i`. By the time you reach `print(\"outer i =\", i)`, `i` is 1 (from the inner loop), not what you expected.\n\n**Fix:** use different names. `i` for outer, `j` for inner is a tradition.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪆 Build a small grid with two for loops.\n- ✖️ Make a multiplication table.\n- 🔺 Draw simple shapes with stars or hashes.\n- 🚀 Final step: count pairs that satisfy a rule. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "A loop inside a loop = grids 🪆. Outer picks rows, inner picks columns. Use different counter names (`i` outer, `j` inner) to avoid silly bugs.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pairs",
+      "instructions": "Use nested loops: `for i in range(1, 3)`, `for j in range(1, 3)`, print `i, j`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1 1\n1 2\n2 1\n2 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Put one for loop inside another."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Block of stars",
+      "instructions": "Print 3 rows of 4 stars by printing `\"*\" * 4` three times in a loop.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "****\n****\n****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Loop 3 times printing 4 stars."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Triangle",
+      "instructions": "For `i` in `range(1, 5)`, print `\"#\" * i`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "#\n##\n###\n####",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Print \"#\" * i."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count inner runs",
+      "instructions": "Use nested loops over `range(3)` and `range(2)`, adding 1 to `count` (start 0) each inner pass. Print count.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "3 * 2 inner passes."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Grid of sums",
+      "instructions": "For `i` in `range(2)`, for `j` in `range(2)`, print `i + j`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "0\n1\n1\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Print i + j in the inner loop."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Square of X",
+      "instructions": "Use nested loops to print a 4x4 block of `X`. Build each row as a string, then print it.",
+      "starterCode": "# print a 4x4 block of X\n",
+      "expectedOutput": "XXXX\nXXXX\nXXXX\nXXXX",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "line"
+        ],
+        "message": "Inner loop builds the row."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Coordinates",
+      "instructions": "For `x` in `range(1, 3)`, for `y` in `range(1, 3)`, print `x,y` like `1,1` (use `sep=\",\"`).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1,1\n1,2\n2,1\n2,2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "sep"
+        ],
+        "message": "Use sep=\",\" in print."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Product pairs",
+      "instructions": "For `i` in `range(1, 3)`, for `j` in `range(1, 3)`, print `i * j`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n2\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Print i * j."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Rows of 123",
+      "instructions": "For `i` in `range(1, 4)`, build a row of `123` in an inner loop, then print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "123\n123\n123",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "row"
+        ],
+        "message": "Inner loop builds \"123\"."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Diagonal",
+      "instructions": "For `i` in `range(1, 4)`, print `\" \" * (i - 1) + \"*\"` (a diagonal of stars).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "*\n *\n  *",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Add leading spaces before the star."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Products grid",
+      "instructions": "For `i` in `range(1, 4)`, print `i*1, i*2, i*3` using `print(i * 1, i * 2, i * 3)`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1 2 3\n2 4 6\n3 6 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "One print per row."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Count i<j pairs",
+      "instructions": "Nested loops over `range(3)`; count pairs where i<j; print the count.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "<"
+        ],
+        "message": "Count pairs with i < j."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Sum of a grid",
+      "instructions": "Nested loops `i` in `range(1, 3)`, `j` in `range(1, 3)`; add `i * j` to `total` (start 0); print total.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "total",
+          "*"
+        ],
+        "message": "Accumulate i * j."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Repeat a word",
+      "instructions": "For `i` in `range(2)`, for `j` in `range(3)`, print `hi` (6 times total).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "hi\nhi\nhi\nhi\nhi\nhi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "2 * 3 = 6 prints."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: 4x4 square",
+      "instructions": "Use nested loops to print a 4x4 square of `X`. Build each row, then print it.",
+      "starterCode": "# 4x4 block of X\n",
+      "expectedOutput": "XXXX\nXXXX\nXXXX\nXXXX",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "line"
+        ],
+        "message": "Inner loop builds each row."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: number triangle",
+      "instructions": "For `i` in `range(1, 6)`, build a row of `1..i` separated by spaces (strip the trailing space) and print it.",
+      "starterCode": "for i in range(1, 6):\n    row = \"\"\n    \n",
+      "expectedOutput": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "strip"
+        ],
+        "message": "Inner loop runs 1..i."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: products grid",
+      "instructions": "Print rows for `i` in `1..3`, each row `i*1, i*2, i*3` using `print(i*1, i*2, i*3)`.",
+      "starterCode": "# 3x3 products grid\n",
+      "expectedOutput": "1 2 3\n2 4 6\n3 6 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "One print per row."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: star triangle",
+      "instructions": "For `i` in `1..4`, print `\"*\" * i`.",
+      "starterCode": "# growing star triangle\n",
+      "expectedOutput": "*\n**\n***\n****",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Print \"*\" * i."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: count combos",
+      "instructions": "Use nested loops over `range(2)` and `range(3)` to count all combinations, then print the count.",
+      "starterCode": "count = 0\n# count all combinations\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "count"
+        ],
+        "message": "2 * 3 combinations."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: addition grid",
+      "instructions": "For `i` in `1..3`, for `j` in `1..3`, print `i + j` (each on its own line).",
+      "starterCode": "# print i + j for all pairs\n",
+      "expectedOutput": "2\n3\n4\n3\n4\n5\n4\n5\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+"
+        ],
+        "message": "Print i + j inside the inner loop."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

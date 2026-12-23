@@ -1,0 +1,93 @@
+{
+  "uid": "zr_9d50482f9acd3dccc90c",
+  "moduleId": null,
+  "title": "Flatten one level (JS)",
+  "slug": "standalone/a12-js-flatten",
+  "description": "Given an array of arrays, return one flat array of the items in order.\n\n**Examples:**\n- `flatten([[1,2],[3]]) → [1,2,3]`\n\n_Implement the function `flatten` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function flatten(lists) {\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [],
+          []
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "maxScore": 44,
+  "sortOrder": 75,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "flatten",
+  "visibleTestCount": 3,
+  "topic": "arrays"
+}

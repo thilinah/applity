@@ -1,0 +1,9 @@
+{
+  "uid": "zr_b396755c7c14872b3192",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 1: Strings",
+  "slug": "php-common-functions/strings",
+  "description": "Text is everywhere — names, messages, file paths. Master the everyday PHP string functions.",
+  "quickReference": "# 🔤 Strings — Quick Reference\n\n```php\nstrlen($s), \"$name is $age\", \"a\" . \"b\", str_repeat(\"ab\", 3)\n$s[0], $s[-1], substr($s, 2, 3)\nstrtolower($s), strtoupper($s), ucwords($s), trim($s)\nstr_replace(a, b, $s), str_contains($s, x), strpos($s, x)\nexplode(\",\", $s), implode(\"-\", $arr)\nstr_starts_with($s, p), str_ends_with($s, q)\n```",
+  "sortOrder": 1
+}

@@ -1,0 +1,63 @@
+{
+  "uid": "zr_0264b6db7928f335fedb",
+  "challengeId": "zr_58c8010250e5485757ac",
+  "title": "Zero up to n−1",
+  "slug": "standalone/a9-count-up/training",
+  "language": "python",
+  "description": "Return a list of the numbers from 0 up to `n − 1`. e.g. `zeroTo(4)` → `[0, 1, 2, 3]`.",
+  "intro": "The challenge counts **1..n**. Here's **0..n-1**. 👇",
+  "summary": "**The idea:** build a list by looping a counter.\n\n1. Start an empty list.\n2. Append each index from 0 to n−1.\n3. Return it.\n\nShift the loop's bounds to start at 1 and include n.",
+  "segments": [
+    {
+      "code": "def zeroTo(n):",
+      "explanation": "Defines `zeroTo`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "zeroTo",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "[0, 1, 2, 3]"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty list"
+      }
+    },
+    {
+      "code": "    for i in range(n):\n        result.append(i)",
+      "explanation": "`range(n)` gives 0 … n-1; collect each.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "label": "0 up to n-1"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[0, 1, 2, 3]",
+        "title": "0..n-1"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

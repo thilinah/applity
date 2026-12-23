@@ -1,0 +1,53 @@
+{
+  "uid": "zr_3e0636edc8cc29308b2d",
+  "moduleId": null,
+  "title": "Repeat a string",
+  "slug": "standalone/a9-repeat-string",
+  "description": "Return `s` repeated `n` times.\n\n**Examples:**\n- `repeat(\"ab\", 3) → \"ababab\"`\n\n_Implement the function `repeat` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def repeat(s, n):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "ab",
+        3
+      ],
+      "expected": "ababab"
+    },
+    {
+      "args": [
+        "x",
+        5
+      ],
+      "expected": "xxxxx"
+    },
+    {
+      "args": [
+        "cat",
+        0
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "",
+        10
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "ha",
+        1
+      ],
+      "expected": "ha"
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 37,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "repeat",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "zr_d949cd1ad1313627b85b",
+  "challengeId": "zr_2e0c9e8a278e729b2410",
+  "title": "In the first list only",
+  "slug": "standalone/a11-intersection/training",
+  "language": "python",
+  "description": "Return the sorted values that appear in `a` but not in `b` (no duplicates). e.g. `onlyInFirst([1,2,3], [2,3,4])` → `[1]`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** **set operations** compare two collections.\n\n1. Treat each list as a set.\n2. Keep the values in the first that are NOT in the second (a difference).\n3. Sort the result.\n\nThe diagram shows the difference. For values that appear in **both** lists, use the intersection (`set(a) & set(b)`) instead.",
+  "segments": [
+    {
+      "code": "def onlyInFirst(a, b):",
+      "explanation": "Defines the function, taking two lists.",
+      "visual": {
+        "kind": "function",
+        "name": "onlyInFirst",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "[1, 2, 3]",
+            "type": "list"
+          },
+          {
+            "name": "b",
+            "shape": "[2, 3, 4]",
+            "type": "list"
+          }
+        ],
+        "output": "sorted list"
+      }
+    },
+    {
+      "code": "    result = set(a) - set(b)",
+      "explanation": "Values in `a` but not in `b`.",
+      "visual": {
+        "kind": "transform",
+        "from": "set(a) − set(b)",
+        "to": "{1}",
+        "label": "difference"
+      }
+    },
+    {
+      "code": "    return sorted(result)",
+      "explanation": "Sort and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "{1}",
+        "to": "[1]",
+        "title": "sorted"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

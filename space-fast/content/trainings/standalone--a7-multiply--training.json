@@ -1,0 +1,49 @@
+{
+  "uid": "zr_91b47c974bd42dba08df",
+  "challengeId": "zr_bfd8c917e2270b173325",
+  "title": "Multiply three",
+  "slug": "standalone/a7-multiply/training",
+  "language": "python",
+  "description": "Return `a × b × c`. e.g. `multiplyThree(2, 3, 4)` → `24`.",
+  "intro": "The challenge multiplies **two** numbers. Here's **three**. 👇",
+  "summary": "**The idea:** one expression, returned.\n\n1. Return a × b × c.\n\nTwo inputs make the plain multiply.",
+  "segments": [
+    {
+      "code": "def multiplyThree(a, b, c):",
+      "explanation": "Defines the function, taking three numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "multiplyThree",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "2",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "c",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "a × b × c"
+      }
+    },
+    {
+      "code": "    return a * b * c",
+      "explanation": "Multiply all three and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "a × b × c",
+        "to": "24",
+        "label": "product"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

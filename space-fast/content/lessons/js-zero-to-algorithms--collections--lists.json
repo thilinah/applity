@@ -1,0 +1,354 @@
+{
+  "uid": "zr_4a4be7990785236e324d",
+  "moduleId": "zr_602f3b292e4ba93f18c3",
+  "title": "Arrays",
+  "slug": "js-zero-to-algorithms/collections/lists",
+  "content": "# 📋 Arrays — A box that holds many things\n\n## 🎒 A backpack of values\n\nIn JavaScript, a list of things is called an **array**. One variable, many values, in order:\n\n```javascript\nconst fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits);          // ['apple', 'banana', 'cherry']\nconsole.log(fruits[0]);       // apple\nconsole.log(fruits[1]);       // banana\nconsole.log(fruits.length);   // 3\n```\n\nArrays use **square brackets** and commas. Items can be any type:\n\n```javascript\nconst mixed = [\"Sam\", 12, true, 3.14];\n```\n\n---\n\n## 🔢 Index, slice — same as strings\n\n| You write | Result |\n|---|---|\n| `fruits[0]`  | `\"apple\"` |\n| `fruits.at(-1)` | `\"cherry\"` |\n| `fruits.slice(0, 2)` | `[\"apple\", \"banana\"]` |\n\n---\n\n## ✍️ Changing items — arrays are mutable\n\n```javascript\nconst fruits = [\"apple\", \"banana\", \"cherry\"];\nfruits[1] = \"kiwi\";\nconsole.log(fruits);    // ['apple', 'kiwi', 'cherry']\n```\n\n> 🤔 **Notice we used `const` but still changed items.** `const` locks the *variable* (can't reassign `fruits` to a different array). It does NOT lock what's *inside* the array. The contents are still mutable.\n\n---\n\n## ➕ Add and remove\n\n| Method | What it does | Example |\n|---|---|---|\n| `.push(x)` | add to end | `fruits.push(\"plum\")` |\n| `.pop()` | remove and return last | `const last = fruits.pop()` |\n| `.unshift(x)` | add to start | `fruits.unshift(\"fig\")` |\n| `.shift()` | remove and return first | `const first = fruits.shift()` |\n| `.splice(i, 1)` | remove 1 at index i | `fruits.splice(2, 1)` |\n\n```javascript\nconst shopping = [];\nshopping.push(\"bread\");\nshopping.push(\"milk\");\nshopping.push(\"eggs\");\nconsole.log(shopping);     // ['bread', 'milk', 'eggs']\nshopping.pop();\nconsole.log(shopping);     // ['bread', 'milk']\n```\n\n---\n\n## 🔁 Looping — `for...of`\n\n```javascript\nconst fruits = [\"apple\", \"banana\", \"cherry\"];\nfor (const f of fruits) {\n    console.log(`${f} is yummy 🍓`);\n}\n```\n\nOutput:\n```\napple is yummy 🍓\nbanana is yummy 🍓\ncherry is yummy 🍓\n```\n\nCombine with accumulator:\n\n```javascript\nconst prices = [3, 4, 2, 6, 1];\nlet total = 0;\nfor (const p of prices) {\n    total += p;\n}\nconsole.log(total);    // 16\n```\n\n---\n\n## 🧮 Built-in helpers\n\n| What | How | Example |\n|---|---|---|\n| length | `.length` | `prices.length` → 5 |\n| biggest | `Math.max(...arr)` | `Math.max(...prices)` → 6 |\n| smallest | `Math.min(...arr)` | `Math.min(...prices)` → 1 |\n| sum (with reduce) | `.reduce((s, x) => s + x, 0)` | → 16 |\n| sort copy | `[...arr].sort()` | sorted copy |\n| includes | `.includes(x)` | `prices.includes(3)` → true |\n\n> ⚠️ `arr.sort()` sorts numbers as **strings** by default (so `[10, 2, 1]` becomes `[1, 10, 2]`). For numeric sort, do `arr.sort((a, b) => a - b)`.\n\n---\n\n## ⚠️ Arrays are shared — watch out!\n\nWhen you assign an array, you don't get a copy; you get a **second name for the same array**:\n\n```javascript\nconst a = [1, 2, 3];\nconst b = a;\nb.push(4);\nconsole.log(a);    // [1, 2, 3, 4]  😲\nconsole.log(b);    // [1, 2, 3, 4]\n```\n\nTo get a real copy, use `[...a]` or `a.slice()`:\n\n```javascript\nconst c = [...a];      // copy\nc.push(5);\nconsole.log(a);        // [1, 2, 3, 4]   (unchanged)\nconsole.log(c);        // [1, 2, 3, 4, 5]\n```\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🎒 Make an array, read items.\n- ➕ Add and remove with `.push`/`.pop`.\n- 🔁 Loop and accumulate.\n- 🏆 Find highest, lowest, average.\n- 🚀 Final step: process a list of scores. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Arrays are one variable holding many values 📋. Indexes start at 0; `.push` adds to the end, `.pop` removes. Loop with `for (const x of arr)`.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Show a list",
+      "instructions": "Create `let nums = [10, 20, 30];` and log it joined by `, ` using `.join()`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10, 20, 30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "join"
+        ],
+        "message": "Use nums.join(\", \")."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "First item",
+      "instructions": "Create `let nums = [10, 20, 30];`. Log `nums[0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Use nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Last item",
+      "instructions": "Create `let nums = [10, 20, 30];`. Log the last item with `nums.at(-1)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "at(-1)"
+        ],
+        "message": "Use nums.at(-1)."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Length",
+      "instructions": "Create `let nums = [4, 8, 15, 16];`. Log `nums.length`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "length"
+        ],
+        "message": "Use nums.length."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Append",
+      "instructions": "Create `let items = [\"a\"];`. Append `\"b\"` with `items.push(\"b\")`, then log it joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a, b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push"
+        ],
+        "message": "Use items.push(\"b\")."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Loop and print",
+      "instructions": "Loop over `[1, 2, 3]` with `for...of` and log each item.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "for (const x of the list)."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Loop and square",
+      "instructions": "Loop over `[1, 2, 3]` and log each item squared.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n4\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "*"
+        ],
+        "message": "Log x * x."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Membership",
+      "instructions": "Create `let inv = [\"sword\", \"shield\"];`. Log `inv.includes(\"shield\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "includes"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use includes."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Change an item",
+      "instructions": "Create `let nums = [1, 2, 3];`. Set `nums[0] = 99;`, then log it joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "99, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Assign to nums[0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum with reduce-free loop",
+      "instructions": "Create `let nums = [3, 7, 2];`. Sum with a loop and log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "message": "Accumulate with a loop."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sort",
+      "instructions": "Create `let nums = [3, 1, 2];`. Sort numerically with `nums.sort((a, b) => a - b)`, then log joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "Sort with a compare function."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Max and min",
+      "instructions": "Create `let nums = [4, 9, 2];`. Log `Math.max(...nums)` then `Math.min(...nums)` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "9\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.max",
+          "Math.min"
+        ],
+        "message": "Spread the array into Math.max/min."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Slice a list",
+      "instructions": "Create `let nums = [10, 20, 30, 40];`. Log `nums.slice(1, 3)` joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "20, 30",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "slice"
+        ],
+        "message": "Use nums.slice(1, 3)."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Count the a's",
+      "instructions": "Create `let letters = [\"a\", \"b\", \"a\", \"c\", \"a\"];`. Count the `\"a\"` items with a loop and log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "message": "Count matches in a loop."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: biggest without max",
+      "instructions": "`let nums = [4, 9, 2, 7];`. Find the biggest with a loop (no `Math.max`) and log it.",
+      "starterCode": "let nums = [4, 9, 2, 7];\n// log the largest (no Math.max)\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          ">"
+        ],
+        "exclude": [
+          "Math.max"
+        ],
+        "message": "Track the biggest in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: sum a list",
+      "instructions": "`let nums = [3, 7, 2, 8];`. Add them with a loop (no `reduce`) and log the total.",
+      "starterCode": "let nums = [3, 7, 2, 8];\nlet total = 0;\n// log the total (no reduce)\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "+="
+        ],
+        "exclude": [
+          "reduce"
+        ],
+        "message": "Accumulate in a loop."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: build a list",
+      "instructions": "Create `let squares = [];`. Push `i * i` for `i` from 1 to 4. Log it joined by `, `.",
+      "starterCode": "let squares = [];\n// push squares of 1..4\n",
+      "expectedOutput": "1, 4, 9, 16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "for"
+        ],
+        "message": "Push i * i each pass."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: only evens",
+      "instructions": "`let nums = [1, 2, 3, 4, 5, 6];`. Log each even number on its own line.",
+      "starterCode": "let nums = [1, 2, 3, 4, 5, 6];\n// print only the evens\n",
+      "expectedOutput": "2\n4\n6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "%"
+        ],
+        "message": "Log when n % 2 === 0."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: count big",
+      "instructions": "`let nums = [4, 11, 7, 20, 3];`. Count how many are greater than 5 and log the count.",
+      "starterCode": "let nums = [4, 11, 7, 20, 3];\nlet count = 0;\n// count values > 5\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          ">"
+        ],
+        "message": "Count with a loop and an if."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: shopping list",
+      "instructions": "Start `let cart = [\"milk\"];`. Push `\"eggs\"` and `\"bread\"`. Log the count, then the list joined by `, ` (two lines).",
+      "starterCode": "let cart = [\"milk\"];\n// add eggs and bread, log count then list\n",
+      "expectedOutput": "3\nmilk, eggs, bread",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "push",
+          "length"
+        ],
+        "message": "Push both, then log length and the list."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

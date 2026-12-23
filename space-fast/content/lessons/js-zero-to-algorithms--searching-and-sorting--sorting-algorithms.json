@@ -1,0 +1,348 @@
+{
+  "uid": "zr_8c54675873412c0d490b",
+  "moduleId": "zr_13b8765c5e7e49df9300",
+  "title": "Sorting Algorithms",
+  "slug": "js-zero-to-algorithms/searching-and-sorting/sorting-algorithms",
+  "content": "# 🔢 Sorting Algorithms — Putting things in order\n\n## 🎴 Why we sort\n\nSorting orders names, ranks scores, lines up dates. Lots of recipes. We'll meet three classics.\n\nBut first, the easy way:\n\n```javascript\nconst nums = [4, 1, 3, 2, 5];\nnums.sort((a, b) => a - b);\nconsole.log(nums);    // [1, 2, 3, 4, 5]\n```\n\n> ⚠️ **`sort()` alone sorts as strings!** `[10, 2, 1].sort()` gives `[1, 10, 2]` 😬 because it compares \"10\" vs \"2\" as text. Always pass a compare function for numbers: `(a, b) => a - b`.\n\nTo get a sorted **copy** without changing the original:\n\n```javascript\nconst nums = [4, 1, 3, 2, 5];\nconst sorted = [...nums].sort((a, b) => a - b);\n```\n\nSo why learn the algorithms? Because they teach you to *think* about ordering, and they're a coding rite of passage. 🏆\n\n---\n\n## 🫧 Bubble Sort — the \"swap-the-pair\" recipe\n\n**Idea:** walk the list. If two neighbours are in the wrong order, swap. Repeat until no swaps. Big numbers bubble right.\n\n```javascript\nfunction bubbleSort(items) {\n    const arr = [...items];\n    const n = arr.length;\n    for (let i = 0; i < n; i++) {\n        for (let j = 0; j < n - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];\n            }\n        }\n    }\n    return arr;\n}\n\nconsole.log(bubbleSort([5, 2, 4, 1, 3]));    // [1, 2, 3, 4, 5]\n```\n\nThe line `[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]` is a **destructuring swap** — JS's elegant one-liner.\n\n> 🫧 **Easy to understand, slow on big lists.** Bubble sort is everyone's first sort algorithm.\n\n---\n\n## 🎯 Selection Sort — find smallest, move it\n\n**Idea:** find the smallest, swap to position 0. Then smallest of the rest, swap to position 1. Repeat.\n\n```javascript\nfunction selectionSort(items) {\n    const arr = [...items];\n    const n = arr.length;\n    for (let i = 0; i < n; i++) {\n        let smallest = i;\n        for (let j = i + 1; j < n; j++) {\n            if (arr[j] < arr[smallest]) {\n                smallest = j;\n            }\n        }\n        [arr[i], arr[smallest]] = [arr[smallest], arr[i]];\n    }\n    return arr;\n}\n```\n\n---\n\n## ✋ Insertion Sort — the \"card-player\" recipe\n\nHow you sort cards in your hand. Take a card and slide it into the correct spot among the already-sorted cards on the left.\n\n```javascript\nfunction insertionSort(items) {\n    const arr = [...items];\n    for (let i = 1; i < arr.length; i++) {\n        const current = arr[i];\n        let j = i - 1;\n        while (j >= 0 && arr[j] > current) {\n            arr[j + 1] = arr[j];\n            j--;\n        }\n        arr[j + 1] = current;\n    }\n    return arr;\n}\n```\n\nInsertion sort is **fast for almost-sorted lists.**\n\n---\n\n## ⏱️ How they compare\n\n| Sort | Speed (rough) | Easy to read? |\n|---|---|---|\n| Bubble | slow (n²) | very easy |\n| Selection | slow (n²) | easy |\n| Insertion | fast for nearly-sorted (n² worst) | medium |\n| JS's built-in | fast (n log n) | uses a clever combo |\n\nFor 1,000 items, bubble does **a million** comparisons; JS's built-in does **~10,000**. Pros use the built-in.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🫧 Implement bubble sort.\n- 🎯 Implement selection sort.\n- ✋ Implement insertion sort.\n- ⚖️ Compare them on small lists.\n- 🚀 Final step: pick the right algorithm for a \"nearly-sorted\" list. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Sorting puts things in order 🔢. Bubble, selection, insertion — all simple, all slow on big lists. Real coders use the built-in; you're learning *why*.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write bubble sort",
+      "instructions": "Write `bubbleSort(values)` returning a new sorted array. Log `bubbleSort([5, 2, 8, 1])` joined by `, `.",
+      "starterCode": "// write bubbleSort, then log it joined by \", \"\n",
+      "expectedOutput": "1, 2, 5, 8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for"
+        ],
+        "message": "Swap adjacent out-of-order pairs with nested loops."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Use bubble sort",
+      "instructions": "Use the provided `bubbleSort` on `[9, 3, 7, 1, 5]`. Log the result joined by `, `.",
+      "starterCode": "function bubbleSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        for (let j = 0; j < n - 1 - i; j++) {\n            if (items[j] > items[j + 1]) {\n                let tmp = items[j];\n                items[j] = items[j + 1];\n                items[j + 1] = tmp;\n            }\n        }\n    }\n    return items;\n}\n\n// log bubbleSort([9, 3, 7, 1, 5]) joined by \", \"\n",
+      "expectedOutput": "1, 3, 5, 7, 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubbleSort"
+        ],
+        "message": "1, 3, 5, 7, 9."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Bubble sort again",
+      "instructions": "Use `bubbleSort` on `[3, 2, 1]`. Log the result joined by `, `.",
+      "starterCode": "function bubbleSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        for (let j = 0; j < n - 1 - i; j++) {\n            if (items[j] > items[j + 1]) {\n                let tmp = items[j];\n                items[j] = items[j + 1];\n                items[j + 1] = tmp;\n            }\n        }\n    }\n    return items;\n}\n\n// log bubbleSort([3, 2, 1])\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubbleSort"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Write selection sort",
+      "instructions": "Write `selectionSort(values)`. Log `selectionSort([5, 2, 8, 1])` joined by `, `.",
+      "starterCode": "// write selectionSort, then log it joined by \", \"\n",
+      "expectedOutput": "1, 2, 5, 8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for"
+        ],
+        "message": "Find the min index, then swap it into place."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Use selection sort",
+      "instructions": "Use the provided `selectionSort` on `[4, 1, 3, 2]`. Log the result joined by `, `.",
+      "starterCode": "function selectionSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        let min = i;\n        for (let j = i + 1; j < n; j++) {\n            if (items[j] < items[min]) {\n                min = j;\n            }\n        }\n        let tmp = items[i];\n        items[i] = items[min];\n        items[min] = tmp;\n    }\n    return items;\n}\n\n// log selectionSort([4, 1, 3, 2])\n",
+      "expectedOutput": "1, 2, 3, 4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "selectionSort"
+        ],
+        "message": "1, 2, 3, 4."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Write insertion sort",
+      "instructions": "Write `insertionSort(values)`. Log `insertionSort([5, 2, 8, 1])` joined by `, `.",
+      "starterCode": "// write insertionSort, then log it joined by \", \"\n",
+      "expectedOutput": "1, 2, 5, 8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "while"
+        ],
+        "message": "Shift bigger items right, then drop the key in."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Use insertion sort",
+      "instructions": "Use the provided `insertionSort` on `[10, 5, 8]`. Log the result joined by `, `.",
+      "starterCode": "function insertionSort(values) {\n    let items = values.slice();\n    for (let i = 1; i < items.length; i++) {\n        let key = items[i];\n        let j = i - 1;\n        while (j >= 0 && items[j] > key) {\n            items[j + 1] = items[j];\n            j--;\n        }\n        items[j + 1] = key;\n    }\n    return items;\n}\n\n// log insertionSort([10, 5, 8])\n",
+      "expectedOutput": "5, 8, 10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "insertionSort"
+        ],
+        "message": "5, 8, 10."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "One bubble pass swap",
+      "instructions": "`let items = [3, 1, 2];`. If items[0] > items[1], swap them. Log joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 3, 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Only the first two are compared."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Built-in sort",
+      "instructions": "`let a = [5, 2, 8, 1];`. Sort numerically with `a.sort((x, y) => x - y)`, then log joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1, 2, 5, 8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "Use a compare function for numbers."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sort descending",
+      "instructions": "`let a = [5, 2, 8, 1];`. Sort descending with `a.sort((x, y) => y - x)`, then log joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8, 5, 2, 1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "Use y - x for descending."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Min via loop",
+      "instructions": "Find the smallest value in `[4, 9, 2, 7]` with a loop (no `Math.min`) and log it.",
+      "starterCode": "let nums = [4, 9, 2, 7];\n// log the smallest (no Math.min)\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "<"
+        ],
+        "exclude": [
+          "Math.min"
+        ],
+        "message": "Track the smallest so far."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Bubble sort a pair",
+      "instructions": "Use `bubbleSort` on `[2, 1]`. Log the result joined by `, `.",
+      "starterCode": "function bubbleSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        for (let j = 0; j < n - 1 - i; j++) {\n            if (items[j] > items[j + 1]) {\n                let tmp = items[j];\n                items[j] = items[j + 1];\n                items[j + 1] = tmp;\n            }\n        }\n    }\n    return items;\n}\n\n// log bubbleSort([2, 1])\n",
+      "expectedOutput": "1, 2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubbleSort"
+        ],
+        "message": "1, 2."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Swap two indexes",
+      "instructions": "`let lst = [1, 2, 3, 4];`. Swap index 0 and 3, then log joined by `, `.",
+      "starterCode": "let lst = [1, 2, 3, 4];\n// swap index 0 and 3\n",
+      "expectedOutput": "4, 2, 3, 1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "lst[0]",
+          "lst[3]"
+        ],
+        "message": "4, 2, 3, 1."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Sort strings",
+      "instructions": "`let a = [\"banana\", \"apple\", \"cherry\"];`. Sort and log joined by `, `.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "apple, banana, cherry",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "Strings sort alphabetically."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: bubble sort a list",
+      "instructions": "Use `bubbleSort` on `[38, 27, 43, 3, 9]` and log joined by `, `.",
+      "starterCode": "// write bubbleSort, then sort [38, 27, 43, 3, 9]\n",
+      "expectedOutput": "3, 9, 27, 38, 43",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "for"
+        ],
+        "message": "3, 9, 27, 38, 43."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: selection sort a list",
+      "instructions": "Use `selectionSort` on `[64, 25, 12, 22, 11]` and log joined by `, `.",
+      "starterCode": "function selectionSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        let min = i;\n        for (let j = i + 1; j < n; j++) {\n            if (items[j] < items[min]) {\n                min = j;\n            }\n        }\n        let tmp = items[i];\n        items[i] = items[min];\n        items[min] = tmp;\n    }\n    return items;\n}\n\n// log selectionSort([64, 25, 12, 22, 11])\n",
+      "expectedOutput": "11, 12, 22, 25, 64",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "selectionSort"
+        ],
+        "message": "11, 12, 22, 25, 64."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: insertion sort a list",
+      "instructions": "Use `insertionSort` on `[9, 3, 7, 1, 5]` and log joined by `, `.",
+      "starterCode": "function insertionSort(values) {\n    let items = values.slice();\n    for (let i = 1; i < items.length; i++) {\n        let key = items[i];\n        let j = i - 1;\n        while (j >= 0 && items[j] > key) {\n            items[j + 1] = items[j];\n            j--;\n        }\n        items[j + 1] = key;\n    }\n    return items;\n}\n\n// log insertionSort([9, 3, 7, 1, 5])\n",
+      "expectedOutput": "1, 3, 5, 7, 9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "insertionSort"
+        ],
+        "message": "1, 3, 5, 7, 9."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: is it sorted?",
+      "instructions": "`let nums = [1, 2, 3, 5, 4];`. Log `true` if sorted ascending, else `false`. Compare each adjacent pair.",
+      "starterCode": "let nums = [1, 2, 3, 5, 4];\nlet isSorted = true;\n// check each adjacent pair\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if"
+        ],
+        "exclude": [
+          "true",
+          "false"
+        ],
+        "message": "Set the flag false if a pair is out of order."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: sort then smallest",
+      "instructions": "Sort `[5, 2, 8, 1]` and log the smallest value (the first after sorting).",
+      "starterCode": "// sort, then log the smallest\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "sort"
+        ],
+        "message": "sort then a[0]."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: bubble sort 3 numbers",
+      "instructions": "Use `bubbleSort` on `[3, 1, 2]` and log joined by `, `.",
+      "starterCode": "function bubbleSort(values) {\n    let items = values.slice();\n    let n = items.length;\n    for (let i = 0; i < n - 1; i++) {\n        for (let j = 0; j < n - 1 - i; j++) {\n            if (items[j] > items[j + 1]) {\n                let tmp = items[j];\n                items[j] = items[j + 1];\n                items[j + 1] = tmp;\n            }\n        }\n    }\n    return items;\n}\n\n// log bubbleSort([3, 1, 2])\n",
+      "expectedOutput": "1, 2, 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubbleSort"
+        ],
+        "message": "1, 2, 3."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "uid": "zr_7958b0cec01aad372e53",
+  "challengeId": "zr_d2b1a9bac63ae8792d07",
+  "title": "Count each letter",
+  "slug": "js-common-functions/objects/tally-the-words/training",
+  "language": "javascript",
+  "description": "Return a map of each letter in `word` → how many times it appears. e.g. `letterCounts(\"hello\")` → `{h:1, e:1, l:2, o:1}`.",
+  "intro": "The challenge tallies **words** in a list. Here's the same counting trick on the **letters** of a string. 👇",
+  "summary": "**The idea:** **tally** items into a map of thing → count.\n\n1. Start an empty map.\n2. For each item, add 1 to its count (starting from 0 if new).\n3. Return the map.\n\nThe diagram shows the running tally. The same loop tallies words in a list instead of letters in a string.",
+  "segments": [
+    {
+      "code": "function letterCounts(word) {",
+      "explanation": "Defines the function, taking a `word`.",
+      "visual": {
+        "kind": "function",
+        "name": "letterCounts",
+        "inputs": [
+          {
+            "name": "word",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "a count map"
+      }
+    },
+    {
+      "code": "  const counts = {};",
+      "explanation": "Start an empty map of letter → count.",
+      "visual": {
+        "kind": "transform",
+        "from": "counts",
+        "to": "{ }",
+        "title": "empty map"
+      }
+    },
+    {
+      "code": "  for (const ch of word) {\n    counts[ch] = (counts[ch] || 0) + 1;\n  }",
+      "explanation": "For each letter, add 1 to its count (starting from 0 if unseen).",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "h",
+          "e",
+          "l",
+          "l",
+          "o"
+        ],
+        "highlight": [
+          2,
+          3
+        ],
+        "counter": "l appears twice"
+      }
+    },
+    {
+      "code": "  return counts;\n}",
+      "explanation": "Return the map of counts.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hello\"",
+        "to": "{h:1, e:1, l:2, o:1}",
+        "title": "counted"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

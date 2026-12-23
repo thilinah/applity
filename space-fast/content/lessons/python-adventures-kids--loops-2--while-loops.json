@@ -1,0 +1,352 @@
+{
+  "uid": "zr_064e5fabd8d1b6ef574a",
+  "moduleId": "zr_b95fd7a525ea453f2480",
+  "title": "while Loops",
+  "slug": "python-adventures-kids/loops-2/while-loops",
+  "content": "# 🔄 while Loops — Loop until something changes\n\n## 🍪 The \"keep going until done\" idea\n\nA `for` loop is great when you know *how many times* to repeat. But what if you don't?\n\nExample: *\"Keep asking for a password until the user types the right one.\"* You have no idea how many tries that will take. The right tool is a **`while` loop**.\n\n```python\ncount = 0\nwhile count < 5:\n    print(\"hi\")\n    count += 1\n```\n\nRead it as English: *\"While count is less than 5, do this.\"* Each time the loop runs, Python re-checks the condition. The moment it's False, the loop ends.\n\nOutput:\n```\nhi\nhi\nhi\nhi\nhi\n```\n\n---\n\n## 🪜 The 3-step pattern\n\nAlmost every `while` loop follows this rhythm:\n\n1. **Start** — set up a variable before the loop.\n2. **Check** — `while condition:` is the question Python asks each round.\n3. **Change** — inside the loop, do something that gets you closer to the end.\n\nIf you forget step 3 (the change), the loop never ends — a bug called an **infinite loop**. 💥\n\n```python\n# 🚫 Don't run this! It'll loop forever.\ncount = 0\nwhile count < 5:\n    print(\"hi\")\n    # forgot: count += 1\n```\n\nIf you accidentally run an infinite loop, press the Stop button. No harm done.\n\n---\n\n## 🔻 Counting down\n\n`while` is perfect for countdowns:\n\n```python\nn = 5\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Lift off! 🚀\")\n```\n\nOutput:\n```\n5\n4\n3\n2\n1\nLift off! 🚀\n```\n\nWalk through it: `n` starts at 5. The condition `5 > 0` is True → print 5, then `n` becomes 4. `4 > 0` True → print 4, n=3. … When `n` hits 0, `0 > 0` is False, loop ends.\n\n---\n\n## 🔁 `for` vs `while` — when to use which\n\n| Use `for` when… | Use `while` when… |\n|---|---|\n| you know how many times | you don't — it depends on something |\n| you're going through a list, a range, a string | you're waiting for something to change |\n| risk of infinite loop is **near zero** | risk is real — always plan the \"change\" step |\n\nA handy mental rule:\n\n- *\"Count to 10\"* → `for`\n- *\"Until I win\"* → `while`\n\n---\n\n## 🪝 The \"doubling until\" pattern\n\nA classic `while` example: how many times can you double 1 before it passes 1000?\n\n```python\nn = 1\nsteps = 0\nwhile n < 1000:\n    n *= 2\n    steps += 1\nprint(steps)    # 10\n```\n\nWalk through (`n` doubles each step): 1 → 2 → 4 → 8 → 16 → 32 → 64 → 128 → 256 → 512 → 1024. That's **10 doublings** to exceed 1000. (1024 is 2¹⁰, remember?)\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔄 Write a basic count-up and count-down loop.\n- 🚫 Practise avoiding infinite loops.\n- 🔢 Use `while` to find when a number reaches a target.\n- 🚀 Final step: simulate a guessing game that loops until you win. Solving it unlocks the next lesson!\n\n> 💡 **Debug tip:** if your `while` won't end, **print the changing variable inside the loop**. You'll see exactly what's happening and spot the missing step.\n",
+  "starterCode": "",
+  "coachTip": "`while` repeats until a condition becomes false 🔄. Every loop needs **start → check → change** — forget the change and you'll get an infinite loop! 💥",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Count to 3",
+      "instructions": "Start `count = 1`. While count<=3, print count then add 1.",
+      "starterCode": "count = 1\n# while loop printing 1,2,3\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "count"
+        ],
+        "message": "Use a while loop and increase count."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Countdown from 5",
+      "instructions": "Start `n = 5`. While n>0, print n then subtract 1.",
+      "starterCode": "n = 5\n# print 5..1\n",
+      "expectedOutput": "5\n4\n3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "-"
+        ],
+        "message": "Decrease n each pass."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Powers of 2 under 100",
+      "instructions": "Start `p = 1`. While p<100, print p then double it.",
+      "starterCode": "p = 1\n# print powers of 2 below 100\n",
+      "expectedOutput": "1\n2\n4\n8\n16\n32\n64",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double p each pass."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sum with while",
+      "instructions": "Start `n = 1` and `total = 0`. While n<=4, add n to total then increase n. Print total.",
+      "starterCode": "n = 1\ntotal = 0\n# sum 1..4 with while\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "total",
+          "+"
+        ],
+        "message": "Accumulate, then increase n."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Trace the exit value",
+      "instructions": "Start `x = 10`. While x>5, subtract 2. After the loop, print x.",
+      "starterCode": "x = 10\n# loop, then print x\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "-"
+        ],
+        "message": "Print x after the loop."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Double until big",
+      "instructions": "Start `n = 1`. While n<50, double it. After the loop, print n.",
+      "starterCode": "n = 1\n# double until >= 50, then print\n",
+      "expectedOutput": "64",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double until the condition is false."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count down by 3",
+      "instructions": "Start `n = 20`. While n>0, print n then subtract 3.",
+      "starterCode": "n = 20\n# 20,17,14,...\n",
+      "expectedOutput": "20\n17\n14\n11\n8\n5\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "-"
+        ],
+        "message": "Subtract 3 each pass."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Repeat a word",
+      "instructions": "Start `i = 0`. While i<3, print `hi` then add 1 to i.",
+      "starterCode": "i = 0\n# print hi three times\n",
+      "expectedOutput": "hi\nhi\nhi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Increase i to end the loop."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Sum to 10",
+      "instructions": "Start `n = 1` and `total = 0`. While total<10, add n to total and increase n. Print total.",
+      "starterCode": "n = 1\ntotal = 0\n# keep adding until total >= 10\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "total"
+        ],
+        "message": "Loop until total reaches 10."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Halve it",
+      "instructions": "Start `n = 100`. While n>1, set `n = n // 2`. Print n after the loop.",
+      "starterCode": "n = 100\n# halve until n <= 1\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "//"
+        ],
+        "message": "Use // 2 each pass."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Print evens",
+      "instructions": "Start `i = 2`. While i<=10, print i then add 2.",
+      "starterCode": "i = 2\n# print 2,4,6,8,10\n",
+      "expectedOutput": "2\n4\n6\n8\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Step by 2."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Multiply up",
+      "instructions": "Start `n = 3` and `count = 0`. While count<3: print n, double n, add 1 to count.",
+      "starterCode": "n = 3\ncount = 0\n# print 3,6,12\n",
+      "expectedOutput": "3\n6\n12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double n and count the passes."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Subtract to zero",
+      "instructions": "Start `n = 9`. While n>0, subtract 3 then print n.",
+      "starterCode": "n = 9\n# subtract 3 and print until 0\n",
+      "expectedOutput": "6\n3\n0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "-"
+        ],
+        "message": "Subtract before printing."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "First over 1000",
+      "instructions": "Start `p = 1`. While p<=1000, double p. Print p.",
+      "starterCode": "p = 1\n# first power of 2 above 1000\n",
+      "expectedOutput": "1024",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double until past 1000."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: countdown to launch",
+      "instructions": "Start `n = 3`. Print 3, 2, 1 with a while loop, then print `Blast off!`.",
+      "starterCode": "n = 3\n# countdown then launch\n",
+      "expectedOutput": "3\n2\n1\nBlast off!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Print \"Blast off!\" after the loop."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: powers of 2 below 1000",
+      "instructions": "Print every power of 2 below 1000 (1, 2, 4 ... 512) with a while loop.",
+      "starterCode": "p = 1\n# print powers of 2 below 1000\n",
+      "expectedOutput": "1\n2\n4\n8\n16\n32\n64\n128\n256\n512",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double and print until 1000."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sum 1 to 50",
+      "instructions": "Use a while loop to add the numbers 1 to 50 and print the total.",
+      "starterCode": "n = 1\ntotal = 0\n# sum 1..50 with while\n",
+      "expectedOutput": "1275",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "total",
+          "+"
+        ],
+        "message": "Accumulate up to 50."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: count the digits",
+      "instructions": "Start `n = 4521`. Count its digits by repeating `n = n // 10` until n is 0. Print the count.",
+      "starterCode": "n = 4521\ncount = 0\n# count the digits\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "//"
+        ],
+        "message": "Each // 10 drops one digit."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: double to a million",
+      "instructions": "Start `n = 1`. Double it until it reaches at least 1000000, then print n.",
+      "starterCode": "n = 1\n# double until >= 1000000\n",
+      "expectedOutput": "1048576",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Loop while n < 1000000."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: steps to 1",
+      "instructions": "Start `n = 6` and `steps = 0`. While n is not 1: if n is even do `n = n // 2`, else `n = n * 3 + 1`; add 1 to steps each pass. Print steps.",
+      "starterCode": "n = 6\nsteps = 0\n# count steps to reach 1\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "if",
+          "else"
+        ],
+        "message": "Halve if even, else 3n+1."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "uid": "zr_8842d53ba954917b1a24",
+  "moduleId": "zr_61283a3e458b40a6947e",
+  "title": "while Loops",
+  "slug": "js-zero-to-algorithms/loops-2/while-loops",
+  "content": "# 🔄 while Loops — Loop until something changes\n\n## 🎯 The \"keep going until done\" idea\n\n`for` is great when you know **how many** times to repeat. **`while`** is for when you don't know — you just know the *condition* to stop.\n\n```javascript\nlet count = 0;\nwhile (count < 5) {\n    console.log(\"hi\");\n    count++;\n}\n```\n\nRead as English: *\"While count is less than 5, do this.\"* Each round, JS re-checks the condition. The moment it's false, the loop ends.\n\nOutput:\n```\nhi\nhi\nhi\nhi\nhi\n```\n\n---\n\n## 🪜 The 3-step pattern\n\n1. **Start** — set up a variable before the loop.\n2. **Check** — `while (condition)` is the question each round.\n3. **Change** — inside the loop, do something that moves toward the end.\n\nForget step 3 → **infinite loop** 💥. The browser/tab hangs until you stop it.\n\n```javascript\n// 🚫 Don't run this — infinite loop!\nlet count = 0;\nwhile (count < 5) {\n    console.log(\"hi\");\n    // forgot: count++;\n}\n```\n\nIf your loop runs forever, press Stop. No harm done.\n\n---\n\n## 🔻 Counting down\n\n```javascript\nlet n = 5;\nwhile (n > 0) {\n    console.log(n);\n    n--;\n}\nconsole.log(\"Lift off! 🚀\");\n```\n\nTrace: `n` starts at 5. `5 > 0` true → print 5, n=4. … When n=0, `0 > 0` false → loop ends.\n\n---\n\n## 🔁 `for` vs `while`\n\n| Use `for` when… | Use `while` when… |\n|---|---|\n| You know how many times | You don't — depends on something |\n| Walking through a range | Waiting for a condition |\n| Infinite-loop risk: very low | Risk is real — plan the \"change\" step |\n\nQuick rule:\n\n- *\"Count to 10\"* → `for`\n- *\"Until I win\"* → `while`\n\n---\n\n## 🪝 The \"doubling until\" pattern\n\nHow many times can you double 1 before passing 1000?\n\n```javascript\nlet n = 1;\nlet steps = 0;\nwhile (n < 1000) {\n    n *= 2;\n    steps++;\n}\nconsole.log(steps);    // 10\n```\n\n1 → 2 → 4 → 8 → 16 → 32 → 64 → 128 → 256 → 512 → 1024. **10 doublings.**\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔄 Write count-up and count-down loops.\n- 🚫 Practise avoiding infinite loops.\n- 🔢 Use `while` to find when a number hits a target.\n- 🚀 Final step: simulate a guessing game. Solving it unlocks the next lesson!\n\n> 💡 **Debug tip:** if your `while` won't end, **`console.log` the changing variable inside the loop**. You'll see what's wrong fast.\n",
+  "starterCode": "",
+  "coachTip": "`while` repeats until a condition becomes false 🔄. Every loop needs **start → check → change** — forget the change and you'll get an infinite loop! 💥",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Count to 3",
+      "instructions": "Start `let count = 1;`. While count<=3, log count then `count++`.",
+      "starterCode": "let count = 1;\n// while loop printing 1,2,3\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Increase count each pass."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Countdown from 5",
+      "instructions": "Start `let n = 5;`. While n>0, log n then `n--`.",
+      "starterCode": "let n = 5;\n// print 5..1\n",
+      "expectedOutput": "5\n4\n3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "--"
+        ],
+        "message": "Decrease n each pass."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Powers of 2 under 100",
+      "instructions": "Start `let p = 1;`. While p<100, log p then `p *= 2`.",
+      "starterCode": "let p = 1;\n// powers of 2 below 100\n",
+      "expectedOutput": "1\n2\n4\n8\n16\n32\n64",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double p each pass."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Sum with while",
+      "instructions": "`let n = 1, total = 0;`. While n<=4, add n to total then increase n. Log total.",
+      "starterCode": "let n = 1, total = 0;\n// sum 1..4 with while\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "+="
+        ],
+        "message": "Accumulate, then increase n."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Trace the exit value",
+      "instructions": "Start `let x = 10;`. While x>5, subtract 2. After the loop, log x.",
+      "starterCode": "let x = 10;\n// loop, then log x\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Log x after the loop."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Double until big",
+      "instructions": "Start `let n = 1;`. While n<50, double it. After the loop, log n.",
+      "starterCode": "let n = 1;\n// double until >= 50, then log\n",
+      "expectedOutput": "64",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double until the condition is false."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count down by 3",
+      "instructions": "Start `let n = 20;`. While n>0, log n then subtract 3.",
+      "starterCode": "let n = 20;\n// 20,17,14,...\n",
+      "expectedOutput": "20\n17\n14\n11\n8\n5\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Subtract 3 each pass."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Repeat a word",
+      "instructions": "Start `let i = 0;`. While i<3, log `hi` then `i++`.",
+      "starterCode": "let i = 0;\n// print hi three times\n",
+      "expectedOutput": "hi\nhi\nhi",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Increase i to end the loop."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Sum to 10",
+      "instructions": "`let n = 1, total = 0;`. While total<10, add n to total and increase n. Log total.",
+      "starterCode": "let n = 1, total = 0;\n// keep adding until total >= 10\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "total"
+        ],
+        "message": "Loop until total reaches 10."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Halve it",
+      "instructions": "Start `let n = 100;`. While n>1, set `n = Math.floor(n / 2)`. Log n after.",
+      "starterCode": "let n = 100;\n// halve until n <= 1\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "Math.floor"
+        ],
+        "message": "Use Math.floor(n / 2)."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Print evens",
+      "instructions": "Start `let i = 2;`. While i<=10, log i then `i += 2`.",
+      "starterCode": "let i = 2;\n// print 2,4,6,8,10\n",
+      "expectedOutput": "2\n4\n6\n8\n10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Step by 2."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Multiply up",
+      "instructions": "`let n = 3, count = 0;`. While count<3: log n, double n, increase count.",
+      "starterCode": "let n = 3, count = 0;\n// print 3,6,12\n",
+      "expectedOutput": "3\n6\n12",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double n and count the passes."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Subtract to zero",
+      "instructions": "Start `let n = 9;`. While n>0, subtract 3 then log n.",
+      "starterCode": "let n = 9;\n// subtract 3 and print until 0\n",
+      "expectedOutput": "6\n3\n0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Subtract before logging."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "First over 1000",
+      "instructions": "Start `let p = 1;`. While p<=1000, double p. Log p.",
+      "starterCode": "let p = 1;\n// first power of 2 above 1000\n",
+      "expectedOutput": "1024",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double until past 1000."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: countdown to launch",
+      "instructions": "Start `let n = 3;`. Log 3, 2, 1 with a while loop, then log `Blast off!`.",
+      "starterCode": "let n = 3;\n// countdown then launch\n",
+      "expectedOutput": "3\n2\n1\nBlast off!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while"
+        ],
+        "message": "Log \"Blast off!\" after the loop."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: powers of 2 below 1000",
+      "instructions": "Log every power of 2 below 1000 (1, 2, 4 ... 512) with a while loop.",
+      "starterCode": "let p = 1;\n// powers of 2 below 1000\n",
+      "expectedOutput": "1\n2\n4\n8\n16\n32\n64\n128\n256\n512",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Double and log until 1000."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sum 1 to 50",
+      "instructions": "Use a while loop to add the numbers 1 to 50 and log the total.",
+      "starterCode": "let n = 1, total = 0;\n// sum 1..50 with while\n",
+      "expectedOutput": "1275",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "+="
+        ],
+        "message": "Accumulate up to 50."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: count the digits",
+      "instructions": "Start `let n = 4521;`. Count its digits by repeating `n = Math.floor(n / 10)` until n is 0. Log the count.",
+      "starterCode": "let n = 4521, count = 0;\n// count the digits\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "Math.floor"
+        ],
+        "message": "Each Math.floor by 10 drops a digit."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: double to a million",
+      "instructions": "Start `let n = 1;`. Double it until it reaches at least 1000000, then log n.",
+      "starterCode": "let n = 1;\n// double until >= 1000000\n",
+      "expectedOutput": "1048576",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "*"
+        ],
+        "message": "Loop while n < 1000000."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: steps to 1",
+      "instructions": "Start `let n = 6, steps = 0;`. While n !== 1: if even `n = Math.floor(n / 2)`, else `n = n * 3 + 1`; add 1 to steps each pass. Log steps.",
+      "starterCode": "let n = 6, steps = 0;\n// count steps to reach 1\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "if",
+          "else"
+        ],
+        "message": "Halve if even, else 3n+1."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

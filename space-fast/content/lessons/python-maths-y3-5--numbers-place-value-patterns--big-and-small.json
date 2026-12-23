@@ -1,0 +1,56 @@
+{
+  "uid": "zr_952ab6fd3a52b27852b6",
+  "moduleId": "zr_3f7304046725a2316377",
+  "title": "Big and small numbers",
+  "slug": "python-maths-y3-5/numbers-place-value-patterns/big-and-small",
+  "content": "# 🔢 Big and small numbers\n\nMaths is about numbers — small, big, huge, tiny. Coding is great for working with lots of numbers at once.\n\nToday you'll learn three super-handy Python helpers:\n\n- `print()` — show a number on the screen\n- `max(...)` — find the **biggest** of a few numbers\n- `min(...)` — find the **smallest**\n\nWe'll also compare numbers with `>` (greater than) and `<` (less than). The answer is `True` or `False` — like saying *yes* or *no*.\n",
+  "starterCode": "",
+  "coachTip": "Hi! 👋 We'll print numbers, compare them with `>`, and find biggest with `max()` and smallest with `min()`. Easy peasy!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Print a number",
+      "instructions": "Use `print` to show the number 127 on the screen.",
+      "starterCode": "# print 127\n",
+      "expectedOutput": "127",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Bigger or smaller?",
+      "instructions": "Print whether 15 is greater than 9. The answer is `True` or `False`.",
+      "starterCode": "# print 15 > 9\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Find the biggest",
+      "instructions": "`max(a, b, c, ...)` returns the largest. Print the biggest of 7, 12 and 4.",
+      "starterCode": "# print max(7, 12, 4)\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Find the smallest",
+      "instructions": "`min(...)` returns the smallest. Print the smallest of 7, 12 and 4.",
+      "starterCode": "# print min(7, 12, 4)\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

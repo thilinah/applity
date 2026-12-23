@@ -1,0 +1,140 @@
+{
+  "uid": "zr_10ececad54b5a9990001",
+  "moduleId": "zr_c893f796b0398c3151dc",
+  "title": "Iterating arrays",
+  "slug": "js-common-functions/arrays/iterating-arrays",
+  "content": "# Looping over arrays\n\n`for...of`, `forEach`, and the functional methods walk the items.",
+  "starterCode": "",
+  "coachTip": "`map`/`filter`/`reduce` return new values without changing the original.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop and print",
+      "instructions": "Loop `for...of` over `items` and print each one.\n\n**Expected output:**\n```\na\nb\nc\n```",
+      "starterCode": "const items = [\"a\", \"b\", \"c\"];\n// Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "for (const c of items)",
+      "codeCheck": {
+        "include": [
+          "of "
+        ],
+        "message": "Make sure your code actually uses `of` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "forEach with index",
+      "instructions": "Use `forEach((name, i) => ...)` to print `i name`.\n\n**Expected output:**\n```\n0 Mo\n1 Jo\n```",
+      "starterCode": "const people = [\"Mo\", \"Jo\"];\n// Write your code here\n",
+      "expectedOutput": "0 Mo\n1 Jo",
+      "hint": "The second arg is the index.",
+      "codeCheck": {
+        "include": [
+          ".forEach("
+        ],
+        "message": "Make sure your code actually uses `forEach` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Map",
+      "instructions": "Print `JSON.stringify(nums.map(n => n * n))`.\n\n**Expected output:**\n```\n[1,4,9,16]\n```",
+      "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[1,4,9,16]",
+      "hint": "nums.map(n => n * n)",
+      "codeCheck": {
+        "include": [
+          ".map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Filter",
+      "instructions": "Print only the even numbers in `nums` as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+      "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "[2,4,6]",
+      "hint": "nums.filter(n => n % 2 === 0)",
+      "codeCheck": {
+        "include": [
+          ".filter("
+        ],
+        "message": "Make sure your code actually uses `filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Reduce to a sum",
+      "instructions": "Print the sum of `nums` using `reduce`.\n\n**Expected output:**\n```\n20\n```",
+      "starterCode": "const nums = [4, 8, 2, 6];\n// Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "reduce((s, n) => s + n, 0)",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Find",
+      "instructions": "Print the first number in `nums` greater than 5 using `find`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "const nums = [2, 4, 8, 1];\n// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "nums.find(n => n > 5)",
+      "codeCheck": {
+        "include": [
+          ".find("
+        ],
+        "message": "Make sure your code actually uses `find` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Some",
+      "instructions": "Print whether any number in `nums` is greater than 100.\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "const nums = [4, 9, 150, 7];\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "nums.some(n => n > 100)",
+      "codeCheck": {
+        "include": [
+          ".some("
+        ],
+        "message": "Make sure your code actually uses `some` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Join",
+      "instructions": "Print `words` joined by spaces.\n\n**Expected output:**\n```\njs is fun\n```",
+      "starterCode": "const words = [\"js\", \"is\", \"fun\"];\n// Write your code here\n",
+      "expectedOutput": "js is fun",
+      "hint": "words.join(\" \")",
+      "codeCheck": {
+        "include": [
+          ".join("
+        ],
+        "message": "Make sure your code actually uses `join` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

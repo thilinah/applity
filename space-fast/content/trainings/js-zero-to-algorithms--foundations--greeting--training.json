@@ -1,0 +1,45 @@
+{
+  "uid": "zr_d0eab097cb66b34c2761",
+  "challengeId": "zr_318dd7f8ba80994bb51e",
+  "title": "Make a price tag",
+  "slug": "js-zero-to-algorithms/foundations/greeting/training",
+  "language": "javascript",
+  "description": "Given an `item` name and a `price`, return a label `\"<item>: $<price>\"`. e.g. `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`.",
+  "intro": "The challenge wants `greeting`. Here's a **similar** problem — building a price tag with a template literal. Learn the trick, then adapt it. 👇",
+  "summary": "**The idea:** *fill in a template* — no loop or branching.\n\n1. Spot the fixed text and the changing values.\n2. Slot each value into the template (an f-string / string interpolation).\n3. Return the finished text.\n\nThe diagram shows the values sliding into the template. Any \"build a message or label from values\" task works this way.",
+  "segments": [
+    {
+      "code": "function makeTag(item, price) {",
+      "explanation": "Defines `makeTag` with two inputs, `item` and `price`. A JavaScript function starts with `function` and its body lives inside `{ }`.",
+      "visual": {
+        "kind": "function",
+        "name": "makeTag",
+        "inputs": [
+          {
+            "name": "item",
+            "shape": "\"Pen\"",
+            "type": "text"
+          },
+          {
+            "name": "price",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "\"Pen: $3\""
+      }
+    },
+    {
+      "code": "  return `${item}: $${price}`;\n}",
+      "explanation": "A **template literal** (backticks) drops values into text with `${...}`. So `makeTag(\"Pen\", 3)` returns `\"Pen: $3\"`.",
+      "visual": {
+        "kind": "transform",
+        "from": "`${item}: $${price}`",
+        "to": "\"Pen: $3\"",
+        "label": "item=\"Pen\", price=3",
+        "title": "fill the slots"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

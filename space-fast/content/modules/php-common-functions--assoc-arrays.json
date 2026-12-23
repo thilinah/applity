@@ -1,0 +1,9 @@
+{
+  "uid": "zr_5cf52702eedc2e9a87fe",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 3: Associative arrays",
+  "slug": "php-common-functions/assoc-arrays",
+  "description": "The same array type with string keys — PHP's dictionary.",
+  "quickReference": "# 🗂️ Associative Arrays — Quick Reference\n\n```php\n$u[\"name\"], $u[\"age\"] ?? \"def\", array_key_exists(\"name\", $u)\n$u[\"city\"] = v, array_merge($a, $b), unset($u[\"age\"])\narray_keys($u), array_values($u), array_sum($u)\nforeach ($u as $k => $v) { ... }\narray_combine($keys, $vals), array_flip($a)\n```",
+  "sortOrder": 3
+}

@@ -1,0 +1,370 @@
+{
+  "uid": "zr_d62bc9ef9c7cee306c7a",
+  "moduleId": "zr_b81262fd8fd98b547239",
+  "title": "Strings & Interpolation",
+  "slug": "php-zero-to-algorithms/foundations/strings-and-fstrings",
+  "content": "# 🧵 Strings & Interpolation — Working with words\n\n## ✏️ A \"string\" is just text\n\nAnything in quotes is a **string** — the letters are like beads on a string. 🧵\n\nPHP has two kinds of quotes, and the difference matters:\n\n| Quote | Behaviour |\n|---|---|\n| Double `\"...\"` | Magic — variables inside are replaced with their values. |\n| Single `'...'` | Literal — variables are NOT replaced. |\n\n```php\n$name = \"Sam\";\necho \"Hi $name!\\n\";    // Hi Sam!\necho 'Hi $name!\\n';     // Hi $name!\\n   (literal)\n```\n\nThat's a huge difference. Use double quotes when you want PHP to look up variables; use single quotes when you literally mean the dollar sign.\n\n---\n\n## 🪄 String interpolation — drop a variable into text\n\nPHP's superpower: just write `$variable` inside double quotes and it gets replaced.\n\n```php\n$name = \"Sam\";\n$coins = 5;\necho \"Hi $name, you have $coins coins.\\n\";\n// → Hi Sam, you have 5 coins.\n```\n\nFor trickier expressions, wrap them in **curly braces**:\n\n```php\n$score = 7;\necho \"Double the score is {$score} times 2 = \" . ($score * 2);\n```\n\nWithout the braces, PHP gets confused about where the variable name ends.\n\n---\n\n## 🔗 Concatenation — `.` glues strings together\n\nIn PHP, **`.`** sticks strings together (in most other languages it's `+`).\n\n```php\n$first = \"Hello\";\n$second = \"World\";\necho $first . \", \" . $second . \"!\\n\";    // Hello, World!\n```\n\n| You write | Result |\n|---|---|\n| `\"ab\" . \"cd\"` | `\"abcd\"` |\n| `\"=\" . \"=\" . \"=\"` | `\"===\"` |\n| `\"5\" . \"3\"` | `\"53\"` (text, not 53) |\n| `5 + 3` | `8` (numbers, math) |\n\nThe combined `.=` operator means \"append to a string\":\n\n```php\n$greeting = \"Hello\";\n$greeting .= \", world!\";\necho $greeting;    // Hello, world!\n```\n\n---\n\n## 🔢 Counting characters — `strlen`\n\n```php\necho strlen(\"hello\");     // 5\necho strlen(\"applity\");   // 7\n```\n\n---\n\n## 🔁 Repeat a string — `str_repeat`\n\n```php\necho str_repeat(\"-\", 20);    // --------------------\necho str_repeat(\"hi\", 3);    // hihihi\n```\n\n---\n\n## 🔠 Quick case helpers\n\n```php\necho strtoupper(\"hello\");     // HELLO\necho strtolower(\"HELLO\");     // hello\necho ucfirst(\"hello world\");  // Hello world\necho ucwords(\"hello world\");  // Hello World\n```\n\nWe'll see lots more in Module 8.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- ✏️ Make strings with single and double quotes.\n- 🔗 Use `.` to glue strings together.\n- 🪄 Use interpolation to drop variables into text.\n- 🚀 Final step: print a small \"scoreboard.\" Finishing it unlocks the next lesson!\n\n> 💡 If you see \"Notice: Undefined variable\", you used a variable in a string that doesn't exist yet. Check the spelling.\n",
+  "starterCode": "",
+  "coachTip": "Strings are just text in quotes 🧵. You can glue them together, repeat them, or drop variables straight inside with template strings.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Join words",
+      "instructions": "Use the `.` operator to join `\"Code\"` and `\"Quest\"` (output: **CodeQuest**).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "CodeQuest",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ".",
+          "Code",
+          "Quest"
+        ],
+        "exclude": [
+          "CodeQuest"
+        ],
+        "message": "Join with the . operator."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Join with a space",
+      "instructions": "Using `.`, echo `\"Hello\"` and `\"World\"` with a space between: **Hello World**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Hello World",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "."
+        ],
+        "exclude": [
+          "Hello World"
+        ],
+        "message": "Concatenate with a space."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Repeat a string",
+      "instructions": "Use `str_repeat()` to echo `\"ab\"` three times: **ababab**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ababab",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat"
+        ],
+        "exclude": [
+          "ababab"
+        ],
+        "message": "Use str_repeat(\"ab\", 3)."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count the letters",
+      "instructions": "Use `strlen()` to echo the number of characters in `\"Python\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strlen",
+          "Python"
+        ],
+        "exclude": [
+          "6"
+        ],
+        "message": "Use strlen(\"Python\")."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Length counts spaces",
+      "instructions": "Use `strlen()` on `\"hi there\"` (the space counts!).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strlen"
+        ],
+        "exclude": [
+          "8"
+        ],
+        "message": "Use strlen(...)."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Interpolation",
+      "instructions": "Create `$name = \"Sam\";`. Use double-quote interpolation to echo **Hi Sam**.",
+      "starterCode": "$name = \"Sam\";\n// echo \"Hi $name\"\n",
+      "expectedOutput": "Hi Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$name"
+        ],
+        "message": "Put $name inside double quotes."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Interpolate a number",
+      "instructions": "Create `$age = 16;`. Echo **Age: 16** using interpolation.",
+      "starterCode": "$age = 16;\n// echo \"Age: $age\"\n",
+      "expectedOutput": "Age: 16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$age"
+        ],
+        "message": "Put $age inside double quotes."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Concatenate a calculation",
+      "instructions": "Using `.`, echo the result of `2 + 3` followed by ` apples`: **5 apples**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5 apples",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+",
+          "."
+        ],
+        "message": "Compute (2 + 3) then concatenate."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Full name",
+      "instructions": "Create `$a = \"Ada\";` and `$b = \"Lovelace\";`. Echo **Ada Lovelace** using interpolation.",
+      "starterCode": "$a = \"Ada\";\n$b = \"Lovelace\";\n// echo \"$a $b\"\n",
+      "expectedOutput": "Ada Lovelace",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$a",
+          "$b"
+        ],
+        "message": "Use \"$a $b\"."
+      },
+      "xp": 2,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Make a line",
+      "instructions": "Use `str_repeat()` to echo a line of **5 dashes**: -----",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "-----",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat"
+        ],
+        "exclude": [
+          "-----"
+        ],
+        "message": "Use str_repeat(\"-\", 5)."
+      },
+      "xp": 2,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Number into text",
+      "instructions": "Echo **Score: 99** by joining the text `\"Score: \"` with the number `99` using `.`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ".",
+          "99"
+        ],
+        "message": "Concatenate the text and 99."
+      },
+      "xp": 2,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Repeat then add",
+      "instructions": "Echo `\"ha\"` twice (with `str_repeat`) then a `\"!\"`: **haha!**",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "haha!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat",
+          "."
+        ],
+        "exclude": [
+          "haha!"
+        ],
+        "message": "str_repeat then concatenate \"!\"."
+      },
+      "xp": 2,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "New line in a string",
+      "instructions": "Echo `a` and `b` on two lines using a single double-quoted string with `\\n`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a\nb",
+      "hint": "",
+      "codeCheck": {},
+      "xp": 2,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Build a divider",
+      "instructions": "Echo a divider of **10 equals signs** using `str_repeat()`: ==========",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "==========",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat"
+        ],
+        "exclude": [
+          "=========="
+        ],
+        "message": "Use str_repeat(\"=\", 10)."
+      },
+      "xp": 2,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Personal greeting",
+      "instructions": "Create `$name = \"Maya\";`. Echo exactly **Hi, Maya!** using interpolation.",
+      "starterCode": "$name = \"Maya\";\n// echo \"Hi, $name!\"\n",
+      "expectedOutput": "Hi, Maya!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$name"
+        ],
+        "message": "Use \"Hi, $name!\"."
+      },
+      "xp": 4,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Cheer",
+      "instructions": "Echo `go` three times with no spaces using `str_repeat()`: **gogogo**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "gogogo",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat"
+        ],
+        "exclude": [
+          "gogogo"
+        ],
+        "message": "Use str_repeat(\"go\", 3)."
+      },
+      "xp": 4,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Long word",
+      "instructions": "Use `strlen()` on `\"watermelon\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "strlen",
+          "watermelon"
+        ],
+        "exclude": [
+          "10"
+        ],
+        "message": "Use strlen(\"watermelon\")."
+      },
+      "xp": 4,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Name and age",
+      "instructions": "Create `$name = \"Sam\";` and `$age = 15;`. Echo exactly **Sam is 15** using interpolation.",
+      "starterCode": "$name = \"Sam\";\n$age = 15;\n// echo \"$name is $age\"\n",
+      "expectedOutput": "Sam is 15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$name",
+          "$age"
+        ],
+        "message": "Use \"$name is $age\"."
+      },
+      "xp": 4,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Menu banner",
+      "instructions": "Echo a line of **8 stars** (str_repeat), then `MENU`, then another line of **8 stars** (three lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "********\nMENU\n********",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "str_repeat"
+        ],
+        "message": "Use str_repeat(\"*\", 8)."
+      },
+      "xp": 4,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Initials",
+      "instructions": "`$first = \"Ada\";` and `$last = \"Lovelace\";`. Using `[0]` to get the first letter of each, echo the initials joined: **AL**.",
+      "starterCode": "$first = \"Ada\";\n$last = \"Lovelace\";\n// echo $first[0] . $last[0]\n",
+      "expectedOutput": "AL",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "."
+        ],
+        "exclude": [
+          "AL"
+        ],
+        "message": "Use $first[0] . $last[0]."
+      },
+      "xp": 4,
+      "sortOrder": 20
+    }
+  ]
+}

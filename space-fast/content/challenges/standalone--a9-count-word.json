@@ -1,0 +1,53 @@
+{
+  "uid": "zr_eb3447542bc24ec8e032",
+  "moduleId": null,
+  "title": "Count word in sentence",
+  "slug": "standalone/a9-count-word",
+  "description": "Return how many times `word` appears as a whole word (split by spaces) in `sentence`.\n\n**Examples:**\n- `count_word(\"cat dog cat\", \"cat\") → 2`\n\n_Implement the function `count_word` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def count_word(sentence, word):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        "cat dog cat",
+        "cat"
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        "hello world",
+        "hi"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "a a a a a",
+        "a"
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        "",
+        "cat"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "the quick brown fox",
+        "the"
+      ],
+      "expected": 1
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 35,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "count_word",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

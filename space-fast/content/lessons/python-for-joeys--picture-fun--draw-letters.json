@@ -1,0 +1,76 @@
+{
+  "uid": "zr_eb64784cfff6f66789f0",
+  "moduleId": "zr_d41fd366592ac377d6f8",
+  "title": "Draw with letters ✏️",
+  "slug": "python-for-joeys/picture-fun/draw-letters",
+  "content": "# ✏️ Draw pictures!\n\nYou can make pictures out of letters and stars. A row of stars looks like a line! 🎨",
+  "starterCode": "",
+  "coachTip": "\"*\" * 5 makes \"*****\". Stack rows to draw shapes! 🎨",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A line of stars",
+      "instructions": "Show a row of **5 stars** like `*****`.\n\n**Python should show:**\n```\n*****\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "*****",
+      "hint": "print(\"*****\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Stars with a star",
+      "instructions": "Show **5 stars** using `*` to repeat.\n\n```python\nprint(\"*\" * 5)\n```\n\n**Python should show:**\n```\n*****\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "*****",
+      "hint": "print(\"*\" * 5)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A growing triangle",
+      "instructions": "Use a loop to print a triangle that grows: `*`, then `**`, then `***`.\n\n```python\nfor i in range(1, 4):\n    print(\"*\" * i)\n```\n\n**Python should show:**\n```\n*\n**\n***\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "*\n**\n***",
+      "hint": "for i in range(1, 4):  then  print(\"*\" * i)",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "A box of hearts",
+      "instructions": "Show a row of **4 hearts** ❤️ using `*` to repeat.\n\n**Python should show:**\n```\n❤️❤️❤️❤️\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "❤️❤️❤️❤️",
+      "hint": "print(\"❤️\" * 4)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

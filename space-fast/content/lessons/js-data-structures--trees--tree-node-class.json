@@ -1,0 +1,56 @@
+{
+  "uid": "zr_c3272468b17d9d2119ef",
+  "moduleId": "zr_1aac80743c63492acaf7",
+  "title": "Build a Tree node class",
+  "slug": "js-data-structures/trees/tree-node-class",
+  "content": "# 🏗️ A proper Tree node\n\nNested objects work but get ugly fast. A **Node** class is cleaner: each node has a name (or value) and an array of child nodes. You can add children with a method.\n\nOnce you have nodes, building a tree is just: make a root, add children, give each child its own children.\n",
+  "starterCode": "",
+  "coachTip": "A Tree is just nodes pointing at other nodes 🪢. Make a Node class with a name + children array, and you can build any tree.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Node class",
+      "instructions": "Each Node has a name and an empty array of children.",
+      "starterCode": "class Node {\n  constructor(name) {\n    this.name = name;\n    this.children = [];\n  }\n}\n\nconst root = new Node(\"Music\");\nconsole.log(root.name, JSON.stringify(root.children));\n",
+      "expectedOutput": "Music []",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add a child method",
+      "instructions": "Add an `addChild(node)` method.",
+      "starterCode": "class Node {\n  constructor(name) {\n    this.name = name;\n    this.children = [];\n  }\n  addChild(child) { this.children.push(child); }\n}\n\nconst root = new Node(\"Music\");\nroot.addChild(new Node(\"Pop\"));\nroot.addChild(new Node(\"Rock\"));\nconsole.log(JSON.stringify(root.children.map(c => c.name)));\n",
+      "expectedOutput": "[\"Pop\",\"Rock\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Build a 3-level tree",
+      "instructions": "Music → Pop → Espresso. Print the deep grandchild's name.",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nconst root = new Node(\"Music\");\nconst pop = new Node(\"Pop\");\nroot.addChild(pop);\npop.addChild(new Node(\"Espresso\"));\nconsole.log(root.children[0].children[0].name);\n",
+      "expectedOutput": "Espresso",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count children",
+      "instructions": "How many direct children does the root have?",
+      "starterCode": "class Node {\n  constructor(name) { this.name = name; this.children = []; }\n  addChild(c) { this.children.push(c); }\n}\n\nconst root = new Node(\"Folder\");\nfor (const n of [\"A\", \"B\", \"C\", \"D\"]) {\n  root.addChild(new Node(n));\n}\nconsole.log(root.children.length);\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

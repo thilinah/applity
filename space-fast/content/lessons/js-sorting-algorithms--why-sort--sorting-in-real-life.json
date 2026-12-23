@@ -1,0 +1,56 @@
+{
+  "uid": "zr_110582db6cea756f3771",
+  "moduleId": "zr_174bcffd66a9063fb9e2",
+  "title": "Sorting in real life",
+  "slug": "js-sorting-algorithms/why-sort/sorting-in-real-life",
+  "content": "# 📦 Sorting in real life\n\n## 🌟 Why bother?\n\nImagine your music app showed songs in a random order. Or your phone listed contacts not by name but by who-knows-what. You'd never find anything! 🤯\n\n**Sorting** is just putting things in order — alphabetical, numerical, biggest first, smallest first. Once a list is in order, you can scan it, find things, count things, and **make sense** of it.\n\nIn this lesson we'll just *look* at sorted vs unsorted data and meet JavaScript's quickest sort tool: `.sort()`.\n",
+  "starterCode": "",
+  "coachTip": "Sorting puts things in order so you can find stuff fast 🔎. We're warming up — soon you'll write the algorithms yourself!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A messy shopping list",
+      "instructions": "Run this — see how scattered the items look.",
+      "starterCode": "const items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\nconsole.log(JSON.stringify(items));\n",
+      "expectedOutput": "[\"milk\",\"apples\",\"bread\",\"cheese\",\"biscuits\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sort the list alphabetically",
+      "instructions": "Call `items.sort()` to put them in alphabetical order, then print with `JSON.stringify`.",
+      "starterCode": "const items = [\"milk\", \"apples\", \"bread\", \"cheese\", \"biscuits\"];\n// call items.sort() then console.log(JSON.stringify(items))\n",
+      "expectedOutput": "[\"apples\",\"biscuits\",\"bread\",\"cheese\",\"milk\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort numbers",
+      "instructions": "⚠️ JS's default sort is *alphabetical*, even on numbers! Pass a compare function `(a, b) => a - b` to sort smallest → biggest.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// nums.sort((a, b) => a - b);  then print as JSON.stringify\n",
+      "expectedOutput": "[1,2,3,5,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Biggest first",
+      "instructions": "Flip the compare to `(a, b) => b - a` for descending order.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\n// sort biggest-first then print\n",
+      "expectedOutput": "[9,8,5,3,2,1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

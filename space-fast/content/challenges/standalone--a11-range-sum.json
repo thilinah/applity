@@ -1,0 +1,53 @@
+{
+  "uid": "zr_65e48959a37d8d969e25",
+  "moduleId": null,
+  "title": "Sum a range",
+  "slug": "standalone/a11-range-sum",
+  "description": "Return the sum of every integer from `start` to `end` (inclusive). If start > end, return 0.\n\n**Examples:**\n- `range_sum(1, 5) → 15`\n\n_Implement the function `range_sum` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def range_sum(start, end):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        1,
+        5
+      ],
+      "expected": 15
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        5,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1,
+        100
+      ],
+      "expected": 5050
+    },
+    {
+      "args": [
+        -3,
+        3
+      ],
+      "expected": 0
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 65,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "range_sum",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

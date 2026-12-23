@@ -1,0 +1,56 @@
+{
+  "uid": "zr_eb558ea441da288309c5",
+  "moduleId": "zr_68088c4b3ba27ac07f94",
+  "title": "When arrays shine (and when they don't)",
+  "slug": "js-data-structures/lists/when-lists-shine",
+  "content": "# ⚖️ Fast at the back, slow at the front\n\nArrays in JavaScript (and in most languages) are stored in a continuous block of memory. That makes them:\n\n- ✅ **Instant** for adding to the END (`.push`) or reading by index (`myArr[100]`)\n- ❌ **Slow** for adding to the START (everything has to shift over)\n- ❌ **Slow** for searching by value (you have to scan)\n\nWhen you need fast front-add or fast lookup, you reach for **other structures** — which is exactly what the rest of this course is about!\n",
+  "starterCode": "",
+  "coachTip": "Arrays are fast at the END but slow at the FRONT 🐢. That's exactly why other data structures exist — they make different jobs fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Build a big array with push",
+      "instructions": "Build an array of 10 numbers using `.push` in a loop and print its length.",
+      "starterCode": "const nums = [];\nfor (let i = 0; i < 10; i++) {\n  nums.push(i);\n}\nconsole.log(nums.length);\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Inserting at the front is slower",
+      "instructions": "Build the same 10 numbers by `.unshift(i)` instead. Same result, much more work behind the scenes for big arrays!",
+      "starterCode": "const nums = [];\nfor (let i = 0; i < 10; i++) {\n  nums.unshift(i);\n}\nconsole.log(JSON.stringify(nums));\n",
+      "expectedOutput": "[9,8,7,6,5,4,3,2,1,0]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Search with 'includes'",
+      "instructions": "Check whether a value is in the array with `.includes()`. Print true/false.",
+      "starterCode": "const nums = [3, 7, 9, 12, 5];\n// print whether 9 is in nums\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Highest score",
+      "instructions": "Use `Math.max(...scores)` (spread the array into Math.max) to print the highest score.",
+      "starterCode": "const scores = [82, 95, 67, 88, 91];\n// print the max\n",
+      "expectedOutput": "95",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

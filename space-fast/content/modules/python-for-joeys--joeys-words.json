@@ -1,0 +1,9 @@
+{
+  "uid": "zr_38907a376564133cd6c3",
+  "courseId": "zr_61833a0e5d195502ec65",
+  "title": "Module 3: Joey's Words 📦",
+  "slug": "python-for-joeys/joeys-words",
+  "description": "Save words in boxes (variables) and stick words together.",
+  "quickReference": "# 📦 Quick Reference\n\n```python\nname = \"Joey\"     # a box that holds a word\nprint(name)        # show what's in the box -> Joey\nprint(\"Hi \" + name)   # stick words with +\nprint(\"🦘\" * 3)        # repeat with *\n```",
+  "sortOrder": 3
+}

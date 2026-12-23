@@ -1,0 +1,100 @@
+{
+  "uid": "zr_b3a9fc7d87cd992736d0",
+  "moduleId": "zr_7f022728cbfdc7298b68",
+  "title": "Has-a vs Is-a",
+  "slug": "php-object-oriented/composition/has-a-vs-is-a",
+  "content": "# 🧩 Composition — has-a, not is-a\n\nInheritance says `Dog` **is-a** `Animal`. **Composition** says `Car` **has-a** `Engine`. Both are useful, but they're for different relationships.\n\n| Question | Use… |\n|---|---|\n| \"X is a kind of Y\" | inheritance (`class X extends Y`) |\n| \"X has a Y inside it\" | composition (Y stored as a property of X) |\n\nA Car *isn't* an Engine — it *contains* one. The engine can even be swapped out (replace petrol with electric) without re-designing the whole Car.\n\nComposition is often **more flexible** than inheritance. The advice \"prefer composition over inheritance\" is a real coding rule. 💡\n",
+  "starterCode": "",
+  "coachTip": "Has-a not is-a 🧩. Car HAS-A Engine. Dog IS-A Animal. Composition keeps parts swappable; inheritance is for true family ties.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "An Engine class",
+      "instructions": "Engine knows its horsepower.",
+      "starterCode": "class Engine {\n    public function __construct(public int $horsepower) {}\n}\n\n$e = new Engine(200);\necho $e->horsepower;\n",
+      "expectedOutput": "200",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: An Engine class",
+      "instructions": "Engine knows its horsepower.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "200",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A Car HAS an Engine",
+      "instructions": "Car stores an Engine object as a property.",
+      "starterCode": "class Engine {\n    public function __construct(public int $horsepower) {}\n}\n\nclass Car {\n    public function __construct(\n        public string $name,\n        public Engine $engine,       // composition!\n    ) {}\n}\n\n$myCar = new Car(\"Mini\", new Engine(150));\necho $myCar->name, \" — \", $myCar->engine->horsepower, \" HP\";\n",
+      "expectedOutput": "Mini — 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A Car HAS an Engine",
+      "instructions": "Car stores an Engine object as a property.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Mini — 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Method that uses the contained part",
+      "instructions": "A Car method that asks its engine for power.",
+      "starterCode": "class Engine {\n    public function __construct(public int $horsepower) {}\n}\nclass Car {\n    public function __construct(public string $name, public Engine $engine) {}\n    public function describe(): string {\n        return $this->name . \" with \" . $this->engine->horsepower . \" HP\";\n    }\n}\n\necho (new Car(\"Mini\", new Engine(150)))->describe();\n",
+      "expectedOutput": "Mini with 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Method that uses the contained part",
+      "instructions": "A Car method that asks its engine for power.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Mini with 150 HP",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Swap the engine!",
+      "instructions": "Composition's superpower: replace a part without rebuilding the whole.",
+      "starterCode": "class Engine {\n    public function __construct(\n        public int $horsepower,\n        public string $kind = \"petrol\",\n    ) {}\n}\nclass Car {\n    public function __construct(public string $name, public Engine $engine) {}\n}\n\n$myCar = new Car(\"Mini\", new Engine(150, \"petrol\"));\n$myCar->engine = new Engine(250, \"electric\");   // 🔋 upgrade!\necho $myCar->engine->kind, \" \", $myCar->engine->horsepower;\n",
+      "expectedOutput": "electric 250",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Swap the engine!",
+      "instructions": "Composition's superpower: replace a part without rebuilding the whole.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "electric 250",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

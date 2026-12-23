@@ -1,0 +1,39 @@
+{
+  "uid": "zr_16d87abb56462611cf37",
+  "challengeId": "zr_05fc3960f3d40a07d177",
+  "title": "Multiple of five?",
+  "slug": "standalone/a7-is-even/training",
+  "language": "python",
+  "description": "Return `True` if `n` is a multiple of 5. e.g. `isMultipleOf5(10)` → `True`.",
+  "intro": "The challenge checks **even** (÷2). Here's **multiple of 5** — same remainder idea. 👇",
+  "summary": "**The idea:** the **remainder** reveals divisibility.\n\n1. `n % 5 == 0` means 5 divides evenly.\n\nSwap the divisor to test even (÷2) or any other multiple.",
+  "segments": [
+    {
+      "code": "def isMultipleOf5(n):",
+      "explanation": "Defines `isMultipleOf5`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "isMultipleOf5",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "10",
+            "type": "number"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return n % 5 == 0",
+      "explanation": "`n % 5` is the remainder by 5 — `0` means it divides evenly.",
+      "visual": {
+        "kind": "transform",
+        "from": "n % 5 == 0",
+        "to": "True",
+        "label": "remainder by 5"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

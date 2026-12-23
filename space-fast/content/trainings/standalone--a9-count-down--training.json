@@ -1,0 +1,62 @@
+{
+  "uid": "zr_2740db9bf9cda43bebb6",
+  "challengeId": "zr_c02be547ac418d205ba5",
+  "title": "Repeat a number",
+  "slug": "standalone/a9-count-down/training",
+  "language": "python",
+  "description": "Return a list with `n` copies of `n`. e.g. `repeatNumber(3)` → `[3, 3, 3]`.",
+  "intro": "The challenge counts **down** to 1. Here's a list-building cousin — n copies of n. 👇",
+  "summary": "**The idea:** build a list with a loop.\n\n1. Start an empty list.\n2. Append the value n times.\n3. Return it.\n\nAppend changing values (n, n-1, …) instead to count down.",
+  "segments": [
+    {
+      "code": "def repeatNumber(n):",
+      "explanation": "Defines `repeatNumber`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "repeatNumber",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "[3, 3, 3]"
+      }
+    },
+    {
+      "code": "    result = []",
+      "explanation": "Start an empty list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty list"
+      }
+    },
+    {
+      "code": "    for i in range(n):\n        result.append(n)",
+      "explanation": "Append `n`, `n` times.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "n",
+          "n",
+          "n"
+        ],
+        "label": "add n, n times"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[3, 3, 3]",
+        "title": "n copies"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

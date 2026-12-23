@@ -1,0 +1,53 @@
+{
+  "uid": "zr_255df7b76de41af89d3c",
+  "challengeId": "zr_08a8b9aafc0138e167e3",
+  "title": "Second smallest",
+  "slug": "js-data-structures/lists/second-largest/training",
+  "language": "javascript",
+  "description": "Return the second smallest distinct value in `nums`. e.g. `secondSmallest([3, 1, 4, 1, 5])` → `3`.",
+  "intro": "The challenge finds the **second largest**. Here's the mirror — the **second smallest** — same dedupe-sort-pick. 👇",
+  "summary": "**The idea:** *dedupe, sort, then pick by position*.\n\n1. Remove duplicates and sort the values.\n2. Take the one at index 1.\n\nThe diagram shows the sorted distinct values. Pick from the other end (second-to-last) for the second largest.",
+  "segments": [
+    {
+      "code": "function secondSmallest(nums) {",
+      "explanation": "Defines the function, taking a list `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "secondSmallest",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[3, 1, 4, 1, 5]",
+            "type": "list"
+          }
+        ],
+        "output": "2nd smallest"
+      }
+    },
+    {
+      "code": "  const distinct = [...new Set(nums)].sort((a, b) => a - b);",
+      "explanation": "Remove duplicates and sort, so the distinct values are in order.",
+      "visual": {
+        "kind": "transform",
+        "from": "set(nums)",
+        "to": "[1, 3, 4, 5]",
+        "label": "dedupe & sort"
+      }
+    },
+    {
+      "code": "  return distinct[1];\n}",
+      "explanation": "The second smallest sits at index 1 — return it.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "label": "index 1 → the 2nd smallest"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

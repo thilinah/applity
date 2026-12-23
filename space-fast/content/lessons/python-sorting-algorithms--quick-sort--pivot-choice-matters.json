@@ -1,0 +1,78 @@
+{
+  "uid": "zr_d392fad124649ae121f8",
+  "moduleId": "zr_b1b36c5bb54bcd52920e",
+  "title": "Pivot choice matters",
+  "slug": "python-sorting-algorithms/quick-sort/pivot-choice-matters",
+  "content": "# 🤔 Pivot choice matters\n\nWe always picked **the first element** as the pivot. That's the simplest choice, but it has a problem: if the list is already sorted, the pivot is always the smallest, and quick sort runs slower than bubble sort! 😱\n\nIn real code, pros pick the **middle** element, or a **random** one, to avoid this worst case. Let's try a couple of variations.\n",
+  "starterCode": "",
+  "coachTip": "Picking the wrong pivot is slow 🐢 — especially on sorted data! Real-world quick sort picks the middle or a random item to stay fast.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "First-pivot on sorted input",
+      "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.",
+      "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    pivot = nums[0]\n    rest = nums[1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([1, 2, 3, 4, 5]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: First-pivot on sorted input",
+      "instructions": "Quick sort runs, but it does a lot more work behind the scenes. The output is still correct.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Middle pivot — better balance",
+      "instructions": "Picking the middle item splits the list more evenly. Same algorithm, just a different pivot.",
+      "starterCode": "def quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    mid = len(nums) // 2\n    pivot = nums[mid]\n    rest = nums[:mid] + nums[mid + 1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Middle pivot — better balance",
+      "instructions": "Picking the middle item splits the list more evenly. Same algorithm, just a different pivot.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Random pivot — always fast on average",
+      "instructions": "Pick a random pivot so an attacker can't feed you the worst-case input. Used in real-world quick sorts.",
+      "starterCode": "import random\nrandom.seed(0)   # makes the example reproducible\n\ndef quick_sort(nums):\n    if len(nums) <= 1:\n        return nums\n    p = random.randrange(len(nums))\n    pivot = nums[p]\n    rest = nums[:p] + nums[p + 1:]\n    return quick_sort([x for x in rest if x < pivot]) + [pivot] + quick_sort([x for x in rest if x >= pivot])\n\nprint(quick_sort([5, 2, 8, 1, 9, 3, 7, 4, 6]))\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Random pivot — always fast on average",
+      "instructions": "Pick a random pivot so an attacker can't feed you the worst-case input. Used in real-world quick sorts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "import random\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

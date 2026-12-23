@@ -1,0 +1,39 @@
+{
+  "uid": "zr_ebd473556a37da2f4ad5",
+  "challengeId": "zr_ed34dc76ba55baedcbdf",
+  "title": "First column",
+  "slug": "standalone/a12-transpose/training",
+  "language": "python",
+  "description": "Return the first column of a matrix (first item of each row). e.g. `firstColumn([[1,2,3],[4,5,6]])` → `[1, 4]`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** reach **across the rows** at a fixed position.\n\n1. Take index 0 from every row.\n\nThe diagram pulls the first column out. To **transpose** the whole matrix, do this for every column index — collect `row[j]` for each `j`, building a new row each time.",
+  "segments": [
+    {
+      "code": "def firstColumn(matrix):",
+      "explanation": "Defines the function, taking a matrix (list of rows).",
+      "visual": {
+        "kind": "function",
+        "name": "firstColumn",
+        "inputs": [
+          {
+            "name": "matrix",
+            "shape": "[[1,2,3],[4,5,6]]",
+            "type": "list"
+          }
+        ],
+        "output": "first column"
+      }
+    },
+    {
+      "code": "    return [row[0] for row in matrix]",
+      "explanation": "Take index 0 from every row.",
+      "visual": {
+        "kind": "transform",
+        "from": "[[1,2,3],[4,5,6]]",
+        "to": "[1, 4]",
+        "label": "column 0"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,9 @@
+{
+  "uid": "zr_540b560b2e99ca13a76d",
+  "courseId": "zr_61833a0e5d195502ec65",
+  "title": "Module 2: Counting Hops 🔢",
+  "slug": "python-for-joeys/counting-hops",
+  "description": "Python is great at numbers! Add, take away, and count.",
+  "quickReference": "# 🔢 Quick Reference\n\n```python\nprint(7)        # numbers have NO quotes\nprint(2 + 3)    # add  -> 5\nprint(5 - 2)    # take away -> 3\nprint(3 * 2)    # times -> 6\n```",
+  "sortOrder": 2
+}

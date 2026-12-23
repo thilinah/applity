@@ -1,0 +1,56 @@
+{
+  "uid": "zr_e9f52a5e69f2e1e0f35a",
+  "moduleId": "zr_c0a5678903d8b7ff79dc",
+  "title": "The queue idea (FIFO)",
+  "slug": "js-data-structures/queues/queue-idea",
+  "content": "# 🍦 Queues — First In, First Out\n\nA queue is exactly what it sounds like: a **line at the shop**. The person who got there FIRST is served FIRST. Nobody likes queue-jumpers!\n\nNickname: **FIFO** — *First In, First Out*. The opposite of a stack.\n\nReal-world examples:\n\n- 🍦 **Line at the canteen** — first in line gets served first.\n- 🖨️ **Print queue** — pages print in the order they were sent.\n- 🎮 **Online matchmaking** — first player who clicked \"Find Match\" gets matched first.\n- 🐦 **Notifications** — usually shown oldest-first (or newest, depending on the app!).\n",
+  "starterCode": "",
+  "coachTip": "Queues = line at the shop 🍦. First In, First Out. Used by printers, ticket systems, matchmaking — anywhere fairness matters.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Join the line",
+      "instructions": "Use an array. `.push` adds to the back of the line.",
+      "starterCode": "const queue = [];\nqueue.push(\"Alex\");\nqueue.push(\"Sam\");\nqueue.push(\"Theo\");\nconsole.log(JSON.stringify(queue));\n",
+      "expectedOutput": "[\"Alex\",\"Sam\",\"Theo\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Who is next?",
+      "instructions": "The front of the line is `queue[0]`. Print it.",
+      "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\n// print the next person to be served\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Serve the front",
+      "instructions": "Use `.shift()` to remove and return the front person. Print them and the remaining queue.",
+      "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\nconst nextPerson = queue.shift();\nconsole.log(\"Now serving:\", nextPerson);\nconsole.log(\"Remaining:\", JSON.stringify(queue));\n",
+      "expectedOutput": "Now serving: Alex\nRemaining: [\"Sam\",\"Theo\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Why shift can be slow",
+      "instructions": "`shift()` works but is slow on big queues — JS has to shift everyone forward. For real big-data queues you'd use a proper linked-list queue. Below: still using shift, but be aware!",
+      "starterCode": "const queue = [\"Alex\", \"Sam\", \"Theo\"];\nqueue.push(\"Mia\");           // join back of line\nconst first = queue.shift(); // serve front\nconsole.log(first);\nconsole.log(JSON.stringify(queue));\n",
+      "expectedOutput": "Alex\n[\"Sam\",\"Theo\",\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

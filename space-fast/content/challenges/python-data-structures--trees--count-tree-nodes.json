@@ -1,0 +1,100 @@
+{
+  "uid": "zr_ba4423581679ffca07f7",
+  "moduleId": "zr_5a0e2c5591ca0fa0dc5a",
+  "title": "Count Tree Nodes",
+  "slug": "python-data-structures/trees/count-tree-nodes",
+  "description": "# Count Tree Nodes\n\nA tree is an object `{ \"value\": v, \"children\": [ ...subtrees ] }`. Use **recursion** to return the total number of nodes.\n\n**Examples:**\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": [{\"value\": 4, \"children\": []}]}]})` → `4`\n- `countNodes({\"value\": 9, \"children\": []})` → `1`\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": []}, {\"value\": 4, \"children\": []}]})` → `4`\n\n_Implement the function `countNodes` in **Python**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def countNodes(tree):\n    # Return the total number of nodes (recursion!).\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": []
+            },
+            {
+              "value": 3,
+              "children": [
+                {
+                  "value": 4,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        {
+          "value": 9,
+          "children": []
+        }
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": []
+            },
+            {
+              "value": 3,
+              "children": []
+            },
+            {
+              "value": 4,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": [
+                {
+                  "value": 3,
+                  "children": [
+                    {
+                      "value": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "countNodes",
+  "visibleTestCount": 3,
+  "topic": "trees"
+}

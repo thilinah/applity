@@ -1,0 +1,13 @@
+{
+  "uid": "zr_5f3fe2ac8e9edae4605e",
+  "title": "Python: Object-Oriented Programming",
+  "slug": "python-object-oriented",
+  "description": "Learn the four pillars of OOP — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
+  "coverImage": null,
+  "language": "python",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 12,
+  "sortOrder": 12,
+  "difficulty": "INTERMEDIATE"
+}

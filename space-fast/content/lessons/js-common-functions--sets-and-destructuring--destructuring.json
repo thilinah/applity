@@ -1,0 +1,140 @@
+{
+  "uid": "zr_bc3f73988cbaa2c851b5",
+  "moduleId": "zr_f0fe7f739b558b7f3512",
+  "title": "Destructuring and multiple returns",
+  "slug": "js-common-functions/sets-and-destructuring/destructuring",
+  "content": "# Destructuring\n\nPull values out of arrays and objects, and return several at once.",
+  "starterCode": "",
+  "coachTip": "A function can return an array; the caller destructures it.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Array destructuring",
+      "instructions": "Destructure `[10, 20]` into `x` and `y`, then print `x` then `y`.\n\n**Expected output:**\n```\n10\n20\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10\n20",
+      "hint": "const [x, y] = [10, 20]",
+      "codeCheck": {
+        "include": [
+          "[x, y]"
+        ],
+        "message": "Make sure your code actually uses `[x, y]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Object destructuring",
+      "instructions": "Destructure `name` and `age` from `user`, then print each.\n\n**Expected output:**\n```\nAda\n36\n```",
+      "starterCode": "const user = { name: \"Ada\", age: 36 };\n// Write your code here\n",
+      "expectedOutput": "Ada\n36",
+      "hint": "const { name, age } = user",
+      "codeCheck": {
+        "include": [
+          "{ name, age }"
+        ],
+        "message": "Make sure your code actually uses `{ name, age }` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Swap",
+      "instructions": "Swap `a` and `b` with `[a, b] = [b, a]`, then print `a, b`.\n\n**Expected output:**\n```\n2 1\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2 1",
+      "hint": "[a, b] = [b, a]",
+      "codeCheck": {
+        "include": [
+          "[a, b] = [b, a]"
+        ],
+        "message": "Make sure your code actually uses `[a, b] = [b, a]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Default in destructuring",
+      "instructions": "Destructure `color` from `opts` with a default of `\"blue\"`, then print it.\n\n**Expected output:**\n```\nblue\n```",
+      "starterCode": "const opts = {};\n// Write your code here\n",
+      "expectedOutput": "blue",
+      "hint": "const { color = \"blue\" } = opts",
+      "codeCheck": {
+        "include": [
+          "= \"blue\""
+        ],
+        "message": "Make sure your code actually uses `= \"blue\"` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Rest in destructuring",
+      "instructions": "Destructure the first item as `head` and the rest as `tail`; print `JSON.stringify(tail)`.\n\n**Expected output:**\n```\n[2,3,4]\n```",
+      "starterCode": "const nums = [1, 2, 3, 4];\n// Write your code here\n",
+      "expectedOutput": "[2,3,4]",
+      "hint": "const [head, ...tail] = nums",
+      "codeCheck": {
+        "include": [
+          "...tail"
+        ],
+        "message": "Make sure your code actually uses `tail` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Return an array",
+      "instructions": "Define `minMax(xs)` returning `[Math.min(...xs), Math.max(...xs)]`; call on `data`, destructure, print `lo` then `hi`.\n\n**Expected output:**\n```\n1\n9\n```",
+      "starterCode": "const data = [4, 9, 1];\n// Write your code here\n",
+      "expectedOutput": "1\n9",
+      "hint": "return [Math.min(...xs), Math.max(...xs)]",
+      "codeCheck": {
+        "include": [
+          "return [Math.min"
+        ],
+        "message": "Make sure your code actually uses `return [Math.min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Destructure in params",
+      "instructions": "Define `area({ w, h })` returning `w * h`; call it on `box` and print the result.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "const box = { w: 4, h: 3 };\n// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "function area({ w, h }) { return w * h; }",
+      "codeCheck": {
+        "include": [
+          "{ w, h }"
+        ],
+        "message": "Make sure your code actually uses `{ w, h }` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Swap in an array",
+      "instructions": "Given `pair`, print it with its two items swapped, as JSON.\n\n**Expected output:**\n```\n[\"b\",\"a\"]\n```",
+      "starterCode": "const pair = [\"a\", \"b\"];\n// Write your code here\n",
+      "expectedOutput": "[\"b\",\"a\"]",
+      "hint": "[pair[1], pair[0]]",
+      "codeCheck": {
+        "include": [
+          "pair["
+        ],
+        "message": "Make sure your code actually uses `pair[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "zr_05e8a56dedbb25a89b92",
+  "moduleId": null,
+  "title": "Count vowels (JS)",
+  "slug": "standalone/a11-js-count-vowels",
+  "description": "Return the number of vowels (a,e,i,o,u — any case) in `s`.\n\n**Examples:**\n- `countVowels(\"Hello\") → 2`\n\n_Implement the function `countVowels` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function countVowels(s) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "Hello"
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        "xyz"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "AEIOU"
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "programming"
+      ],
+      "expected": 3
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 53,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "countVowels",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

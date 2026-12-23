@@ -1,0 +1,140 @@
+{
+  "uid": "zr_0a0159ddfcb03c38ef5d",
+  "moduleId": "zr_b396755c7c14872b3192",
+  "title": "Splitting, joining and formatting",
+  "slug": "php-common-functions/strings/splitting-strings",
+  "content": "# From strings to arrays\n\n`explode` breaks text apart; `implode` puts it back together.",
+  "starterCode": "",
+  "coachTip": "`implode(sep, arr)` is the inverse of `explode(sep, text)`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split on comma",
+      "instructions": "Split `$csv` on commas and print the array with `json_encode`.\n\n**Expected output:**\n```\n[\"red\",\"green\",\"blue\"]\n```",
+      "starterCode": "$csv = \"red,green,blue\";\n// Write your code here\n",
+      "expectedOutput": "[\"red\",\"green\",\"blue\"]",
+      "hint": "explode(\",\", $csv)",
+      "codeCheck": {
+        "include": [
+          "explode("
+        ],
+        "message": "Make sure your code actually uses `explode` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Split on space",
+      "instructions": "Split `$sentence` on spaces and print the array as JSON.\n\n**Expected output:**\n```\n[\"learn\",\"php\",\"fast\"]\n```",
+      "starterCode": "$sentence = \"learn php fast\";\n// Write your code here\n",
+      "expectedOutput": "[\"learn\",\"php\",\"fast\"]",
+      "hint": "explode(\" \", $sentence)",
+      "codeCheck": {
+        "include": [
+          "explode("
+        ],
+        "message": "Make sure your code actually uses `explode` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Join an array",
+      "instructions": "Join `$words` with `-` using `implode` and print it.\n\n**Expected output:**\n```\nlearn-php-fast\n```",
+      "starterCode": "$words = [\"learn\", \"php\", \"fast\"];\n// Write your code here\n",
+      "expectedOutput": "learn-php-fast",
+      "hint": "implode(\"-\", $words)",
+      "codeCheck": {
+        "include": [
+          "implode("
+        ],
+        "message": "Make sure your code actually uses `implode` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Starts with?",
+      "instructions": "Print whether `$url` starts with `\"https\"` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$url = \"https://example.com\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "str_starts_with($url, \"https\")",
+      "codeCheck": {
+        "include": [
+          "str_starts_with("
+        ],
+        "message": "Make sure your code actually uses `str_starts_with` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Ends with?",
+      "instructions": "Print whether `$filename` ends with `\".pdf\"` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+      "starterCode": "$filename = \"report.pdf\";\n// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "str_ends_with($filename, \".pdf\")",
+      "codeCheck": {
+        "include": [
+          "str_ends_with("
+        ],
+        "message": "Make sure your code actually uses `str_ends_with` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Substring from the end",
+      "instructions": "Print the last 3 characters of `$code` using `substr($code, -3)`.\n\n**Expected output:**\n```\n026\n```",
+      "starterCode": "$code = \"INV-2026\";\n// Write your code here\n",
+      "expectedOutput": "026",
+      "hint": "substr($code, -3)",
+      "codeCheck": {
+        "include": [
+          "substr("
+        ],
+        "message": "Make sure your code actually uses `substr` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Reverse a string",
+      "instructions": "Print `$word` reversed using `strrev`.\n\n**Expected output:**\n```\ndesserts\n```",
+      "starterCode": "$word = \"stressed\";\n// Write your code here\n",
+      "expectedOutput": "desserts",
+      "hint": "strrev($word)",
+      "codeCheck": {
+        "include": [
+          "strrev("
+        ],
+        "message": "Make sure your code actually uses `strrev` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Format to 2 decimals",
+      "instructions": "Print `$price` to exactly 2 decimals using `number_format`.\n\n**Expected output:**\n```\n3.50\n```",
+      "starterCode": "$price = 3.5;\n// Write your code here\n",
+      "expectedOutput": "3.50",
+      "hint": "number_format($price, 2) -> \"3.50\"",
+      "codeCheck": {
+        "include": [
+          "number_format("
+        ],
+        "message": "Make sure your code actually uses `number_format` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

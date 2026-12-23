@@ -1,0 +1,48 @@
+{
+  "uid": "zr_0d4c49a293a3f95d2e2c",
+  "moduleId": null,
+  "title": "Run-length encode",
+  "slug": "standalone/a12-rle",
+  "description": "Encode `s` as runs: \"aaabbc\" → \"a3b2c1\". Empty string returns \"\".\n\n**Examples:**\n- `rle(\"aaabbc\") → \"a3b2c1\"`\n\n_Implement the function `rle` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def rle(s):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "aaabbc"
+      ],
+      "expected": "a3b2c1"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a1"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": "a1b1c1"
+    },
+    {
+      "args": [
+        "xxxxxxx"
+      ],
+      "expected": "x7"
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 90,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "rle",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

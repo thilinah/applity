@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "id": "20261223213842_gccrf2_update",
+  "ops": [
+    {
+      "op": "addIndex",
+      "table": "courses",
+      "index": {
+        "name": "isPublished_queried",
+        "unique": false,
+        "columns": [
+          "isPublished"
+        ]
+      }
+    },
+    {
+      "op": "addIndex",
+      "table": "courses",
+      "index": {
+        "name": "sortOrder_queried",
+        "unique": false,
+        "columns": [
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "updateTableMeta",
+      "table": "courses",
+      "meta": {
+        "addQueried": [
+          "id",
+          "isPublished",
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "addIndex",
+      "table": "modules",
+      "index": {
+        "name": "sortOrder_queried",
+        "unique": false,
+        "columns": [
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "updateTableMeta",
+      "table": "modules",
+      "meta": {
+        "addQueried": [
+          "courseId",
+          "id",
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "addIndex",
+      "table": "lessons",
+      "index": {
+        "name": "sortOrder_queried",
+        "unique": false,
+        "columns": [
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "updateTableMeta",
+      "table": "lessons",
+      "meta": {
+        "addQueried": [
+          "id",
+          "moduleId",
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "addIndex",
+      "table": "challenges",
+      "index": {
+        "name": "sortOrder_queried",
+        "unique": false,
+        "columns": [
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "updateTableMeta",
+      "table": "challenges",
+      "meta": {
+        "addQueried": [
+          "id",
+          "moduleId",
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "addIndex",
+      "table": "trainings",
+      "index": {
+        "name": "sortOrder_queried",
+        "unique": false,
+        "columns": [
+          "sortOrder"
+        ]
+      }
+    },
+    {
+      "op": "updateTableMeta",
+      "table": "trainings",
+      "meta": {
+        "addQueried": [
+          "challengeId",
+          "id",
+          "sortOrder"
+        ]
+      }
+    }
+  ]
+}

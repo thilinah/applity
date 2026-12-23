@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b985b4126dbf30f8d72c",
+  "moduleId": "zr_6b8a7470fa0648e7623c",
+  "title": "Perimeter & area",
+  "slug": "python-maths-y3-5/measurement-time/perimeter-and-area",
+  "content": "# 📏 Perimeter & area\n\n- **Perimeter** = the *distance around the edge* of a shape. For a rectangle: `2 × (width + height)`.\n- **Area** = the *space inside* a shape. For a rectangle: `width × height`.\n\nFor a triangle, area is half of (base × height):\n\n```\narea = 0.5 × base × height\n```\n\nThese are the formulas your maths teacher gives you. We'll turn each into a tiny Python program — once you've done that, you'll **remember them forever**.\n",
+  "starterCode": "",
+  "coachTip": "Perimeter = distance around 📏. Area = space inside. Type a formula once and you can use it forever!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Perimeter of a rectangle",
+      "instructions": "Width = 5, height = 3. Perimeter = 2 × (5 + 3) = 16.",
+      "starterCode": "w = 5\nh = 3\n# print 2 * (w + h)\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Area of a rectangle",
+      "instructions": "Same rectangle. Area = 5 × 3.",
+      "starterCode": "w = 5\nh = 3\n# print w * h\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Area of a triangle",
+      "instructions": "Base = 6, height = 4. Area = 0.5 × 6 × 4.",
+      "starterCode": "base = 6\nheight = 4\n# print 0.5 * base * height\n",
+      "expectedOutput": "12.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Bigger or smaller?",
+      "instructions": "A 5×4 rectangle vs a triangle with base 6 and height 8. Print both areas, then which is bigger.",
+      "starterCode": "rect_area = 5 * 4\ntri_area = 0.5 * 6 * 8\n# print rect_area, tri_area\n# print \"Triangle is bigger?\", tri_area > rect_area\n",
+      "expectedOutput": "20 24.0\nTriangle is bigger? True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

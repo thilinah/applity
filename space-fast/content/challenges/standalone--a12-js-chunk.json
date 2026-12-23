@@ -1,0 +1,109 @@
+{
+  "uid": "zr_92b1bc1e7781ef2c8383",
+  "moduleId": null,
+  "title": "Chunk an array (JS)",
+  "slug": "standalone/a12-js-chunk",
+  "description": "Split `items` into sub-arrays of size `size` (the last chunk may be smaller).\n\n**Examples:**\n- `chunk([1,2,3,4,5], 2) → [[1,2],[3,4],[5]]`\n\n_Implement the function `chunk` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function chunk(items, size) {\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        2
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        3
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        5
+      ],
+      "expected": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        2
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 76,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "chunk",
+  "visibleTestCount": 3,
+  "topic": "arrays"
+}

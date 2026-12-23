@@ -1,0 +1,71 @@
+{
+  "uid": "zr_e724eb32f01d40fa85e8",
+  "moduleId": null,
+  "title": "Longest increasing subsequence",
+  "slug": "standalone/a15-lis",
+  "description": "Return the LENGTH of the longest strictly increasing subsequence of `nums`.\n\n**Examples:**\n- `lis([10,9,2,5,3,7,101,18]) → 4 (one such: 2,3,7,18 or 2,5,7,101)`\n\n_Implement the function `lis` in **Python**. Return the right value — don't print._",
+  "difficulty": "HARD",
+  "starterCode": "def lis(nums):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          10,
+          9,
+          2,
+          5,
+          3,
+          7,
+          101,
+          18
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": 5
+    }
+  ],
+  "maxScore": 120,
+  "sortOrder": 97,
+  "language": "python",
+  "minAge": 15,
+  "functionName": "lis",
+  "visibleTestCount": 3,
+  "topic": "dp"
+}

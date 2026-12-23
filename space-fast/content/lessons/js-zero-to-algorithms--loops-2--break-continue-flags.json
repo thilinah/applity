@@ -1,0 +1,367 @@
+{
+  "uid": "zr_d86cb5e68245c86d9e42",
+  "moduleId": "zr_61283a3e458b40a6947e",
+  "title": "break, continue & flags",
+  "slug": "js-zero-to-algorithms/loops-2/break-continue-flags",
+  "content": "# ⛔ break, continue & flags — Steering inside a loop\n\n## 🛑 `break` — jump out right now\n\nIf you find what you need inside a loop, **`break`** exits immediately:\n\n```javascript\nfor (const n of [3, 7, 4, 9, 2, 6]) {\n    if (n === 9) {\n        console.log(\"Found it! 🎯\");\n        break;\n    }\n    console.log(`Checking ${n}`);\n}\n```\n\nOutput:\n```\nChecking 3\nChecking 7\nChecking 4\nFound it! 🎯\n```\n\nThe loop stops at 9 — never sees 2 or 6.\n\n---\n\n## ⏭️ `continue` — skip to next round\n\n`continue` doesn't end the loop. It says, *\"skip the rest of this round, start the next one.\"*\n\n```javascript\nfor (let n = 1; n <= 10; n++) {\n    if (n % 2 === 0) {\n        continue;\n    }\n    console.log(n);\n}\n```\n\nPrints only odds: 1, 3, 5, 7, 9.\n\n| Word | What it does |\n|---|---|\n| `break` | \"I'm done with this loop.\" 🛑 |\n| `continue` | \"Skip this round, start the next.\" ⏭️ |\n\n---\n\n## 🚩 Flags — a yes/no memory\n\nA **flag** is a boolean you use to remember whether something happened.\n\n```javascript\nlet found = false;\nfor (const n of [3, 7, 4, 9, 2, 6]) {\n    if (n === 9) {\n        found = true;\n        break;\n    }\n}\n\nif (found) {\n    console.log(\"Yes, 9 is in the list ✅\");\n} else {\n    console.log(\"9 isn't in the list ❌\");\n}\n```\n\nPattern:\n\n1. Start with `let found = false;`.\n2. Inside the loop, flip to `true` if you find it.\n3. After the loop, check the flag.\n\n> 🚩 **Why a flag?** Without one, you'd be stuck inside the loop trying to log the result. The flag lets you make ONE decision after the loop.\n\n---\n\n## 🧩 \"Find the first even\"\n\n```javascript\nconst numbers = [3, 7, 5, 8, 11, 2];\nlet firstEven = null;        // null means \"no value yet\"\nfor (const n of numbers) {\n    if (n % 2 === 0) {\n        firstEven = n;\n        break;\n    }\n}\nconsole.log(firstEven);    // 8\n```\n\nOne of the most common patterns in coding.\n\n---\n\n## 🚫 Don't overuse `break`\n\nIf a loop has 5 `break`s in it, it's hard to read. Prefer a clear condition in the `while` line when possible.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🛑 `break` out of a loop early.\n- ⏭️ `continue` to skip values.\n- 🚩 Use a flag to remember an event.\n- 🚀 Final step: search a list and report yes/no. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "`break` jumps out of a loop entirely 🛑; `continue` skips to the next round. Use a boolean *flag* to remember if you found what you were looking for.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Break at 4",
+      "instructions": "Loop `i` from 1 to 9. If i===4, break; otherwise log i.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "if"
+        ],
+        "message": "Break when i reaches 4."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Skip 3",
+      "instructions": "Loop `i` from 1 to 5. If i===3, continue; otherwise log i.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue"
+        ],
+        "message": "Use continue to skip 3."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "First even, then stop",
+      "instructions": "Loop over `[3, 5, 8, 10]`. Log the first even number then break.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break after the first even."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Found flag",
+      "instructions": "`let nums = [2, 4, 7, 8], found = false;`. If any n===7 set found=true. Log found.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "found",
+          "if"
+        ],
+        "message": "Set the flag inside the loop."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "First multiple of 7",
+      "instructions": "Loop `n` from 51 to 99. Log the first multiple of 7 then break.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "56",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break at the first match."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Skip the evens",
+      "instructions": "Loop `i` from 1 to 7. If even, continue; otherwise log i.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n3\n5\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue when even."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Break on negative",
+      "instructions": "Loop over `[5, 3, -1, 9]`. If negative, break before logging; otherwise log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "<"
+        ],
+        "message": "Break when negative."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Stop at 5",
+      "instructions": "Loop `i` from 1 to 99. Log i; break when i reaches 5.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break"
+        ],
+        "message": "Break once i is 5."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Any big number?",
+      "instructions": "`let nums = [1, 2, 3], big = false;`. If any n>10 set big=true. Log big.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "big"
+        ],
+        "message": "Flag stays false here."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum until over 20",
+      "instructions": "Loop `i` from 1, adding to `total` (start 0). Break once total>20. Log total.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "21",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "total"
+        ],
+        "message": "Break when total passes 20."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Skip multiples of 3",
+      "instructions": "Loop `i` from 1 to 7. Continue if divisible by 3, else log i.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "1\n2\n4\n5\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue on multiples of 3."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Stop after c",
+      "instructions": "Loop over `[\"a\", \"b\", \"c\", \"d\"]`. Log each; break after logging `\"c\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break"
+        ],
+        "message": "Break once you log c."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "All positive?",
+      "instructions": "`let nums = [4, 7, 2], allPos = true;`. If any n<=0 set allPos=false. Log allPos.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "allPos"
+        ],
+        "message": "Flag stays true here."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Break on target",
+      "instructions": "`let target = 9, nums = [3, 9, 1];`. Loop; if n===target log `found` then break.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "==="
+        ],
+        "message": "Break when found."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: first even",
+      "instructions": "`let nums = [3, 5, 8, 10, 2];`. Log the first even number and stop.",
+      "starterCode": "let nums = [3, 5, 8, 10, 2];\n// print first even, then break\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break after the first even."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: skip the 5s",
+      "instructions": "Loop `i` from 1 to 10. Log each number except multiples of 5 (use continue).",
+      "starterCode": "// print 1..10 but skip 5 and 10\n",
+      "expectedOutput": "1\n2\n3\n4\n6\n7\n8\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue on multiples of 5."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: search a name",
+      "instructions": "`let names = [\"Ann\", \"Ben\", \"Cara\"], target = \"Ben\";`. Log `found Ben` when reached, then break.",
+      "starterCode": "let names = [\"Ann\", \"Ben\", \"Cara\"], target = \"Ben\";\n// find, announce, break\n",
+      "expectedOutput": "found Ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "==="
+        ],
+        "message": "Break when found."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: any negative",
+      "instructions": "`let nums = [4, -2, 7];`. Set `hasNegative` true if any is negative, then log it.",
+      "starterCode": "let nums = [4, -2, 7], hasNegative = false;\n// set the flag, then log it\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "hasNegative"
+        ],
+        "message": "Flip the flag when negative."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: stop at 100",
+      "instructions": "Add 1, 2, 3 ... to `total` (start 0) in a loop; break once total>=100. Log total.",
+      "starterCode": "let total = 0;\n// stop once total >= 100\n",
+      "expectedOutput": "105",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "total"
+        ],
+        "message": "Break when total hits 100."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: count attempts",
+      "instructions": "`let tries = [\"no\", \"no\", \"yes\", \"no\"];`. Count attempts until you reach `\"yes\"` (including it), then stop. Log the count.",
+      "starterCode": "let tries = [\"no\", \"no\", \"yes\", \"no\"], count = 0;\n// count until \"yes\", then break\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "count"
+        ],
+        "message": "Count each try, break on yes."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

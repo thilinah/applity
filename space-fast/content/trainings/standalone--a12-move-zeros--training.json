@@ -1,0 +1,49 @@
+{
+  "uid": "zr_a1a26b37de8c45e89341",
+  "challengeId": "zr_b9ad274ab661daf07ac5",
+  "title": "Move negatives to the end",
+  "slug": "standalone/a12-move-zeros/training",
+  "language": "python",
+  "description": "Return the list with negatives moved to the end (others keep order). e.g. `moveNegatives([1, -2, 3, -4])` → `[1, 3, -2, -4]`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** a **stable partition** — split into two groups, keeping each group's order.\n\n1. Collect the non-negative values, in order.\n2. Collect the negatives, in order.\n3. Join them, non-negatives first.\n\nThe order within each group is preserved. To **move zeros** to the end instead, split on \"is it zero?\".",
+  "segments": [
+    {
+      "code": "def moveNegatives(nums):",
+      "explanation": "Defines the function, taking a list.",
+      "visual": {
+        "kind": "function",
+        "name": "moveNegatives",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[1, -2, 3, -4]",
+            "type": "list"
+          }
+        ],
+        "output": "reordered"
+      }
+    },
+    {
+      "code": "    keep = [x for x in nums if x >= 0]\n    neg = [x for x in nums if x < 0]",
+      "explanation": "Split into two groups, each in original order.",
+      "visual": {
+        "kind": "transform",
+        "from": "split",
+        "to": "keep | neg",
+        "title": "two groups"
+      }
+    },
+    {
+      "code": "    return keep + neg",
+      "explanation": "Join, non-negatives first.",
+      "visual": {
+        "kind": "transform",
+        "from": "keep + neg",
+        "to": "[1, 3, -2, -4]",
+        "title": "kept first"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

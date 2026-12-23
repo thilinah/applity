@@ -1,0 +1,140 @@
+{
+  "uid": "zr_f265208a1e9bba6c6b8e",
+  "moduleId": "zr_6569353617e07e2faa4b",
+  "title": "Transforming with map and filter",
+  "slug": "python-common-functions/builtins/map-filter",
+  "content": "# map and filter\n\nApply a function to every item, or keep only matching items.",
+  "starterCode": "",
+  "coachTip": "Wrap `map`/`filter` in `list()` to see the result.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Map to strings",
+      "instructions": "Use `map(str, nums)` and print the result as a list.\n\n**Expected output:**\n```\n['1', '2', '3']\n```",
+      "starterCode": "nums = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "['1', '2', '3']",
+      "hint": "list(map(str, nums))",
+      "codeCheck": {
+        "include": [
+          "map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Map with a lambda",
+      "instructions": "Print each number in `nums` doubled using `map` and a lambda.\n\n**Expected output:**\n```\n[2, 4, 6]\n```",
+      "starterCode": "nums = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "[2, 4, 6]",
+      "hint": "map(lambda n: n * 2, nums)",
+      "codeCheck": {
+        "include": [
+          "map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Filter evens",
+      "instructions": "Print only the even numbers in `nums` using `filter`.\n\n**Expected output:**\n```\n[2, 4, 6]\n```",
+      "starterCode": "nums = [1, 2, 3, 4, 5, 6]\n# Write your code here\n",
+      "expectedOutput": "[2, 4, 6]",
+      "hint": "filter keeps items where the function is True.",
+      "codeCheck": {
+        "include": [
+          "filter("
+        ],
+        "message": "Make sure your code actually uses `filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Filter truthy",
+      "instructions": "Print only the non-empty strings in `parts` using `filter(None, ...)`.\n\n**Expected output:**\n```\n['a', 'b', 'c']\n```",
+      "starterCode": "parts = [\"a\", \"\", \"b\", \"\", \"c\"]\n# Write your code here\n",
+      "expectedOutput": "['a', 'b', 'c']",
+      "hint": "filter(None, parts) drops falsy items.",
+      "codeCheck": {
+        "include": [
+          "filter(None"
+        ],
+        "message": "Make sure your code actually uses `filter(None` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sum of mapped values",
+      "instructions": "Print the sum of each number in `nums` squared, using `map`.\n\n**Expected output:**\n```\n30\n```",
+      "starterCode": "nums = [1, 2, 3, 4]\n# Write your code here\n",
+      "expectedOutput": "30",
+      "hint": "sum(map(lambda n: n * n, nums))",
+      "codeCheck": {
+        "include": [
+          "map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Sorted with key=str",
+      "instructions": "Print `nums` sorted as if they were strings, using `key=str`.\n\n**Expected output:**\n```\n[10, 2, 33, 4]\n```",
+      "starterCode": "nums = [10, 2, 33, 4]\n# Write your code here\n",
+      "expectedOutput": "[10, 2, 33, 4]",
+      "hint": "key=str sorts lexicographically.",
+      "codeCheck": {
+        "include": [
+          "key=str"
+        ],
+        "message": "Make sure your code actually uses `key=str` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Max by key",
+      "instructions": "Print the longest word in `words` using `max(words, key=len)`.\n\n**Expected output:**\n```\napple\n```",
+      "starterCode": "words = [\"pear\", \"fig\", \"apple\"]\n# Write your code here\n",
+      "expectedOutput": "apple",
+      "hint": "max(words, key=len)",
+      "codeCheck": {
+        "include": [
+          "key=len"
+        ],
+        "message": "Make sure your code actually uses `key=len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Min by key",
+      "instructions": "Print the shortest word in `words` using `min(words, key=len)`.\n\n**Expected output:**\n```\nfig\n```",
+      "starterCode": "words = [\"pear\", \"fig\", \"apple\"]\n# Write your code here\n",
+      "expectedOutput": "fig",
+      "hint": "min(words, key=len)",
+      "codeCheck": {
+        "include": [
+          "key=len"
+        ],
+        "message": "Make sure your code actually uses `key=len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

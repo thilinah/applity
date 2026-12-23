@@ -1,0 +1,39 @@
+{
+  "uid": "zr_7149bdc5a980d9d6e744",
+  "challengeId": "zr_886657941488ce584154",
+  "title": "Multiple of three?",
+  "slug": "standalone/a9-js-is-even/training",
+  "language": "javascript",
+  "description": "Return `True` if `n` is a multiple of 3. e.g. `isMultipleOf3(9)` → `True`.",
+  "intro": "The challenge checks **even**. Here's **multiple of 3** — same remainder idea. 👇",
+  "summary": "**The idea:** the **remainder** tells you about divisibility.\n\n1. Divide and look at the remainder (`n % 3`).\n2. A remainder of 0 means it divides evenly.\n\nThe dots in the diagram group into threes with nothing left over. Swap the divisor for any \"is it a multiple of …?\" test.",
+  "segments": [
+    {
+      "code": "function isMultipleOf3(n) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "isMultipleOf3",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "9",
+            "type": "number"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "  return n % 3 === 0;\n}",
+      "explanation": "Remainder by 3 equals 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "n % 3 === 0",
+        "to": "true",
+        "label": "divisible by 3?"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

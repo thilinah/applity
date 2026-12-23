@@ -1,0 +1,92 @@
+{
+  "uid": "zr_e6ffe33549717b79616d",
+  "moduleId": "zr_540b560b2e99ca13a76d",
+  "title": "How many hops? 🦘",
+  "slug": "python-for-joeys/counting-hops/how-many-hops",
+  "content": "# 🦘 Counting hops\n\nUse **\\*** for *times* (like 3 lots of 2). Let's count Joey's hops!",
+  "starterCode": "",
+  "coachTip": "The star * means 'times'. 3 * 2 is 6! 🦘",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Two and two",
+      "instructions": "Make Python add **2 + 2**.\n\n**Python should show:**\n```\n4\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "print(2 + 2)",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Use `+` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Three times two",
+      "instructions": "Make Python work out **3 \\* 2** (3 times 2).\n\n**Python should show:**\n```\n6\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "print(3 * 2)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Four times five",
+      "instructions": "Make Python work out **4 \\* 5**.\n\n**Python should show:**\n```\n20\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "20",
+      "hint": "print(4 * 5)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Almost a hundred",
+      "instructions": "Make Python work out **100 - 1**.\n\n**Python should show:**\n```\n99\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "99",
+      "hint": "print(100 - 1)",
+      "codeCheck": {
+        "include": [
+          "-"
+        ],
+        "message": "Use `-` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Lots of hops",
+      "instructions": "Make Python work out **5 \\* 5**.\n\n**Python should show:**\n```\n25\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "25",
+      "hint": "print(5 * 5)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 5
+    }
+  ]
+}

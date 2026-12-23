@@ -1,0 +1,140 @@
+{
+  "uid": "zr_b424185ee30a2f27f7cc",
+  "moduleId": "zr_b396755c7c14872b3192",
+  "title": "Building and measuring strings",
+  "slug": "php-common-functions/strings/building-strings",
+  "content": "# Strings\n\nBuild strings, measure them, and pull pieces out by position.",
+  "starterCode": "",
+  "coachTip": "Variables expand inside double quotes (`\"$name\"`), not single quotes.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Length",
+      "instructions": "Print the number of characters in `$name`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "$name = \"Ada Lovelace\";\n// Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "strlen($name)",
+      "codeCheck": {
+        "include": [
+          "strlen("
+        ],
+        "message": "Make sure your code actually uses `strlen` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Interpolation",
+      "instructions": "Print `sam scored 42 points` using interpolation inside double quotes.\n\n**Expected output:**\n```\nsam scored 42 points\n```",
+      "starterCode": "$user = \"sam\";\n$score = 42;\n// Write your code here\n",
+      "expectedOutput": "sam scored 42 points",
+      "hint": "echo \"$user scored $score points\";",
+      "codeCheck": {
+        "include": [
+          "\"$"
+        ],
+        "message": "Make sure your code actually uses `\"$` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Concatenate",
+      "instructions": "Join `$first` and `$last` with a space using `.` and print it.\n\n**Expected output:**\n```\nGrace Hopper\n```",
+      "starterCode": "$first = \"Grace\";\n$last = \"Hopper\";\n// Write your code here\n",
+      "expectedOutput": "Grace Hopper",
+      "hint": "PHP joins strings with a dot.",
+      "codeCheck": {
+        "include": [
+          " . "
+        ],
+        "message": "Make sure your code actually uses `.` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Repeat",
+      "instructions": "Print `\"ab\"` repeated 5 times with `str_repeat`.\n\n**Expected output:**\n```\nababababab\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "ababababab",
+      "hint": "str_repeat(\"ab\", 5)",
+      "codeCheck": {
+        "include": [
+          "str_repeat("
+        ],
+        "message": "Make sure your code actually uses `str_repeat` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "First character",
+      "instructions": "Print the first character of `$word`.\n\n**Expected output:**\n```\nP\n```",
+      "starterCode": "$word = \"PHP rocks\";\n// Write your code here\n",
+      "expectedOutput": "P",
+      "hint": "$word[0]",
+      "codeCheck": {
+        "include": [
+          "$word["
+        ],
+        "message": "Make sure your code actually uses `$word[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last character",
+      "instructions": "Print the last character of `$word` using `$word[-1]`.\n\n**Expected output:**\n```\ns\n```",
+      "starterCode": "$word = \"PHP rocks\";\n// Write your code here\n",
+      "expectedOutput": "s",
+      "hint": "$word[-1]",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Make sure your code actually uses `[-1]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Substring",
+      "instructions": "Print the first 4 characters of `$code` using `substr`.\n\n**Expected output:**\n```\n2026\n```",
+      "starterCode": "$code = \"2026-05-31\";\n// Write your code here\n",
+      "expectedOutput": "2026",
+      "hint": "substr($code, 0, 4)",
+      "codeCheck": {
+        "include": [
+          "substr("
+        ],
+        "message": "Make sure your code actually uses `substr` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Pad a number",
+      "instructions": "Use `str_pad` to print `\"5\"` padded to width 3 with leading zeros (`005`).\n\n**Expected output:**\n```\n005\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "005",
+      "hint": "str_pad(\"5\", 3, \"0\", STR_PAD_LEFT)",
+      "codeCheck": {
+        "include": [
+          "str_pad("
+        ],
+        "message": "Make sure your code actually uses `str_pad` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

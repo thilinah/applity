@@ -1,0 +1,100 @@
+{
+  "uid": "zr_721df057e4cc72975382",
+  "moduleId": "zr_05065d23dfaebbe1b9b0",
+  "title": "parent:: — calling the parent",
+  "slug": "php-object-oriented/inheritance/super-call",
+  "content": "# 🪜 `parent::` — let the parent do its job\n\nSometimes the child class wants to *add* extra setup on top of what the parent does — not replace it. In PHP you call the parent's version with `parent::methodName(...)`.\n\n```php\nclass Vehicle {\n    public function __construct(public int $wheels) {}\n}\n\nclass Car extends Vehicle {\n    public function __construct(public string $fuel) {\n        parent::__construct(4);     // let Vehicle set wheels=4\n    }\n}\n```\n\nThis is how real codebases stack behaviour: `ElectricCar` builds on `Car` which builds on `Vehicle`. Each level adds a little.\n",
+  "starterCode": "",
+  "coachTip": "`parent::method(...)` 🪜 calls the parent's version. In constructors, call `parent::__construct(...)` to let the parent set up first.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Vehicle parent",
+      "instructions": "Vehicle stores wheels (promoted property).",
+      "starterCode": "class Vehicle {\n    public function __construct(public int $wheels) {}\n}\n\n$v = new Vehicle(2);\necho $v->wheels;\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Vehicle parent",
+      "instructions": "Vehicle stores wheels (promoted property).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Car uses parent::__construct()",
+      "instructions": "Car calls Vehicle's constructor with wheels=4, then has its own `$fuel`.",
+      "starterCode": "class Vehicle {\n    public function __construct(public int $wheels) {}\n}\n\nclass Car extends Vehicle {\n    public function __construct(public string $fuel) {\n        parent::__construct(4);\n    }\n}\n\n$c = new Car(\"petrol\");\necho $c->wheels, \" \", $c->fuel;\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Car uses parent::__construct()",
+      "instructions": "Car calls Vehicle's constructor with wheels=4, then has its own `$fuel`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Override + call parent::",
+      "instructions": "Override a method but still use the parent's result via `parent::describe()`.",
+      "starterCode": "class Animal {\n    public function describe(): string {\n        return \"I am an animal\";\n    }\n}\n\nclass Dog extends Animal {\n    public function describe(): string {\n        return parent::describe() . \" (a dog)\";\n    }\n}\n\necho (new Dog())->describe();\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Override + call parent::",
+      "instructions": "Override a method but still use the parent's result via `parent::describe()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Three-level chain",
+      "instructions": "ElectricCar extends Car extends Vehicle.",
+      "starterCode": "class Vehicle {\n    public function __construct(public int $wheels) {}\n}\nclass Car extends Vehicle {\n    public function __construct(public string $fuel) {\n        parent::__construct(4);\n    }\n}\nclass ElectricCar extends Car {\n    public function __construct(public int $batteryKwh) {\n        parent::__construct(\"electric\");\n    }\n}\n\n$tesla = new ElectricCar(75);\necho $tesla->wheels, \" \", $tesla->fuel, \" \", $tesla->batteryKwh;\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Three-level chain",
+      "instructions": "ElectricCar extends Car extends Vehicle.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

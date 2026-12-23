@@ -1,0 +1,9 @@
+{
+  "uid": "zr_b233038d27f6618bb8bf",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 5: Sets and tuples",
+  "slug": "python-common-functions/sets-and-tuples",
+  "description": "Sets for uniqueness and fast membership; tuples for fixed, unchangeable records.",
+  "quickReference": "# 🎯 Sets & Tuples — Quick Reference\n\n```python\nset(list), s.add(x), x in s, s.discard(x)\na | b, a & b, a - b, a ^ b, a <= b\n(1, 2), t[0], x, y = t, a, b = b, a\ndef f(): return lo, hi\n```",
+  "sortOrder": 5
+}

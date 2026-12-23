@@ -1,0 +1,76 @@
+{
+  "uid": "zr_e23f07fdc6366c633bd7",
+  "moduleId": null,
+  "title": "FizzBuzz (JS)",
+  "slug": "standalone/a11-js-fizzbuzz",
+  "description": "Return an array of strings for i from 1 to `n` with FizzBuzz rules (3 → Fizz, 5 → Buzz, both → FizzBuzz, else the number as a STRING).\n\n**Examples:**\n- `fizzbuzz(5) → [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]`\n\n_Implement the function `fizzbuzz` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function fizzbuzz(n) {\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        5
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz"
+      ]
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz"
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        "1"
+      ]
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        15
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz"
+      ]
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 62,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "fizzbuzz",
+  "visibleTestCount": 3,
+  "topic": "control flow"
+}

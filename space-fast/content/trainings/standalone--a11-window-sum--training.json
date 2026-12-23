@@ -1,0 +1,63 @@
+{
+  "uid": "zr_242c98811c9e1e237730",
+  "challengeId": "zr_6a38cfb0ce5c2bbd9f6d",
+  "title": "Smallest neighbour sum",
+  "slug": "standalone/a11-window-sum/training",
+  "language": "python",
+  "description": "Return the smallest sum of two neighbouring numbers in `nums`. e.g. `smallestPairSum([1, 4, 2, 8, 3])` → `5`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** *scan adjacent pairs and track the best*.\n\n1. Start `best` with the first pair's sum.\n2. For each neighbouring pair, compute its sum.\n3. Keep the smallest seen.\n\nThe diagram walks the pairs. For the **largest** neighbour sum, track the maximum instead (use `>` and start from the first pair).",
+  "segments": [
+    {
+      "code": "def smallestPairSum(nums):",
+      "explanation": "Defines the function, taking a list (length ≥ 2).",
+      "visual": {
+        "kind": "function",
+        "name": "smallestPairSum",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[1, 4, 2, 8, 3]",
+            "type": "list"
+          }
+        ],
+        "output": "smallest pair sum"
+      }
+    },
+    {
+      "code": "    best = nums[0] + nums[1]",
+      "explanation": "Start with the first pair's sum.",
+      "visual": {
+        "kind": "transform",
+        "from": "best",
+        "to": "nums[0]+nums[1]",
+        "title": "first pair"
+      }
+    },
+    {
+      "code": "    for i in range(len(nums) - 1):\n        s = nums[i] + nums[i + 1]\n        if s < best:\n            best = s",
+      "explanation": "Each neighbour pair's sum; keep the smallest.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "1+4",
+          "4+2",
+          "2+8",
+          "8+3"
+        ],
+        "label": "each neighbour pair"
+      }
+    },
+    {
+      "code": "    return best",
+      "explanation": "Return the smallest pair sum.",
+      "visual": {
+        "kind": "transform",
+        "from": "best",
+        "to": "5",
+        "title": "smallest"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

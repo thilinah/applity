@@ -1,0 +1,58 @@
+{
+  "uid": "zr_ffa6bae7da1b62196254",
+  "challengeId": "zr_0e923543e8e65282259b",
+  "title": "Smaller of two",
+  "slug": "standalone/a7-bigger/training",
+  "language": "python",
+  "description": "Return the smaller of two numbers `a` and `b`. e.g. `smaller(3, 7)` → `3`.",
+  "intro": "The challenge returns the **bigger**. Here's the **smaller** — flip the compare. 👇",
+  "summary": "**The idea:** *compare two values and pick one*.\n\n1. Pick a rule that names the winner (here `a <= b` → `a`).\n2. If it holds, return that one right away.\n3. Otherwise return the other.\n\nExactly one value comes back. Every \"which of the two?\" question has this shape — only the comparison changes.",
+  "segments": [
+    {
+      "code": "def smaller(a, b):",
+      "explanation": "Defines `smaller`, taking two numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "smaller",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "7",
+            "type": "number"
+          }
+        ],
+        "output": "the smaller"
+      }
+    },
+    {
+      "code": "    if a <= b:\n        return a",
+      "explanation": "If `a` is ≤ `b`, it's the smaller — return it.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": "≤",
+        "win": "left",
+        "result": "a ≤ b → return a"
+      }
+    },
+    {
+      "code": "    return b",
+      "explanation": "Otherwise `b` is smaller.",
+      "visual": {
+        "kind": "compare",
+        "left": "a",
+        "right": "b",
+        "op": ">",
+        "win": "right",
+        "result": "otherwise → return b"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

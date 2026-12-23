@@ -1,0 +1,39 @@
+{
+  "uid": "zr_7747361240649ea2b252",
+  "challengeId": "zr_361b55877f0d2e905ad2",
+  "title": "The last two letters",
+  "slug": "standalone/a7-last-letter/training",
+  "language": "python",
+  "description": "Return the last two characters of `word`. e.g. `lastTwo(\"hello\")` → `\"lo\"`.",
+  "intro": "The challenge returns the **last** letter (`[-1]`). Here's the **last two** (a slice). 👇",
+  "summary": "**The idea:** a **slice** grabs a run of characters.\n\n1. Slice the final two.\n\nNegative starts count from the end; change the bounds for any piece.",
+  "segments": [
+    {
+      "code": "def lastTwo(word):",
+      "explanation": "Defines `lastTwo`, taking a word.",
+      "visual": {
+        "kind": "function",
+        "name": "lastTwo",
+        "inputs": [
+          {
+            "name": "word",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "last 2 chars"
+      }
+    },
+    {
+      "code": "    return word[-2:]",
+      "explanation": "`[-2:]` is a slice starting 2 from the end.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hello\"[-2:]",
+        "to": "\"lo\"",
+        "label": "last two"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

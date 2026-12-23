@@ -1,0 +1,51 @@
+{
+  "uid": "zr_9b0e8f1cb2fc17a4bb24",
+  "challengeId": "zr_f048fbc4485c6b4c62bc",
+  "title": "First equals last?",
+  "slug": "standalone/a11-php-palindrome/training",
+  "language": "php",
+  "description": "Return `True` if the string's first and last characters match (empty counts as a match). e.g. `firstEqualsLast(\"noon\")` → `True`.",
+  "intro": "The challenge checks a full **palindrome**. Here's a simpler check — first vs last character. 👇",
+  "summary": "**The idea:** **compare two characters**.\n\n1. Handle the empty case.\n2. Compare the first and last characters.\n\nComparing the whole string to its reverse checks a full palindrome.",
+  "segments": [
+    {
+      "code": "function firstEqualsLast($s) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "firstEqualsLast",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"noon\"",
+            "type": "text"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "  if ($s === \"\") {\n    return true;\n  }",
+      "explanation": "Empty string trivially matches.",
+      "visual": {
+        "kind": "transform",
+        "from": "$s === \"\"",
+        "to": "true",
+        "label": "empty edge case"
+      }
+    },
+    {
+      "code": "  return $s[0] === $s[strlen($s) - 1];\n}",
+      "explanation": "Compare first and last characters.",
+      "visual": {
+        "kind": "compare",
+        "left": "$s[0]",
+        "right": "$s[len-1]",
+        "op": "===",
+        "win": "left",
+        "result": "first vs last"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

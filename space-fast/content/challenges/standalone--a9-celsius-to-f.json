@@ -1,0 +1,48 @@
+{
+  "uid": "zr_999f9317e3916e3928ba",
+  "moduleId": null,
+  "title": "Celsius to Fahrenheit",
+  "slug": "standalone/a9-celsius-to-f",
+  "description": "Convert `c` °C to °F using the formula `F = C * 9/5 + 32`. Tests use whole-number inputs that produce whole-number outputs.\n\n**Examples:**\n- `to_fahrenheit(0) → 32`\n- `to_fahrenheit(100) → 212`\n\n_Implement the function `to_fahrenheit` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def to_fahrenheit(c):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 32
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 212
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 41
+    },
+    {
+      "args": [
+        -40
+      ],
+      "expected": -40
+    },
+    {
+      "args": [
+        25
+      ],
+      "expected": 77
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 39,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "to_fahrenheit",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

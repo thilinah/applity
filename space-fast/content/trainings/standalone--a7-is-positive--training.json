@@ -1,0 +1,39 @@
+{
+  "uid": "zr_4fb6c6c2563490566cff",
+  "challengeId": "zr_8308b0795d6cac9a92e9",
+  "title": "Is it negative?",
+  "slug": "standalone/a7-is-positive/training",
+  "language": "python",
+  "description": "Return `True` if `n` is less than 0. e.g. `isNegative(-1)` → `True`.",
+  "intro": "The challenge checks **positive** (>0). Here's **negative** (<0). 👇",
+  "summary": "**The idea:** a single **comparison** gives a yes/no.\n\n1. Return whether n < 0.\n\nFlip the comparison for \"is it positive?\".",
+  "segments": [
+    {
+      "code": "def isNegative(n):",
+      "explanation": "Defines `isNegative`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "isNegative",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "-1",
+            "type": "number"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return n < 0",
+      "explanation": "True when `n` is less than zero.",
+      "visual": {
+        "kind": "transform",
+        "from": "n < 0",
+        "to": "True",
+        "label": "below zero?"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,39 @@
+{
+  "uid": "zr_24bf65f9889ba6d1e4a8",
+  "challengeId": "zr_d95e7b6b687f6aa55233",
+  "title": "A quarter",
+  "slug": "standalone/a7-half/training",
+  "language": "python",
+  "description": "Return `n` divided by 4. e.g. `quarter(8)` → `2.0`.",
+  "intro": "The challenge cuts in **half** (÷2). Here's a **quarter** (÷4). 👇",
+  "summary": "**The idea:** one division, returned.\n\n1. Divide the input by 4.\n\nChange the divisor (by 2 for half, and so on).",
+  "segments": [
+    {
+      "code": "def quarter(n):",
+      "explanation": "Defines `quarter`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "quarter",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "8",
+            "type": "number"
+          }
+        ],
+        "output": "n ÷ 4"
+      }
+    },
+    {
+      "code": "    return n / 4",
+      "explanation": "Divide by 4 (regular division, may be a decimal).",
+      "visual": {
+        "kind": "transform",
+        "from": "n / 4",
+        "to": "2.0",
+        "label": "divide by 4"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

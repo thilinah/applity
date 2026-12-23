@@ -1,0 +1,48 @@
+{
+  "uid": "zr_2fe98b11ca4068713c8f",
+  "moduleId": null,
+  "title": "Square it",
+  "slug": "standalone/a7-square",
+  "description": "Return `n` multiplied by itself.\n\n**Examples:**\n- `square(3) → 9`\n\n_Implement the function `square` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def square(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        3
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 25
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 100
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 3,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "square",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

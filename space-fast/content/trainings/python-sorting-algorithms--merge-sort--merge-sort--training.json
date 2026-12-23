@@ -1,0 +1,81 @@
+{
+  "uid": "zr_4ab7740a2e5973179b6c",
+  "challengeId": "zr_a7dba861fbc75762ef74",
+  "title": "Merge sort",
+  "slug": "python-sorting-algorithms/merge-sort/merge-sort/training",
+  "language": "python",
+  "description": "Sort `nums` largest-first using merge sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`.",
+  "intro": "The challenge is **merge sort** (ascending). Here's the same split-sort-merge producing **descending** order. 👇",
+  "summary": "**The idea:** **merge sort** = split, sort each half, then merge.\n\n1. Base case: a 0/1-item list is already sorted.\n2. Split in half and recursively sort each.\n3. Merge by repeatedly taking the better of the two fronts.\n\nThe diagram shows the split and merge. Flip the merge comparison to choose the sort direction.",
+  "segments": [
+    {
+      "code": "def mergeSortDesc(nums):",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "mergeSortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "    if len(nums) <= 1:\n        return list(nums)",
+      "explanation": "**Base case**: a list of 0 or 1 items is already sorted.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "len ≤ 1?",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "    mid = len(nums) // 2\n    left = mergeSortDesc(nums[:mid])\n    right = mergeSortDesc(nums[mid:])",
+      "explanation": "Split in half and **recursively** sort each half.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "[5, 2] + [9, 1]",
+        "label": "split & recurse"
+      }
+    },
+    {
+      "code": "    result = []\n    i = j = 0",
+      "explanation": "Prepare an empty result and two pointers.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "label": "merge into result"
+      }
+    },
+    {
+      "code": "    while i < len(left) and j < len(right):\n        if left[i] >= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1",
+      "explanation": "Merge: repeatedly take the **bigger** of the two front items.",
+      "visual": {
+        "kind": "compare",
+        "left": "left[i]",
+        "right": "right[j]",
+        "op": "≥",
+        "win": "left",
+        "result": "take the bigger first"
+      }
+    },
+    {
+      "code": "    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+      "explanation": "Add any leftovers and return the merged list.",
+      "visual": {
+        "kind": "transform",
+        "from": "merged",
+        "to": "[9, 5, 2, 1]",
+        "label": "sorted high→low"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

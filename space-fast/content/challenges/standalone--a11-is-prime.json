@@ -1,0 +1,60 @@
+{
+  "uid": "zr_abee99ac8dcf4215ff14",
+  "moduleId": null,
+  "title": "Is it prime?",
+  "slug": "standalone/a11-is-prime",
+  "description": "Return `True` if `n` is a prime number (greater than 1 and only divisible by 1 and itself). 0 and 1 are NOT prime.\n\n**Examples:**\n- `is_prime(7) → True`\n- `is_prime(9) → False`\n\n_Implement the function `is_prime` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def is_prime(n):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        7
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        97
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": false
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 46,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "is_prime",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

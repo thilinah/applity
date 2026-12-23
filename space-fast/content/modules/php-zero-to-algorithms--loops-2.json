@@ -1,0 +1,9 @@
+{
+  "uid": "zr_ea8257796b9e5a650797",
+  "courseId": "zr_7d55d48c40ee450a5ceb",
+  "title": "Module 6: Loops II (while, control, nesting)",
+  "slug": "php-zero-to-algorithms/loops-2",
+  "description": "🔄 Loops that stop when you say so. while, break, continue, and loops inside loops to draw grids and patterns.",
+  "quickReference": "",
+  "sortOrder": 6
+}

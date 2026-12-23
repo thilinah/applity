@@ -1,0 +1,100 @@
+{
+  "uid": "zr_a2a0018ada7d8874c92e",
+  "moduleId": "zr_ed786b4746143810abda",
+  "title": "Build a Queue class",
+  "slug": "python-data-structures/queues/building-queue-class",
+  "content": "# 🏗️ Wrap it in a class\n\nSame idea as the Stack class: wrap the data + operations in a class with a clean API — `enqueue`, `dequeue`, `peek`, `is_empty`.\n\nWe'll use `collections.deque` inside so both ends are fast.\n",
+  "starterCode": "",
+  "coachTip": "Wrap a deque in a Queue class 🏗️: enqueue (join back), dequeue (serve front), peek, is_empty.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Queue class",
+      "instructions": "Class with a `deque` and an `is_empty()` method.",
+      "starterCode": "from collections import deque\n\nclass Queue:\n    def __init__(self):\n        self.items = deque()\n\n    def is_empty(self):\n        return len(self.items) == 0\n\nq = Queue()\nprint(q.is_empty())\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Empty Queue class",
+      "instructions": "Class with a `deque` and an `is_empty()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "enqueue and peek",
+      "instructions": "Add `enqueue(x)` to push to the back, and `peek()` to see the front.",
+      "starterCode": "from collections import deque\n\nclass Queue:\n    def __init__(self): self.items = deque()\n    def enqueue(self, x): self.items.append(x)\n    def peek(self): return self.items[0]\n    def is_empty(self): return len(self.items) == 0\n\nq = Queue()\nq.enqueue(\"Alex\"); q.enqueue(\"Sam\")\nprint(q.peek())\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: enqueue and peek",
+      "instructions": "Add `enqueue(x)` to push to the back, and `peek()` to see the front.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Alex",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "dequeue",
+      "instructions": "Add `dequeue()` to pop from the front using `popleft()`.",
+      "starterCode": "from collections import deque\n\nclass Queue:\n    def __init__(self): self.items = deque()\n    def enqueue(self, x): self.items.append(x)\n    def dequeue(self): return self.items.popleft()\n    def peek(self): return self.items[0]\n    def is_empty(self): return len(self.items) == 0\n\nq = Queue()\nq.enqueue(1); q.enqueue(2); q.enqueue(3)\nprint(q.dequeue())\nprint(q.dequeue())\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: dequeue",
+      "instructions": "Add `dequeue()` to pop from the front using `popleft()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Run a tiny print queue",
+      "instructions": "Send 3 pages to the printer, then print them in order.",
+      "starterCode": "from collections import deque\n\nclass Queue:\n    def __init__(self): self.items = deque()\n    def enqueue(self, x): self.items.append(x)\n    def dequeue(self): return self.items.popleft()\n    def is_empty(self): return len(self.items) == 0\n\njobs = Queue()\njobs.enqueue(\"invoice.pdf\")\njobs.enqueue(\"photo.jpg\")\njobs.enqueue(\"report.docx\")\nwhile not jobs.is_empty():\n    print(\"Printing:\", jobs.dequeue())\n",
+      "expectedOutput": "Printing: invoice.pdf\nPrinting: photo.jpg\nPrinting: report.docx",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Run a tiny print queue",
+      "instructions": "Send 3 pages to the printer, then print them in order.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "from collections import deque\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Printing: invoice.pdf\nPrinting: photo.jpg\nPrinting: report.docx",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

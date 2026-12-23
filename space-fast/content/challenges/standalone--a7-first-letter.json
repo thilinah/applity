@@ -1,0 +1,48 @@
+{
+  "uid": "zr_e8d4087f7a1af32660df",
+  "moduleId": null,
+  "title": "First letter",
+  "slug": "standalone/a7-first-letter",
+  "description": "Return the first character of `word`. The word will always have at least 1 character.\n\n**Examples:**\n- `first_letter(\"dog\") → \"d\"`\n\n_Implement the function `first_letter` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def first_letter(word):\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "dog"
+      ],
+      "expected": "d"
+    },
+    {
+      "args": [
+        "Apple"
+      ],
+      "expected": "A"
+    },
+    {
+      "args": [
+        "z"
+      ],
+      "expected": "z"
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "h"
+    },
+    {
+      "args": [
+        "Applity"
+      ],
+      "expected": "A"
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 14,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "first_letter",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

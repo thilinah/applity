@@ -1,0 +1,3240 @@
+{
+  "slug": "php-common-functions",
+  "title": "PHP: Common Functions",
+  "description": "A practical tour of the PHP functions you use every day — for strings, arrays, associative arrays, numbers, set operations, and the powerful array_* toolbox. Every step is a hands-on task: read the goal, write the code, run it.",
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 25,
+  "minAge": 14,
+  "difficulty": "BEGINNER",
+  "modules": [
+    {
+      "slug": "strings",
+      "title": "Module 1: Strings",
+      "description": "Text is everywhere — names, messages, file paths. Master the everyday PHP string functions.",
+      "sortOrder": 1,
+      "quickReference": "# 🔤 Strings — Quick Reference\n\n```php\nstrlen($s), \"$name is $age\", \"a\" . \"b\", str_repeat(\"ab\", 3)\n$s[0], $s[-1], substr($s, 2, 3)\nstrtolower($s), strtoupper($s), ucwords($s), trim($s)\nstr_replace(a, b, $s), str_contains($s, x), strpos($s, x)\nexplode(\",\", $s), implode(\"-\", $arr)\nstr_starts_with($s, p), str_ends_with($s, q)\n```",
+      "challenges": [
+        {
+          "slug": "acronym",
+          "title": "Make an Acronym",
+          "description": "# Make an Acronym\n\nReturn the **acronym** of a phrase: the uppercase first letter of each word, joined together.\n\n**Examples:**\n- `acronym(\"hyper text markup language\")` → `\"HTML\"`\n- `acronym(\"portable document format\")` → `\"PDF\"`\n- `acronym(\"self contained underwater breathing apparatus\")` → `\"SCUBA\"`\n\n_Implement the function `acronym` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function acronym($s) {\n  // Return the uppercase first letter of each word, joined.\n  return \"\";\n}\n",
+          "testCases": [
+            {
+              "args": [
+                "hyper text markup language"
+              ],
+              "expected": "HTML",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                "portable document format"
+              ],
+              "expected": "PDF",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                "self contained underwater breathing apparatus"
+              ],
+              "expected": "SCUBA",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                "a b c d"
+              ],
+              "expected": "ABCD",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                "solo"
+              ],
+              "expected": "S",
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "acronym",
+          "visibleTestCount": 3,
+          "topic": "strings",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "Title-case each word",
+            "intro": "The challenge makes an **acronym** (first letter of each word). Here's a cousin that also splits and rebuilds words — **Title Case**. 👇",
+            "summary": "**The idea:** *split → transform each piece → join*.\n\n1. Split the phrase into words.\n2. Capitalise each word.\n3. Join them back with spaces.\n\nThe diagram shows the split-and-rebuild. Take just the first letter of each word instead, and you have built an acronym.",
+            "segments": [
+              {
+                "code": "function capitalizeWords($phrase) {",
+                "explanation": "Defines the function, taking a `phrase`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "capitalizeWords",
+                  "inputs": [
+                    {
+                      "name": "phrase",
+                      "shape": "\"hi there\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "\"Hi There\""
+                }
+              },
+              {
+                "code": "  $words = explode(\" \", $phrase);",
+                "explanation": "Split the phrase into a list of words.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"hi there\"",
+                  "to": "[\"hi\",\"there\"]",
+                  "label": "split on spaces"
+                }
+              },
+              {
+                "code": "  $result = [];",
+                "explanation": "Start an empty list to collect the changed words.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "empty list to build"
+                }
+              },
+              {
+                "code": "  foreach ($words as $w) {\n    $result[] = strtoupper($w[0]) . substr($w, 1);\n  }",
+                "explanation": "For each word, uppercase its first letter and keep the rest, then add it.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "Hi",
+                    "There"
+                  ],
+                  "label": "capitalize each word"
+                }
+              },
+              {
+                "code": "  return implode(\" \", $result);\n}",
+                "explanation": "Join the words back with spaces and return.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[\"Hi\",\"There\"]",
+                  "to": "\"Hi There\"",
+                  "title": "join with spaces"
+                }
+              }
+            ],
+            "description": "Return the phrase with the first letter of each word capitalised. e.g. `capitalizeWords(\"hi there\")` → `\"Hi There\"`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "building-strings",
+          "title": "Building and measuring strings",
+          "content": "# Strings\n\nBuild strings, measure them, and pull pieces out by position.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Variables expand inside double quotes (`\"$name\"`), not single quotes.",
+          "steps": [
+            {
+              "title": "Length",
+              "instructions": "Print the number of characters in `$name`.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "$name = \"Ada Lovelace\";\n// Write your code here\n",
+              "expectedOutput": "12",
+              "hint": "strlen($name)",
+              "codeCheck": {
+                "include": [
+                  "strlen("
+                ],
+                "message": "Make sure your code actually uses `strlen` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Interpolation",
+              "instructions": "Print `sam scored 42 points` using interpolation inside double quotes.\n\n**Expected output:**\n```\nsam scored 42 points\n```",
+              "starterCode": "$user = \"sam\";\n$score = 42;\n// Write your code here\n",
+              "expectedOutput": "sam scored 42 points",
+              "hint": "echo \"$user scored $score points\";",
+              "codeCheck": {
+                "include": [
+                  "\"$"
+                ],
+                "message": "Make sure your code actually uses `\"$` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Concatenate",
+              "instructions": "Join `$first` and `$last` with a space using `.` and print it.\n\n**Expected output:**\n```\nGrace Hopper\n```",
+              "starterCode": "$first = \"Grace\";\n$last = \"Hopper\";\n// Write your code here\n",
+              "expectedOutput": "Grace Hopper",
+              "hint": "PHP joins strings with a dot.",
+              "codeCheck": {
+                "include": [
+                  " . "
+                ],
+                "message": "Make sure your code actually uses `.` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Repeat",
+              "instructions": "Print `\"ab\"` repeated 5 times with `str_repeat`.\n\n**Expected output:**\n```\nababababab\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "ababababab",
+              "hint": "str_repeat(\"ab\", 5)",
+              "codeCheck": {
+                "include": [
+                  "str_repeat("
+                ],
+                "message": "Make sure your code actually uses `str_repeat` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "First character",
+              "instructions": "Print the first character of `$word`.\n\n**Expected output:**\n```\nP\n```",
+              "starterCode": "$word = \"PHP rocks\";\n// Write your code here\n",
+              "expectedOutput": "P",
+              "hint": "$word[0]",
+              "codeCheck": {
+                "include": [
+                  "$word["
+                ],
+                "message": "Make sure your code actually uses `$word[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Last character",
+              "instructions": "Print the last character of `$word` using `$word[-1]`.\n\n**Expected output:**\n```\ns\n```",
+              "starterCode": "$word = \"PHP rocks\";\n// Write your code here\n",
+              "expectedOutput": "s",
+              "hint": "$word[-1]",
+              "codeCheck": {
+                "include": [
+                  "[-1]"
+                ],
+                "message": "Make sure your code actually uses `[-1]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Substring",
+              "instructions": "Print the first 4 characters of `$code` using `substr`.\n\n**Expected output:**\n```\n2026\n```",
+              "starterCode": "$code = \"2026-05-31\";\n// Write your code here\n",
+              "expectedOutput": "2026",
+              "hint": "substr($code, 0, 4)",
+              "codeCheck": {
+                "include": [
+                  "substr("
+                ],
+                "message": "Make sure your code actually uses `substr` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Pad a number",
+              "instructions": "Use `str_pad` to print `\"5\"` padded to width 3 with leading zeros (`005`).\n\n**Expected output:**\n```\n005\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "005",
+              "hint": "str_pad(\"5\", 3, \"0\", STR_PAD_LEFT)",
+              "codeCheck": {
+                "include": [
+                  "str_pad("
+                ],
+                "message": "Make sure your code actually uses `str_pad` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "transforming-strings",
+          "title": "Transforming strings",
+          "content": "# Cleaning and changing text\n\nThese functions return a **new** string.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Booleans are printed with `json_encode` since `echo false` shows nothing.",
+          "steps": [
+            {
+              "title": "Lowercase",
+              "instructions": "Print `$text` in all lowercase.\n\n**Expected output:**\n```\nhello world\n```",
+              "starterCode": "$text = \"HELLO World\";\n// Write your code here\n",
+              "expectedOutput": "hello world",
+              "hint": "strtolower($text)",
+              "codeCheck": {
+                "include": [
+                  "strtolower("
+                ],
+                "message": "Make sure your code actually uses `strtolower` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Uppercase",
+              "instructions": "Print `$text` in all uppercase.\n\n**Expected output:**\n```\nHELLO WORLD\n```",
+              "starterCode": "$text = \"hello world\";\n// Write your code here\n",
+              "expectedOutput": "HELLO WORLD",
+              "hint": "strtoupper($text)",
+              "codeCheck": {
+                "include": [
+                  "strtoupper("
+                ],
+                "message": "Make sure your code actually uses `strtoupper` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Title case",
+              "instructions": "Print `$text` with each word capitalised using `ucwords`.\n\n**Expected output:**\n```\nAda Lovelace\n```",
+              "starterCode": "$text = \"ada lovelace\";\n// Write your code here\n",
+              "expectedOutput": "Ada Lovelace",
+              "hint": "ucwords($text)",
+              "codeCheck": {
+                "include": [
+                  "ucwords("
+                ],
+                "message": "Make sure your code actually uses `ucwords` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Trim",
+              "instructions": "Print `$raw` with surrounding whitespace removed.\n\n**Expected output:**\n```\nhello@example.com\n```",
+              "starterCode": "$raw = \"   hello@example.com  \";\n// Write your code here\n",
+              "expectedOutput": "hello@example.com",
+              "hint": "trim($raw)",
+              "codeCheck": {
+                "include": [
+                  "trim("
+                ],
+                "message": "Make sure your code actually uses `trim` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Replace",
+              "instructions": "Replace every `/` in `$path` with `.` and print it.\n\n**Expected output:**\n```\na.b.c.d\n```",
+              "starterCode": "$path = \"a/b/c/d\";\n// Write your code here\n",
+              "expectedOutput": "a.b.c.d",
+              "hint": "str_replace(\"/\", \".\", $path)",
+              "codeCheck": {
+                "include": [
+                  "str_replace("
+                ],
+                "message": "Make sure your code actually uses `str_replace` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Count occurrences",
+              "instructions": "Print how many times `\"a\"` appears in `$word` using `substr_count`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "$word = \"banana\";\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "substr_count($word, \"a\")",
+              "codeCheck": {
+                "include": [
+                  "substr_count("
+                ],
+                "message": "Make sure your code actually uses `substr_count` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Contains?",
+              "instructions": "Print whether `$sentence` contains `\"cat\"` (use `json_encode` for the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$sentence = \"the cat sat\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "str_contains($sentence, \"cat\")",
+              "codeCheck": {
+                "include": [
+                  "str_contains("
+                ],
+                "message": "Make sure your code actually uses `str_contains` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Find a position",
+              "instructions": "Print the index where `\"sat\"` starts in `$sentence` using `strpos`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "$sentence = \"the cat sat\";\n// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "strpos($sentence, \"sat\")",
+              "codeCheck": {
+                "include": [
+                  "strpos("
+                ],
+                "message": "Make sure your code actually uses `strpos` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "splitting-strings",
+          "title": "Splitting, joining and formatting",
+          "content": "# From strings to arrays\n\n`explode` breaks text apart; `implode` puts it back together.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`implode(sep, arr)` is the inverse of `explode(sep, text)`.",
+          "steps": [
+            {
+              "title": "Split on comma",
+              "instructions": "Split `$csv` on commas and print the array with `json_encode`.\n\n**Expected output:**\n```\n[\"red\",\"green\",\"blue\"]\n```",
+              "starterCode": "$csv = \"red,green,blue\";\n// Write your code here\n",
+              "expectedOutput": "[\"red\",\"green\",\"blue\"]",
+              "hint": "explode(\",\", $csv)",
+              "codeCheck": {
+                "include": [
+                  "explode("
+                ],
+                "message": "Make sure your code actually uses `explode` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Split on space",
+              "instructions": "Split `$sentence` on spaces and print the array as JSON.\n\n**Expected output:**\n```\n[\"learn\",\"php\",\"fast\"]\n```",
+              "starterCode": "$sentence = \"learn php fast\";\n// Write your code here\n",
+              "expectedOutput": "[\"learn\",\"php\",\"fast\"]",
+              "hint": "explode(\" \", $sentence)",
+              "codeCheck": {
+                "include": [
+                  "explode("
+                ],
+                "message": "Make sure your code actually uses `explode` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Join an array",
+              "instructions": "Join `$words` with `-` using `implode` and print it.\n\n**Expected output:**\n```\nlearn-php-fast\n```",
+              "starterCode": "$words = [\"learn\", \"php\", \"fast\"];\n// Write your code here\n",
+              "expectedOutput": "learn-php-fast",
+              "hint": "implode(\"-\", $words)",
+              "codeCheck": {
+                "include": [
+                  "implode("
+                ],
+                "message": "Make sure your code actually uses `implode` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Starts with?",
+              "instructions": "Print whether `$url` starts with `\"https\"` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$url = \"https://example.com\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "str_starts_with($url, \"https\")",
+              "codeCheck": {
+                "include": [
+                  "str_starts_with("
+                ],
+                "message": "Make sure your code actually uses `str_starts_with` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Ends with?",
+              "instructions": "Print whether `$filename` ends with `\".pdf\"` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$filename = \"report.pdf\";\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "str_ends_with($filename, \".pdf\")",
+              "codeCheck": {
+                "include": [
+                  "str_ends_with("
+                ],
+                "message": "Make sure your code actually uses `str_ends_with` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Substring from the end",
+              "instructions": "Print the last 3 characters of `$code` using `substr($code, -3)`.\n\n**Expected output:**\n```\n026\n```",
+              "starterCode": "$code = \"INV-2026\";\n// Write your code here\n",
+              "expectedOutput": "026",
+              "hint": "substr($code, -3)",
+              "codeCheck": {
+                "include": [
+                  "substr("
+                ],
+                "message": "Make sure your code actually uses `substr` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Reverse a string",
+              "instructions": "Print `$word` reversed using `strrev`.\n\n**Expected output:**\n```\ndesserts\n```",
+              "starterCode": "$word = \"stressed\";\n// Write your code here\n",
+              "expectedOutput": "desserts",
+              "hint": "strrev($word)",
+              "codeCheck": {
+                "include": [
+                  "strrev("
+                ],
+                "message": "Make sure your code actually uses `strrev` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Format to 2 decimals",
+              "instructions": "Print `$price` to exactly 2 decimals using `number_format`.\n\n**Expected output:**\n```\n3.50\n```",
+              "starterCode": "$price = 3.5;\n// Write your code here\n",
+              "expectedOutput": "3.50",
+              "hint": "number_format($price, 2) -> \"3.50\"",
+              "codeCheck": {
+                "include": [
+                  "number_format("
+                ],
+                "message": "Make sure your code actually uses `number_format` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "arrays",
+      "title": "Module 2: Arrays",
+      "description": "In PHP the array is a single, flexible type — ordered lists here, key-value maps next.",
+      "sortOrder": 2,
+      "quickReference": "# 📋 Arrays (lists) — Quick Reference\n\n```php\ncount($a), $a[0], array_slice($a, 1, 2)\n$a[] = $x, array_unshift($a, $x), array_pop($a), array_shift($a)\narray_splice($a, $i, 0, [$x]), array_splice($a, $i, 1)\nsort($a), rsort($a), array_reverse($a)\nin_array($x, $a), array_search($x, $a), array_merge($a, $b)\n```",
+      "challenges": [
+        {
+          "slug": "keep-the-evens",
+          "title": "Keep the Evens",
+          "description": "# Keep the Evens\n\nReturn a new list containing only the **even** numbers from `nums`, in their original order.\n\n**Examples:**\n- `evens([1, 2, 3, 4, 5, 6])` → `[2, 4, 6]`\n- `evens([1, 3, 5])` → `[]`\n- `evens([-2, 0, 2, 4])` → `[-2, 0, 2, 4]`\n\n_Implement the function `evens` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function evens($nums) {\n  // Return only the even numbers.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [
+                2,
+                4,
+                6
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  3,
+                  5
+                ]
+              ],
+              "expected": [],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  -2,
+                  0,
+                  2,
+                  4
+                ]
+              ],
+              "expected": [
+                -2,
+                0,
+                2,
+                4
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  10,
+                  11,
+                  12
+                ]
+              ],
+              "expected": [
+                10,
+                12
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  8
+                ]
+              ],
+              "expected": [
+                8
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "evens",
+          "visibleTestCount": 3,
+          "topic": "lists",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "Keep the positives",
+            "intro": "The challenge keeps the **even** numbers. Here's the same filter keeping the **positive** numbers. 👇",
+            "summary": "**The idea:** *filter* — build a new list of the items that pass a test.\n\n1. Start an empty list.\n2. Walk the input; keep the items that pass (here, > 0).\n3. Return the kept items.\n\nThe highlighted cells in the diagram were kept. Change the test to filter anything.",
+            "segments": [
+              {
+                "code": "function positives($nums) {",
+                "explanation": "Defines the function, taking a list `nums`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "positives",
+                  "inputs": [
+                    {
+                      "name": "nums",
+                      "shape": "[1, -2, 3, -4]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "kept numbers"
+                }
+              },
+              {
+                "code": "  $result = [];",
+                "explanation": "Start an empty list for the keepers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "  foreach ($nums as $n) {\n    if ($n > 0) {\n      $result[] = $n;\n    }\n  }",
+                "explanation": "Look at each number; if it's greater than 0, add it to the list.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "1",
+                    "-2",
+                    "3",
+                    "-4"
+                  ],
+                  "highlight": [
+                    0,
+                    2
+                  ],
+                  "counter": "kept: 1, 3"
+                }
+              },
+              {
+                "code": "  return $result;\n}",
+                "explanation": "Return the kept numbers.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[1, 3]",
+                  "title": "the keepers"
+                }
+              }
+            ],
+            "description": "Return a new list of just the positive numbers from `numbers`, in order. e.g. `positives([1, -2, 3, -4])` → `[1, 3]`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "creating-arrays",
+          "title": "Creating and accessing",
+          "content": "# Arrays as lists\n\nAn ordered, mutable list, indexed from 0. Use `json_encode` to print arrays.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Append with `$arr[] = $value;`.",
+          "steps": [
+            {
+              "title": "Count items",
+              "instructions": "Print how many items are in `$colors`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "count($colors)",
+              "codeCheck": {
+                "include": [
+                  "count("
+                ],
+                "message": "Make sure your code actually uses `count` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Read by index",
+              "instructions": "Print the second item (index 1) of `$colors`.\n\n**Expected output:**\n```\ngreen\n```",
+              "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "green",
+              "hint": "$colors[1]",
+              "codeCheck": {
+                "include": [
+                  "$colors["
+                ],
+                "message": "Make sure your code actually uses `$colors[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Last item",
+              "instructions": "Print the last item of `$queue` using its count.\n\n**Expected output:**\n```\nthird\n```",
+              "starterCode": "$queue = [\"first\", \"second\", \"third\"];\n// Write your code here\n",
+              "expectedOutput": "third",
+              "hint": "$queue[count($queue) - 1]",
+              "codeCheck": {
+                "include": [
+                  "count("
+                ],
+                "message": "Make sure your code actually uses `count` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Slice",
+              "instructions": "Print `array_slice($letters, 1, 2)` as JSON.\n\n**Expected output:**\n```\n[\"b\",\"c\"]\n```",
+              "starterCode": "$letters = [\"a\", \"b\", \"c\", \"d\", \"e\"];\n// Write your code here\n",
+              "expectedOutput": "[\"b\",\"c\"]",
+              "hint": "array_slice($letters, 1, 2)",
+              "codeCheck": {
+                "include": [
+                  "array_slice("
+                ],
+                "message": "Make sure your code actually uses `array_slice` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Push",
+              "instructions": "Append `4` to `$nums` with `$nums[]`, then print it as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "$nums[] = 4;",
+              "codeCheck": {
+                "include": [
+                  "$nums[]"
+                ],
+                "message": "Make sure your code actually uses `$nums[]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Membership",
+              "instructions": "Print whether `\"green\"` is in `$colors` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$colors = [\"red\", \"green\", \"blue\"];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "in_array(\"green\", $colors)",
+              "codeCheck": {
+                "include": [
+                  "in_array("
+                ],
+                "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Find a position",
+              "instructions": "Print the index of `\"b\"` in `$votes` using `array_search`.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "$votes = [\"a\", \"b\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "array_search(\"b\", $votes)",
+              "codeCheck": {
+                "include": [
+                  "array_search("
+                ],
+                "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Combine",
+              "instructions": "Print `array_merge($a, $b)` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "$a = [1, 2];\n$b = [3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "array_merge($a, $b)",
+              "codeCheck": {
+                "include": [
+                  "array_merge("
+                ],
+                "message": "Make sure your code actually uses `array_merge` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-arrays",
+          "title": "Modifying arrays",
+          "content": "# Changing an array\n\n`array_splice` inserts and removes at a position; other functions work on the ends.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`sort` mutates the array and returns true, not the sorted array.",
+          "steps": [
+            {
+              "title": "Insert with splice",
+              "instructions": "Insert `\"coffee\"` at index 1 of `$plan`, then print it as JSON.\n\n**Expected output:**\n```\n[\"wake\",\"coffee\",\"work\",\"sleep\"]\n```",
+              "starterCode": "$plan = [\"wake\", \"work\", \"sleep\"];\n// Write your code here\n",
+              "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
+              "hint": "array_splice($plan, 1, 0, [\"coffee\"])",
+              "codeCheck": {
+                "include": [
+                  "array_splice("
+                ],
+                "message": "Make sure your code actually uses `array_splice` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Remove with splice",
+              "instructions": "Remove 1 item at index 1 of `$nums`, then print it as JSON.\n\n**Expected output:**\n```\n[10,30]\n```",
+              "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "[10,30]",
+              "hint": "array_splice($nums, 1, 1)",
+              "codeCheck": {
+                "include": [
+                  "array_splice("
+                ],
+                "message": "Make sure your code actually uses `array_splice` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Pop the last",
+              "instructions": "Pop the last item off `$stack` with `array_pop` and print it.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "$stack = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "array_pop($stack)",
+              "codeCheck": {
+                "include": [
+                  "array_pop("
+                ],
+                "message": "Make sure your code actually uses `array_pop` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Add to the front",
+              "instructions": "Unshift `0` onto `$nums` with `array_unshift`, then print it as JSON.\n\n**Expected output:**\n```\n[0,1,2,3]\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[0,1,2,3]",
+              "hint": "array_unshift($nums, 0)",
+              "codeCheck": {
+                "include": [
+                  "array_unshift("
+                ],
+                "message": "Make sure your code actually uses `array_unshift` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Remove from the front",
+              "instructions": "Shift the first item off `$nums` with `array_shift` and print it.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "array_shift($nums)",
+              "codeCheck": {
+                "include": [
+                  "array_shift("
+                ],
+                "message": "Make sure your code actually uses `array_shift` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Sort ascending",
+              "instructions": "Sort `$data` with `sort`, then print it as JSON.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+              "starterCode": "$data = [3, 1, 2];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": "sort($data) reorders in place.",
+              "codeCheck": {
+                "include": [
+                  "sort("
+                ],
+                "message": "Make sure your code actually uses `sort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Sort descending",
+              "instructions": "Sort `$data` from high to low with `rsort`, then print it as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+              "starterCode": "$data = [3, 1, 2];\n// Write your code here\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": "rsort($data)",
+              "codeCheck": {
+                "include": [
+                  "rsort("
+                ],
+                "message": "Make sure your code actually uses `rsort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Reverse",
+              "instructions": "Print `array_reverse($steps)` as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+              "starterCode": "$steps = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": "array_reverse($steps)",
+              "codeCheck": {
+                "include": [
+                  "array_reverse("
+                ],
+                "message": "Make sure your code actually uses `array_reverse` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-arrays",
+          "title": "Iterating arrays",
+          "content": "# Looping over arrays\n\n`foreach` is the everyday loop; `array_map`/`array_filter` transform.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`foreach ($a as $i => $v)` gives the index and value.",
+          "steps": [
+            {
+              "title": "Loop and print",
+              "instructions": "Loop over `$items` and print each one followed by a newline.\n\n**Expected output:**\n```\na\nb\nc\n```",
+              "starterCode": "$items = [\"a\", \"b\", \"c\"];\n// Write your code here\n",
+              "expectedOutput": "a\nb\nc",
+              "hint": "foreach ($items as $x)",
+              "codeCheck": {
+                "include": [
+                  "foreach"
+                ],
+                "message": "Make sure your code actually uses `foreach` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Loop with index",
+              "instructions": "Loop `$people` and print `$i $name` per line.\n\n**Expected output:**\n```\n0 Mo\n1 Jo\n```",
+              "starterCode": "$people = [\"Mo\", \"Jo\"];\n// Write your code here\n",
+              "expectedOutput": "0 Mo\n1 Jo",
+              "hint": "foreach ($people as $i => $name)",
+              "codeCheck": {
+                "include": [
+                  "$i => $name"
+                ],
+                "message": "Make sure your code actually uses `$i => $name` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Map",
+              "instructions": "Print each number in `$nums` squared with `array_map`, as JSON.\n\n**Expected output:**\n```\n[1,4,9,16]\n```",
+              "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,4,9,16]",
+              "hint": "array_map(fn($n) => $n * $n, $nums)",
+              "codeCheck": {
+                "include": [
+                  "array_map("
+                ],
+                "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Filter",
+              "instructions": "Print only the even numbers in `$nums` (use `array_values`), as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+              "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "[2,4,6]",
+              "hint": "array_filter keeps items where the function is true.",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Sum",
+              "instructions": "Print the total of `$nums` with `array_sum`.\n\n**Expected output:**\n```\n60\n```",
+              "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "60",
+              "hint": "array_sum($nums)",
+              "codeCheck": {
+                "include": [
+                  "array_sum("
+                ],
+                "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Reduce",
+              "instructions": "Print the product of `$nums` using `array_reduce`.\n\n**Expected output:**\n```\n24\n```",
+              "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "24",
+              "hint": "array_reduce($nums, fn($c, $n) => $c * $n, 1)",
+              "codeCheck": {
+                "include": [
+                  "array_reduce("
+                ],
+                "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Largest",
+              "instructions": "Print the largest value in `$nums` with `max`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "$nums = [4, 9, 1, 7];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "max($nums)",
+              "codeCheck": {
+                "include": [
+                  "max("
+                ],
+                "message": "Make sure your code actually uses `max` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Join",
+              "instructions": "Print `$words` joined by spaces with `implode`.\n\n**Expected output:**\n```\nphp is fun\n```",
+              "starterCode": "$words = [\"php\", \"is\", \"fun\"];\n// Write your code here\n",
+              "expectedOutput": "php is fun",
+              "hint": "implode(\" \", $words)",
+              "codeCheck": {
+                "include": [
+                  "implode("
+                ],
+                "message": "Make sure your code actually uses `implode` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "assoc-arrays",
+      "title": "Module 3: Associative arrays",
+      "description": "The same array type with string keys — PHP's dictionary.",
+      "sortOrder": 3,
+      "quickReference": "# 🗂️ Associative Arrays — Quick Reference\n\n```php\n$u[\"name\"], $u[\"age\"] ?? \"def\", array_key_exists(\"name\", $u)\n$u[\"city\"] = v, array_merge($a, $b), unset($u[\"age\"])\narray_keys($u), array_values($u), array_sum($u)\nforeach ($u as $k => $v) { ... }\narray_combine($keys, $vals), array_flip($a)\n```",
+      "challenges": [
+        {
+          "slug": "tally-the-words",
+          "title": "Tally the Words",
+          "description": "# Tally the Words\n\nCount how many times each word appears in `words`. Return a map of word → count.\n\n**Examples:**\n- `tally([\"a\", \"b\", \"a\"])` → `{\"a\": 2, \"b\": 1}`\n- `tally([\"x\"])` → `{\"x\": 1}`\n- `tally([\"red\", \"blue\", \"red\", \"red\"])` → `{\"red\": 3, \"blue\": 1}`\n\n_Implement the function `tally` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function tally($words) {\n  // Return [\"word\" => count].\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": {
+                "a": 2,
+                "b": 1
+              },
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "expected": {
+                "x": 1
+              },
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "red",
+                  "blue",
+                  "red",
+                  "red"
+                ]
+              ],
+              "expected": {
+                "red": 3,
+                "blue": 1
+              },
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "one",
+                  "two",
+                  "two"
+                ]
+              ],
+              "expected": {
+                "one": 1,
+                "two": 2
+              },
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  "go",
+                  "go",
+                  "stop",
+                  "go"
+                ]
+              ],
+              "expected": {
+                "go": 3,
+                "stop": 1
+              },
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "tally",
+          "visibleTestCount": 3,
+          "topic": "dictionaries",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "Count each letter",
+            "intro": "The challenge tallies **words** in a list. Here's the same counting trick on the **letters** of a string. 👇",
+            "summary": "**The idea:** **tally** items into a map of thing → count.\n\n1. Start an empty map.\n2. For each item, add 1 to its count (starting from 0 if new).\n3. Return the map.\n\nThe diagram shows the running tally. The same loop tallies words in a list instead of letters in a string.",
+            "segments": [
+              {
+                "code": "function letterCounts($word) {",
+                "explanation": "Defines the function, taking a `word`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "letterCounts",
+                  "inputs": [
+                    {
+                      "name": "word",
+                      "shape": "\"hello\"",
+                      "type": "text"
+                    }
+                  ],
+                  "output": "a count map"
+                }
+              },
+              {
+                "code": "  $counts = [];",
+                "explanation": "Start an empty map of letter → count.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "counts",
+                  "to": "{ }",
+                  "title": "empty map"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < strlen($word); $i++) {\n    $ch = $word[$i];\n    $counts[$ch] = ($counts[$ch] ?? 0) + 1;\n  }",
+                "explanation": "For each letter, add 1 to its count (starting from 0 if unseen).",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "h",
+                    "e",
+                    "l",
+                    "l",
+                    "o"
+                  ],
+                  "highlight": [
+                    2,
+                    3
+                  ],
+                  "counter": "l appears twice"
+                }
+              },
+              {
+                "code": "  return $counts;\n}",
+                "explanation": "Return the map of counts.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "\"hello\"",
+                  "to": "{h:1, e:1, l:2, o:1}",
+                  "title": "counted"
+                }
+              }
+            ],
+            "description": "Return a map of each letter in `word` → how many times it appears. e.g. `letterCounts(\"hello\")` → `{h:1, e:1, l:2, o:1}`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "creating-assoc",
+          "title": "Creating and accessing",
+          "content": "# Associative arrays\n\nKeys map to values with `=>`. Use `json_encode` to print.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Use `??` to supply a fallback for a missing key.",
+          "steps": [
+            {
+              "title": "Read by key",
+              "instructions": "Print the `\"name\"` value of `$user`.\n\n**Expected output:**\n```\nAda\n```",
+              "starterCode": "$user = [\"name\" => \"Ada\", \"age\" => 36];\n// Write your code here\n",
+              "expectedOutput": "Ada",
+              "hint": "$user[\"name\"]",
+              "codeCheck": {
+                "include": [
+                  "$user["
+                ],
+                "message": "Make sure your code actually uses `$user[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Fallback with ??",
+              "instructions": "Print `$user[\"age\"] ?? \"unknown\"`.\n\n**Expected output:**\n```\nunknown\n```",
+              "starterCode": "$user = [\"name\" => \"Ada\"];\n// Write your code here\n",
+              "expectedOutput": "unknown",
+              "hint": "?? supplies a default for a missing key.",
+              "codeCheck": {
+                "include": [
+                  "??"
+                ],
+                "message": "Make sure your code actually uses `??` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Key exists?",
+              "instructions": "Print whether `\"debug\"` is a key in `$config` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$config = [\"debug\" => true];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "array_key_exists(\"debug\", $config)",
+              "codeCheck": {
+                "include": [
+                  "array_key_exists("
+                ],
+                "message": "Make sure your code actually uses `array_key_exists` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Number of keys",
+              "instructions": "Print how many keys `$prices` has.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "count($prices)",
+              "codeCheck": {
+                "include": [
+                  "count("
+                ],
+                "message": "Make sure your code actually uses `count` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "All keys",
+              "instructions": "Print `array_keys($inv)` as JSON.\n\n**Expected output:**\n```\n[\"apple\",\"pear\"]\n```",
+              "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+              "expectedOutput": "[\"apple\",\"pear\"]",
+              "hint": "array_keys($inv)",
+              "codeCheck": {
+                "include": [
+                  "array_keys("
+                ],
+                "message": "Make sure your code actually uses `array_keys` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "All values",
+              "instructions": "Print `array_values($inv)` as JSON.\n\n**Expected output:**\n```\n[3,5]\n```",
+              "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+              "expectedOutput": "[3,5]",
+              "hint": "array_values($inv)",
+              "codeCheck": {
+                "include": [
+                  "array_values("
+                ],
+                "message": "Make sure your code actually uses `array_values` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Nested access",
+              "instructions": "Print `$data[\"a\"][\"b\"]`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "$data = [\"a\" => [\"b\" => 9]];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "$data[\"a\"][\"b\"]",
+              "codeCheck": {
+                "include": [
+                  "[\"b\"]"
+                ],
+                "message": "Make sure your code actually uses `[\"b\"]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Use a value in a calc",
+              "instructions": "Print `$item[\"price\"]` times `$item[\"qty\"]`.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "$item = [\"price\" => 4, \"qty\" => 3];\n// Write your code here\n",
+              "expectedOutput": "12",
+              "hint": "$item[\"price\"] * $item[\"qty\"]",
+              "codeCheck": {
+                "include": [
+                  "$item["
+                ],
+                "message": "Make sure your code actually uses `$item[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "modifying-assoc",
+          "title": "Modifying associative arrays",
+          "content": "# Updating a map\n\nAssign to add or overwrite, merge to combine, `unset` to remove.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "A new key inserts; an existing key overwrites.",
+          "steps": [
+            {
+              "title": "Add a key",
+              "instructions": "Set `$scores[\"jo\"] = 5`, then print `$scores` as JSON.\n\n**Expected output:**\n```\n{\"sam\":1,\"jo\":5}\n```",
+              "starterCode": "$scores = [\"sam\" => 1];\n// Write your code here\n",
+              "expectedOutput": "{\"sam\":1,\"jo\":5}",
+              "hint": "$scores[\"jo\"] = 5",
+              "codeCheck": {
+                "include": [
+                  "$scores["
+                ],
+                "message": "Make sure your code actually uses `$scores[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Overwrite a key",
+              "instructions": "Set `$scores[\"sam\"] = 2`, then print `$scores` as JSON.\n\n**Expected output:**\n```\n{\"sam\":2}\n```",
+              "starterCode": "$scores = [\"sam\" => 1];\n// Write your code here\n",
+              "expectedOutput": "{\"sam\":2}",
+              "hint": "$scores[\"sam\"] = 2",
+              "codeCheck": {
+                "include": [
+                  "$scores["
+                ],
+                "message": "Make sure your code actually uses `$scores[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Merge",
+              "instructions": "Merge `[\"b\" => 2]` into `$base` with `array_merge`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "$base = [\"a\" => 1];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "array_merge($base, [\"b\" => 2])",
+              "codeCheck": {
+                "include": [
+                  "array_merge("
+                ],
+                "message": "Make sure your code actually uses `array_merge` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Remove a key",
+              "instructions": "Remove the `\"y\"` key from `$d` with `unset`, then print it as JSON.\n\n**Expected output:**\n```\n{\"x\":1}\n```",
+              "starterCode": "$d = [\"x\" => 1, \"y\" => 2];\n// Write your code here\n",
+              "expectedOutput": "{\"x\":1}",
+              "hint": "unset($d[\"y\"])",
+              "codeCheck": {
+                "include": [
+                  "unset("
+                ],
+                "message": "Make sure your code actually uses `unset` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Tally with ??",
+              "instructions": "Increment `$counts[\"a\"]` twice using `($counts[\"a\"] ?? 0) + 1`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":2}\n```",
+              "starterCode": "$counts = [];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":2}",
+              "hint": "($counts[\"a\"] ?? 0) + 1",
+              "codeCheck": {
+                "include": [
+                  "?? 0"
+                ],
+                "message": "Make sure your code actually uses `?? 0` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Build in a loop",
+              "instructions": "Map each name in `$names` to its length, then print as JSON.\n\n**Expected output:**\n```\n{\"Mo\":2,\"Ada\":3}\n```",
+              "starterCode": "$names = [\"Mo\", \"Ada\"];\n// Write your code here\n",
+              "expectedOutput": "{\"Mo\":2,\"Ada\":3}",
+              "hint": "$lengths[$n] = strlen($n)",
+              "codeCheck": {
+                "include": [
+                  "strlen("
+                ],
+                "message": "Make sure your code actually uses `strlen` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Combine keys and values",
+              "instructions": "Build a map from `$keys` and `$vals` with `array_combine`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "$keys = [\"a\", \"b\"];\n$vals = [1, 2];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "array_combine($keys, $vals)",
+              "codeCheck": {
+                "include": [
+                  "array_combine("
+                ],
+                "message": "Make sure your code actually uses `array_combine` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Flip keys and values",
+              "instructions": "Print `array_flip($m)` as JSON.\n\n**Expected output:**\n```\n{\"1\":\"a\",\"2\":\"b\"}\n```",
+              "starterCode": "$m = [\"a\" => 1, \"b\" => 2];\n// Write your code here\n",
+              "expectedOutput": "{\"1\":\"a\",\"2\":\"b\"}",
+              "hint": "array_flip swaps keys and values.",
+              "codeCheck": {
+                "include": [
+                  "array_flip("
+                ],
+                "message": "Make sure your code actually uses `array_flip` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "iterating-assoc",
+          "title": "Iterating associative arrays",
+          "content": "# Looping over a map\n\n`array_keys`, `array_values`, and `foreach as $k => $v` cover the jobs.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Looping `as $k => $v` gives the key and value at once.",
+          "steps": [
+            {
+              "title": "Loop keys",
+              "instructions": "Loop `$prices` and print each key on its own line (loop `as $k => $v`).\n\n**Expected output:**\n```\ntea\ncoffee\n```",
+              "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+              "expectedOutput": "tea\ncoffee",
+              "hint": "foreach ($prices as $k => $v)",
+              "codeCheck": {
+                "include": [
+                  "=> $v"
+                ],
+                "message": "Make sure your code actually uses `=> $v` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Loop entries",
+              "instructions": "Loop `$prices` and print `name cost` per line.\n\n**Expected output:**\n```\ntea 2\ncoffee 3\n```",
+              "starterCode": "$prices = [\"tea\" => 2, \"coffee\" => 3];\n// Write your code here\n",
+              "expectedOutput": "tea 2\ncoffee 3",
+              "hint": "foreach ($prices as $name => $cost)",
+              "codeCheck": {
+                "include": [
+                  "=> $cost"
+                ],
+                "message": "Make sure your code actually uses `=> $cost` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sum the values",
+              "instructions": "Print the total of `$cart`'s values with `array_sum`.\n\n**Expected output:**\n```\n35\n```",
+              "starterCode": "$cart = [\"a\" => 10, \"b\" => 25];\n// Write your code here\n",
+              "expectedOutput": "35",
+              "hint": "array_sum($cart)",
+              "codeCheck": {
+                "include": [
+                  "array_sum("
+                ],
+                "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Largest value",
+              "instructions": "Print the largest value in `$scores` with `max`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "$scores = [\"a\" => 4, \"b\" => 9, \"c\" => 1];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "max($scores) works on the values.",
+              "codeCheck": {
+                "include": [
+                  "max("
+                ],
+                "message": "Make sure your code actually uses `max` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Sort by key",
+              "instructions": "Sort `$inv` by key with `ksort`, then print it as JSON.\n\n**Expected output:**\n```\n{\"apple\":3,\"pear\":5}\n```",
+              "starterCode": "$inv = [\"pear\" => 5, \"apple\" => 3];\n// Write your code here\n",
+              "expectedOutput": "{\"apple\":3,\"pear\":5}",
+              "hint": "ksort sorts by key in place.",
+              "codeCheck": {
+                "include": [
+                  "ksort("
+                ],
+                "message": "Make sure your code actually uses `ksort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Find the key for a value",
+              "instructions": "Print the key in `$ages` whose value is `30`, using `array_search`.\n\n**Expected output:**\n```\nmo\n```",
+              "starterCode": "$ages = [\"mo\" => 30, \"jo\" => 25];\n// Write your code here\n",
+              "expectedOutput": "mo",
+              "hint": "array_search(30, $ages)",
+              "codeCheck": {
+                "include": [
+                  "array_search("
+                ],
+                "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Values to a list",
+              "instructions": "Print `array_values($inv)` as JSON.\n\n**Expected output:**\n```\n[3,5]\n```",
+              "starterCode": "$inv = [\"apple\" => 3, \"pear\" => 5];\n// Write your code here\n",
+              "expectedOutput": "[3,5]",
+              "hint": "array_values($inv)",
+              "codeCheck": {
+                "include": [
+                  "array_values("
+                ],
+                "message": "Make sure your code actually uses `array_values` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Tally values",
+              "instructions": "Count each letter in `$letters` with `array_count_values`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+              "starterCode": "$letters = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": "array_count_values tallies occurrences.",
+              "codeCheck": {
+                "include": [
+                  "array_count_values("
+                ],
+                "message": "Make sure your code actually uses `array_count_values` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "numbers",
+      "title": "Module 4: Numbers and math",
+      "description": "Arithmetic operators and PHP's built-in math functions.",
+      "sortOrder": 4,
+      "quickReference": "# 🔢 Numbers & Math — Quick Reference\n\n```php\n+ - * /  intdiv(a, b)  %  **\nintval($s), floatval($s), round($x, 2), abs($x)\nmin($a), max($a), array_sum($a), pow(a, b)\nsqrt($x), floor($x), ceil($x), M_PI\n```",
+      "challenges": [
+        {
+          "slug": "digit-sum",
+          "title": "Digit Sum",
+          "description": "# Digit Sum\n\nReturn the sum of the digits of a non-negative number `n`.\n\n**Examples:**\n- `digitSum(123)` → `6`\n- `digitSum(49)` → `13`\n- `digitSum(1000)` → `1`\n\n_Implement the function `digitSum` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function digitSum($n) {\n  // Add up the digits of n.\n  return 0;\n}\n",
+          "testCases": [
+            {
+              "args": [
+                123
+              ],
+              "expected": 6,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                49
+              ],
+              "expected": 13,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                1000
+              ],
+              "expected": 1,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                7
+              ],
+              "expected": 7,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                99999
+              ],
+              "expected": 45,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "digitSum",
+          "visibleTestCount": 3,
+          "topic": "numbers",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "Largest digit",
+            "intro": "The challenge **sums** a number's digits. Here's the same digit-by-digit loop finding the **biggest** digit. 👇",
+            "summary": "**The idea:** scan the digits, **tracking the best**.\n\n1. Turn the number into its digits.\n2. Keep the biggest seen so far.\n3. Return it.\n\nThe diagram compares each digit to the best. Add the digits into a total instead, and you have summed them.",
+            "segments": [
+              {
+                "code": "function largestDigit($n) {",
+                "explanation": "Defines the function, taking a number `n`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "largestDigit",
+                  "inputs": [
+                    {
+                      "name": "n",
+                      "shape": "123",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "biggest digit"
+                }
+              },
+              {
+                "code": "  $biggest = 0;\n  $s = (string)$n;",
+                "explanation": "Track the biggest digit seen, starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "biggest",
+                  "to": "0",
+                  "title": "start at 0"
+                }
+              },
+              {
+                "code": "  for ($i = 0; $i < strlen($s); $i++) {",
+                "explanation": "Go through each digit of the number (as text).",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "label": "each digit of 123"
+                }
+              },
+              {
+                "code": "    $d = (int)$s[$i];\n    if ($d > $biggest) {\n      $biggest = $d;\n    }\n  }",
+                "explanation": "If this digit beats the current biggest, it becomes the new biggest.",
+                "visual": {
+                  "kind": "compare",
+                  "left": "d",
+                  "right": "biggest",
+                  "op": ">",
+                  "win": "left",
+                  "result": "keep the bigger"
+                }
+              },
+              {
+                "code": "  return $biggest;\n}",
+                "explanation": "Return the biggest digit.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "biggest",
+                  "to": "3",
+                  "title": "the largest"
+                }
+              }
+            ],
+            "description": "Return the largest digit of a number `n`. e.g. `largestDigit(123)` → `3`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "arithmetic",
+          "title": "Arithmetic operators",
+          "content": "# Numbers\n\nThe everyday operators. `intdiv` does integer division.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Write the calculation as code; don't print the answer directly.",
+          "steps": [
+            {
+              "title": "Add",
+              "instructions": "Print `45 + 27`.\n\n**Expected output:**\n```\n72\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "72",
+              "hint": "echo 45 + 27;",
+              "codeCheck": {
+                "include": [
+                  "+"
+                ],
+                "message": "Make sure your code actually uses `+` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Subtract",
+              "instructions": "Print `100 - 37`.\n\n**Expected output:**\n```\n63\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "63",
+              "hint": "echo 100 - 37;",
+              "codeCheck": {
+                "include": [
+                  "-"
+                ],
+                "message": "Make sure your code actually uses `-` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Multiply",
+              "instructions": "Print `12 * 8`.\n\n**Expected output:**\n```\n96\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "96",
+              "hint": "echo 12 * 8;",
+              "codeCheck": {
+                "include": [
+                  "*"
+                ],
+                "message": "Make sure your code actually uses `*` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Divide",
+              "instructions": "Print `9 / 4`.\n\n**Expected output:**\n```\n2.25\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2.25",
+              "hint": "echo 9 / 4;",
+              "codeCheck": {
+                "include": [
+                  " / "
+                ],
+                "message": "Make sure your code actually uses `/` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Integer divide",
+              "instructions": "Print `intdiv(17, 5)`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "intdiv(17, 5) -> 3",
+              "codeCheck": {
+                "include": [
+                  "intdiv("
+                ],
+                "message": "Make sure your code actually uses `intdiv` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Remainder",
+              "instructions": "Print `17 % 5`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "% is the remainder.",
+              "codeCheck": {
+                "include": [
+                  "%"
+                ],
+                "message": "Make sure your code actually uses `%` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Power",
+              "instructions": "Print `2 ** 10`.\n\n**Expected output:**\n```\n1024\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "1024",
+              "hint": "** raises to a power.",
+              "codeCheck": {
+                "include": [
+                  "**"
+                ],
+                "message": "Make sure your code actually uses `**` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Order of operations",
+              "instructions": "Print `(2 + 3) * 4` using parentheses.\n\n**Expected output:**\n```\n20\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "20",
+              "hint": "Parentheses force the + first.",
+              "codeCheck": {
+                "include": [
+                  "(2 + 3)"
+                ],
+                "message": "Make sure your code actually uses `(2 + 3)` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "converting-numbers",
+          "title": "Converting and rounding",
+          "content": "# Converting numbers\n\nParse strings into numbers and round results.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`round($x, $n)` rounds to n decimal places.",
+          "steps": [
+            {
+              "title": "Text to int",
+              "instructions": "Use `intval(\"42\")` and print it doubled.\n\n**Expected output:**\n```\n84\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "84",
+              "hint": "intval(\"42\") is 42.",
+              "codeCheck": {
+                "include": [
+                  "intval("
+                ],
+                "message": "Make sure your code actually uses `intval` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Text to float",
+              "instructions": "Print `floatval(\"3.14\")`.\n\n**Expected output:**\n```\n3.14\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3.14",
+              "hint": "floatval(\"3.14\")",
+              "codeCheck": {
+                "include": [
+                  "floatval("
+                ],
+                "message": "Make sure your code actually uses `floatval` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Round to whole",
+              "instructions": "Print `round(3.7)`.\n\n**Expected output:**\n```\n4\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "4",
+              "hint": "round(3.7) -> 4",
+              "codeCheck": {
+                "include": [
+                  "round("
+                ],
+                "message": "Make sure your code actually uses `round` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Round to 2 decimals",
+              "instructions": "Print `round(3.14159, 2)`.\n\n**Expected output:**\n```\n3.14\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "3.14",
+              "hint": "round(3.14159, 2)",
+              "codeCheck": {
+                "include": [
+                  "round("
+                ],
+                "message": "Make sure your code actually uses `round` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Absolute value",
+              "instructions": "Print `abs(-8)`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "abs(-8) -> 8",
+              "codeCheck": {
+                "include": [
+                  "abs("
+                ],
+                "message": "Make sure your code actually uses `abs` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Truncate via cast",
+              "instructions": "Print `(int) 5.9` — casting to int chops the decimals.\n\n**Expected output:**\n```\n5\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "5",
+              "hint": "(int) 5.9 -> 5",
+              "codeCheck": {
+                "include": [
+                  "(int)"
+                ],
+                "message": "Make sure your code actually uses `(int)` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Number to string",
+              "instructions": "Print `\"Score: \" . strval($score)`.\n\n**Expected output:**\n```\nScore: 99\n```",
+              "starterCode": "$score = 99;\n// Write your code here\n",
+              "expectedOutput": "Score: 99",
+              "hint": "strval($score) makes the number a string.",
+              "codeCheck": {
+                "include": [
+                  "strval("
+                ],
+                "message": "Make sure your code actually uses `strval` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Float remainder",
+              "instructions": "Print `fmod(17.5, 5)`.\n\n**Expected output:**\n```\n2.5\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2.5",
+              "hint": "fmod is % for floats.",
+              "codeCheck": {
+                "include": [
+                  "fmod("
+                ],
+                "message": "Make sure your code actually uses `fmod` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "math-functions",
+          "title": "Built-in math functions",
+          "content": "# Math functions\n\nThese ship with PHP — no import needed.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`min`/`max` accept an array or several arguments.",
+          "steps": [
+            {
+              "title": "Smallest",
+              "instructions": "Print the smallest number in `$temps` with `min`.\n\n**Expected output:**\n```\n9\n```",
+              "starterCode": "$temps = [14, 9, 21, 17];\n// Write your code here\n",
+              "expectedOutput": "9",
+              "hint": "min($temps)",
+              "codeCheck": {
+                "include": [
+                  "min("
+                ],
+                "message": "Make sure your code actually uses `min` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Largest",
+              "instructions": "Print the largest number in `$temps` with `max`.\n\n**Expected output:**\n```\n21\n```",
+              "starterCode": "$temps = [14, 9, 21, 17];\n// Write your code here\n",
+              "expectedOutput": "21",
+              "hint": "max($temps)",
+              "codeCheck": {
+                "include": [
+                  "max("
+                ],
+                "message": "Make sure your code actually uses `max` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Total",
+              "instructions": "Print the sum of `$nums` with `array_sum`.\n\n**Expected output:**\n```\n60\n```",
+              "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "60",
+              "hint": "array_sum($nums)",
+              "codeCheck": {
+                "include": [
+                  "array_sum("
+                ],
+                "message": "Make sure your code actually uses `array_sum` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Power with pow",
+              "instructions": "Print `pow(2, 8)`.\n\n**Expected output:**\n```\n256\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "256",
+              "hint": "pow(2, 8)",
+              "codeCheck": {
+                "include": [
+                  "pow("
+                ],
+                "message": "Make sure your code actually uses `pow` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Square root",
+              "instructions": "Print `sqrt(144)`.\n\n**Expected output:**\n```\n12\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "12",
+              "hint": "sqrt(144)",
+              "codeCheck": {
+                "include": [
+                  "sqrt("
+                ],
+                "message": "Make sure your code actually uses `sqrt` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Round down",
+              "instructions": "Print `floor(4.7)`.\n\n**Expected output:**\n```\n4\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "4",
+              "hint": "floor always rounds down.",
+              "codeCheck": {
+                "include": [
+                  "floor("
+                ],
+                "message": "Make sure your code actually uses `floor` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Round up",
+              "instructions": "Print `ceil(4.1)`.\n\n**Expected output:**\n```\n5\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "5",
+              "hint": "ceil always rounds up.",
+              "codeCheck": {
+                "include": [
+                  "ceil("
+                ],
+                "message": "Make sure your code actually uses `ceil` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Circle area",
+              "instructions": "Print the area of a circle with radius `$r`, to 2 decimals, using `M_PI`.\n\n**Expected output:**\n```\n12.57\n```",
+              "starterCode": "$r = 2;\n// Write your code here\n",
+              "expectedOutput": "12.57",
+              "hint": "M_PI * $r ** 2",
+              "codeCheck": {
+                "include": [
+                  "M_PI"
+                ],
+                "message": "Make sure your code actually uses `M_PI` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sets-and-destructuring",
+      "title": "Module 5: Set operations and destructuring",
+      "description": "PHP has no Set type — arrays do the job with array_unique, array_intersect, array_diff. Plus list destructuring.",
+      "sortOrder": 5,
+      "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```php\narray_unique($a), in_array($x, $a), array_count_values($a)\narray_intersect($a, $b), array_diff($a, $b)\narray_values(array_unique(array_merge($a, $b)))  // union\n[$x, $y] = [10, 20], [$a, $b] = [$b, $a]\nfunction f() { return [1, 2]; }\n```",
+      "challenges": [
+        {
+          "slug": "common-values",
+          "title": "Common Values",
+          "description": "# Common Values\n\nReturn the **sorted** list of values that appear in **both** lists `a` and `b` (no duplicates).\n\n**Examples:**\n- `common([1, 2, 3], [2, 3, 4])` → `[2, 3]`\n- `common([1, 2, 3], [4, 5, 6])` → `[]`\n- `common([5, 5, 6], [6, 6, 7])` → `[6]`\n\n_Implement the function `common` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function common($a, $b) {\n  // Return the sorted values found in both arrays.\n  return [];\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "expected": [
+                2,
+                3
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "expected": [],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  5,
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  6,
+                  7
+                ]
+              ],
+              "expected": [
+                6
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "expected": [
+                2,
+                4
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  10
+                ],
+                [
+                  10
+                ]
+              ],
+              "expected": [
+                10
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "common",
+          "visibleTestCount": 3,
+          "topic": "sets",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "In the first list only",
+            "intro": "The challenge finds values in **both** lists. Here's the mirror — values in the **first list only**. 👇",
+            "summary": "**The idea:** **set operations** compare two collections.\n\n1. Treat each list as a set.\n2. Keep the values in the first that are not in the second (a difference).\n3. Sort the result.\n\nThe diagram shows the difference. Use the intersection instead for values in both.",
+            "segments": [
+              {
+                "code": "function onlyInFirst($a, $b) {",
+                "explanation": "Defines the function, taking two lists.",
+                "visual": {
+                  "kind": "function",
+                  "name": "onlyInFirst",
+                  "inputs": [
+                    {
+                      "name": "a",
+                      "shape": "[1, 2, 3]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "b",
+                      "shape": "[2, 3, 4]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "sorted list"
+                }
+              },
+              {
+                "code": "  $result = array_unique(array_diff($a, $b));",
+                "explanation": "`array_diff` keeps values of `a` not in `b`; `array_unique` drops repeats.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "array_diff(a, b)",
+                  "to": "[1]",
+                  "label": "in a, not in b"
+                }
+              },
+              {
+                "code": "  sort($result);",
+                "explanation": "Sort the values.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[1]",
+                  "to": "[1]",
+                  "title": "sort"
+                }
+              },
+              {
+                "code": "  return array_values($result);\n}",
+                "explanation": "Re-index the keys and return.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[1]",
+                  "to": "[1]",
+                  "title": "re-index keys"
+                }
+              }
+            ],
+            "description": "Return the sorted values that appear in `a` but not in `b` (no duplicates). e.g. `onlyInFirst([1,2,3], [2,3,4])` → `[1]`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "unique-values",
+          "title": "Unique values and membership",
+          "content": "# Unique values\n\n`array_unique` removes duplicates — PHP's stand-in for a set.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`array_unique` keeps original keys, so wrap it in `array_values` to reindex.",
+          "steps": [
+            {
+              "title": "Dedup",
+              "instructions": "Print the unique values of `$tags` (reindexed) as JSON.\n\n**Expected output:**\n```\n[\"a\",\"b\",\"c\"]\n```",
+              "starterCode": "$tags = [\"a\", \"b\", \"a\", \"c\", \"b\"];\n// Write your code here\n",
+              "expectedOutput": "[\"a\",\"b\",\"c\"]",
+              "hint": "array_values(array_unique($tags))",
+              "codeCheck": {
+                "include": [
+                  "array_unique("
+                ],
+                "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Membership",
+              "instructions": "Print whether `\"admin\"` is in `$allowed` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$allowed = [\"admin\", \"editor\"];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "in_array(\"admin\", $allowed)",
+              "codeCheck": {
+                "include": [
+                  "in_array("
+                ],
+                "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Count unique",
+              "instructions": "Print how many unique values are in `$nums`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "$nums = [1, 2, 2, 3, 3, 3];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "count(array_unique($nums))",
+              "codeCheck": {
+                "include": [
+                  "array_unique("
+                ],
+                "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Tally values",
+              "instructions": "Print `array_count_values($votes)` as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+              "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": "array_count_values tallies occurrences.",
+              "codeCheck": {
+                "include": [
+                  "array_count_values("
+                ],
+                "message": "Make sure your code actually uses `array_count_values` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Unique characters",
+              "instructions": "Print the unique characters of `$word` (reindexed) as JSON.\n\n**Expected output:**\n```\n[\"m\",\"i\",\"s\",\"p\"]\n```",
+              "starterCode": "$word = \"mississippi\";\n// Write your code here\n",
+              "expectedOutput": "[\"m\",\"i\",\"s\",\"p\"]",
+              "hint": "str_split($word) makes an array of characters.",
+              "codeCheck": {
+                "include": [
+                  "str_split("
+                ],
+                "message": "Make sure your code actually uses `str_split` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Find the position",
+              "instructions": "Print the index of `\"kim\"` in `$users` using `array_search`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "$users = [\"sam\", \"jo\", \"kim\"];\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "array_search(\"kim\", $users)",
+              "codeCheck": {
+                "include": [
+                  "array_search("
+                ],
+                "message": "Make sure your code actually uses `array_search` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Sort the unique values",
+              "instructions": "Dedup `$s`, sort it, then print as JSON.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+              "starterCode": "$s = [3, 1, 2, 2, 1];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3]",
+              "hint": "array_unique then sort",
+              "codeCheck": {
+                "include": [
+                  "array_unique("
+                ],
+                "message": "Make sure your code actually uses `array_unique` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Fast lookup with flip",
+              "instructions": "Use `array_flip($ids)` then `isset` to print whether `42` is present (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$ids = [7, 42, 99];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "array_flip turns values into keys for fast isset lookups.",
+              "codeCheck": {
+                "include": [
+                  "array_flip("
+                ],
+                "message": "Make sure your code actually uses `array_flip` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "set-operations",
+          "title": "Set operations",
+          "content": "# Comparing arrays\n\n`array_intersect`, `array_diff`, and `array_merge` answer shared/different/combined.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "These keep original keys — wrap in `array_values` for clean JSON.",
+          "steps": [
+            {
+              "title": "Intersection",
+              "instructions": "Print the shared items of `$a` and `$b` (reindexed) as JSON.\n\n**Expected output:**\n```\n[2,3]\n```",
+              "starterCode": "$a = [1, 2, 3];\n$b = [2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "[2,3]",
+              "hint": "array_intersect($a, $b)",
+              "codeCheck": {
+                "include": [
+                  "array_intersect("
+                ],
+                "message": "Make sure your code actually uses `array_intersect` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Difference",
+              "instructions": "Print items in `$a` but not `$b` (reindexed) as JSON.\n\n**Expected output:**\n```\n[1,2]\n```",
+              "starterCode": "$a = [1, 2, 3];\n$b = [3];\n// Write your code here\n",
+              "expectedOutput": "[1,2]",
+              "hint": "array_diff($a, $b)",
+              "codeCheck": {
+                "include": [
+                  "array_diff("
+                ],
+                "message": "Make sure your code actually uses `array_diff` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Union",
+              "instructions": "Print the union of `$a` and `$b` (merge, unique, sort, reindex) as JSON.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+              "starterCode": "$a = [1, 2, 3];\n$b = [3, 4];\n// Write your code here\n",
+              "expectedOutput": "[1,2,3,4]",
+              "hint": "array_unique(array_merge($a, $b))",
+              "codeCheck": {
+                "include": [
+                  "array_merge("
+                ],
+                "message": "Make sure your code actually uses `array_merge` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Symmetric difference",
+              "instructions": "Print items in exactly one of `$a`/`$b` (reindexed) as JSON.\n\n**Expected output:**\n```\n[1,3]\n```",
+              "starterCode": "$a = [1, 2];\n$b = [2, 3];\n// Write your code here\n",
+              "expectedOutput": "[1,3]",
+              "hint": "merge of both one-way diffs",
+              "codeCheck": {
+                "include": [
+                  "array_diff("
+                ],
+                "message": "Make sure your code actually uses `array_diff` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Subset check",
+              "instructions": "Print whether every item of `$a` is in `$b` using `array_diff` and `empty` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$a = [1, 2];\n$b = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "If array_diff($a, $b) is empty, a is a subset of b.",
+              "codeCheck": {
+                "include": [
+                  "array_diff("
+                ],
+                "message": "Make sure your code actually uses `array_diff` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Common to two lists",
+              "instructions": "Print how many values `$x` and `$y` share, using `array_intersect`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "$x = [1, 2, 3];\n$y = [2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "count(array_intersect($x, $y))",
+              "codeCheck": {
+                "include": [
+                  "array_intersect("
+                ],
+                "message": "Make sure your code actually uses `array_intersect` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Only in the first",
+              "instructions": "Print how many values are in `$x` but not `$y`, using `array_diff`.\n\n**Expected output:**\n```\n1\n```",
+              "starterCode": "$x = [1, 2, 3];\n$y = [2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "1",
+              "hint": "count(array_diff($x, $y))",
+              "codeCheck": {
+                "include": [
+                  "array_diff("
+                ],
+                "message": "Make sure your code actually uses `array_diff` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Intersect and reindex",
+              "instructions": "Print the shared items of `$a` and `$b`, reindexed, as JSON.\n\n**Expected output:**\n```\n[\"y\",\"z\"]\n```",
+              "starterCode": "$a = [\"x\", \"y\", \"z\"];\n$b = [\"y\", \"z\", \"w\"];\n// Write your code here\n",
+              "expectedOutput": "[\"y\",\"z\"]",
+              "hint": "array_values(array_intersect($a, $b))",
+              "codeCheck": {
+                "include": [
+                  "array_values("
+                ],
+                "message": "Make sure your code actually uses `array_values` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "destructuring",
+          "title": "Destructuring and multiple returns",
+          "content": "# List destructuring\n\nPull values out of arrays into variables — and return several at once.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "A function can return an array, and the caller destructures it with `[$a, $b] = ...`.",
+          "steps": [
+            {
+              "title": "List destructuring",
+              "instructions": "Destructure `[10, 20]` into `$x` and `$y`, then print `$x` then `$y` on separate lines.\n\n**Expected output:**\n```\n10\n20\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "10\n20",
+              "hint": "[$x, $y] = [10, 20];",
+              "codeCheck": {
+                "include": [
+                  "[$x, $y]"
+                ],
+                "message": "Make sure your code actually uses `[$x, $y]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Destructure by key",
+              "instructions": "Destructure the `\"name\"` key of the array into `$name`, then print it.\n\n**Expected output:**\n```\nAda\n```",
+              "starterCode": "$rec = [\"name\" => \"Ada\", \"age\" => 36];\n// Write your code here\n",
+              "expectedOutput": "Ada",
+              "hint": "[\"name\" => $name] = $rec;",
+              "codeCheck": {
+                "include": [
+                  "\"name\" => $name"
+                ],
+                "message": "Make sure your code actually uses `\"name\" => $name` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Swap two variables",
+              "instructions": "Swap `$a` and `$b` using list assignment, then print `\"$a $b\"`.\n\n**Expected output:**\n```\n2 1\n```",
+              "starterCode": "$a = 1;\n$b = 2;\n// Write your code here\n",
+              "expectedOutput": "2 1",
+              "hint": "[$a, $b] = [$b, $a];",
+              "codeCheck": {
+                "include": [
+                  "[$a, $b] = [$b, $a]"
+                ],
+                "message": "Make sure your code actually uses `[$a, $b] = [$b, $a]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Skip an element",
+              "instructions": "From `[1, 2, 3]`, capture only the middle value into `$mid` and print it.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "Leave the slot empty to skip it: [, $mid, ].",
+              "codeCheck": {
+                "include": [
+                  "[, $mid"
+                ],
+                "message": "Make sure your code actually uses `[, $mid` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Length of an array",
+              "instructions": "Print how many items are in `$t`.\n\n**Expected output:**\n```\n4\n```",
+              "starterCode": "$t = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "4",
+              "hint": "count($t)",
+              "codeCheck": {
+                "include": [
+                  "count("
+                ],
+                "message": "Make sure your code actually uses `count` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Return multiple values",
+              "instructions": "Define `minMax($xs)` returning `[min($xs), max($xs)]`; call on `$data`, destructure, print `$lo` then `$hi`.\n\n**Expected output:**\n```\n1\n9\n```",
+              "starterCode": "$data = [4, 9, 1];\n// Write your code here\n",
+              "expectedOutput": "1\n9",
+              "hint": "return [min($xs), max($xs)];",
+              "codeCheck": {
+                "include": [
+                  "return [min($xs), max($xs)]"
+                ],
+                "message": "Make sure your code actually uses `return [min($xs), max($xs)]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Destructure in a loop",
+              "instructions": "Loop over `$pairs` (list of `[name, age]`) destructuring each, and print `name age` per line.\n\n**Expected output:**\n```\nMo 30\nJo 25\n```",
+              "starterCode": "$pairs = [[\"Mo\", 30], [\"Jo\", 25]];\n// Write your code here\n",
+              "expectedOutput": "Mo 30\nJo 25",
+              "hint": "foreach ($pairs as [$name, $age])",
+              "codeCheck": {
+                "include": [
+                  "[$name, $age]"
+                ],
+                "message": "Make sure your code actually uses `[$name, $age]` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Swap items in an array",
+              "instructions": "Print `[$pair[1], $pair[0]]` as JSON — the pair swapped.\n\n**Expected output:**\n```\n[\"b\",\"a\"]\n```",
+              "starterCode": "$pair = [\"a\", \"b\"];\n// Write your code here\n",
+              "expectedOutput": "[\"b\",\"a\"]",
+              "hint": "[$pair[1], $pair[0]]",
+              "codeCheck": {
+                "include": [
+                  "$pair["
+                ],
+                "message": "Make sure your code actually uses `$pair[` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "array-functions",
+      "title": "Module 6: Powerful array functions",
+      "description": "PHP's array_* functions are a deep toolbox — map, filter, reduce and friends.",
+      "sortOrder": 6,
+      "quickReference": "# 🛠️ Array Functions — Quick Reference\n\n```php\narray_map(fn, $a), array_filter($a, fn), array_column($rows, \"k\")\narray_combine($keys, $vals), array_search($x, $a)\narray_reduce($a, fn, init), usort($a, fn), range(1, 5)\narray_reverse($a), array_sum($a), in_array(true, $a, true)\n```",
+      "challenges": [
+        {
+          "slug": "longest-word",
+          "title": "Longest Word",
+          "description": "# Longest Word\n\nReturn the **longest** word in the list. If several tie, return the first of them.\n\n**Examples:**\n- `longestWord([\"pear\", \"fig\", \"apple\"])` → `\"apple\"`\n- `longestWord([\"a\", \"bb\", \"ccc\"])` → `\"ccc\"`\n- `longestWord([\"one\", \"three\", \"to\"])` → `\"three\"`\n\n_Implement the function `longestWord` in **PHP**. Return the right value — don't print it._",
+          "difficulty": "EASY",
+          "starterCode": "function longestWord($words) {\n  // Return the longest word.\n  return \"\";\n}\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "pear",
+                  "fig",
+                  "apple"
+                ]
+              ],
+              "expected": "apple",
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "bb",
+                  "ccc"
+                ]
+              ],
+              "expected": "ccc",
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "one",
+                  "three",
+                  "to"
+                ]
+              ],
+              "expected": "three",
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "hello"
+                ]
+              ],
+              "expected": "hello",
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  "cat",
+                  "dog",
+                  "bird"
+                ]
+              ],
+              "expected": "bird",
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "php",
+          "functionName": "longestWord",
+          "visibleTestCount": 3,
+          "topic": "builtins",
+          "sortOrder": 1,
+          "minAge": 14,
+          "training": {
+            "title": "Shortest word",
+            "intro": "The challenge finds the **longest** word. Here's the same track-the-best loop for the **shortest**. 👇",
+            "summary": "**The idea:** *track the best* across a list.\n\n1. Assume the first word wins.\n2. Compare each word; keep whichever is shorter (a strict < keeps the first on a tie).\n3. Return the best.\n\nThe diagram walks the words. Flip the comparison to find the longest.",
+            "segments": [
+              {
+                "code": "function shortestWord($words) {",
+                "explanation": "Defines the function, taking a list of `words`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "shortestWord",
+                  "inputs": [
+                    {
+                      "name": "words",
+                      "shape": "[\"pear\",\"fig\",…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "a word"
+                }
+              },
+              {
+                "code": "  $best = $words[0];",
+                "explanation": "Assume the first word is the shortest, to start.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "best",
+                  "to": "\"pear\"",
+                  "title": "assume first"
+                }
+              },
+              {
+                "code": "  foreach ($words as $w) {\n    if (strlen($w) < strlen($best)) {\n      $best = $w;\n    }\n  }",
+                "explanation": "For each word, if it's shorter than the current best, it becomes the new best.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "pear",
+                    "fig",
+                    "apple"
+                  ],
+                  "label": "check each word"
+                }
+              },
+              {
+                "code": "  return $best;\n}",
+                "explanation": "Return the shortest word found.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "best",
+                  "to": "\"fig\"",
+                  "title": "the shortest"
+                }
+              }
+            ],
+            "description": "Return the shortest word in the list (first one on a tie). e.g. `shortestWord([\"pear\",\"fig\",\"apple\"])` → `\"fig\"`."
+          }
+        }
+      ],
+      "lessons": [
+        {
+          "slug": "transform-select",
+          "title": "Transform and select",
+          "content": "# array_map and array_filter\n\nReturn new arrays without touching the original. Arrow functions keep them short.",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "`array_filter` keeps original keys — wrap in `array_values` to reindex.",
+          "steps": [
+            {
+              "title": "Map",
+              "instructions": "Print each number in `$nums` squared with `array_map`, as JSON.\n\n**Expected output:**\n```\n[1,4,9]\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[1,4,9]",
+              "hint": "array_map(fn($n) => $n * $n, $nums)",
+              "codeCheck": {
+                "include": [
+                  "array_map("
+                ],
+                "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Map to strings",
+              "instructions": "Print `array_map(\"strval\", $nums)` as JSON.\n\n**Expected output:**\n```\n[\"1\",\"2\",\"3\"]\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[\"1\",\"2\",\"3\"]",
+              "hint": "array_map(\"strval\", $nums)",
+              "codeCheck": {
+                "include": [
+                  "array_map("
+                ],
+                "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Filter",
+              "instructions": "Print only the even numbers in `$nums` (reindexed) as JSON.\n\n**Expected output:**\n```\n[2,4,6]\n```",
+              "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "[2,4,6]",
+              "hint": "array_filter($nums, fn($n) => $n % 2 === 0)",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Pluck a column",
+              "instructions": "Print the `\"n\"` field of every row in `$users` with `array_column`, as JSON.\n\n**Expected output:**\n```\n[\"a\",\"b\"]\n```",
+              "starterCode": "$users = [[\"n\" => \"a\", \"age\" => 30], [\"n\" => \"b\", \"age\" => 17]];\n// Write your code here\n",
+              "expectedOutput": "[\"a\",\"b\"]",
+              "hint": "array_column($users, \"n\")",
+              "codeCheck": {
+                "include": [
+                  "array_column("
+                ],
+                "message": "Make sure your code actually uses `array_column` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Combine into a map",
+              "instructions": "Build a map from `$keys` and `$vals` with `array_combine`, print as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+              "starterCode": "$keys = [\"a\", \"b\"];\n$vals = [1, 2];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":1,\"b\":2}",
+              "hint": "array_combine($keys, $vals)",
+              "codeCheck": {
+                "include": [
+                  "array_combine("
+                ],
+                "message": "Make sure your code actually uses `array_combine` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Keys matching a value",
+              "instructions": "Print the keys of `$a` whose value is `1`, with `array_keys($a, 1)`, as JSON.\n\n**Expected output:**\n```\n[\"x\",\"z\"]\n```",
+              "starterCode": "$a = [\"x\" => 1, \"y\" => 2, \"z\" => 1];\n// Write your code here\n",
+              "expectedOutput": "[\"x\",\"z\"]",
+              "hint": "array_keys($a, 1) finds keys with that value.",
+              "codeCheck": {
+                "include": [
+                  "array_keys("
+                ],
+                "message": "Make sure your code actually uses `array_keys` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Filter truthy",
+              "instructions": "Print only the non-empty strings in `$parts` (reindexed) as JSON.\n\n**Expected output:**\n```\n[\"a\",\"b\",\"c\"]\n```",
+              "starterCode": "$parts = [\"a\", \"\", \"b\", \"\", \"c\"];\n// Write your code here\n",
+              "expectedOutput": "[\"a\",\"b\",\"c\"]",
+              "hint": "array_filter with no callback drops falsy values.",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Sum of mapped values",
+              "instructions": "Print the sum of each number in `$nums` squared, using `array_map` and `array_sum`.\n\n**Expected output:**\n```\n30\n```",
+              "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "30",
+              "hint": "array_sum(array_map(...))",
+              "codeCheck": {
+                "include": [
+                  "array_map("
+                ],
+                "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "reduce-sort",
+          "title": "Reduce and sort",
+          "content": "# array_reduce and usort\n\nFold an array to one value, or reorder it with a custom comparison.",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`array_reduce` is the general tool behind sum, product, and custom folds.",
+          "steps": [
+            {
+              "title": "Reduce to a sum",
+              "instructions": "Print the sum of `$nums` with `array_reduce`.\n\n**Expected output:**\n```\n20\n```",
+              "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "20",
+              "hint": "array_reduce($nums, fn($c, $n) => $c + $n, 0)",
+              "codeCheck": {
+                "include": [
+                  "array_reduce("
+                ],
+                "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "Reduce to a product",
+              "instructions": "Print the product of `$nums` with `array_reduce`.\n\n**Expected output:**\n```\n24\n```",
+              "starterCode": "$nums = [1, 2, 3, 4];\n// Write your code here\n",
+              "expectedOutput": "24",
+              "hint": "start at 1 for a product",
+              "codeCheck": {
+                "include": [
+                  "array_reduce("
+                ],
+                "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Sort by a key",
+              "instructions": "Sort `$words` by length with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[\"fig\",\"pear\",\"apple\"]\n```",
+              "starterCode": "$words = [\"pear\", \"fig\", \"apple\"];\n// Write your code here\n",
+              "expectedOutput": "[\"fig\",\"pear\",\"apple\"]",
+              "hint": "usort with a comparator",
+              "codeCheck": {
+                "include": [
+                  "usort("
+                ],
+                "message": "Make sure your code actually uses `usort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Sort descending",
+              "instructions": "Sort `$nums` high-to-low with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[10,3,2]\n```",
+              "starterCode": "$nums = [3, 10, 2];\n// Write your code here\n",
+              "expectedOutput": "[10,3,2]",
+              "hint": "fn($a, $b) => $b - $a",
+              "codeCheck": {
+                "include": [
+                  "usort("
+                ],
+                "message": "Make sure your code actually uses `usort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Smallest",
+              "instructions": "Print the smallest of `$nums` with `min`.\n\n**Expected output:**\n```\n2\n```",
+              "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "2",
+              "hint": "min($nums)",
+              "codeCheck": {
+                "include": [
+                  "min("
+                ],
+                "message": "Make sure your code actually uses `min` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Largest",
+              "instructions": "Print the largest of `$nums` with `max`.\n\n**Expected output:**\n```\n8\n```",
+              "starterCode": "$nums = [4, 8, 2, 6];\n// Write your code here\n",
+              "expectedOutput": "8",
+              "hint": "max($nums)",
+              "codeCheck": {
+                "include": [
+                  "max("
+                ],
+                "message": "Make sure your code actually uses `max` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Reverse",
+              "instructions": "Print `array_reverse($nums)` as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+              "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+              "expectedOutput": "[3,2,1]",
+              "hint": "array_reverse($nums)",
+              "codeCheck": {
+                "include": [
+                  "array_reverse("
+                ],
+                "message": "Make sure your code actually uses `array_reverse` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Join",
+              "instructions": "Print `$words` joined by `-` with `implode`.\n\n**Expected output:**\n```\nlearn-php-fast\n```",
+              "starterCode": "$words = [\"learn\", \"php\", \"fast\"];\n// Write your code here\n",
+              "expectedOutput": "learn-php-fast",
+              "hint": "implode(\"-\", $words)",
+              "codeCheck": {
+                "include": [
+                  "implode("
+                ],
+                "message": "Make sure your code actually uses `implode` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "test-build",
+          "title": "Testing and building",
+          "content": "# Any, all, and building up\n\nAnswer yes/no questions over an array, and build new structures.",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "For \"all truthy\", compare the filtered count to the original count.",
+          "steps": [
+            {
+              "title": "Any true?",
+              "instructions": "Print whether any item in `$flags` is true, with `in_array(true, $flags, true)` (json_encode the bool).\n\n**Expected output:**\n```\ntrue\n```",
+              "starterCode": "$flags = [false, false, true];\n// Write your code here\n",
+              "expectedOutput": "true",
+              "hint": "in_array(true, $flags, true)",
+              "codeCheck": {
+                "include": [
+                  "in_array("
+                ],
+                "message": "Make sure your code actually uses `in_array` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "All truthy?",
+              "instructions": "Print whether every item in `$checks` is truthy, comparing counts (json_encode the bool).\n\n**Expected output:**\n```\nfalse\n```",
+              "starterCode": "$checks = [true, true, false];\n// Write your code here\n",
+              "expectedOutput": "false",
+              "hint": "count(array_filter($checks)) === count($checks)",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Range of numbers",
+              "instructions": "Print `range(1, 5)` as JSON.\n\n**Expected output:**\n```\n[1,2,3,4,5]\n```",
+              "starterCode": "// Write your code here\n",
+              "expectedOutput": "[1,2,3,4,5]",
+              "hint": "range(1, 5) is [1, 2, 3, 4, 5]",
+              "codeCheck": {
+                "include": [
+                  "range("
+                ],
+                "message": "Make sure your code actually uses `range` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 3
+            },
+            {
+              "title": "Count matches",
+              "instructions": "Print how many numbers in `$nums` are even, using `array_filter` and `count`.\n\n**Expected output:**\n```\n3\n```",
+              "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "3",
+              "hint": "count(array_filter(...))",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 4
+            },
+            {
+              "title": "Build a count map",
+              "instructions": "Tally `$votes` into a map with `array_reduce`, then print as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+              "starterCode": "$votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+              "expectedOutput": "{\"a\":3,\"b\":1}",
+              "hint": "$acc[$v] = ($acc[$v] ?? 0) + 1",
+              "codeCheck": {
+                "include": [
+                  "array_reduce("
+                ],
+                "message": "Make sure your code actually uses `array_reduce` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 5
+            },
+            {
+              "title": "Sort rows by a field",
+              "instructions": "Sort `$people` by `age` ascending with `usort`, then print as JSON.\n\n**Expected output:**\n```\n[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]\n```",
+              "starterCode": "$people = [[\"n\" => \"a\", \"age\" => 30], [\"n\" => \"b\", \"age\" => 18]];\n// Write your code here\n",
+              "expectedOutput": "[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]",
+              "hint": "usort with $a[\"age\"] - $b[\"age\"]",
+              "codeCheck": {
+                "include": [
+                  "usort("
+                ],
+                "message": "Make sure your code actually uses `usort` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 6
+            },
+            {
+              "title": "Filter then map",
+              "instructions": "Print the squares of only the even numbers in `$nums` (reindexed) as JSON.\n\n**Expected output:**\n```\n[4,16,36]\n```",
+              "starterCode": "$nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+              "expectedOutput": "[4,16,36]",
+              "hint": "filter then array_map",
+              "codeCheck": {
+                "include": [
+                  "array_filter("
+                ],
+                "message": "Make sure your code actually uses `array_filter` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 7
+            },
+            {
+              "title": "Position-wise sums",
+              "instructions": "Given `$a` and `$b`, print their position-wise sums as JSON using `array_map`.\n\n**Expected output:**\n```\n[11,22,33]\n```",
+              "starterCode": "$a = [1, 2, 3];\n$b = [10, 20, 30];\n// Write your code here\n",
+              "expectedOutput": "[11,22,33]",
+              "hint": "array_map with two arrays pairs them up.",
+              "codeCheck": {
+                "include": [
+                  "array_map("
+                ],
+                "message": "Make sure your code actually uses `array_map` — don't just print the answer."
+              },
+              "xp": 2,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

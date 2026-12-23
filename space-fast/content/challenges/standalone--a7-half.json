@@ -1,0 +1,48 @@
+{
+  "uid": "zr_d95e7b6b687f6aa55233",
+  "moduleId": null,
+  "title": "Cut in half",
+  "slug": "standalone/a7-half",
+  "description": "Return `n` divided by 2. Use regular division — the answer might be a decimal.\n\n**Examples:**\n- `half(10) → 5.0`\n- `half(7) → 3.5`\n\n_Implement the function `half` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def half(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        10
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 3.5
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        -4
+      ],
+      "expected": -2
+    },
+    {
+      "args": [
+        100
+      ],
+      "expected": 50
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 8,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "half",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

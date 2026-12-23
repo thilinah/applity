@@ -1,0 +1,71 @@
+{
+  "uid": "zr_64bc089a53ddf1cf477f",
+  "moduleId": "zr_602f3b292e4ba93f18c3",
+  "title": "Count Unique",
+  "slug": "js-zero-to-algorithms/collections/unique-count",
+  "description": "# Count Unique\n\nReturn how many **distinct** values are in the list `items`.\n\n**Examples:**\n- `uniqueCount([1, 2, 2, 3, 3, 3])` → `3`\n- `uniqueCount([\"a\", \"b\", \"a\"])` → `2`\n- `uniqueCount([])` → `0`\n\n_Implement the function `uniqueCount` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function uniqueCount(items) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": 3,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": 2,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 1,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          7,
+          7,
+          7,
+          8
+        ]
+      ],
+      "expected": 2,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "uniqueCount",
+  "visibleTestCount": 3,
+  "topic": "collections"
+}

@@ -1,0 +1,49 @@
+{
+  "uid": "zr_bfa670ea1792a32e00ac",
+  "challengeId": "zr_64eb622d34a49a62214c",
+  "title": "Average of three",
+  "slug": "standalone/a7-sum-three/training",
+  "language": "python",
+  "description": "Return the average of three numbers (whole-number division). e.g. `averageThree(1, 2, 3)` → `2`.",
+  "intro": "The challenge **sums** three numbers. Here's their **average** (sum ÷ 3). 👇",
+  "summary": "**The idea:** *combine then divide*.\n\n1. Add the three numbers.\n2. Divide by 3.\n\nReturn just the sum for a total; divide by the count for any average.",
+  "segments": [
+    {
+      "code": "def averageThree(a, b, c):",
+      "explanation": "Defines the function, taking three numbers.",
+      "visual": {
+        "kind": "function",
+        "name": "averageThree",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "c",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "their average"
+      }
+    },
+    {
+      "code": "    return (a + b + c) // 3",
+      "explanation": "Add them, then divide by 3.",
+      "visual": {
+        "kind": "transform",
+        "from": "(a+b+c) // 3",
+        "to": "3",
+        "label": "sum then ÷3"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

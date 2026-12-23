@@ -1,0 +1,71 @@
+{
+  "uid": "zr_84ce60d1ffc4d045b319",
+  "challengeId": "zr_dd678e551c5d4b7d469c",
+  "title": "Look up an action",
+  "slug": "php-object-oriented/polymorphism/animal-sounds/training",
+  "language": "php",
+  "description": "Given a list of colours, return each one's action — `red`→`Stop`, `yellow`→`Slow`, `green`→`Go`, anything else→`?`. e.g. `[\"red\",\"green\"]` → `[\"Stop\",\"Go\"]`.",
+  "intro": "The challenge maps **animals → sounds**. Here's the same lookup-with-default for **traffic lights → actions**. 👇",
+  "summary": "**The idea:** a **lookup map** turns inputs into outputs, with a default.\n\n1. Keep a map from input → output.\n2. For each input, use its mapped value, or a default if it is missing.\n3. Collect the results.\n\nThe diagram shows the map. Same-call / different-result problems are all lookups.",
+  "segments": [
+    {
+      "code": "function trafficActions($colors) {",
+      "explanation": "Defines the function, taking a list of `colors`.",
+      "visual": {
+        "kind": "function",
+        "name": "trafficActions",
+        "inputs": [
+          {
+            "name": "colors",
+            "shape": "[\"red\",\"green\"]",
+            "type": "list"
+          }
+        ],
+        "output": "list of actions"
+      }
+    },
+    {
+      "code": "  $actions = [\"red\" => \"Stop\", \"yellow\" => \"Slow\", \"green\" => \"Go\"];",
+      "explanation": "A lookup map from colour → action.",
+      "visual": {
+        "kind": "transform",
+        "from": "lookup",
+        "to": "{red:Stop, …}",
+        "title": "colour → action map"
+      }
+    },
+    {
+      "code": "  $result = [];",
+      "explanation": "Start an empty result list.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "start empty"
+      }
+    },
+    {
+      "code": "  foreach ($colors as $c) {\n    if (isset($actions[$c])) {\n      $result[] = $actions[$c];\n    } else {\n      $result[] = \"?\";\n    }\n  }",
+      "explanation": "For each colour, use its mapped action, or `\"?\"` if it isn't in the map.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "red",
+          "green"
+        ],
+        "label": "look up each colour"
+      }
+    },
+    {
+      "code": "  return $result;\n}",
+      "explanation": "Return the list of actions.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[\"Stop\",\"Go\"]",
+        "title": "actions"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

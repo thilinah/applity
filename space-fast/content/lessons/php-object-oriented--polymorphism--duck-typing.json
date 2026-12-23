@@ -1,0 +1,100 @@
+{
+  "uid": "zr_9a866e57149e77c2cb28",
+  "moduleId": "zr_5f3442489a0d234dc990",
+  "title": "Duck typing",
+  "slug": "php-object-oriented/polymorphism/duck-typing",
+  "content": "# 🦆 If it quacks like a duck…\n\nThere's a famous saying:\n\n> *\"If it walks like a duck and quacks like a duck, it must be a duck.\"*\n\nThis is **duck typing**: don't ask \"is this object a Duck class?\" — just ask \"does it have a `quack()` method?\" If it does, treat it like one.\n\nIn PHP you can check with `method_exists($obj, 'quack')` — or just call it and catch the error.\n\nReal-world: a USB stick, a printer, and a webcam all have a \"plug me in and I work\" interface. Your computer doesn't care what they ARE, only that they can do the USB thing.\n",
+  "starterCode": "",
+  "coachTip": "Duck typing 🦆: don't ask the object's CLASS — just call the method. If it acts like a duck, it IS a duck (as far as your code cares).",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.",
+      "starterCode": "class Duck {\n    public function quack(): string { return \"Quack!\"; }\n}\n\nclass PersonImitatingDuck {\n    public function quack(): string { return \"I'm a duck, I guess?\"; }\n}\n\nforeach ([new Duck(), new PersonImitatingDuck()] as $x) {\n    echo $x->quack(), \"\\n\";\n}\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Duck and Person both quack",
+      "instructions": "Totally unrelated classes — both define `quack()`. Call them both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nI'm a duck, I guess?\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `->quack()`. Duck typing in action.",
+      "starterCode": "class Duck {\n    public function quack(): string { return \"Quack!\"; }\n}\nclass Frog {\n    public function quack(): string { return \"Ribbit (pretending to quack)\"; }\n}\n\nfunction makeItQuack($thing): string {\n    return $thing->quack();\n}\n\necho makeItQuack(new Duck()), \"\\n\";\necho makeItQuack(new Frog());\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A function that takes anything quacky",
+      "instructions": "Don't check the type — just call `->quack()`. Duck typing in action.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Check before calling — method_exists",
+      "instructions": "If you're not sure the object has the method, use `method_exists` first.",
+      "starterCode": "class Duck {\n    public function quack(): string { return \"Quack!\"; }\n}\nclass Rock {}\n\nforeach ([new Duck(), new Rock()] as $x) {\n    if (method_exists($x, \"quack\")) {\n        echo $x->quack(), \"\\n\";\n    } else {\n        echo \"can't quack\\n\";\n    }\n}\n",
+      "expectedOutput": "Quack!\ncan't quack\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Check before calling — method_exists",
+      "instructions": "If you're not sure the object has the method, use `method_exists` first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\ncan't quack\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "try/catch — handle missing methods",
+      "instructions": "Just try, catch errors. PHP throws an `Error` when you call a non-existent method.",
+      "starterCode": "class Duck {\n    public function quack(): string { return \"Quack!\"; }\n}\nclass Rock {}\n\nforeach ([new Duck(), new Rock()] as $x) {\n    try {\n        echo $x->quack(), \"\\n\";\n    } catch (Error $e) {\n        echo \"nope\\n\";\n    }\n}\n",
+      "expectedOutput": "Quack!\nnope\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: try/catch — handle missing methods",
+      "instructions": "Just try, catch errors. PHP throws an `Error` when you call a non-existent method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Quack!\nnope\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

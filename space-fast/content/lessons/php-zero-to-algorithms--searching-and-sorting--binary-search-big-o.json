@@ -1,0 +1,338 @@
+{
+  "uid": "zr_1136ed0d8ac0e41e5222",
+  "moduleId": "zr_ae12bbebc8271297d587",
+  "title": "Binary Search & Big-O",
+  "slug": "php-zero-to-algorithms/searching-and-sorting/binary-search-big-o",
+  "content": "# 🪜 Binary Search & Big-O — How fast is your code?\n\n## 📖 The dictionary trick\n\nIn a paper dictionary, you open near the middle, decide if your word is before or after, and **throw away half the dictionary**. Again. And again.\n\nThat's **binary search**. Each step halves the remaining work. Wildly fast — but it only works on **sorted** data.\n\n```php\nfunction binary_search($target, $items) {\n    $low = 0;\n    $high = count($items) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($items[$mid] === $target) {\n            return $mid;\n        } elseif ($items[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\necho binary_search(7, [1, 3, 5, 7, 9, 11, 13]);    // 3\necho binary_search(4, [1, 3, 5, 7, 9, 11, 13]);    // -1\n```\n\n---\n\n## 🪞 Trace it\n\nFinding `7` in `[1, 3, 5, 7, 9, 11, 13]`:\n\n| Step | low | high | mid | value | Decision |\n|---|---|---|---|---|---|\n| 1 | 0 | 6 | 3 | 7 | found! return 3 |\n\nOne step. ⚡\n\nFinding `11`:\n\n| Step | low | high | mid | value | Decision |\n|---|---|---|---|---|---|\n| 1 | 0 | 6 | 3 | 7  | 7 < 11 → low = 4 |\n| 2 | 4 | 6 | 5 | 11 | found! return 5 |\n\nTwo steps for 7 items.\n\n---\n\n## 🚀 Why so much faster than linear\n\n| n         | Linear (worst) | Binary (worst) |\n|---|---|---|\n| 10        | 10  | 4  |\n| 100       | 100 | 7  |\n| 1,000     | 1,000 | 10 |\n| 1,000,000 | 1,000,000 | **20** 😲 |\n\nA million items in **20 steps**! Each step halves the remaining. That growth rate is called **logarithmic** — written **O(log n)**.\n\n---\n\n## 📏 Big-O — the speed labels\n\n**Big-O** describes how an algorithm's work grows as the data gets bigger. You measure operations, not seconds (seconds depend on the computer).\n\n| Big-O | Name | Example | Fast on big data? |\n|---|---|---|---|\n| O(1) | constant | array key lookup | ✅ best |\n| O(log n) | logarithmic | binary search | ✅ great |\n| O(n) | linear | linear search, sum a list | 🙂 ok |\n| O(n²) | quadratic | bubble/selection/insertion sort | 😬 slow |\n| O(2ⁿ) | exponential | try every combo | 💀 terrible |\n\nCoders love O(1) and O(log n). They tolerate O(n). They avoid O(n²) on big data.\n\n---\n\n## 🌸 Why this matters\n\nA phone app searches your contacts:\n\n- Linear on 1,000 contacts: ~1,000 checks. Instant ✅\n- Linear on 1,000,000 contacts: 1,000,000 checks. Sluggish.\n- Binary on 1,000,000 sorted contacts: 20 checks. Instant ✨\n\nThat's why real apps keep data sorted in clever ways.\n\n---\n\n## ⚠️ The catch\n\nBinary search **needs sorted data**. If your list is unsorted:\n\n1. Sort it first (O(n log n) work), or\n2. Fall back to linear search.\n\nFor data you search **many times** but **change rarely**, the up-front sort is worth it.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪜 Trace binary search on small sorted lists.\n- ✍️ Implement binary search yourself.\n- 📏 Label algorithms with the right Big-O.\n- 🤔 Decide when linear vs binary is right.\n- 🚀 Final step: choose at runtime whether to scan or binary-search. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Binary search halves the list each step 🪜 — 20 steps for a million items! It needs *sorted* data. Meet **Big-O**: how speed grows as data gets bigger.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write binary search",
+      "instructions": "Write `binary_search($values, $target)` for a SORTED array (index or -1). Echo `binary_search([1, 3, 5, 7, 9, 11], 7)`.",
+      "starterCode": "// write binary_search, then search for 7\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "while"
+        ],
+        "message": "Track low/high and check the middle."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Not found",
+      "instructions": "Use the provided `binary_search` to search for 6 in `[1, 3, 5, 7, 9, 11]`. Echo the result.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// search for 6\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "6 is not present, so -1."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "First element",
+      "instructions": "Use `binary_search` to find 2 in `[2, 4, 6, 8]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 2\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 0."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Last element",
+      "instructions": "Use `binary_search` to find 8 in `[2, 4, 6, 8]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 8\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 3."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Find the middle value",
+      "instructions": "Use `binary_search` to find 30 in `[10, 20, 30, 40, 50]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 30\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Compute the midpoint",
+      "instructions": "`$low = 0;` and `$high = 9;`. Echo the middle index `intdiv($low + $high, 2)`.",
+      "starterCode": "$low = 0;\n$high = 9;\n// echo the midpoint\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intdiv"
+        ],
+        "message": "intdiv(0 + 9, 2) = 4."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Write: find 16",
+      "instructions": "Write `binary_search` and find 16 in `[2, 5, 8, 12, 16, 23, 38]`. Echo the index.",
+      "starterCode": "// write binary_search, then find 16\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "while"
+        ],
+        "message": "Index 4."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Find first",
+      "instructions": "Use `binary_search` to find 1 in `[1, 2, 3, 4, 5, 6, 7]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 1\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 0."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Find last",
+      "instructions": "Use `binary_search` to find 7 in `[1, 2, 3, 4, 5, 6, 7]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 7\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 6."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Missing middle",
+      "instructions": "Use `binary_search` to search for 12 in `[5, 10, 15]`. Echo the result.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// search for 12\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Not present, so -1."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Count the steps",
+      "instructions": "Use this step-counting binary search on `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` for 23. Echo how many comparisons it took.",
+      "starterCode": "function binary_search_steps($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    $steps = 0;\n    while ($low <= $high) {\n        $steps++;\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $steps;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n$data = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];\n// echo the step count for target 23\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search_steps"
+        ],
+        "message": "Only 3 comparisons on 10 items — that is O(log n)."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Find in fives",
+      "instructions": "Use `binary_search` to find 9 in `[3, 6, 9, 12, 15]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 9\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 2."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Count halvings",
+      "instructions": "`$n = 1000;` and `$count = 0;`. While n>0, `$n = intdiv($n, 2)` and add 1 to count. Echo count.",
+      "starterCode": "$n = 1000;\n$count = 0;\n// count the halvings\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "intdiv"
+        ],
+        "message": "This is roughly log2(1000)."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Write: find 50",
+      "instructions": "Write `binary_search` and find 50 in `[10, 20, 30, 40, 50, 60]`. Echo the index.",
+      "starterCode": "// write binary_search, then find 50\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "while"
+        ],
+        "message": "Index 4."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Single item",
+      "instructions": "Use `binary_search` to find 100 in `[100]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 100 in a one-item list\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 0."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Not in small list",
+      "instructions": "Use `binary_search` to search for 4 in `[1, 3, 5]`. Echo the result.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// search for 4\n",
+      "expectedOutput": "-1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "-1."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sort then search",
+      "instructions": "Use `bubble_sort` then `binary_search`. Sort `[38, 27, 43, 3, 9, 82, 10]` and echo it joined by `, `, then echo the index of 43 in the sorted list.",
+      "starterCode": "function bubble_sort($values) {\n    $items = $values;\n    $n = count($items);\n    for ($i = 0; $i < $n - 1; $i++) {\n        for ($j = 0; $j < $n - 1 - $i; $j++) {\n            if ($items[$j] > $items[$j + 1]) {\n                $tmp = $items[$j];\n                $items[$j] = $items[$j + 1];\n                $items[$j + 1] = $tmp;\n            }\n        }\n    }\n    return $items;\n}\n\nfunction binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n$data = [38, 27, 43, 3, 9, 82, 10];\n// sort and echo, then binary search for 43\n",
+      "expectedOutput": "3, 9, 10, 27, 38, 43, 82\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "bubble_sort",
+          "binary_search"
+        ],
+        "message": "Sorted list, then index 5."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Find an early value",
+      "instructions": "Use `binary_search` to find 3 in `[1, 3, 5, 7]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 3\n",
+      "expectedOutput": "1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 1."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: find 23",
+      "instructions": "Write `binary_search` and find 23 in `[2, 5, 8, 12, 16, 23, 38]`. Echo the index.",
+      "starterCode": "// write binary_search, then find 23\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "function",
+          "while"
+        ],
+        "message": "Index 5."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Find 40",
+      "instructions": "Use `binary_search` to find 40 in `[10, 20, 30, 40, 50]`. Echo the index.",
+      "starterCode": "function binary_search($values, $target) {\n    $low = 0;\n    $high = count($values) - 1;\n    while ($low <= $high) {\n        $mid = intdiv($low + $high, 2);\n        if ($values[$mid] == $target) {\n            return $mid;\n        } elseif ($values[$mid] < $target) {\n            $low = $mid + 1;\n        } else {\n            $high = $mid - 1;\n        }\n    }\n    return -1;\n}\n\n// find 40\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "binary_search"
+        ],
+        "message": "Index 3."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

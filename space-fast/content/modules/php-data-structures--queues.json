@@ -1,0 +1,9 @@
+{
+  "uid": "zr_10c94851a5b6c8499a75",
+  "courseId": "zr_1393ffabaa3d3db9661c",
+  "title": "Module 3: Queues",
+  "slug": "php-data-structures/queues",
+  "description": "🍦 First In, First Out. The structure behind printer queues, ticket systems, and matchmaking. Built from arrays with push/array_shift.",
+  "quickReference": "",
+  "sortOrder": 3
+}

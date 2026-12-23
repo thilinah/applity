@@ -1,0 +1,100 @@
+{
+  "uid": "zr_65a57795068e867e1182",
+  "moduleId": "zr_f62f9c2500fd76d21e27",
+  "title": "Count Tree Nodes",
+  "slug": "php-data-structures/trees/count-tree-nodes",
+  "description": "# Count Tree Nodes\n\nA tree is an object `{ \"value\": v, \"children\": [ ...subtrees ] }`. Use **recursion** to return the total number of nodes.\n\n**Examples:**\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": [{\"value\": 4, \"children\": []}]}]})` → `4`\n- `countNodes({\"value\": 9, \"children\": []})` → `1`\n- `countNodes({\"value\": 1, \"children\": [{\"value\": 2, \"children\": []}, {\"value\": 3, \"children\": []}, {\"value\": 4, \"children\": []}]})` → `4`\n\n_Implement the function `countNodes` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function countNodes($tree) {\n  // Return the total number of nodes (recursion!).\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": []
+            },
+            {
+              "value": 3,
+              "children": [
+                {
+                  "value": 4,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        {
+          "value": 9,
+          "children": []
+        }
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": []
+            },
+            {
+              "value": 3,
+              "children": []
+            },
+            {
+              "value": 4,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        {
+          "value": 1,
+          "children": [
+            {
+              "value": 2,
+              "children": [
+                {
+                  "value": 3,
+                  "children": [
+                    {
+                      "value": 4,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": 4,
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "countNodes",
+  "visibleTestCount": 3,
+  "topic": "trees"
+}

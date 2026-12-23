@@ -1,0 +1,84 @@
+{
+  "uid": "zr_14dbe8a852e3d498c775",
+  "moduleId": null,
+  "title": "Bubble sort",
+  "slug": "standalone/a12-bubble-sort",
+  "description": "Implement bubble sort: return a NEW list with the numbers from `nums` in ascending order. (Don't use `sorted()` or `.sort()` — write the loop yourself.)\n\n**Examples:**\n- `bubble_sort([5,2,4,1,3]) → [1,2,3,4,5]`\n\n_Implement the function `bubble_sort` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def bubble_sort(nums):\n    return list(nums)\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          4,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          10,
+          -1,
+          5,
+          0,
+          7
+        ]
+      ],
+      "expected": [
+        -1,
+        0,
+        5,
+        7,
+        10
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 74,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "bubble_sort",
+  "visibleTestCount": 3,
+  "topic": "algorithms"
+}

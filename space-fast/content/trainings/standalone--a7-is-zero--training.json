@@ -1,0 +1,39 @@
+{
+  "uid": "zr_c2b1696831b1ebf3f8fd",
+  "challengeId": "zr_1e4735f13ab3f1707e41",
+  "title": "Is it ten?",
+  "slug": "standalone/a7-is-zero/training",
+  "language": "python",
+  "description": "Return `True` if `n` equals 10. e.g. `isTen(10)` → `True`.",
+  "intro": "The challenge checks **== 0**. Here's **== 10**. 👇",
+  "summary": "**The idea:** an **equality** check.\n\n1. Return whether n equals 10.\n\nCompare to any value the same way.",
+  "segments": [
+    {
+      "code": "def isTen(n):",
+      "explanation": "Defines `isTen`, taking a number.",
+      "visual": {
+        "kind": "function",
+        "name": "isTen",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "10",
+            "type": "number"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return n == 10",
+      "explanation": "True when `n` equals 10.",
+      "visual": {
+        "kind": "transform",
+        "from": "n == 10",
+        "to": "True",
+        "label": "equals 10?"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

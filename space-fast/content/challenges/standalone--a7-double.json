@@ -1,0 +1,48 @@
+{
+  "uid": "zr_0de97b3b3a581209940a",
+  "moduleId": null,
+  "title": "Double it",
+  "slug": "standalone/a7-double",
+  "description": "Return `n` times 2.\n\n**Examples:**\n- `double(4) → 8`\n\n_Implement the function `double` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def double(n):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        4
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 14
+    },
+    {
+      "args": [
+        -3
+      ],
+      "expected": -6
+    },
+    {
+      "args": [
+        50
+      ],
+      "expected": 100
+    }
+  ],
+  "maxScore": 34,
+  "sortOrder": 2,
+  "language": "python",
+  "minAge": 7,
+  "functionName": "double",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

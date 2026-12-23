@@ -1,0 +1,346 @@
+{
+  "uid": "zr_5c5906122472744a46cd",
+  "moduleId": "zr_db0b724275423c0a5ee7",
+  "title": "Queues (FIFO)",
+  "slug": "python-adventures-kids/data-structures/queues",
+  "content": "# 🚂 Queues (FIFO) — Lining up in order\n\n## 🚏 The \"first in line\" idea\n\nWhen you queue at a shop, the person at the **front** gets served first. New people go to the **back**. You don't push to the front (that'd be rude!).\n\nA **queue** in code works the same way. Its nickname is **FIFO** — *First In, First Out*. The first thing you put in is the first thing to come out.\n\n---\n\n## 🔄 Stack vs Queue side-by-side\n\n| | Stack (LIFO) 🥞 | Queue (FIFO) 🚂 |\n|---|---|---|\n| Add to | top | back |\n| Take from | top | front |\n| Real-life example | undo history | print jobs |\n| The newest is… | first out | last out |\n\n---\n\n## 🐢 A list as a queue (slow)\n\nYou could use a Python list:\n\n```python\nqueue = []\nqueue.append(\"A\")        # enqueue (add to back)\nqueue.append(\"B\")\nqueue.append(\"C\")\nfront = queue.pop(0)     # dequeue (remove from front)\nprint(front)             # A\nprint(queue)             # ['B', 'C']\n```\n\nIt works, but `.pop(0)` is **slow** — Python has to shift every other item left by one. On a big queue, that's bad.\n\n---\n\n## 🐇 `deque` — the proper queue\n\nPython ships with a built-in tool for this in the `collections` module called `deque` (pronounced \"deck\"). It's a queue that's **fast** on both ends.\n\n```python\nfrom collections import deque\n\nqueue = deque()\nqueue.append(\"A\")            # enqueue (add to back)\nqueue.append(\"B\")\nqueue.append(\"C\")\n\nfront = queue.popleft()      # dequeue (remove from front) — fast!\nprint(front)                 # A\nprint(queue)                 # deque(['B', 'C'])\n```\n\n| Operation | List speed | deque speed |\n|---|---|---|\n| add to back | fast | fast |\n| remove from front | **slow** 🐢 | **fast** 🐇 |\n\nIf you're doing real queue work, use `deque`.\n\n---\n\n## 🪞 Real-life queues\n\nQueues show up everywhere:\n\n- 🖨️ **Print queue** — pages waiting to print, oldest first.\n- 🎫 **Customer support** — first ticket in, first answered.\n- 🎮 **Game animation** — frames drawn in the order they arrive.\n- 🧮 **Algorithms** — searching a maze level-by-level uses a queue.\n\n---\n\n## 🧠 The \"hot potato\" puzzle\n\nA famous queue puzzle: kids stand in a circle and pass a potato. Every `n` passes, the kid holding it is **out**. Last one standing wins.\n\nYou can simulate this with a queue:\n\n```python\nfrom collections import deque\n\ndef hot_potato(names, n):\n    queue = deque(names)\n    while len(queue) > 1:\n        for _ in range(n):\n            queue.append(queue.popleft())   # pass the potato\n        out = queue.popleft()\n        print(out, \"is out 🥔\")\n    return queue[0]\n\nwinner = hot_potato([\"Sam\", \"Lila\", \"Theo\", \"Mia\"], 3)\nprint(\"Winner:\", winner)\n```\n\nEach \"pass\" takes the front kid and moves them to the back. After `n` passes, the new front kid is eliminated.\n\n---\n\n## 🪂 Quick checklist\n\n| Need… | Use |\n|---|---|\n| \"newest matters most\" | stack |\n| \"oldest matters most\" | queue |\n| fair-order processing | queue |\n| undo / back button | stack |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🚏 Build a queue with `deque`.\n- ⏯️ Enqueue (add to back) and dequeue (take from front).\n- 🪞 Simulate a print queue or a checkout line.\n- 🥔 Solve the \"hot potato\" puzzle.\n- 🚀 Final step: build a small \"ticket processor\" that handles items in order. Finishing it completes Module 12 — congratulations, you've reached the end of the Python adventures! 🏆\n",
+  "starterCode": "",
+  "coachTip": "Queues = lining up at the shop 🚂. **F**irst **I**n, **F**irst **O**ut. Enqueue at the back, dequeue from the front. Last lesson — you made it! 🏆",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Enqueue and dequeue",
+      "instructions": "Create `queue = []`. Add `\"a\"`, `\"b\"`, `\"c\"` with `.append()`. Print `queue.pop(0)`, then print the queue.",
+      "starterCode": "queue = []\n# add a,b,c then dequeue and print\n",
+      "expectedOutput": "a\n['b', 'c']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "pop(0)"
+        ],
+        "message": "pop(0) removes the front, \"a\"."
+      },
+      "xp": 10,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Front of the line",
+      "instructions": "Create `queue = [\"x\", \"y\", \"z\"]`. Print the front item (`queue[0]`).",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "x",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]"
+        ],
+        "message": "Front is queue[0]."
+      },
+      "xp": 10,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "FIFO order",
+      "instructions": "Create `q = []`. Add 1 then 2. Dequeue twice with `pop(0)`, printing each (1, then 2).",
+      "starterCode": "q = []\n# add 1,2; dequeue twice\n",
+      "expectedOutput": "1\n2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)"
+        ],
+        "message": "First in, first out."
+      },
+      "xp": 10,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Process all",
+      "instructions": "Create `queue = [\"job1\", \"job2\", \"job3\"]`. While not empty, dequeue and print each.",
+      "starterCode": "queue = [\"job1\", \"job2\", \"job3\"]\n# process the whole queue\n",
+      "expectedOutput": "job1\njob2\njob3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)"
+        ],
+        "message": "In arrival order."
+      },
+      "xp": 10,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Queue size",
+      "instructions": "Create `queue = [1, 2, 3, 4]`. Print its size.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Use len(queue)."
+      },
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Build a queue",
+      "instructions": "Start `queue = []`. Enqueue 1, 2, 3 in a loop. Print the queue.",
+      "starterCode": "queue = []\n# enqueue 1,2,3 in a loop\n",
+      "expectedOutput": "[1, 2, 3]",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "for"
+        ],
+        "message": "[1, 2, 3]."
+      },
+      "xp": 10,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Dequeue one",
+      "instructions": "Create `queue = [\"a\", \"b\", \"c\"]`. Dequeue once, then print the queue.",
+      "starterCode": "queue = [\"a\", \"b\", \"c\"]\n# dequeue once, print queue\n",
+      "expectedOutput": "['b', 'c']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)"
+        ],
+        "message": "['b', 'c'] remain."
+      },
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Empty after dequeue",
+      "instructions": "Create `queue = [\"a\"]`. Dequeue, then print whether the queue is empty.",
+      "starterCode": "queue = [\"a\"]\n# dequeue, then print whether empty\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)",
+          "len"
+        ],
+        "message": "True."
+      },
+      "xp": 10,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Print jobs",
+      "instructions": "Create `queue = [\"A\", \"B\", \"C\"]`. While not empty, dequeue a job and print `Printing ` + job.",
+      "starterCode": "queue = [\"A\", \"B\", \"C\"]\n# print \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Front and back",
+      "instructions": "Create `queue = [\"x\", \"y\", \"z\"]`. Print the front (`[0]`) then the back (`[-1]`).",
+      "starterCode": "queue = [\"x\", \"y\", \"z\"]\n# print front then back\n",
+      "expectedOutput": "x\nz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[-1]"
+        ],
+        "message": "x then z."
+      },
+      "xp": 10,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Sum a queue",
+      "instructions": "Create `queue = []`. Enqueue 1, 2, 3, 4 in a loop. Print `sum(queue)`.",
+      "starterCode": "queue = []\n# enqueue 1..4 then print the sum\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "append",
+          "sum"
+        ],
+        "message": "10."
+      },
+      "xp": 10,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Serve the first",
+      "instructions": "Create `q = [\"p1\", \"p2\", \"p3\"]`. Dequeue the first person and print them.",
+      "starterCode": "q = [\"p1\", \"p2\", \"p3\"]\n# serve (dequeue) the first\n",
+      "expectedOutput": "p1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)"
+        ],
+        "message": "p1."
+      },
+      "xp": 10,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Size after ops",
+      "instructions": "Create `q = [1, 2, 3]`. Dequeue one, enqueue 4, then print the size.",
+      "starterCode": "q = [1, 2, 3]\n# dequeue one, enqueue 4, print size\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)",
+          "append"
+        ],
+        "message": "Still 3."
+      },
+      "xp": 10,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Drain and total",
+      "instructions": "Create `q = [10, 20, 30]` and `total = 0`. While not empty, dequeue and add to total. Print total.",
+      "starterCode": "q = [10, 20, 30]\ntotal = 0\n# dequeue all, summing into total\n",
+      "expectedOutput": "60",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)",
+          "total"
+        ],
+        "message": "60."
+      },
+      "xp": 10,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: ticket queue",
+      "instructions": "People `[\"A\", \"B\", \"C\"]` line up. Serve them in order, printing `Serving ` + person for each.",
+      "starterCode": "queue = [\"A\", \"B\", \"C\"]\n# serve each in order\n",
+      "expectedOutput": "Serving A\nServing B\nServing C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)"
+        ],
+        "message": "Serving A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: print queue",
+      "instructions": "Jobs `[\"A\", \"B\", \"C\"]`. Process the queue (FIFO) and print `Printing X` for each.",
+      "starterCode": "queue = [\"A\", \"B\", \"C\"]\n# print \"Printing X\" for each\n",
+      "expectedOutput": "Printing A\nPrinting B\nPrinting C",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)"
+        ],
+        "message": "Printing A, B, C."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: count until stop",
+      "instructions": "Queue `[\"go\", \"go\", \"stop\", \"go\"]`. Dequeue and count until you reach `\"stop\"` (including it), then stop. Print the count.",
+      "starterCode": "q = [\"go\", \"go\", \"stop\", \"go\"]\ncount = 0\n# dequeue counting until \"stop\"\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)",
+          "break"
+        ],
+        "message": "3."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: dequeue two",
+      "instructions": "Create `q = [\"a\", \"b\", \"c\", \"d\"]`. Dequeue two items, then print the queue.",
+      "starterCode": "q = [\"a\", \"b\", \"c\", \"d\"]\n# dequeue two, print the rest\n",
+      "expectedOutput": "['c', 'd']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)"
+        ],
+        "message": "['c', 'd'] remain."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: serve and total",
+      "instructions": "Create `q = [\"t1\", \"t2\", \"t3\", \"t4\"]`. Serve all in order, printing `Done ` + task for each.",
+      "starterCode": "q = [\"t1\", \"t2\", \"t3\", \"t4\"]\n# print \"Done X\" for each\n",
+      "expectedOutput": "Done t1\nDone t2\nDone t3\nDone t4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "while",
+          "pop(0)"
+        ],
+        "message": "Done t1..t4."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: remaining after serving",
+      "instructions": "Create `queue = [\"A\", \"B\", \"C\", \"D\"]`. Dequeue two, then print the remaining queue.",
+      "starterCode": "queue = [\"A\", \"B\", \"C\", \"D\"]\n# dequeue two, print the rest\n",
+      "expectedOutput": "['C', 'D']",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pop(0)"
+        ],
+        "message": "['C', 'D']."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

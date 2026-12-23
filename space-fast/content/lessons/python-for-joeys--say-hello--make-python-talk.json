@@ -1,0 +1,92 @@
+{
+  "uid": "zr_68d79bd1c1972713d223",
+  "moduleId": "zr_44ba0eeb459fcf64f2e5",
+  "title": "Make Python talk 🗣️",
+  "slug": "python-for-joeys/say-hello/make-python-talk",
+  "content": "# 🦘 Make Python talk!\n\nPython has a magic word: **print**. Whatever you put inside the brackets and quotes, Python shows on the screen!\n\n```python\nprint(\"Hello!\")\n```\n\nYour turn — try it below! 👇",
+  "starterCode": "",
+  "coachTip": "Words go inside quotes and round brackets: print(\"like this\"). 🦘",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Say Hi",
+      "instructions": "Make Python show the word **Hi**.\n\n**Python should show:**\n```\nHi\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hi",
+      "hint": "print(\"Hi\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Say Hello!",
+      "instructions": "Make Python show **Hello!**\n\n**Python should show:**\n```\nHello!\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hello!",
+      "hint": "print(\"Hello!\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Joey hops",
+      "instructions": "Make Python show **HOP**.\n\n**Python should show:**\n```\nHOP\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "HOP",
+      "hint": "print(\"HOP\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Show a kangaroo",
+      "instructions": "Make Python show the kangaroo emoji **🦘**.\n\n**Python should show:**\n```\n🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘",
+      "hint": "print(\"🦘\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Two lines",
+      "instructions": "Show **Hi** on the first line and **Joey** on the next line. (Use print twice!)\n\n**Python should show:**\n```\nHi\nJoey\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hi\nJoey",
+      "hint": "print(\"Hi\") then print(\"Joey\") on the next line.",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 5
+    }
+  ]
+}

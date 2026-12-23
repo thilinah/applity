@@ -1,0 +1,100 @@
+{
+  "uid": "zr_f0a222733e2ec9e9a8f8",
+  "moduleId": "zr_5acc1f6b7fd183281ee3",
+  "title": "Methods — what objects can DO",
+  "slug": "php-object-oriented/attributes-and-methods/methods-introduce",
+  "content": "# 🎬 Methods make objects act\n\nProperties are what an object **knows** (data). **Methods** are what it can **do** (actions).\n\nIn code, a method is just a function defined inside the class. Inside a method, `$this` refers to the object the method was called on — that's how the method knows *which* object it's working on.\n\nA Dog can:\n- 🗣️ `bark()`\n- 🐾 `fetch($toy)`\n- 😴 `sleep()`\n\nThe `bark` method needs to know which dog is barking — that's why we use `$this`.\n",
+  "starterCode": "",
+  "coachTip": "Properties = what an object KNOWS. Methods = what it can DO 🎬. Inside a method, `$this` means 'the object I was called on'.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add a bark() method",
+      "instructions": "A method called `bark` that prints 'Woof!'.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name) {}\n    public function bark(): void {\n        echo \"Woof!\";\n    }\n}\n\n$rex = new Dog(\"Rex\");\n$rex->bark();\n",
+      "expectedOutput": "Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Add a bark() method",
+      "instructions": "A method called `bark` that prints 'Woof!'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Use $this->name inside the method",
+      "instructions": "Make `bark` print the dog's own name.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name) {}\n    public function bark(): void {\n        echo $this->name . \" says: Woof!\";\n    }\n}\n\n$rex = new Dog(\"Rex\");\n$rex->bark();\n",
+      "expectedOutput": "Rex says: Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Use $this->name inside the method",
+      "instructions": "Make `bark` print the dog's own name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex says: Woof!",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Different dogs, different barks",
+      "instructions": "Same method, different objects — each prints its OWN name.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name) {}\n    public function bark(): void {\n        echo $this->name . \" says: Woof!\\n\";\n    }\n}\n\nforeach ([\"Rex\", \"Bella\", \"Milo\"] as $name) {\n    (new Dog($name))->bark();\n}\n",
+      "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Different dogs, different barks",
+      "instructions": "Same method, different objects — each prints its OWN name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Method with a parameter",
+      "instructions": "Add `fetch($toy)` — uses `$this` AND the toy.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name) {}\n    public function fetch(string $toy): void {\n        echo $this->name . \" runs after the \" . $toy;\n    }\n}\n\n$rex = new Dog(\"Rex\");\n$rex->fetch(\"ball\");\n",
+      "expectedOutput": "Rex runs after the ball",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Method with a parameter",
+      "instructions": "Add `fetch($toy)` — uses `$this` AND the toy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex runs after the ball",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

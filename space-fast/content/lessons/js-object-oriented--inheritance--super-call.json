@@ -1,0 +1,100 @@
+{
+  "uid": "zr_bb8efa21470c343d15b1",
+  "moduleId": "zr_2e8d032c6512918bd340",
+  "title": "super — calling the parent",
+  "slug": "js-object-oriented/inheritance/super-call",
+  "content": "# 🪜 `super` — let the parent do its job\n\nSometimes the child class wants to *add* extra setup on top of what the parent does — not replace it. That's what `super` is for: *\"call the parent's version of this method first, then I'll add my bit.\"*\n\n```js\nclass Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);          // let Vehicle set wheels=4\n    this.fuel = fuel;  // then add my own\n  }\n}\n```\n\nThis is how real codebases stack behaviour: `ElectricCar` builds on `Car` which builds on `Vehicle`. Each level adds a little. (In JS, if a subclass has its own constructor, you MUST call `super(...)` before touching `this`.)\n",
+  "starterCode": "",
+  "coachTip": "`super(...)` 🪜 calls the parent constructor. Inside the child constructor you MUST call `super(...)` before using `this`.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Vehicle parent",
+      "instructions": "Vehicle stores wheels.",
+      "starterCode": "class Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nconst v = new Vehicle(2);\nconsole.log(v.wheels);\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Vehicle parent",
+      "instructions": "Vehicle stores wheels.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Car uses super(...)",
+      "instructions": "Car calls Vehicle's constructor with wheels=4, then adds its own `fuel`.",
+      "starterCode": "class Vehicle {\n  constructor(wheels) {\n    this.wheels = wheels;\n  }\n}\n\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);\n    this.fuel = fuel;\n  }\n}\n\nconst c = new Car(\"petrol\");\nconsole.log(c.wheels, c.fuel);\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Car uses super(...)",
+      "instructions": "Car calls Vehicle's constructor with wheels=4, then adds its own `fuel`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 petrol",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Override + call super.method()",
+      "instructions": "Override a method but still use the parent's result via `super.describe()`.",
+      "starterCode": "class Animal {\n  describe() {\n    return \"I am an animal\";\n  }\n}\n\nclass Dog extends Animal {\n  describe() {\n    return super.describe() + \" (a dog)\";\n  }\n}\n\nconsole.log(new Dog().describe());\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Override + call super.method()",
+      "instructions": "Override a method but still use the parent's result via `super.describe()`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "I am an animal (a dog)",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Three-level chain",
+      "instructions": "ElectricCar extends Car extends Vehicle.",
+      "starterCode": "class Vehicle {\n  constructor(wheels) { this.wheels = wheels; }\n}\nclass Car extends Vehicle {\n  constructor(fuel) {\n    super(4);\n    this.fuel = fuel;\n  }\n}\nclass ElectricCar extends Car {\n  constructor(batteryKwh) {\n    super(\"electric\");\n    this.batteryKwh = batteryKwh;\n  }\n}\n\nconst tesla = new ElectricCar(75);\nconsole.log(tesla.wheels, tesla.fuel, tesla.batteryKwh);\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Three-level chain",
+      "instructions": "ElectricCar extends Car extends Vehicle.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4 electric 75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "uid": "zr_7c99af964507375c3d88",
+  "moduleId": "zr_5a0e2c5591ca0fa0dc5a",
+  "title": "Build a Tree node class",
+  "slug": "python-data-structures/trees/tree-node-class",
+  "content": "# 🏗️ A proper Tree node\n\nNested dicts work but get ugly fast. A **Node** class is cleaner: each node has a name (or value) and a list of child nodes. You can add children with a method.\n\nOnce you have nodes, building a tree is just: make a root, add children, give each child its own children.\n",
+  "starterCode": "",
+  "coachTip": "A Tree is just nodes pointing at other nodes 🪢. Make a Node class with a name + children list, and you can build any tree.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Node class",
+      "instructions": "Each Node has a name and an empty list of children.",
+      "starterCode": "class Node:\n    def __init__(self, name):\n        self.name = name\n        self.children = []\n\nroot = Node(\"Music\")\nprint(root.name, root.children)\n",
+      "expectedOutput": "Music []",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Empty Node class",
+      "instructions": "Each Node has a name and an empty list of children.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Music []",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add a child method",
+      "instructions": "Add an `add_child(node)` method.",
+      "starterCode": "class Node:\n    def __init__(self, name):\n        self.name = name\n        self.children = []\n    def add_child(self, child):\n        self.children.append(child)\n\nroot = Node(\"Music\")\nroot.add_child(Node(\"Pop\"))\nroot.add_child(Node(\"Rock\"))\nprint([c.name for c in root.children])\n",
+      "expectedOutput": "['Pop', 'Rock']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Add a child method",
+      "instructions": "Add an `add_child(node)` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "['Pop', 'Rock']",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Build a 3-level tree",
+      "instructions": "Music → Pop → Espresso. Print the deep grandchild's name.",
+      "starterCode": "class Node:\n    def __init__(self, name): self.name = name; self.children = []\n    def add_child(self, c): self.children.append(c)\n\nroot = Node(\"Music\")\npop = Node(\"Pop\")\nroot.add_child(pop)\npop.add_child(Node(\"Espresso\"))\nprint(root.children[0].children[0].name)\n",
+      "expectedOutput": "Espresso",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Build a 3-level tree",
+      "instructions": "Music → Pop → Espresso. Print the deep grandchild's name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Espresso",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count children",
+      "instructions": "How many direct children does the root have?",
+      "starterCode": "class Node:\n    def __init__(self, name): self.name = name; self.children = []\n    def add_child(self, c): self.children.append(c)\n\nroot = Node(\"Folder\")\nfor n in [\"A\", \"B\", \"C\", \"D\"]:\n    root.add_child(Node(n))\nprint(len(root.children))\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Count children",
+      "instructions": "How many direct children does the root have?\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "uid": "zr_ccfcc15301f0201474f1",
+  "moduleId": "zr_cd29fecd87126fbc0221",
+  "title": "Find the Average",
+  "slug": "python-maths-y3-5/data-and-chance/average",
+  "description": "# Find the Average\n\nReturn the **average (mean)** of a list of numbers, rounded to 2 decimal places.\n\n**Examples:**\n- `average([2, 4, 6])` → `4.0`\n- `average([1, 2, 3, 4])` → `2.5`\n- `average([10, 20, 30, 40])` → `25.0`\n\n_Implement the function `average` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def average(nums):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "expected": 4,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": 2.5,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [
+          10,
+          20,
+          30,
+          40
+        ]
+      ],
+      "expected": 25,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          7,
+          8
+        ]
+      ],
+      "expected": 7.5,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 8,
+  "functionName": "average",
+  "visibleTestCount": 3,
+  "topic": "data"
+}

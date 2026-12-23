@@ -1,0 +1,9 @@
+{
+  "uid": "zr_5627677154cfceb9b9de",
+  "courseId": "zr_9156c82bf07efe5f738e",
+  "title": "Module 2: Bubble Sort",
+  "slug": "js-sorting-algorithms/bubble-sort",
+  "description": "🫧 Compare neighbours and swap. The simplest sort — the biggest number \"bubbles\" to the end each pass.",
+  "quickReference": "",
+  "sortOrder": 2
+}

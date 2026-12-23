@@ -1,0 +1,373 @@
+{
+  "uid": "zr_344e0357471b737d1363",
+  "moduleId": "zr_8f3122d6b313abe4d50b",
+  "title": "Types & Conversion",
+  "slug": "js-zero-to-algorithms/data-types-operators/types-and-conversion",
+  "content": "# 🏷️ Types & Conversion — Telling apples from oranges\n\n## 🍎🍊 Every value has a type\n\n`5` and `\"5\"` look the same on paper, but to JS they're completely different:\n\n- `5` is a **number** — you can do math.\n- `\"5\"` is a **string** — text, not a number.\n\nYou can ask JS what type something is:\n\n```javascript\nconsole.log(typeof 5);         // \"number\"\nconsole.log(typeof 5.5);       // \"number\"  (JS has just one numeric type!)\nconsole.log(typeof \"5\");       // \"string\"\nconsole.log(typeof true);      // \"boolean\"\nconsole.log(typeof undefined); // \"undefined\"\nconsole.log(typeof null);      // \"object\"  (a famous JS quirk!)\n```\n\nThe types you'll meet most:\n\n| Type | What it is | Examples |\n|---|---|---|\n| `number` | any number — int or decimal | `5`, `3.14`, `-42` |\n| `string` | text | `\"hi\"`, `\"123\"` |\n| `boolean` | yes/no | `true`, `false` |\n| `undefined` | \"no value yet\" | `let x;` |\n| `null` | \"deliberately nothing\" | `let x = null;` |\n\n> 🌟 **JS uses ONE number type** for everything (unlike Python's int vs float). `5` and `5.0` are the same thing in JS.\n\n---\n\n## 🔀 Type matters in operations\n\n| Expression | Result | Why |\n|---|---|---|\n| `5 + 3` | `8` | math |\n| `\"5\" + \"3\"` | `\"53\"` | concatenation (string + string) |\n| `5 + \"3\"` | `\"53\"` 😲 | string wins — JS converts 5 to \"5\" |\n| `\"5\" - 3` | `2` 😲 | only `+` overlaps; `-` always means math |\n\n> ⚠️ `+` is the **only** sneaky operator. `-`, `*`, `/` always mean math and convert strings to numbers automatically.\n\n---\n\n## 🪄 Conversion functions — the translators\n\nWhen you want to convert on purpose:\n\n| Function | Turns into | Example |\n|---|---|---|\n| `Number(x)` | number | `Number(\"42\")` → `42` |\n| `String(x)` | string | `String(7)` → `\"7\"` |\n| `Boolean(x)` | boolean | `Boolean(0)` → `false` |\n| `parseInt(x)` | whole number | `parseInt(\"3.9\")` → `3` |\n| `parseFloat(x)` | decimal | `parseFloat(\"3.14\")` → `3.14` |\n\n```javascript\nconsole.log(Number(\"42\"));     // 42\nconsole.log(String(7));        // \"7\"\nconsole.log(parseInt(\"3.9\"));  // 3  (chops the decimal!)\n```\n\n---\n\n## 🪤 The `NaN` trap\n\nIf you try `Number(\"hello\")`, you don't get a crash — you get a special value:\n\n```javascript\nconsole.log(Number(\"hello\"));    // NaN\n```\n\n`NaN` means \"Not a Number.\" It's contagious — any math with `NaN` is still `NaN`:\n\n```javascript\nconsole.log(NaN + 5);            // NaN\nconsole.log(Number(\"hi\") * 2);   // NaN\n```\n\nYou can check for it with `Number.isNaN(x)`.\n\n---\n\n## 🧪 Quick predictions\n\n| You write | Result |\n|---|---|\n| `parseInt(\"3.9\")` | `3` |\n| `Math.round(3.9)` | `4` |\n| `Number(\"12\") + 3` | `15` |\n| `String(true)` | `\"true\"` |\n| `Boolean(\"\")` | `false` |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🏷️ Use `typeof` to see what type values are.\n- 🔀 Convert between number, string, boolean.\n- ⚠️ Practise `===` to avoid type surprises.\n- 🚀 Final step: build a tiny calculator. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Every value has a type 🏷️. `5` is a number; `\"5\"` is text — totally different! Use the converter functions when you need to switch between them.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Type of a number",
+      "instructions": "Use `typeof` to log the type of `7`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "number",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "typeof",
+          "7"
+        ],
+        "message": "typeof 7 is \"number\"."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Type of a decimal and text",
+      "instructions": "Log `typeof 3.5` then `typeof \"hi\"` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "number\nstring",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "typeof"
+        ],
+        "message": "Both numbers are \"number\" in JS."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Type of a boolean",
+      "instructions": "Use `typeof` to log the type of `true`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "boolean",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "typeof",
+          "true"
+        ],
+        "message": "typeof true is \"boolean\"."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Text to number",
+      "instructions": "Convert `\"12\"` with `Number()`, add 1, and log.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Use Number(\"12\") + 1."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Truncate",
+      "instructions": "Log `Math.trunc(3.9)` (chops the decimal, not rounds).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.trunc",
+          "3.9"
+        ],
+        "message": "Use Math.trunc(3.9)."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Round instead",
+      "instructions": "Log `Math.round(3.9)` (this one rounds up).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Math.round",
+          "3.9"
+        ],
+        "message": "Use Math.round(3.9)."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Text to float",
+      "instructions": "Convert `\"9.5\"` with `parseFloat()` and log it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "9.5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "parseFloat"
+        ],
+        "message": "Use parseFloat(\"9.5\")."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number into text",
+      "instructions": "Log `String(42) + \"!\"` to get **42!**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "42!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "String"
+        ],
+        "message": "Use String(42)."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Check the type",
+      "instructions": "Log `typeof 7 === \"number\"`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "typeof",
+          "==="
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Compare typeof with \"number\"."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "parseInt",
+      "instructions": "Log `parseInt(\"100\") + 5`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "105",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "parseInt"
+        ],
+        "exclude": [
+          "105"
+        ],
+        "message": "Use parseInt(\"100\")."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Concatenate a number",
+      "instructions": "Log `\"Score: \" + 99` (JS converts the number automatically).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+",
+          "99"
+        ],
+        "message": "Concatenate text and 99."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Boolean of zero",
+      "instructions": "Log `Boolean(0)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Boolean",
+          "0"
+        ],
+        "exclude": [
+          "false"
+        ],
+        "message": "Use Boolean(0)."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Boolean of a number",
+      "instructions": "Log `Boolean(5)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Boolean",
+          "5"
+        ],
+        "exclude": [
+          "true"
+        ],
+        "message": "Use Boolean(5)."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Add two text numbers",
+      "instructions": "`let x = \"8\", y = \"5\";`. Log their numeric sum.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Convert both with Number()."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: age next year",
+      "instructions": "`let age = \"16\";` (text). Convert it, add 1, log next year's age.",
+      "starterCode": "let age = \"16\";\n// convert and add 1\n",
+      "expectedOutput": "17",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "+"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "Number(age) + 1."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: price label",
+      "instructions": "`let price = 25;`. Log `Price: $25` by concatenating with `+`.",
+      "starterCode": "let price = 25;\n// log \"Price: $25\"\n",
+      "expectedOutput": "Price: $25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Concatenate \"Price: $\" with price."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sum two texts",
+      "instructions": "`let a = \"30\", b = \"12\";` (text). Log their numeric sum.",
+      "starterCode": "let a = \"30\", b = \"12\";\n// log the numeric sum\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "+"
+        ],
+        "exclude": [
+          "42"
+        ],
+        "message": "Convert both with Number()."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: half of a value",
+      "instructions": "Convert `\"10\"` with `Number()` and log half of it.",
+      "starterCode": "// convert \"10\" and halve it\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "/"
+        ],
+        "message": "Number(\"10\") / 2."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: type detective",
+      "instructions": "Log `typeof 42` then `typeof \"42\"` (two lines).",
+      "starterCode": "// two typeof lines\n",
+      "expectedOutput": "number\nstring",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "typeof"
+        ],
+        "message": "Two typeof checks."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: total from text",
+      "instructions": "Text values `\"4\"`, `\"9\"`, `\"2\"`. Convert each and log the total.",
+      "starterCode": "// convert and total\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "Number",
+          "+"
+        ],
+        "exclude": [
+          "15"
+        ],
+        "message": "Number() each value."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

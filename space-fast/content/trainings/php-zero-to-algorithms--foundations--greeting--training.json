@@ -1,0 +1,45 @@
+{
+  "uid": "zr_d9d60b4d81e9db1392ab",
+  "challengeId": "zr_840a9c795cfa1a038b4e",
+  "title": "Make a price tag",
+  "slug": "php-zero-to-algorithms/foundations/greeting/training",
+  "language": "php",
+  "description": "Given an `item` name and a `price`, return a label `\"<item>: $<price>\"`. e.g. `makeTag(\"Pen\", 3)` → `\"Pen: $3\"`.",
+  "intro": "The challenge wants `greeting`. Here's a **similar** problem — building a price tag with string interpolation. Learn the trick, then adapt it. 👇",
+  "summary": "**The idea:** *fill in a template* — no loop or branching.\n\n1. Spot the fixed text and the changing values.\n2. Slot each value into the template (an f-string / string interpolation).\n3. Return the finished text.\n\nThe diagram shows the values sliding into the template. Any \"build a message or label from values\" task works this way.",
+  "segments": [
+    {
+      "code": "function makeTag($item, $price) {",
+      "explanation": "Defines `makeTag` with two inputs. In PHP, parameters and variables start with `$` and the body is inside `{ }`.",
+      "visual": {
+        "kind": "function",
+        "name": "makeTag",
+        "inputs": [
+          {
+            "name": "item",
+            "shape": "\"Pen\"",
+            "type": "text"
+          },
+          {
+            "name": "price",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "\"Pen: $3\""
+      }
+    },
+    {
+      "code": "  return \"$item: \\$$price\";\n}",
+      "explanation": "Inside double quotes, `$item` and `$price` are replaced with their values, and `\\$` is a literal `$`. So `makeTag(\"Pen\", 3)` returns `\"Pen: $3\"`.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"$item: \\$$price\"",
+        "to": "\"Pen: $3\"",
+        "label": "item=\"Pen\", price=3",
+        "title": "interpolate the values"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

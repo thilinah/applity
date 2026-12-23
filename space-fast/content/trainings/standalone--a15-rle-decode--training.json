@@ -1,0 +1,61 @@
+{
+  "uid": "zr_4a01c6f8039e19945b1c",
+  "challengeId": "zr_a253c4c0aabd7fd1c849",
+  "title": "Expand single-digit runs",
+  "slug": "standalone/a15-rle-decode/training",
+  "language": "python",
+  "description": "Expand pairs of (character, single-digit count). e.g. `expandSimple(\"a3b2\")` → `\"aaabb\"`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** read the string in **pairs** of (character, count).\n\n1. Walk two positions at a time.\n2. Read the character, then its single-digit count.\n3. Repeat the character that many times.\n\nThe diagram shows each pair expanding. Real run-length decoding allows **multi-digit** counts — read all the digits after the letter before repeating.",
+  "segments": [
+    {
+      "code": "def expandSimple(s):",
+      "explanation": "Defines the function, taking an encoded string.",
+      "visual": {
+        "kind": "function",
+        "name": "expandSimple",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"a3b2\"",
+            "type": "text"
+          }
+        ],
+        "output": "expanded text"
+      }
+    },
+    {
+      "code": "    result = \"\"\n    i = 0",
+      "explanation": "Build into an empty string; index from 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"\"",
+        "title": "start"
+      }
+    },
+    {
+      "code": "    while i < len(s):\n        ch = s[i]\n        n = int(s[i + 1])\n        result += ch * n\n        i += 2",
+      "explanation": "Read a (char, count) pair and repeat the char; step by 2.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "a×3",
+          "b×2"
+        ],
+        "label": "each pair expands"
+      }
+    },
+    {
+      "code": "    return result",
+      "explanation": "Return the expanded text.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "\"aaabb\"",
+        "title": "expanded"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

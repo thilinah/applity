@@ -1,0 +1,367 @@
+{
+  "uid": "zr_07890df8f5a2f797754c",
+  "moduleId": "zr_b95fd7a525ea453f2480",
+  "title": "break, continue & flags",
+  "slug": "python-adventures-kids/loops-2/break-continue-flags",
+  "content": "# ⛔ break, continue & flags — Steering inside a loop\n\n## 🛑 `break` — jump out of the loop right now\n\nSometimes you're inside a loop and you find what you were looking for. There's no point continuing. **`break`** stops the loop immediately.\n\n```python\nfor n in [3, 7, 4, 9, 2, 6]:\n    if n == 9:\n        print(\"Found it! 🎯\")\n        break\n    print(\"Checking\", n)\n```\n\nOutput:\n```\nChecking 3\nChecking 7\nChecking 4\nFound it! 🎯\n```\n\nNotice the loop **stops** at 9 — it never even looks at 2 or 6.\n\n> 🚪 **Mental picture:** `break` is an emergency exit door. You hit it and you're out, no questions asked.\n\n---\n\n## ⏭️ `continue` — skip to the next round\n\n`continue` doesn't end the loop. It just says, *\"skip the rest of this round and start the next one.\"* Useful for filtering.\n\n```python\nfor n in range(1, 11):\n    if n % 2 == 0:\n        continue\n    print(n)\n```\n\nOutput: every odd number from 1 to 9.\n\n```\n1\n3\n5\n7\n9\n```\n\nWalk through it: when `n` is 2, `n % 2 == 0` is True → `continue` → skip the print → go to next round. Same for 4, 6, 8, 10. The odd numbers print normally.\n\n| Word | What it does |\n|---|---|\n| `break` | \"I'm done with this loop entirely.\" 🛑 |\n| `continue` | \"Skip the rest of this round, start the next one.\" ⏭️ |\n\n---\n\n## 🚩 Flags — a yes/no memory\n\nA **flag** is just a boolean variable you use to remember if something happened. It's the cleanest way to ask, \"did the loop find anything?\"\n\n```python\nfound = False\nfor n in [3, 7, 4, 9, 2, 6]:\n    if n == 9:\n        found = True\n        break\n\nif found:\n    print(\"Yes, 9 is in the list ✅\")\nelse:\n    print(\"9 isn't in the list ❌\")\n```\n\nThe flag pattern:\n\n1. Start with `found = False`.\n2. Inside the loop, flip it to True if you find what you want.\n3. After the loop, check the flag.\n\n> 🚩 **Why a flag?** Without one, you'd be stuck inside the loop trying to print the result — but then you'd print it every time something matched. The flag lets you make ONE decision after the loop is done.\n\n---\n\n## 🧩 Combining: \"find the first even\"\n\n```python\nnumbers = [3, 7, 5, 8, 11, 2]\nfirst_even = None       # None means \"no value yet\"\nfor n in numbers:\n    if n % 2 == 0:\n        first_even = n\n        break\nprint(first_even)       # 8\n```\n\nThis is one of the most common patterns in coding: *\"find the first thing that matches, then stop.\"*\n\n---\n\n## 🚫 Watch out — overusing `break`\n\n`break` is powerful but easy to misuse. If your loop has 5 `break`s in it, it's hard to read. Coders prefer to use a clear condition in the `while` line itself when possible.\n\n| Easy to read 🎉 | Hard to read 😵 |\n|---|---|\n| `while x < 100 and not done:` | `while True:` with 4 `break`s inside |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🛑 Use `break` to stop a loop the moment you find something.\n- ⏭️ Use `continue` to skip values you don't care about.\n- 🚩 Use a flag to remember whether something happened.\n- 🚀 Final step: search a list for a specific value and report yes/no. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "`break` jumps out of a loop entirely 🛑; `continue` skips to the next round. Use a boolean *flag* to remember if you found what you were looking for.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Break at 4",
+      "instructions": "Loop `i` over `range(1, 10)`. If i==4, break; otherwise print i.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "if"
+        ],
+        "message": "Use break when i reaches 4."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Skip 3",
+      "instructions": "Loop `i` over `range(1, 6)`. If i==3, continue; otherwise print i.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue"
+        ],
+        "message": "Use continue to skip 3."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "First even, then stop",
+      "instructions": "Loop over `[3, 5, 8, 10]`. Print the first even number then break.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break after the first even."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Found flag",
+      "instructions": "Create `nums = [2, 4, 7, 8]` and `found = False`. Loop; if n==7 set found=True. Print found.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "found",
+          "if"
+        ],
+        "message": "Set the flag inside the loop."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "First multiple of 7",
+      "instructions": "Loop over `range(51, 100)`. Print the first multiple of 7 then break.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "56",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break at the first match."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Skip the evens",
+      "instructions": "Loop `i` over `range(1, 8)`. If i is even, continue; otherwise print i.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n3\n5\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue when even."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Break on negative",
+      "instructions": "Loop over `[5, 3, -1, 9]`. If a number is negative, break before printing; otherwise print it.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5\n3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "<"
+        ],
+        "message": "Break when negative."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Stop at 5",
+      "instructions": "Loop `i` over `range(1, 100)`. Print i; break when i reaches 5.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n3\n4\n5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break"
+        ],
+        "message": "Break once i is 5."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Any big number?",
+      "instructions": "Create `nums = [1, 2, 3]` and `big = False`. If any n>10 set big=True. Print big.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "big"
+        ],
+        "message": "Flag stays False here."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Sum until over 20",
+      "instructions": "Loop `i` over `range(1, 100)` adding to `total` (start 0). Break once total>20. Print total.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "21",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "total"
+        ],
+        "message": "Break when total passes 20."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Skip multiples of 3",
+      "instructions": "Loop `i` over `range(1, 8)`. Continue if i divisible by 3, else print i.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "1\n2\n4\n5\n7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue on multiples of 3."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Stop after c",
+      "instructions": "Loop over `[\"a\", \"b\", \"c\", \"d\"]`. Print each; break after printing `\"c\"`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "a\nb\nc",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break"
+        ],
+        "message": "Break once you print c."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "All positive?",
+      "instructions": "Create `nums = [4, 7, 2]` and `all_pos = True`. If any n<=0 set all_pos=False. Print all_pos.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "all_pos"
+        ],
+        "message": "Flag stays True here."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Break on target",
+      "instructions": "Create `target = 9` and `nums = [3, 9, 1]`. Loop; if n==target print `found` then break.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "found",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "=="
+        ],
+        "message": "Break when you find the target."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: first even",
+      "instructions": "Given `nums = [3, 5, 8, 10, 2]`, print the first even number and stop.",
+      "starterCode": "nums = [3, 5, 8, 10, 2]\n# print first even, then break\n",
+      "expectedOutput": "8",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "%"
+        ],
+        "message": "Break after the first even."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: skip the 5s",
+      "instructions": "Loop `i` over `range(1, 11)`. Print each number except skip multiples of 5 using continue.",
+      "starterCode": "# print 1..10 but skip 5 and 10\n",
+      "expectedOutput": "1\n2\n3\n4\n6\n7\n8\n9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "continue",
+          "%"
+        ],
+        "message": "Continue on multiples of 5."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: search a name",
+      "instructions": "Given `names = [\"Ann\", \"Ben\", \"Cara\"]` and `target = \"Ben\"`, print `found Ben` when you reach it, then break.",
+      "starterCode": "names = [\"Ann\", \"Ben\", \"Cara\"]\ntarget = \"Ben\"\n# find, announce, break\n",
+      "expectedOutput": "found Ben",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "=="
+        ],
+        "message": "Break when you find the target."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: any negative",
+      "instructions": "Given `nums = [4, -2, 7]`, set `has_negative` to True if any number is negative, then print it.",
+      "starterCode": "nums = [4, -2, 7]\nhas_negative = False\n# set the flag, then print\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "if",
+          "has_negative"
+        ],
+        "message": "Flip the flag when negative."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: stop at 100",
+      "instructions": "Add 1, 2, 3 ... to `total` (start 0) in a loop over `range(1, 1000)`; break once total reaches at least 100. Print total.",
+      "starterCode": "total = 0\n# stop once total >= 100\n",
+      "expectedOutput": "105",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "total"
+        ],
+        "message": "Break when total hits 100."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: count attempts",
+      "instructions": "A login log: `tries = [\"no\", \"no\", \"yes\", \"no\"]`. Count attempts until you reach `\"yes\"` (including it), then stop, and print the count.",
+      "starterCode": "tries = [\"no\", \"no\", \"yes\", \"no\"]\ncount = 0\n# count until \"yes\", then break\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "for",
+          "break",
+          "count"
+        ],
+        "message": "Count each try, break on yes."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

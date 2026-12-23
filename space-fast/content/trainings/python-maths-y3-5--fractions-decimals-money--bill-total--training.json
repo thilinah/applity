@@ -1,0 +1,39 @@
+{
+  "uid": "zr_d9e823495a2a304a4cd1",
+  "challengeId": "zr_eaa5a211f5ae853b7363",
+  "title": "Highest price",
+  "slug": "python-maths-y3-5/fractions-decimals-money/bill-total/training",
+  "language": "python",
+  "description": "Return the largest value in `prices`, rounded to 2 decimals. e.g. `highestPrice([1.5, 2.25, 0.5])` → `2.25`.",
+  "intro": "The challenge **totals** a shopping bill. Here's the same list-then-round, finding the **highest** price. 👇",
+  "summary": "**The idea:** *reduce a list to one value*, then tidy the result.\n\n1. Take the biggest.\n2. Round it to 2 decimals.\n\nThe same reduce-then-round shape works for totals or averages — swap the max for a sum (and divide) as needed.",
+  "segments": [
+    {
+      "code": "def highestPrice(prices):",
+      "explanation": "Defines `highestPrice`, taking a list of `prices`.",
+      "visual": {
+        "kind": "function",
+        "name": "highestPrice",
+        "inputs": [
+          {
+            "name": "prices",
+            "shape": "[1.5, 2.25, 0.5]",
+            "type": "list"
+          }
+        ],
+        "output": "biggest price"
+      }
+    },
+    {
+      "code": "    return round(max(prices), 2)",
+      "explanation": "Take the biggest price and round it to 2 decimals.",
+      "visual": {
+        "kind": "transform",
+        "from": "round(max(prices), 2)",
+        "to": "2.25",
+        "label": "biggest, rounded"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

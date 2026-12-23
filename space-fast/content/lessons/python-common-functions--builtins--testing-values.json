@@ -1,0 +1,140 @@
+{
+  "uid": "zr_eb3949ea252c15fc92fc",
+  "moduleId": "zr_6569353617e07e2faa4b",
+  "title": "Testing and combining",
+  "slug": "python-common-functions/builtins/testing-values",
+  "content": "# any, all, and friends\n\nAnswer yes/no questions over a whole collection.",
+  "starterCode": "",
+  "coachTip": "`any` is True if at least one item is truthy; `all` needs every item truthy.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "any()",
+      "instructions": "Print whether any value in `flags` is true.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "flags = [False, False, True]\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "any(flags)",
+      "codeCheck": {
+        "include": [
+          "any("
+        ],
+        "message": "Make sure your code actually uses `any` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "all()",
+      "instructions": "Print whether all values in `checks` are true.\n\n**Expected output:**\n```\nFalse\n```",
+      "starterCode": "checks = [True, True, False]\n# Write your code here\n",
+      "expectedOutput": "False",
+      "hint": "all(checks)",
+      "codeCheck": {
+        "include": [
+          "all("
+        ],
+        "message": "Make sure your code actually uses `all` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "any with a condition",
+      "instructions": "Print whether any number in `nums` is greater than 100.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "nums = [4, 9, 150, 7]\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "any(n > 100 for n in nums)",
+      "codeCheck": {
+        "include": [
+          "any("
+        ],
+        "message": "Make sure your code actually uses `any` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "all with a condition",
+      "instructions": "Print whether every number in `nums` is even.\n\n**Expected output:**\n```\nTrue\n```",
+      "starterCode": "nums = [2, 4, 6, 8]\n# Write your code here\n",
+      "expectedOutput": "True",
+      "hint": "all(n % 2 == 0 for n in nums)",
+      "codeCheck": {
+        "include": [
+          "all("
+        ],
+        "message": "Make sure your code actually uses `all` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sum a comprehension",
+      "instructions": "Print the sum of the squares of `nums` using a generator expression.\n\n**Expected output:**\n```\n30\n```",
+      "starterCode": "nums = [1, 2, 3, 4]\n# Write your code here\n",
+      "expectedOutput": "30",
+      "hint": "sum(n * n for n in nums)",
+      "codeCheck": {
+        "include": [
+          "sum("
+        ],
+        "message": "Make sure your code actually uses `sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Count matches",
+      "instructions": "Print how many numbers in `nums` are even, using `sum` over a condition.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "nums = [1, 2, 3, 4, 5, 6]\n# Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "sum(1 for n in nums if n % 2 == 0)",
+      "codeCheck": {
+        "include": [
+          "if "
+        ],
+        "message": "Make sure your code actually uses `if` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sorted descending",
+      "instructions": "Print `nums` sorted from high to low.\n\n**Expected output:**\n```\n[9, 7, 4, 1]\n```",
+      "starterCode": "nums = [4, 9, 1, 7]\n# Write your code here\n",
+      "expectedOutput": "[9, 7, 4, 1]",
+      "hint": "sorted(nums, reverse=True)",
+      "codeCheck": {
+        "include": [
+          "reverse=True"
+        ],
+        "message": "Make sure your code actually uses `reverse=True` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Combine with zip and sum",
+      "instructions": "Given `a` and `b`, print a list of their position-wise sums using `zip`.\n\n**Expected output:**\n```\n[11, 22, 33]\n```",
+      "starterCode": "a = [1, 2, 3]\nb = [10, 20, 30]\n# Write your code here\n",
+      "expectedOutput": "[11, 22, 33]",
+      "hint": "[x + y for x, y in zip(a, b)]",
+      "codeCheck": {
+        "include": [
+          "zip("
+        ],
+        "message": "Make sure your code actually uses `zip` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

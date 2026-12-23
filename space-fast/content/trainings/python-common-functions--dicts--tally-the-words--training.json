@@ -1,0 +1,68 @@
+{
+  "uid": "zr_420d12b04e4d3c712747",
+  "challengeId": "zr_51d3d34a3a6a341d6a65",
+  "title": "Count each letter",
+  "slug": "python-common-functions/dicts/tally-the-words/training",
+  "language": "python",
+  "description": "Return a map of each letter in `word` → how many times it appears. e.g. `letterCounts(\"hello\")` → `{h:1, e:1, l:2, o:1}`.",
+  "intro": "The challenge tallies **words** in a list. Here's the same counting trick on the **letters** of a string. 👇",
+  "summary": "**The idea:** **tally** items into a map of thing → count.\n\n1. Start an empty map.\n2. For each item, add 1 to its count (starting from 0 if new).\n3. Return the map.\n\nThe diagram shows the running tally. The same loop tallies words in a list instead of letters in a string.",
+  "segments": [
+    {
+      "code": "def letterCounts(word):",
+      "explanation": "Defines the function, taking a `word`.",
+      "visual": {
+        "kind": "function",
+        "name": "letterCounts",
+        "inputs": [
+          {
+            "name": "word",
+            "shape": "\"hello\"",
+            "type": "text"
+          }
+        ],
+        "output": "a count map"
+      }
+    },
+    {
+      "code": "    counts = {}",
+      "explanation": "Start an empty map of letter → count.",
+      "visual": {
+        "kind": "transform",
+        "from": "counts",
+        "to": "{ }",
+        "title": "empty map"
+      }
+    },
+    {
+      "code": "    for ch in word:\n        counts[ch] = counts.get(ch, 0) + 1",
+      "explanation": "For each letter, add 1 to its count (starting from 0 if unseen).",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "h",
+          "e",
+          "l",
+          "l",
+          "o"
+        ],
+        "highlight": [
+          2,
+          3
+        ],
+        "counter": "l appears twice"
+      }
+    },
+    {
+      "code": "    return counts",
+      "explanation": "Return the map of counts.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"hello\"",
+        "to": "{h:1, e:1, l:2, o:1}",
+        "title": "counted"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

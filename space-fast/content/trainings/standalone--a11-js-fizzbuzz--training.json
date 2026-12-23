@@ -1,0 +1,64 @@
+{
+  "uid": "zr_55383c77730cafb97f93",
+  "challengeId": "zr_e23f07fdc6366c633bd7",
+  "title": "Fizz only",
+  "slug": "standalone/a11-js-fizzbuzz/training",
+  "language": "javascript",
+  "description": "For 1..n, return `\"Fizz\"` for multiples of 3, else the number as text. e.g. `fizzOnly(5)` → `[\"1\",\"2\",\"Fizz\",\"4\",\"5\"]`.",
+  "intro": "The challenge is **FizzBuzz**. Here's the simpler half — just **Fizz** (multiples of 3). 👇",
+  "summary": "**The idea:** loop and **branch on a rule**, building a list.\n\n1. For each number 1..n, add \"Fizz\" if it is a multiple of 3, else the number as text.\n\nThe diagram shows the rule applied. Add more rules (multiples of 5, of 15) for full FizzBuzz — check the most specific first.",
+  "segments": [
+    {
+      "code": "function fizzOnly(n) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "fizzOnly",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "5",
+            "type": "number"
+          }
+        ],
+        "output": "array of strings"
+      }
+    },
+    {
+      "code": "  const result = [];",
+      "explanation": "Start an empty array.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "title": "empty array"
+      }
+    },
+    {
+      "code": "  for (let i = 1; i <= n; i++) {\n    if (i % 3 === 0) {\n      result.push(\"Fizz\");\n    } else {\n      result.push(String(i));\n    }\n  }",
+      "explanation": "For 1..n: \"Fizz\" if divisible by 3, else the number as text.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "1",
+          "2",
+          "Fizz",
+          "4",
+          "5"
+        ],
+        "label": "÷3 → Fizz"
+      }
+    },
+    {
+      "code": "  return result;\n}",
+      "explanation": "Return the array.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[\"1\",\"2\",\"Fizz\",\"4\",\"5\"]",
+        "title": "fizz only"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,140 @@
+{
+  "uid": "zr_c46a245ae45d7cde9cbe",
+  "moduleId": "zr_3bea93e1d4457903ea77",
+  "title": "Modifying arrays",
+  "slug": "php-common-functions/arrays/modifying-arrays",
+  "content": "# Changing an array\n\n`array_splice` inserts and removes at a position; other functions work on the ends.",
+  "starterCode": "",
+  "coachTip": "`sort` mutates the array and returns true, not the sorted array.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert with splice",
+      "instructions": "Insert `\"coffee\"` at index 1 of `$plan`, then print it as JSON.\n\n**Expected output:**\n```\n[\"wake\",\"coffee\",\"work\",\"sleep\"]\n```",
+      "starterCode": "$plan = [\"wake\", \"work\", \"sleep\"];\n// Write your code here\n",
+      "expectedOutput": "[\"wake\",\"coffee\",\"work\",\"sleep\"]",
+      "hint": "array_splice($plan, 1, 0, [\"coffee\"])",
+      "codeCheck": {
+        "include": [
+          "array_splice("
+        ],
+        "message": "Make sure your code actually uses `array_splice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remove with splice",
+      "instructions": "Remove 1 item at index 1 of `$nums`, then print it as JSON.\n\n**Expected output:**\n```\n[10,30]\n```",
+      "starterCode": "$nums = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "[10,30]",
+      "hint": "array_splice($nums, 1, 1)",
+      "codeCheck": {
+        "include": [
+          "array_splice("
+        ],
+        "message": "Make sure your code actually uses `array_splice` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Pop the last",
+      "instructions": "Pop the last item off `$stack` with `array_pop` and print it.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "$stack = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "array_pop($stack)",
+      "codeCheck": {
+        "include": [
+          "array_pop("
+        ],
+        "message": "Make sure your code actually uses `array_pop` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Add to the front",
+      "instructions": "Unshift `0` onto `$nums` with `array_unshift`, then print it as JSON.\n\n**Expected output:**\n```\n[0,1,2,3]\n```",
+      "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[0,1,2,3]",
+      "hint": "array_unshift($nums, 0)",
+      "codeCheck": {
+        "include": [
+          "array_unshift("
+        ],
+        "message": "Make sure your code actually uses `array_unshift` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Remove from the front",
+      "instructions": "Shift the first item off `$nums` with `array_shift` and print it.\n\n**Expected output:**\n```\n1\n```",
+      "starterCode": "$nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "1",
+      "hint": "array_shift($nums)",
+      "codeCheck": {
+        "include": [
+          "array_shift("
+        ],
+        "message": "Make sure your code actually uses `array_shift` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Sort ascending",
+      "instructions": "Sort `$data` with `sort`, then print it as JSON.\n\n**Expected output:**\n```\n[1,2,3]\n```",
+      "starterCode": "$data = [3, 1, 2];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3]",
+      "hint": "sort($data) reorders in place.",
+      "codeCheck": {
+        "include": [
+          "sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Sort descending",
+      "instructions": "Sort `$data` from high to low with `rsort`, then print it as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+      "starterCode": "$data = [3, 1, 2];\n// Write your code here\n",
+      "expectedOutput": "[3,2,1]",
+      "hint": "rsort($data)",
+      "codeCheck": {
+        "include": [
+          "rsort("
+        ],
+        "message": "Make sure your code actually uses `rsort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Reverse",
+      "instructions": "Print `array_reverse($steps)` as JSON.\n\n**Expected output:**\n```\n[3,2,1]\n```",
+      "starterCode": "$steps = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[3,2,1]",
+      "hint": "array_reverse($steps)",
+      "codeCheck": {
+        "include": [
+          "array_reverse("
+        ],
+        "message": "Make sure your code actually uses `array_reverse` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

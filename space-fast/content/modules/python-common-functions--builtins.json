@@ -1,0 +1,9 @@
+{
+  "uid": "zr_6569353617e07e2faa4b",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 6: Essential built-in functions",
+  "slug": "python-common-functions/builtins",
+  "description": "The always-available functions that make loops shorter and data transforms cleaner.",
+  "quickReference": "# 🛠️ Built-ins — Quick Reference\n\n```python\nlen(x), range(a, b), enumerate(xs), zip(a, b)\nsum, min, max, sorted(xs, key=...), reversed(xs)\nmap(fn, xs), filter(fn, xs), any(xs), all(xs)\n```",
+  "sortOrder": 6
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_6e9440e5f22fd1de82f5",
+  "moduleId": "zr_25700b191564a42e5555",
+  "title": "Compare and swap",
+  "slug": "php-sorting-algorithms/bubble-sort/compare-and-swap",
+  "content": "# 🫧 Compare and swap\n\nBubble sort is built from **one tiny rule**: if two next-door numbers are in the wrong order, swap them.\n\nSo first we need two superpowers:\n- ⚖️ Compare two values\n- 🔄 Swap two values\n\nWe'll meet both in this lesson, then put them together in the next.\n",
+  "starterCode": "",
+  "coachTip": "Bubble sort is built from one rule: compare two neighbours, swap if they're out of order 🫧. First let's learn the compare and the swap.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Which is bigger?",
+      "instructions": "Print whether `$a > $b`. Use a ternary or `var_export` so you get `true`/`false`.",
+      "starterCode": "$a = 5;\n$b = 2;\n// echo whether $a > $b as \"true\" or \"false\"\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Swap with a temp variable",
+      "instructions": "To swap two values the classic way you need a temporary holder. Use `$tmp = $a;`, then `$a = $b;`, then `$b = $tmp;`.",
+      "starterCode": "$a = 5;\n$b = 2;\n// swap $a and $b using a temp variable, then echo \"$a $b\"\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "PHP's magic swap",
+      "instructions": "PHP 7.1+ has a beautiful one-liner using array destructuring: `[$a, $b] = [$b, $a];`. Try it.",
+      "starterCode": "$a = 5;\n$b = 2;\n// do the one-line swap, then echo \"$a $b\"\n",
+      "expectedOutput": "2 5",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Swap two array items",
+      "instructions": "Same trick works on array positions: `[$nums[0], $nums[1]] = [$nums[1], $nums[0]];`.",
+      "starterCode": "$nums = [9, 4, 7];\n// swap the first two items, then echo implode(\", \", $nums)\n",
+      "expectedOutput": "4, 9, 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "zr_6c94714b9ad276d1b1ba",
+  "moduleId": null,
+  "title": "Factorial (PHP)",
+  "slug": "standalone/a11-php-factorial",
+  "description": "Return n! (with 0! = 1).\n\n**Examples:**\n- `factorial(5) → 120`\n\n_Implement the function `factorial` in **PHP**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function factorial(int $n): int {\n    return 1;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 120
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 5040
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 3628800
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 66,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "factorial",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

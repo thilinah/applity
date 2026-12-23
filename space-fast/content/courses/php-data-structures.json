@@ -1,0 +1,13 @@
+{
+  "uid": "zr_1393ffabaa3d3db9661c",
+  "title": "PHP: Data Structures",
+  "slug": "php-data-structures",
+  "description": "Meet the classic data structures: arrays, stacks, queues, trees, binary search trees, and graphs. Each one is tied to something you already use every day — Spotify playlists, Ctrl+Z, lining up at the canteen, file folders, tournament brackets, Instagram followers. Build them from scratch in PHP.",
+  "coverImage": null,
+  "language": "php",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 11,
+  "sortOrder": 31,
+  "difficulty": "INTERMEDIATE"
+}

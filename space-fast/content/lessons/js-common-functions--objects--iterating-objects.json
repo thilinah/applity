@@ -1,0 +1,140 @@
+{
+  "uid": "zr_844a93e1cdd9cd7cca92",
+  "moduleId": "zr_20a3c130baea34f21b69",
+  "title": "Iterating objects",
+  "slug": "js-common-functions/objects/iterating-objects",
+  "content": "# Looping over an object\n\n`Object.keys/values/entries` turn an object into something you can loop.",
+  "starterCode": "",
+  "coachTip": "`Object.entries(o)` yields `[key, value]` pairs.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Loop keys",
+      "instructions": "Loop `for (const k in prices)` and print each key.\n\n**Expected output:**\n```\ntea\ncoffee\n```",
+      "starterCode": "const prices = { tea: 2, coffee: 3 };\n// Write your code here\n",
+      "expectedOutput": "tea\ncoffee",
+      "hint": "for (const k in prices)",
+      "codeCheck": {
+        "include": [
+          " in "
+        ],
+        "message": "Make sure your code actually uses `in` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Loop entries",
+      "instructions": "Loop `Object.entries(prices)` and print `name cost`.\n\n**Expected output:**\n```\ntea 2\ncoffee 3\n```",
+      "starterCode": "const prices = { tea: 2, coffee: 3 };\n// Write your code here\n",
+      "expectedOutput": "tea 2\ncoffee 3",
+      "hint": "for (const [name, cost] of Object.entries(prices))",
+      "codeCheck": {
+        "include": [
+          "Object.entries("
+        ],
+        "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sum values",
+      "instructions": "Print the total of `cart`'s values using `Object.values` and `reduce`.\n\n**Expected output:**\n```\n35\n```",
+      "starterCode": "const cart = { a: 10, b: 25 };\n// Write your code here\n",
+      "expectedOutput": "35",
+      "hint": "Object.values(cart).reduce(...)",
+      "codeCheck": {
+        "include": [
+          "Object.values("
+        ],
+        "message": "Make sure your code actually uses `Object.values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Keys to mapped list",
+      "instructions": "Print `JSON.stringify(Object.keys(inv).map(k => k.toUpperCase()))`.\n\n**Expected output:**\n```\n[\"APPLE\",\"PEAR\"]\n```",
+      "starterCode": "const inv = { apple: 3, pear: 5 };\n// Write your code here\n",
+      "expectedOutput": "[\"APPLE\",\"PEAR\"]",
+      "hint": "Object.keys(inv).map(...)",
+      "codeCheck": {
+        "include": [
+          "Object.keys("
+        ],
+        "message": "Make sure your code actually uses `Object.keys` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Build an object",
+      "instructions": "Loop `[1,2,3]` and set `squares[n] = n*n`, then print `JSON.stringify(squares)`.\n\n**Expected output:**\n```\n{\"1\":1,\"2\":4,\"3\":9}\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "{\"1\":1,\"2\":4,\"3\":9}",
+      "hint": "squares[n] = n * n",
+      "codeCheck": {
+        "include": [
+          "squares["
+        ],
+        "message": "Make sure your code actually uses `squares[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "From entries",
+      "instructions": "Build an object from `pairs` with `Object.fromEntries` and print it as JSON.\n\n**Expected output:**\n```\n{\"a\":1,\"b\":2}\n```",
+      "starterCode": "const pairs = [[\"a\", 1], [\"b\", 2]];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":1,\"b\":2}",
+      "hint": "Object.fromEntries(pairs)",
+      "codeCheck": {
+        "include": [
+          "Object.fromEntries("
+        ],
+        "message": "Make sure your code actually uses `Object.fromEntries` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Max value",
+      "instructions": "Print the largest value in `scores` using `Math.max(...Object.values(scores))`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "const scores = { a: 4, b: 9, c: 1 };\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "Math.max(...Object.values(scores))",
+      "codeCheck": {
+        "include": [
+          "Object.values("
+        ],
+        "message": "Make sure your code actually uses `Object.values` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Entries to JSON",
+      "instructions": "Print `JSON.stringify(Object.entries(o))`.\n\n**Expected output:**\n```\n[[\"x\",1],[\"y\",2]]\n```",
+      "starterCode": "const o = { x: 1, y: 2 };\n// Write your code here\n",
+      "expectedOutput": "[[\"x\",1],[\"y\",2]]",
+      "hint": "Object.entries(o)",
+      "codeCheck": {
+        "include": [
+          "Object.entries("
+        ],
+        "message": "Make sure your code actually uses `Object.entries` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

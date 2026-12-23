@@ -1,0 +1,78 @@
+{
+  "uid": "zr_2111e9ce25b05738f4f5",
+  "moduleId": "zr_d99f0553565a5241b89d",
+  "title": "Searching a BST",
+  "slug": "python-data-structures/binary-trees/searching-a-bst",
+  "content": "# ⚡ Searching a BST (the fun part)\n\nHere's why BSTs are amazing. To check whether a value is in the tree:\n\n1. Start at the root.\n2. If it matches — found!\n3. If your value is smaller — go LEFT (the right side has only bigger things).\n4. If your value is bigger — go RIGHT.\n\nEvery step **throws away half the remaining tree**. A tree with a million items can be searched in only ~20 steps. Compare to a flat list (max 1,000,000 steps)!\n",
+  "starterCode": "",
+  "coachTip": "BST search is like the higher/lower game ⚡. One million items in 20 steps. The shape of the tree IS the algorithm.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Search by going left or right",
+      "instructions": "Recursive search returning True/False.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, v):\n    if v < node.value:\n        if node.left is None: node.left = BinaryNode(v)\n        else: insert(node.left, v)\n    else:\n        if node.right is None: node.right = BinaryNode(v)\n        else: insert(node.right, v)\n\ndef contains(node, target):\n    if node is None: return False\n    if node.value == target: return True\n    if target < node.value: return contains(node.left, target)\n    return contains(node.right, target)\n\nroot = BinaryNode(50)\nfor v in [30, 70, 20, 40, 60, 80]:\n    insert(root, v)\nprint(contains(root, 40))\nprint(contains(root, 99))\n",
+      "expectedOutput": "True\nFalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Search by going left or right",
+      "instructions": "Recursive search returning True/False.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True\nFalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Count the steps",
+      "instructions": "Add a step counter to see how few visits a BST search needs.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, v):\n    if v < node.value:\n        if node.left is None: node.left = BinaryNode(v)\n        else: insert(node.left, v)\n    else:\n        if node.right is None: node.right = BinaryNode(v)\n        else: insert(node.right, v)\n\ndef contains_with_steps(node, target, steps):\n    if node is None: return False, steps\n    steps += 1\n    if node.value == target: return True, steps\n    if target < node.value: return contains_with_steps(node.left, target, steps)\n    return contains_with_steps(node.right, target, steps)\n\nroot = BinaryNode(50)\nfor v in [30, 70, 20, 40, 60, 80, 10, 25, 35, 45]:\n    insert(root, v)\nfound, steps = contains_with_steps(root, 45, 0)\nprint(found, \"in\", steps, \"steps\")\n",
+      "expectedOutput": "True in 4 steps",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Count the steps",
+      "instructions": "Add a step counter to see how few visits a BST search needs.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True in 4 steps",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Find the smallest in a BST",
+      "instructions": "The smallest is always the leftmost node. Walk left until you can't.",
+      "starterCode": "class BinaryNode:\n    def __init__(self, v): self.value = v; self.left = None; self.right = None\n\ndef insert(node, v):\n    if v < node.value:\n        if node.left is None: node.left = BinaryNode(v)\n        else: insert(node.left, v)\n    else:\n        if node.right is None: node.right = BinaryNode(v)\n        else: insert(node.right, v)\n\ndef smallest(node):\n    while node.left is not None:\n        node = node.left\n    return node.value\n\nroot = BinaryNode(50)\nfor v in [30, 70, 20, 40, 60, 80, 10]:\n    insert(root, v)\nprint(smallest(root))\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Find the smallest in a BST",
+      "instructions": "The smallest is always the leftmost node. Walk left until you can't.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

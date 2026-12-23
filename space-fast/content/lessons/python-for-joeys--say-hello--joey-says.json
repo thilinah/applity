@@ -1,0 +1,92 @@
+{
+  "uid": "zr_4e9af8bcfc706cf76e96",
+  "moduleId": "zr_44ba0eeb459fcf64f2e5",
+  "title": "Joey says... 💬",
+  "slug": "python-for-joeys/say-hello/joey-says",
+  "content": "# 💬 Joey can say anything!\n\nYou can print any words you like. Let's make Joey chatty! 🦘",
+  "starterCode": "",
+  "coachTip": "You can print sentences too — just keep all the words inside the quotes. 🦘",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "I am Joey",
+      "instructions": "Make Python show **I am Joey**.\n\n**Python should show:**\n```\nI am Joey\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "I am Joey",
+      "hint": "print(\"I am Joey\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "I can code",
+      "instructions": "Make Python show **I can code!**\n\n**Python should show:**\n```\nI can code!\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "I can code!",
+      "hint": "print(\"I can code!\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Big smile",
+      "instructions": "Make Python show a smiley face **😀**.\n\n**Python should show:**\n```\n😀\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "😀",
+      "hint": "print(\"😀\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Jump jump jump",
+      "instructions": "Make Python show **Jump Jump Jump**.\n\n**Python should show:**\n```\nJump Jump Jump\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Jump Jump Jump",
+      "hint": "print(\"Jump Jump Jump\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A little song",
+      "instructions": "Show three lines: **La**, then **La**, then **La**. (Use print three times!)\n\n**Python should show:**\n```\nLa\nLa\nLa\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "La\nLa\nLa",
+      "hint": "print(\"La\") three times, each on its own line.",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 5
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "uid": "zr_818b25a99af3dbcdd16e",
+  "challengeId": "zr_892be65f5339873bc20c",
+  "title": "Multiply by repeated adding",
+  "slug": "python-adventures-kids/functions/power/training",
+  "language": "python",
+  "description": "Return `num` added to itself `times` times (multiplication via adding). e.g. `repeatAdd(4, 3)` → `12`.",
+  "intro": "The challenge multiplies `base` by itself `exp` times. Here's the **adding** version — `num` added `times` times — which is the same loop pattern. 👇",
+  "summary": "**The idea:** repeating an operation N times is a **loop with an accumulator**.\n\n1. Start at the identity (0 for adding).\n2. Loop the given number of times.\n3. Apply the step each pass.\n4. Return the result.\n\nThe diagram stacks the repeated steps into the total. Start at 1 and multiply instead, and the same loop computes a power.",
+  "segments": [
+    {
+      "code": "def repeatAdd(num, times):",
+      "explanation": "Defines `repeatAdd`, taking a number and a repeat count.",
+      "visual": {
+        "kind": "function",
+        "name": "repeatAdd",
+        "inputs": [
+          {
+            "name": "num",
+            "shape": "4",
+            "type": "number"
+          },
+          {
+            "name": "times",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "num × times"
+      }
+    },
+    {
+      "code": "    total = 0",
+      "explanation": "Start at 0 — the right starting point for **adding**.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "0",
+        "title": "start at 0"
+      }
+    },
+    {
+      "code": "    for _ in range(times):",
+      "explanation": "Repeat `times` times. `_` means we don't need the loop number itself.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "+num",
+          "+num",
+          "+num"
+        ],
+        "label": "repeat times times (here 3)"
+      }
+    },
+    {
+      "code": "        total += num",
+      "explanation": "Each pass adds `num` once more.",
+      "visual": {
+        "kind": "accumulate",
+        "items": [
+          4,
+          4,
+          4
+        ],
+        "op": "+",
+        "start": 0,
+        "result": 12
+      }
+    },
+    {
+      "code": "    return total",
+      "explanation": "Return the result.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "12"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

@@ -1,0 +1,49 @@
+{
+  "uid": "zr_148262b86a8c8a3bd8e3",
+  "challengeId": "zr_6c94714b9ad276d1b1ba",
+  "title": "Recursive sum",
+  "slug": "standalone/a11-php-factorial/training",
+  "language": "php",
+  "description": "Return the sum `1 + 2 + … + n` using recursion. e.g. `sumToRec(4)` → `10`.",
+  "intro": "The challenge is recursive **factorial** (×). Here's the same recursion **adding**. 👇",
+  "summary": "**The idea:** **recursion** — solve a big case by trusting a smaller one.\n\n1. Find the base case that needs no work (an empty / zero input).\n2. Build this answer from the next-smaller call.\n\nEach call peels off one piece and hands the rest onward, until the base case stops it — the expansion in the diagram is the calls unrolling. Always ask: what is the simplest case, and how do I build on the next one down?",
+  "segments": [
+    {
+      "code": "function sumToRec($n) {",
+      "explanation": "Defines the function.",
+      "visual": {
+        "kind": "function",
+        "name": "sumToRec",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "1 + … + n"
+      }
+    },
+    {
+      "code": "  if ($n === 0) {\n    return 0;\n  }",
+      "explanation": "Base case stops the recursion.",
+      "visual": {
+        "kind": "transform",
+        "from": "sumToRec(0)",
+        "to": "0",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "  return $n + sumToRec($n - 1);\n}",
+      "explanation": "Add `$n` to the smaller call.",
+      "visual": {
+        "kind": "recursion",
+        "expansion": "4 + 3 + 2 + 1",
+        "result": 10,
+        "base": "shrink n each call"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

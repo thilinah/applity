@@ -1,0 +1,48 @@
+{
+  "uid": "zr_5ee8a0834162a2552d41",
+  "moduleId": null,
+  "title": "Reverse a string (JS)",
+  "slug": "standalone/a11-js-reverse",
+  "description": "Return the characters of `s` in reverse order.\n\n**Examples:**\n- `reverse(\"cat\") → \"tac\"`\n\n_Implement the function `reverse` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function reverse(s) {\n  return \"\";\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "cat"
+      ],
+      "expected": "tac"
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": "olleh"
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a"
+    },
+    {
+      "args": [
+        "Applity"
+      ],
+      "expected": "ytilppA"
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 52,
+  "language": "javascript",
+  "minAge": 11,
+  "functionName": "reverse",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "20261223214005_gbysdn_update",
+  "ops": [
+    {
+      "op": "updateTableMeta",
+      "table": "profiles",
+      "meta": {
+        "addQueried": [
+          "userId"
+        ]
+      }
+    }
+  ]
+}

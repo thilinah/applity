@@ -1,0 +1,76 @@
+{
+  "uid": "zr_aa2a1778b771faf1a220",
+  "moduleId": "zr_d41fd366592ac377d6f8",
+  "title": "Joey's parade 🦘",
+  "slug": "python-for-joeys/picture-fun/joeys-parade",
+  "content": "# 🦘 Joey's parade!\n\nLet's make a parade of kangaroos using loops and repeats. Then take a bow! 🎉",
+  "starterCode": "",
+  "coachTip": "Mix loops and * to make fun patterns. You're a real coder now! 🎉",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A row of joeys",
+      "instructions": "Show **5 kangaroos** in a row using `*`.\n\n**Python should show:**\n```\n🦘🦘🦘🦘🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘🦘🦘🦘🦘",
+      "hint": "print(\"🦘\" * 5)",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Use `*` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Three rows of joeys",
+      "instructions": "Use a loop to print a row of **3 kangaroos** — three times.\n\n```python\nfor i in range(3):\n    print(\"🦘🦘🦘\")\n```\n\n**Python should show:**\n```\n🦘🦘🦘\n🦘🦘🦘\n🦘🦘🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘🦘🦘\n🦘🦘🦘\n🦘🦘🦘",
+      "hint": "for i in range(3):  then  print(\"🦘🦘🦘\")",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A growing line of joeys",
+      "instructions": "Use a loop to print 🦘, then 🦘🦘, then 🦘🦘🦘.\n\n**Python should show:**\n```\n🦘\n🦘🦘\n🦘🦘🦘\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "🦘\n🦘🦘\n🦘🦘🦘",
+      "hint": "for i in range(1, 4):  then  print(\"🦘\" * i)",
+      "codeCheck": {
+        "include": [
+          "for"
+        ],
+        "message": "Use `for` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Take a bow",
+      "instructions": "Show the message **I can code!** 🎉\n\n**Python should show:**\n```\nI can code!\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "I can code!",
+      "hint": "print(\"I can code!\")",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

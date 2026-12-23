@@ -1,0 +1,9 @@
+{
+  "uid": "zr_3bea93e1d4457903ea77",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 2: Arrays",
+  "slug": "php-common-functions/arrays",
+  "description": "In PHP the array is a single, flexible type — ordered lists here, key-value maps next.",
+  "quickReference": "# 📋 Arrays (lists) — Quick Reference\n\n```php\ncount($a), $a[0], array_slice($a, 1, 2)\n$a[] = $x, array_unshift($a, $x), array_pop($a), array_shift($a)\narray_splice($a, $i, 0, [$x]), array_splice($a, $i, 1)\nsort($a), rsort($a), array_reverse($a)\nin_array($x, $a), array_search($x, $a), array_merge($a, $b)\n```",
+  "sortOrder": 2
+}

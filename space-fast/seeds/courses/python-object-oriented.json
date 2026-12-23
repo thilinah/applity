@@ -1,0 +1,2587 @@
+{
+  "slug": "python-object-oriented",
+  "title": "Python: Object-Oriented Programming",
+  "description": "Learn the four pillars of OOP — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
+  "language": "python",
+  "difficulty": "INTERMEDIATE",
+  "lockLessons": false,
+  "isPublished": true,
+  "sortOrder": 12,
+  "modules": [
+    {
+      "slug": "classes-and-objects",
+      "title": "Module 1: Classes & Objects",
+      "description": "🍪 The blueprint idea. A class describes the shape; objects are the real things made from it. Cookie cutters, dogs, bank accounts.",
+      "sortOrder": 1,
+      "lessons": [
+        {
+          "slug": "classes-as-blueprints",
+          "title": "Classes are blueprints, objects are the real things",
+          "content": "# 🍪 Classes & objects\n\nA **class** is a *blueprint*. An **object** is a real thing made from that blueprint.\n\nReal-world examples you already know:\n\n| Blueprint (class) | Real thing (object) |\n|---|---|\n| 🍪 Cookie cutter | the individual cookies you stamp out |\n| 🏠 House plans | the houses built from them |\n| 🐕 The idea of \"Dog\" | your actual pet dog, Rex |\n| 🎮 Game character template | every NPC you meet in the game |\n\nThe cookie cutter doesn't *eat* anything — it just *describes the shape*. The actual cookies are different objects: chocolate-chip, oatmeal, sugar. Same blueprint, many different objects.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "A class is a blueprint 🧱. An object is a real thing made from it. One cookie cutter → many cookies. One Dog class → many dogs.",
+          "steps": [
+            {
+              "title": "Define an empty class",
+              "instructions": "Use the `class` keyword. The body just has `pass` for now — it's an empty blueprint.",
+              "starterCode": "class Cookie:\n    pass\n\nprint(\"Cookie class defined!\")\n",
+              "expectedOutput": "Cookie class defined!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Define an empty class",
+              "instructions": "Use the `class` keyword. The body just has `pass` for now — it's an empty blueprint.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Cookie class defined!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Make a cookie object",
+              "instructions": "Call the class like a function to make an object.",
+              "starterCode": "class Cookie:\n    pass\n\nfirst_cookie = Cookie()\nprint(type(first_cookie).__name__)\n",
+              "expectedOutput": "Cookie",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Make a cookie object",
+              "instructions": "Call the class like a function to make an object.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Cookie",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Make many cookies",
+              "instructions": "Make 3 separate cookie objects in a list.",
+              "starterCode": "class Cookie:\n    pass\n\ncookies = [Cookie(), Cookie(), Cookie()]\nprint(len(cookies))\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Make many cookies",
+              "instructions": "Make 3 separate cookie objects in a list.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Each one is its own thing",
+              "instructions": "Compare two cookies with `is`. They came from the same blueprint but they're separate objects.",
+              "starterCode": "class Cookie:\n    pass\n\na = Cookie()\nb = Cookie()\nprint(a is b)\n",
+              "expectedOutput": "False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Each one is its own thing",
+              "instructions": "Compare two cookies with `is`. They came from the same blueprint but they're separate objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "False",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "init-and-attributes",
+          "title": "Give objects state with __init__",
+          "content": "# ✨ `__init__` — the setup function\n\nAn empty class isn't very useful. We want each cookie to **remember its flavour**, each dog to **know its name**.\n\nWhen you make an object, Python calls the class's special `__init__` method (the **constructor**). That's where you set up the object's starting **attributes** (its data).\n\n```python\nclass Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour     # remember the flavour\n```\n\n`self` is *\"this specific object I'm setting up.\"* Each cookie has its own `self`, so each one can have a different flavour.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`__init__` runs when you make an object ✨. It sets up the starting attributes — like giving each cookie a flavour or each dog a name.",
+          "steps": [
+            {
+              "title": "Add __init__ for flavour",
+              "instructions": "Add an `__init__` that takes a `flavour` parameter and stores it on `self.flavour`.",
+              "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\nchoc = Cookie(\"chocolate chip\")\nprint(choc.flavour)\n",
+              "expectedOutput": "chocolate chip",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add __init__ for flavour",
+              "instructions": "Add an `__init__` that takes a `flavour` parameter and stores it on `self.flavour`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "chocolate chip",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Two different cookies",
+              "instructions": "Make two cookies with different flavours. Print both.",
+              "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\nchoc = Cookie(\"chocolate chip\")\noat  = Cookie(\"oatmeal raisin\")\nprint(choc.flavour)\nprint(oat.flavour)\n",
+              "expectedOutput": "chocolate chip\noatmeal raisin",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Two different cookies",
+              "instructions": "Make two cookies with different flavours. Print both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "chocolate chip\noatmeal raisin",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Many cookies, many flavours",
+              "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.",
+              "starterCode": "class Cookie:\n    def __init__(self, flavour):\n        self.flavour = flavour\n\ntray = [Cookie(\"choc\"), Cookie(\"oat\"), Cookie(\"sugar\")]\nfor c in tray:\n    print(c.flavour)\n",
+              "expectedOutput": "choc\noat\nsugar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Many cookies, many flavours",
+              "instructions": "Build a tray of 3 cookies with different flavours. Print each one's flavour using a loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "choc\noat\nsugar",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Two attributes",
+              "instructions": "Cookies have a flavour AND a size. Store both.",
+              "starterCode": "class Cookie:\n    def __init__(self, flavour, size):\n        self.flavour = flavour\n        self.size = size\n\nc = Cookie(\"choc\", \"large\")\nprint(c.flavour, c.size)\n",
+              "expectedOutput": "choc large",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Two attributes",
+              "instructions": "Cookies have a flavour AND a size. Store both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "choc large",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "first-real-class-dog",
+          "title": "A first real class — Dog",
+          "content": "# 🐕 First real class: Dog\n\nLet's leave the cookies behind and build something more interesting: a `Dog` class. Every dog has a **name** and an **age**. Different dogs are different objects with the same attributes.\n\nThis is the shape of *every* class you'll write for the rest of your life: an `__init__` that sets up attributes, plus useful things you can do with them (those come next module).\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Time for a real class 🐕! A Dog has a name and an age — those are its attributes. Each dog you make is a separate object.",
+          "steps": [
+            {
+              "title": "Define the Dog class",
+              "instructions": "Class with `__init__(name, age)`. Store both on `self`.",
+              "starterCode": "class Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name, \"is\", rex.age)\n",
+              "expectedOutput": "Rex is 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Define the Dog class",
+              "instructions": "Class with `__init__(name, age)`. Store both on `self`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex is 4",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Two different dogs",
+              "instructions": "Make Rex (4) and Bella (2). Print each on its own line.",
+              "starterCode": "class Dog:\n    def __init__(self, name, age):\n        self.name = name; self.age = age\n\nrex = Dog(\"Rex\", 4)\nbella = Dog(\"Bella\", 2)\nprint(rex.name, rex.age)\nprint(bella.name, bella.age)\n",
+              "expectedOutput": "Rex 4\nBella 2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Two different dogs",
+              "instructions": "Make Rex (4) and Bella (2). Print each on its own line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex 4\nBella 2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Loop through a list of dogs",
+              "instructions": "Build a kennel list with 3 dogs and print each name.",
+              "starterCode": "class Dog:\n    def __init__(self, name, age):\n        self.name = name; self.age = age\n\nkennel = [Dog(\"Rex\", 4), Dog(\"Bella\", 2), Dog(\"Milo\", 7)]\nfor d in kennel:\n    print(d.name)\n",
+              "expectedOutput": "Rex\nBella\nMilo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Loop through a list of dogs",
+              "instructions": "Build a kennel list with 3 dogs and print each name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex\nBella\nMilo",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Use the attribute in a calculation",
+              "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.",
+              "starterCode": "class Dog:\n    def __init__(self, name, age):\n        self.name = name; self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name, \"is\", rex.age * 7, \"in dog years\")\n",
+              "expectedOutput": "Rex is 28 in dog years",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Use the attribute in a calculation",
+              "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex is 28 in dog years",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "rectangle-class",
+          "title": "Rectangle",
+          "description": "# Rectangle\n\nModel a rectangle (a class is a great way to do this). Return `[area, perimeter]` for width `w` and height `h`.\n\n**Examples:**\n- `rectangle(3, 4)` → `[12, 14]`\n- `rectangle(5, 5)` → `[25, 20]`\n- `rectangle(2, 10)` → `[20, 24]`\n\n_Implement the function `rectangle` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def rectangle(w, h):\n    # Return [area, perimeter].\n    return [0, 0]\n",
+          "testCases": [
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": [
+                12,
+                14
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                5,
+                5
+              ],
+              "expected": [
+                25,
+                20
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                2,
+                10
+              ],
+              "expected": [
+                20,
+                24
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                1,
+                1
+              ],
+              "expected": [
+                1,
+                4
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                6,
+                3
+              ],
+              "expected": [
+                18,
+                18
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "rectangle",
+          "visibleTestCount": 3,
+          "topic": "classes",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Square: area & perimeter",
+            "intro": "The challenge models a **rectangle** and returns [area, perimeter]. Here's the **square** version (one side) — same idea, simpler. 👇",
+            "summary": "**The idea:** compute several derived values and **return them together**.\n\n1. Work out each value from the input.\n2. Return them in a list.\n\nThe diagram shows both results coming out. A rectangle is the same idea with two different sides.",
+            "segments": [
+              {
+                "code": "def squareStats(side):",
+                "explanation": "Defines the function, taking the `side` length.",
+                "visual": {
+                  "kind": "function",
+                  "name": "squareStats",
+                  "inputs": [
+                    {
+                      "name": "side",
+                      "shape": "5",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "[area, perimeter]"
+                }
+              },
+              {
+                "code": "    area = side * side",
+                "explanation": "Compute the area — side times side.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "side × side",
+                  "to": "25",
+                  "label": "area"
+                }
+              },
+              {
+                "code": "    perimeter = 4 * side",
+                "explanation": "Compute the perimeter — four sides.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "4 × side",
+                  "to": "20",
+                  "label": "perimeter"
+                }
+              },
+              {
+                "code": "    return [area, perimeter]",
+                "explanation": "Return both values together in a list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "[area, perimeter]",
+                  "to": "[25, 20]",
+                  "title": "return both"
+                }
+              }
+            ],
+            "description": "Given a square's `side`, return `[area, perimeter]`. e.g. `squareStats(5)` → `[25, 20]`."
+          }
+        }
+      ],
+      "quickReference": "# 📦 Classes & Objects — Quick Reference\n\nA complete tour of Python classes, the building block of every object-oriented program. Use this page as your cheat sheet whenever you forget how something works.\n\n---\n\n## 🧱 What is a class?\n\nA **class** is a *blueprint* that describes a kind of thing. An **object** (or *instance*) is a real thing made from that blueprint. A cookie cutter is a class; the actual cookies are objects.\n\n```python\nclass Dog:\n    pass               # an empty blueprint — does nothing yet\n\nrex = Dog()            # create an OBJECT from the blueprint\nbella = Dog()          # another object, independent of rex\n```\n\nTwo important checks:\n\n```python\nprint(type(rex).__name__)   # 'Dog'\nprint(rex is bella)         # False — separate objects\nprint(isinstance(rex, Dog)) # True\n```\n\n---\n\n## 🛠️ Defining a class — the basic shape\n\n```python\nclass Dog:\n    def __init__(self, name, age):       # the constructor\n        self.name = name                  # instance attributes\n        self.age = age\n\n    def bark(self):                       # an instance method\n        print(self.name + \" says: Woof!\")\n```\n\nKey parts:\n\n- `class Dog:` — declares the class. **PascalCase** is the convention for class names (`Dog`, `BankAccount`, not `dog` or `bank_account`).\n- `def __init__(self, …):` — the **constructor**, called automatically when you do `Dog(…)`.\n- `self.name = name` — stores the value on the object so other methods can use it.\n- `def bark(self):` — a method. Always takes `self` as its first parameter.\n\n---\n\n## 🪄 `__init__` — the constructor\n\n`__init__` (read \"dunder init\", short for double-underscore init) is the **constructor**. Python calls it for you the moment you create an object. Its job is to set up the object's starting **state** (its attributes).\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name, rex.age)   # Rex 4\n```\n\nYou **don't call `__init__` yourself** — calling `Dog(\"Rex\", 4)` does it automatically. The arguments you pass go to the parameters after `self`.\n\nIf you don't write an `__init__`, Python uses a default one that takes no arguments and sets up nothing.\n\n---\n\n## 🧠 Why is `self` the first parameter?\n\nWhen you write `rex.bark()`, Python turns it into `Dog.bark(rex)` behind the scenes — it passes `rex` as the *first argument*. That first argument lands in the parameter named `self`.\n\nSo **`self` is \"this specific object I'm working on.\"** Every method needs it so it knows *which* dog is barking, *which* account is depositing, etc.\n\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name        # 'self' here is the new object being set up\n    def bark(self):\n        print(self.name)        # 'self' here is the dog that called .bark()\n\nrex = Dog(\"Rex\"); rex.bark()    # prints Rex\n```\n\nYou can technically name it anything (`def bark(this):`), but **always call it `self`** — it's a strong universal convention.\n\n---\n\n## 🏷️ Attributes — what an object KNOWS\n\nAttributes are variables stored on an object. The most common kind are **instance attributes**, set inside `__init__`:\n\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name        # instance attribute\n```\n\nYou read and write them with a dot:\n\n```python\nrex = Dog(\"Rex\")\nprint(rex.name)         # read\nrex.name = \"Rexy\"       # write\n```\n\nYou can also add attributes after the object exists — Python is flexible:\n\n```python\nrex.colour = \"brown\"    # adds a new attribute on the fly\n```\n\n(Bonus: `vars(rex)` shows every attribute on an object as a dict.)\n\n---\n\n## 🏛️ Class attributes (shared across all instances)\n\nA **class attribute** belongs to the class itself, not any one object. All instances share it.\n\n```python\nclass Dog:\n    species = \"Canis familiaris\"   # class attribute\n    def __init__(self, name):\n        self.name = name\n\nprint(Dog.species)        # via the class\nprint(Dog(\"Rex\").species) # via an instance — same value\n```\n\nUse class attributes for values that are the same for **every** object of that class (a constant, a shared counter, a default).\n\n---\n\n## 🎬 Methods — what an object can DO\n\nA **method** is a function defined inside a class. The first parameter is `self`. Inside the body you can read/modify the object's attributes.\n\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name\n        self.treats = 0\n    def give_treat(self):\n        self.treats += 1            # changes the object's state\n    def is_happy(self):\n        return self.treats > 0      # returns a value\n```\n\nMethods can take extra arguments after `self`:\n\n```python\nclass Dog:\n    def __init__(self, name): self.name = name\n    def fetch(self, toy):\n        print(self.name + \" runs after the \" + toy)\n\nDog(\"Rex\").fetch(\"ball\")\n```\n\n---\n\n## ⚙️ Static methods — `@staticmethod`\n\nA **static method** belongs to the class but doesn't use `self` (or any instance). It's basically a regular function that you put inside the class for organisation.\n\n```python\nclass Math:\n    @staticmethod\n    def square(x):\n        return x * x\n\nprint(Math.square(5))   # 25 — no Math() needed\n```\n\nUse static methods for helper functions that are logically tied to the class but don't need to look at any specific object.\n\n---\n\n## 🏛️ Class methods — `@classmethod`\n\nA **class method** receives the class itself as its first argument (named `cls` by convention) instead of an instance.\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    @classmethod\n    def puppy(cls, name):\n        return cls(name, 0)       # convenient way to make a puppy\n\np = Dog.puppy(\"Bella\")\nprint(p.name, p.age)              # Bella 0\n```\n\nThe most common use is **alternative constructors** like `Dog.puppy(...)`, `Date.from_iso_string(...)`, `BankAccount.empty()` — different ways to build the same kind of object.\n\n---\n\n## 🖨️ `__str__` — make printing pretty\n\nBy default, `print(dog)` shows something like `<__main__.Dog object at 0x10a4b3e80>`. Useless! Define `__str__` to give it a friendly string:\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name; self.age = age\n    def __str__(self):\n        return f\"{self.name} (age {self.age})\"\n\nprint(Dog(\"Rex\", 4))     # Rex (age 4)\n```\n\n`__repr__` is similar but meant for *debugging output* — show something unambiguous about the object, often the constructor call.\n\n---\n\n## 🪤 Common pitfalls\n\n- **Forgetting `self`** in a method definition: `def bark():` (missing `self`) — Python crashes with \"missing argument\" when you call it on an instance.\n- **Calling `__init__` yourself**: do `Dog(…)` not `Dog.__init__(…)`.\n- **Using mutable default arguments** (`def __init__(self, items=[])`) — all instances share the same list. Use `items=None` then `self.items = items or []` inside.\n- **Confusing class attributes with instance attributes**: if you set `Dog.species` you change it for every dog; if you set `rex.species` you shadow the class one just for `rex`.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | Syntax |\n|---|---|\n| Define a class | `class Dog:` |\n| Constructor | `def __init__(self, …):` |\n| Instance attribute | `self.name = name` |\n| Class attribute | declared in the class body (outside any method) |\n| Instance method | `def bark(self, …):` |\n| Static method | `@staticmethod` above `def name(…):` |\n| Class method | `@classmethod` above `def name(cls, …):` |\n| Create object | `rex = Dog(\"Rex\", 4)` |\n| Read attribute | `rex.name` |\n| Check type | `isinstance(rex, Dog)` |\n| Pretty print | define `__str__` |\n"
+    },
+    {
+      "slug": "attributes-and-methods",
+      "title": "Module 2: Attributes & Methods",
+      "description": "🎬 Attributes = what an object KNOWS. Methods = what it can DO. Build a BankAccount with deposit and withdraw.",
+      "sortOrder": 2,
+      "lessons": [
+        {
+          "slug": "methods-introduce",
+          "title": "Methods — what objects can DO",
+          "content": "# 🎬 Methods make objects act\n\nAttributes are what an object **knows** (data). **Methods** are what it can **do** (actions).\n\nIn code, a method is just a function defined inside the class. The first parameter is always `self` — that's how the method knows *which* object it's working on.\n\nA Dog can:\n- 🗣️ `bark()`\n- 🐾 `fetch(toy)`\n- 😴 `sleep()`\n\nThe `bark` method needs to know which dog is barking — that's why every method gets `self`.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Attributes = what an object KNOWS. Methods = what it can DO 🎬. First parameter is always `self` — 'this specific object'.",
+          "steps": [
+            {
+              "title": "Add a bark() method",
+              "instructions": "A method called `bark` that prints 'Woof!'.",
+              "starterCode": "class Dog:\n    def __init__(self, name): self.name = name\n    def bark(self):\n        print(\"Woof!\")\n\nrex = Dog(\"Rex\")\nrex.bark()\n",
+              "expectedOutput": "Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Add a bark() method",
+              "instructions": "A method called `bark` that prints 'Woof!'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Use self.name inside the method",
+              "instructions": "Make `bark` print the dog's own name.",
+              "starterCode": "class Dog:\n    def __init__(self, name): self.name = name\n    def bark(self):\n        print(self.name + \" says: Woof!\")\n\nrex = Dog(\"Rex\")\nrex.bark()\n",
+              "expectedOutput": "Rex says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Use self.name inside the method",
+              "instructions": "Make `bark` print the dog's own name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Different dogs, different barks",
+              "instructions": "Same method, different objects — each prints its OWN name.",
+              "starterCode": "class Dog:\n    def __init__(self, name): self.name = name\n    def bark(self):\n        print(self.name + \" says: Woof!\")\n\nfor name in [\"Rex\", \"Bella\", \"Milo\"]:\n    Dog(name).bark()\n",
+              "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Different dogs, different barks",
+              "instructions": "Same method, different objects — each prints its OWN name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex says: Woof!\nBella says: Woof!\nMilo says: Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Method with a parameter",
+              "instructions": "Add `fetch(toy)` — needs `self` AND the toy.",
+              "starterCode": "class Dog:\n    def __init__(self, name): self.name = name\n    def fetch(self, toy):\n        print(self.name + \" runs after the \" + toy)\n\nrex = Dog(\"Rex\")\nrex.fetch(\"ball\")\n",
+              "expectedOutput": "Rex runs after the ball",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Method with a parameter",
+              "instructions": "Add `fetch(toy)` — needs `self` AND the toy.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex runs after the ball",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "methods-change-state",
+          "title": "Methods that change the object",
+          "content": "# 🔄 Methods can change the object\n\nMost methods don't just print things — they **update the object's state**. Think of:\n\n- 📥 `account.deposit(50)` — changes the balance.\n- 🎮 `player.gain_xp(20)` — changes the XP attribute.\n- 🍪 `cookie.eat()` — flags it as eaten.\n\nInside the method we just do `self.attribute = something` to change it. The change sticks because each object remembers its own state.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Methods can CHANGE the object's data 🔄: `self.x = something`. That's how a dog earns treats or a player gains XP.",
+          "steps": [
+            {
+              "title": "A counter attribute",
+              "instructions": "Add a `treats` attribute starting at 0, and a `give_treat()` method that adds 1.",
+              "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name\n        self.treats = 0\n    def give_treat(self):\n        self.treats += 1\n\nrex = Dog(\"Rex\")\nrex.give_treat()\nprint(rex.treats)\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A counter attribute",
+              "instructions": "Add a `treats` attribute starting at 0, and a `give_treat()` method that adds 1.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "1",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Call it several times",
+              "instructions": "Give Rex 3 treats. Print the total.",
+              "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name\n        self.treats = 0\n    def give_treat(self):\n        self.treats += 1\n\nrex = Dog(\"Rex\")\nrex.give_treat()\nrex.give_treat()\nrex.give_treat()\nprint(rex.name, \"has\", rex.treats, \"treats\")\n",
+              "expectedOutput": "Rex has 3 treats",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Call it several times",
+              "instructions": "Give Rex 3 treats. Print the total.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex has 3 treats",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A method that returns a boolean",
+              "instructions": "`is_happy()` returns True if treats > 0.",
+              "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name; self.treats = 0\n    def give_treat(self): self.treats += 1\n    def is_happy(self):\n        return self.treats > 0\n\nrex = Dog(\"Rex\")\nprint(rex.is_happy())\nrex.give_treat()\nprint(rex.is_happy())\n",
+              "expectedOutput": "False\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A method that returns a boolean",
+              "instructions": "`is_happy()` returns True if treats > 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "False\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Two dogs, independent state",
+              "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.",
+              "starterCode": "class Dog:\n    def __init__(self, name):\n        self.name = name; self.treats = 0\n    def give_treat(self): self.treats += 1\n\nrex = Dog(\"Rex\")\nbella = Dog(\"Bella\")\nfor _ in range(2): rex.give_treat()\nfor _ in range(5): bella.give_treat()\nprint(rex.treats, bella.treats)\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Two dogs, independent state",
+              "instructions": "Give Rex 2 treats, Bella 5. Each has its own count.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2 5",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "bank-account",
+          "title": "A real example — BankAccount",
+          "content": "# 💳 BankAccount\n\nLet's apply everything: build a small `BankAccount` class with:\n\n- An attribute `balance` (starts at 0).\n- A method `deposit(amount)` — adds to balance.\n- A method `withdraw(amount)` — subtracts, but only if there's enough.\n\nA BankAccount is just an object that **knows** its balance and **can** deposit / withdraw. This pattern is used in every banking app you've ever opened.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Time for a real example — BankAccount 💳. State = balance; methods = deposit / withdraw. Same pattern every banking app uses.",
+          "steps": [
+            {
+              "title": "Create the class",
+              "instructions": "BankAccount with a balance starting at 0.",
+              "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\nacct = BankAccount()\nprint(acct.balance)\n",
+              "expectedOutput": "0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Create the class",
+              "instructions": "BankAccount with a balance starting at 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Add deposit()",
+              "instructions": "Method to deposit money — adds to balance.",
+              "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\n\nacct = BankAccount()\nacct.deposit(50)\nacct.deposit(30)\nprint(acct.balance)\n",
+              "expectedOutput": "80",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Add deposit()",
+              "instructions": "Method to deposit money — adds to balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "80",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add withdraw() with a check",
+              "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.",
+              "starterCode": "class BankAccount:\n    def __init__(self): self.balance = 0\n    def deposit(self, a): self.balance += a\n    def withdraw(self, a):\n        if a > self.balance:\n            print(\"Insufficient funds\")\n            return\n        self.balance -= a\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(40)\nprint(acct.balance)\nacct.withdraw(200)\nprint(acct.balance)\n",
+              "expectedOutput": "60\nInsufficient funds\n60",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add withdraw() with a check",
+              "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "60\nInsufficient funds\n60",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Transaction history",
+              "instructions": "Add a `history` list. Every deposit and withdraw appends a record.",
+              "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0; self.history = []\n    def deposit(self, a):\n        self.balance += a\n        self.history.append((\"deposit\", a))\n    def withdraw(self, a):\n        if a > self.balance: return\n        self.balance -= a\n        self.history.append((\"withdraw\", a))\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(30)\nacct.deposit(50)\nprint(acct.balance)\nprint(acct.history)\n",
+              "expectedOutput": "120\n[('deposit', 100), ('withdraw', 30), ('deposit', 50)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Transaction history",
+              "instructions": "Add a `history` list. Every deposit and withdraw appends a record.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "120\n[('deposit', 100), ('withdraw', 30), ('deposit', 50)]",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "bank-account",
+          "title": "Bank Account",
+          "description": "# Bank Account\n\nModel a bank account starting at 0. Apply each operation `[\"deposit\", n]` or `[\"withdraw\", n]` in order. A withdrawal that would overdraw is **ignored**. Return the final balance.\n\n**Examples:**\n- `accountBalance([[\"deposit\", 100], [\"withdraw\", 30]])` → `70`\n- `accountBalance([[\"deposit\", 50], [\"withdraw\", 80]])` → `50`\n- `accountBalance([[\"deposit\", 20], [\"deposit\", 5]])` → `25`\n\n_Implement the function `accountBalance` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def accountBalance(ops):\n    # Apply deposits/withdrawals; ignore overdrawing withdrawals.\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    100
+                  ],
+                  [
+                    "withdraw",
+                    30
+                  ]
+                ]
+              ],
+              "expected": 70,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    50
+                  ],
+                  [
+                    "withdraw",
+                    80
+                  ]
+                ]
+              ],
+              "expected": 50,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "deposit",
+                    20
+                  ],
+                  [
+                    "deposit",
+                    5
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "withdraw",
+                    10
+                  ],
+                  [
+                    "deposit",
+                    40
+                  ],
+                  [
+                    "withdraw",
+                    15
+                  ]
+                ]
+              ],
+              "expected": 25,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "accountBalance",
+          "visibleTestCount": 3,
+          "topic": "methods",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Warehouse stock",
+            "intro": "The challenge tracks a **bank balance**. Here's the same running-total idea for **warehouse stock** — a remove that would go negative is ignored. 👇",
+            "summary": "**The idea:** apply a sequence of operations to a **running value**, guarding the invalid ones.\n\n1. Start the value at 0.\n2. For each operation, add, or remove only if it will not go negative.\n3. Return the final value.\n\nThe diagram shows each op nudging the total. A bank balance is the same with deposits and withdrawals.",
+            "segments": [
+              {
+                "code": "def stockLevel(ops):",
+                "explanation": "Defines the function, taking a list of `ops`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "stockLevel",
+                  "inputs": [
+                    {
+                      "name": "ops",
+                      "shape": "[[\"add\",100],…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "final stock"
+                }
+              },
+              {
+                "code": "    stock = 0",
+                "explanation": "The running value, starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "stock",
+                  "to": "0",
+                  "label": "start at 0"
+                }
+              },
+              {
+                "code": "    for op in ops:\n        action, n = op[0], op[1]\n        if action == \"add\":\n            stock += n\n        elif action == \"remove\":\n            if stock - n >= 0:\n                stock -= n",
+                "explanation": "For each op, read its action and amount; add, or remove only if it won't go below 0.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "+100",
+                    "-30"
+                  ],
+                  "label": "apply each op in order"
+                }
+              },
+              {
+                "code": "    return stock",
+                "explanation": "Return the final value.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "stock",
+                  "to": "70",
+                  "title": "final stock"
+                }
+              }
+            ],
+            "description": "Apply each op `[\"add\", n]` / `[\"remove\", n]` to a stock starting at 0 (skip a remove that would go negative); return the final stock. e.g. `[[\"add\",100],[\"remove\",30]]` → `70`."
+          }
+        }
+      ],
+      "quickReference": "# 🎬 Attributes & Methods — Quick Reference\n\nEverything you can do with an object's **data** and **actions**.\n\n---\n\n## 🏷️ Instance attributes — per-object data\n\nSet in `__init__` (or anywhere on the object). Each object has its own:\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nbella = Dog(\"Bella\", 2)\nprint(rex.name, bella.name)    # Rex Bella — totally independent\n```\n\nReading and writing uses the dot:\n\n```python\nrex.age = 5            # update\nprint(rex.age)         # read\ndel rex.age            # remove (rare)\n```\n\n---\n\n## 🏛️ Class attributes — shared across instances\n\nDefined in the class body (outside any method):\n\n```python\nclass Dog:\n    species = \"Canis familiaris\"\n    legs = 4\n    def __init__(self, name):\n        self.name = name\n\nprint(Dog.species)        # accessed via class\nprint(Dog(\"Rex\").legs)    # also accessed via instance\n```\n\nUseful for constants, shared defaults, or a class-wide counter:\n\n```python\nclass Dog:\n    count = 0\n    def __init__(self, name):\n        self.name = name\n        Dog.count += 1\n\nDog(\"Rex\"); Dog(\"Bella\"); Dog(\"Milo\")\nprint(Dog.count)          # 3\n```\n\n⚠️ **Watch out** for mutable class attributes — they'll be shared between every object, which is rarely what you want.\n\n---\n\n## 🎬 Instance methods — `self` required\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):       # method needs self\n        self.balance += amount\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False             # methods can return anything\n        self.balance -= amount\n        return True\n```\n\nThe method *belongs to the instance*. Calling `acct.deposit(50)` automatically passes `acct` as `self`.\n\n---\n\n## ⚙️ Static methods — utility functions in the class\n\nA static method **doesn't use `self`** (and doesn't have it). It's a normal function nested inside the class because it's logically related.\n\n```python\nclass Math:\n    @staticmethod\n    def is_even(n):\n        return n % 2 == 0\n\nprint(Math.is_even(8))   # True — no Math() needed\n```\n\nUse cases:\n\n- Pure helpers tied to a class but not to any one object.\n- Validation rules (`Email.is_valid(text)`).\n- Conversions (`Distance.km_to_miles(km)`).\n\n---\n\n## 🏛️ Class methods — first arg is the class\n\nA class method gets the **class** as its first argument (called `cls` by convention) instead of an instance. Useful for **alternative constructors**.\n\n```python\nclass Date:\n    def __init__(self, year, month, day):\n        self.year, self.month, self.day = year, month, day\n\n    @classmethod\n    def today(cls):\n        from datetime import date\n        d = date.today()\n        return cls(d.year, d.month, d.day)\n\n    @classmethod\n    def from_string(cls, s):\n        y, m, d = map(int, s.split(\"-\"))\n        return cls(y, m, d)\n\nprint(Date.today().year)\nprint(Date.from_string(\"2026-05-30\").month)\n```\n\nYou can have **many** constructors via classmethods — handy when there's more than one natural way to build the object.\n\n---\n\n## ✏️ Methods that mutate vs methods that return\n\nTwo flavours:\n\n```python\nclass Counter:\n    def __init__(self):\n        self.value = 0\n    def increment(self):        # MUTATES — no return\n        self.value += 1\n    def doubled(self):          # PURE — returns a new value\n        return self.value * 2\n```\n\nStyle tip: avoid having a method that **both** mutates state AND returns something meaningful. It's confusing.\n\n---\n\n## 🪞 `__str__` and `__repr__` — pretty printing\n\n```python\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name; self.age = age\n    def __str__(self):\n        return f\"{self.name} (age {self.age})\"\n    def __repr__(self):\n        return f\"Dog({self.name!r}, {self.age})\"\n\nprint(Dog(\"Rex\", 4))       # uses __str__ → \"Rex (age 4)\"\nprint([Dog(\"Rex\", 4)])     # uses __repr__ → \"[Dog('Rex', 4)]\"\n```\n\n| Method | When it's used |\n|---|---|\n| `__str__` | `str(x)`, `print(x)` — friendly display |\n| `__repr__` | `repr(x)`, lists in print — unambiguous, often debug-friendly |\n\nIf you only write one, write `__repr__` — `__str__` falls back to it.\n\n---\n\n## ⚖️ Other dunder methods worth knowing\n\n| Dunder | Purpose | Example |\n|---|---|---|\n| `__eq__` | `a == b` | so two Dog objects can be compared by name |\n| `__lt__` | `a < b` | enables `sorted([...dogs...])` |\n| `__len__` | `len(x)` | make your object `len`-able |\n| `__getitem__` | `x[0]` | make your object indexable |\n| `__contains__` | `x in y` | custom `in` |\n| `__call__` | `x()` | make the object itself callable |\n\n```python\nclass Playlist:\n    def __init__(self):\n        self.songs = []\n    def __len__(self):\n        return len(self.songs)\n    def __getitem__(self, i):\n        return self.songs[i]\n\np = Playlist(); p.songs = [\"A\", \"B\", \"C\"]\nprint(len(p), p[1])     # 3 B\n```\n\n---\n\n## 🧠 Common gotchas\n\n- **Static method called on instance**: `Math().is_even(8)` works but is misleading — call it on the **class**.\n- **Forgetting to return** from a method that's supposed to give you a value — Python silently returns `None`.\n- **Naming clash** between instance attribute and class attribute: setting `rex.species = \"Wolf\"` *only* changes `rex`'s view, not the class.\n- Using `@staticmethod` when you should use a normal function outside the class — only nest if it really belongs there.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Per-object data | instance attribute (set in `__init__`) |\n| Shared constant / counter | class attribute |\n| Action that uses object's data | instance method (`def foo(self):`) |\n| Helper function tied to the class | `@staticmethod` |\n| Alternative constructor | `@classmethod def from_…(cls, …)` |\n| Pretty print | `__str__` |\n| Debug print | `__repr__` |\n| Custom `==` | `__eq__` |\n| Custom `len(x)` | `__len__` |\n"
+    },
+    {
+      "slug": "encapsulation",
+      "title": "Module 3: Encapsulation",
+      "description": "🚗 Hide the internals. Use `_underscore` and `@property` to protect the data. A Temperature class that refuses values below absolute zero.",
+      "sortOrder": 3,
+      "lessons": [
+        {
+          "slug": "public-vs-private",
+          "title": "Public vs private — hide the engine",
+          "content": "# 🚗 Encapsulation — hide the engine\n\nWhen you drive a car, you don't reach into the engine — you use the **steering wheel, pedals, and indicators**. The engine is hidden because messing with it directly would break things.\n\nThat's **encapsulation**: keep the inner workings hidden, expose a clean *interface*.\n\nIn Python the convention is to prefix attributes with an underscore (`_balance`) to say *\"please don't touch this directly — go through the methods.\"* Python doesn't actually stop you (it's a polite agreement), but every Python coder respects it.\n\nWhy does it matter? Because if someone writes `account.balance = -9999`, your withdraw checks are bypassed and your bank is broken!\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Encapsulation = hide the internals 🚗. Like a car: you touch the steering wheel, not the engine. `_balance` means 'go through the methods'.",
+          "steps": [
+            {
+              "title": "The danger of public state",
+              "instructions": "When `balance` is public, anyone can break the rules.",
+              "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\nacct = BankAccount()\nacct.balance = -9999     # 😱 nothing stops this!\nprint(acct.balance)\n",
+              "expectedOutput": "-9999",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The danger of public state",
+              "instructions": "When `balance` is public, anyone can break the rules.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "-9999",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Mark balance as \"internal\" with _",
+              "instructions": "Rename to `_balance` and add a `get_balance()` method.",
+              "starterCode": "class BankAccount:\n    def __init__(self):\n        self._balance = 0\n    def deposit(self, a): self._balance += a\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.deposit(100)\nprint(acct.get_balance())\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Mark balance as \"internal\" with _",
+              "instructions": "Rename to `_balance` and add a `get_balance()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A setter with validation",
+              "instructions": "Want to set the balance? Use a method that REJECTS negatives.",
+              "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def set_balance(self, amount):\n        if amount < 0:\n            print(\"Balance can't be negative!\")\n            return\n        self._balance = amount\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.set_balance(50)\nacct.set_balance(-100)\nprint(acct.get_balance())\n",
+              "expectedOutput": "Balance can't be negative!\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A setter with validation",
+              "instructions": "Want to set the balance? Use a method that REJECTS negatives.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Balance can't be negative!\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Method-only API",
+              "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.",
+              "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def deposit(self, a):\n        if a < 0: return\n        self._balance += a\n    def withdraw(self, a):\n        if a < 0 or a > self._balance: return\n        self._balance -= a\n    def get_balance(self): return self._balance\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(-50)        # rejected\nprint(acct.get_balance())\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Method-only API",
+              "instructions": "Force every change to go through deposit/withdraw — no direct access. The balance stays safe.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "properties",
+          "title": "Properties — the Pythonic way",
+          "content": "# 🐍 Properties — `@property`\n\nWriting `acct.get_balance()` everywhere is ugly. Python has a neat trick: the `@property` decorator lets a **method look like an attribute**.\n\n```python\n@property\ndef balance(self):\n    return self._balance\n```\n\nNow `acct.balance` *calls the method* automatically. Cleaner to read, and you keep all the protection of encapsulation.\n\nYou can also write a *setter property* with `@balance.setter` that validates before changing.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "`@property` makes a method look like an attribute 🐍. Read `acct.balance` cleanly — but a method runs behind the scenes to protect the data.",
+          "steps": [
+            {
+              "title": "A read-only property",
+              "instructions": "Use `@property` so `balance` reads like an attribute but actually runs the method.",
+              "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n    def deposit(self, a): self._balance += a\n\n    @property\n    def balance(self):\n        return self._balance\n\nacct = BankAccount()\nacct.deposit(75)\nprint(acct.balance)   # no brackets!\n",
+              "expectedOutput": "75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: A read-only property",
+              "instructions": "Use `@property` so `balance` reads like an attribute but actually runs the method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A setter property with validation",
+              "instructions": "Add a setter that rejects negative values.",
+              "starterCode": "class BankAccount:\n    def __init__(self): self._balance = 0\n\n    @property\n    def balance(self): return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            print(\"Rejected\")\n            return\n        self._balance = value\n\nacct = BankAccount()\nacct.balance = 50    # uses setter\nacct.balance = -10   # rejected\nprint(acct.balance)\n",
+              "expectedOutput": "Rejected\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A setter property with validation",
+              "instructions": "Add a setter that rejects negative values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rejected\n50",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A computed property",
+              "instructions": "`full_name` is computed from first + last each time.",
+              "starterCode": "class Person:\n    def __init__(self, first, last):\n        self.first = first; self.last = last\n\n    @property\n    def full_name(self):\n        return self.first + \" \" + self.last\n\np = Person(\"Sam\", \"Lee\")\nprint(p.full_name)\np.last = \"Park\"\nprint(p.full_name)\n",
+              "expectedOutput": "Sam Lee\nSam Park",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A computed property",
+              "instructions": "`full_name` is computed from first + last each time.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Sam Lee\nSam Park",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Truly read-only property",
+              "instructions": "Without a setter, the property is read-only. Trying to assign crashes.",
+              "starterCode": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    @property\n    def area(self):\n        return 3.14159 * self.radius * self.radius\n\nc = Circle(5)\nprint(round(c.area, 2))\n",
+              "expectedOutput": "78.54",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Truly read-only property",
+              "instructions": "Without a setter, the property is read-only. Trying to assign crashes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "78.54",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "temperature-class",
+          "title": "Putting it all together — Temperature",
+          "content": "# 🌡️ Temperature class — encapsulation in action\n\nA Temperature should never go below absolute zero (-273.15 °C). Also, the user might want to read or set it in Celsius **or** Fahrenheit — but we only store ONE value internally to keep things consistent.\n\nThis is *the* classic encapsulation example:\n\n- Store `_celsius` privately.\n- Property `celsius` reads/writes with validation.\n- Property `fahrenheit` is *computed* from `_celsius`.\n\nSet in Fahrenheit, read in Celsius — magic!\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Encapsulation in action 🌡️: keep ONE value internally, expose Celsius AND Fahrenheit as properties. No way to set a temperature below absolute zero.",
+          "steps": [
+            {
+              "title": "The Temperature shell",
+              "instructions": "Store `_celsius` internally; expose it via a property.",
+              "starterCode": "class Temperature:\n    def __init__(self, c):\n        self._celsius = c\n\n    @property\n    def celsius(self):\n        return self._celsius\n\nt = Temperature(25)\nprint(t.celsius)\n",
+              "expectedOutput": "25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: The Temperature shell",
+              "instructions": "Store `_celsius` internally; expose it via a property.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "25",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Validate the setter",
+              "instructions": "Setter rejects anything below -273.15 (absolute zero).",
+              "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n\n    @celsius.setter\n    def celsius(self, value):\n        if value < -273.15:\n            print(\"Below absolute zero — rejected\")\n            return\n        self._celsius = value\n\nt = Temperature(25)\nt.celsius = 100\nt.celsius = -500   # rejected\nprint(t.celsius)\n",
+              "expectedOutput": "Below absolute zero — rejected\n100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Validate the setter",
+              "instructions": "Setter rejects anything below -273.15 (absolute zero).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Below absolute zero — rejected\n100",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Computed Fahrenheit",
+              "instructions": "Property `fahrenheit` derives from `_celsius`.",
+              "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32\n\nt = Temperature(100)\nprint(t.fahrenheit)\n",
+              "expectedOutput": "212.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Computed Fahrenheit",
+              "instructions": "Property `fahrenheit` derives from `_celsius`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "212.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Set via Fahrenheit, read via Celsius",
+              "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.",
+              "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n    @celsius.setter\n    def celsius(self, v):\n        if v < -273.15: return\n        self._celsius = v\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32\n    @fahrenheit.setter\n    def fahrenheit(self, f):\n        self.celsius = (f - 32) * 5 / 9\n\nt = Temperature(0)\nt.fahrenheit = 212\nprint(t.celsius)\n",
+              "expectedOutput": "100.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Set via Fahrenheit, read via Celsius",
+              "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "100.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "clamp-values",
+          "title": "Clamp Values",
+          "description": "# Clamp Values\n\nEncapsulation often means a setter that keeps a value in range. Return a new list where each value in `values` is clamped to the range `[low, high]`.\n\n**Examples:**\n- `clamp([5, -3, 12, 7], 0, 10)` → `[5, 0, 10, 7]`\n- `clamp([1, 2, 3], 0, 10)` → `[1, 2, 3]`\n- `clamp([100, -100], 0, 50)` → `[50, 0]`\n\n_Implement the function `clamp` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def clamp(values, low, high):\n    # Clamp each value into [low, high].\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  5,
+                  -3,
+                  12,
+                  7
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                5,
+                0,
+                10,
+                7
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                0,
+                10
+              ],
+              "expected": [
+                1,
+                2,
+                3
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  100,
+                  -100
+                ],
+                0,
+                50
+              ],
+              "expected": [
+                50,
+                0
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  5
+                ],
+                5,
+                5
+              ],
+              "expected": [
+                5
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  8,
+                  8,
+                  8
+                ],
+                0,
+                7
+              ],
+              "expected": [
+                7,
+                7,
+                7
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "clamp",
+          "visibleTestCount": 3,
+          "topic": "encapsulation",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Cap at a limit",
+            "intro": "The challenge **clamps** values into a range. Here's the half-version — **capping** at an upper limit only. 👇",
+            "summary": "**The idea:** *transform each item* with a bound.\n\n1. Walk the list.\n2. Replace anything above the limit with the limit; keep the rest.\n3. Return the new list.\n\nThe highlighted cell in the diagram was over the limit. Add a lower bound too and you have a full clamp.",
+            "segments": [
+              {
+                "code": "def capAt(values, limit):",
+                "explanation": "Defines the function, taking `values` and an upper `limit`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "capAt",
+                  "inputs": [
+                    {
+                      "name": "values",
+                      "shape": "[5, 12, 7]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "limit",
+                      "shape": "10",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "capped list"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for v in values:\n        if v > limit:\n            result.append(limit)\n        else:\n            result.append(v)",
+                "explanation": "For each value, use `limit` if it's too big, otherwise keep it.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "5",
+                    "12",
+                    "7"
+                  ],
+                  "highlight": [
+                    1
+                  ],
+                  "counter": "12 is over 10 → capped"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the capped list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[5, 10, 7]",
+                  "title": "capped at 10"
+                }
+              }
+            ],
+            "description": "Return a list where each value above `limit` becomes `limit`. e.g. `capAt([5, 12, 7], 10)` → `[5, 10, 7]`."
+          }
+        }
+      ],
+      "quickReference": "# 🚗 Encapsulation — Quick Reference\n\nHow to hide an object's internal state and expose a clean, safe interface.\n\n---\n\n## 💡 The idea\n\nWhen you drive a car, you touch the steering wheel and pedals — you don't reach into the engine. **Encapsulation** is that: keep the inner workings hidden, expose a friendly API.\n\nWhy? So calling code can't accidentally break the object (`account.balance = -9999`).\n\n---\n\n## 🔓 Public attributes — no protection\n\nBy default everything in Python is public:\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self.balance = 0\n\nacct = BankAccount()\nacct.balance = -9999        # 😱 no validation, no protection\n```\n\nThat works but lets anyone bypass your rules. Encapsulation is what stops that.\n\n---\n\n## ⚠️ Single underscore — \"internal, please don't touch\"\n\nBy convention, prefix an attribute with `_` to say *\"this is internal.\"* Python doesn't enforce it — it's an honour-system thing every Python coder respects.\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self._balance = 0        # internal\n\n    def deposit(self, amount):\n        if amount < 0: return\n        self._balance += amount\n\n    def get_balance(self):\n        return self._balance\n```\n\nYou **can** still write `acct._balance = -9999`, but a teammate reading your code knows they shouldn't.\n\n---\n\n## 🔒 Double underscore — name mangling\n\nTwo leading underscores triggers Python's **name mangling**: the attribute is renamed to `_ClassName__attr` behind the scenes.\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self.__balance = 0    # name-mangled to _BankAccount__balance\n\nacct = BankAccount()\nprint(acct.__balance)         # 💥 AttributeError\nprint(acct._BankAccount__balance)   # works (but ugly!)\n```\n\nUse single underscore by default. Double underscore is mostly for avoiding name clashes in inheritance.\n\n---\n\n## 🪄 `@property` — make a method look like an attribute\n\nWriting `acct.get_balance()` everywhere is ugly. The `@property` decorator lets a method look like an attribute:\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self._balance = 0\n\n    @property\n    def balance(self):           # read like an attribute\n        return self._balance\n\nacct = BankAccount()\nprint(acct.balance)               # NO brackets — calls the method\n```\n\nBenefits:\n\n- Cleaner syntax — `acct.balance` reads like a normal attribute.\n- You can later add validation without changing every caller.\n\n---\n\n## 🛡️ Setter properties — validate on write\n\nAdd a setter to control how the attribute can be changed:\n\n```python\nclass BankAccount:\n    def __init__(self):\n        self._balance = 0\n\n    @property\n    def balance(self):\n        return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            raise ValueError(\"Balance can't be negative\")\n        self._balance = value\n\nacct = BankAccount()\nacct.balance = 50        # OK — setter runs\nacct.balance = -10       # 💥 ValueError\n```\n\nThe decorator chain is: `@property` defines the getter, then `@<name>.setter` defines the setter for the *same* name.\n\n---\n\n## 🪧 Read-only properties — no setter\n\nA `@property` without a setter is **read-only**:\n\n```python\nclass Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    @property\n    def area(self):\n        return 3.14159 * self.radius * self.radius\n\nc = Circle(5)\nprint(c.area)         # 78.54...\nc.area = 100          # 💥 AttributeError: can't set attribute\n```\n\nGreat for **computed values** (like `area` above) where setting wouldn't make sense.\n\n---\n\n## 🧮 Computed properties — fresh value each call\n\nThe property runs every time you read it, so the value can depend on other attributes:\n\n```python\nclass Person:\n    def __init__(self, first, last):\n        self.first = first\n        self.last = last\n\n    @property\n    def full_name(self):\n        return f\"{self.first} {self.last}\"\n\np = Person(\"Sam\", \"Lee\")\nprint(p.full_name)        # \"Sam Lee\"\np.last = \"Park\"\nprint(p.full_name)        # \"Sam Park\" — recomputed\n```\n\n---\n\n## 🌡️ A classic example — Temperature\n\nStore celsius internally; expose **both** `celsius` and `fahrenheit` as properties:\n\n```python\nclass Temperature:\n    def __init__(self, c):\n        self._celsius = c\n\n    @property\n    def celsius(self):\n        return self._celsius\n\n    @celsius.setter\n    def celsius(self, v):\n        if v < -273.15:\n            raise ValueError(\"Below absolute zero!\")\n        self._celsius = v\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32\n\n    @fahrenheit.setter\n    def fahrenheit(self, f):\n        self.celsius = (f - 32) * 5 / 9   # reuse the validated setter\n\nt = Temperature(0)\nt.fahrenheit = 212\nprint(t.celsius)          # 100.0\nt.celsius = -500          # 💥 ValueError\n```\n\nThis is **the** textbook encapsulation example: ONE source of truth (`_celsius`), TWO views (Celsius + Fahrenheit), validation centralised in one setter.\n\n---\n\n## 🪤 Common gotchas\n\n- Inside the property, **always use `self._balance`** (the private name), not `self.balance` — otherwise the property calls itself forever (infinite recursion).\n- A property setter has the same name as the getter — that's intentional; the `@balance.setter` decorator wraps the existing property.\n- Don't use `@property` for things that are slow — readers expect attribute access to be cheap.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Public attribute | just `self.balance = …` |\n| Mark as internal | prefix `_` (`self._balance`) |\n| Stop accidental write from outside | `@property` getter only |\n| Read like an attribute, validate on write | `@property` + `@balance.setter` |\n| Computed value | `@property` (no setter) |\n| Hard-to-collide internal | `__attr` (name mangling) |\n"
+    },
+    {
+      "slug": "inheritance",
+      "title": "Module 4: Inheritance",
+      "description": "🧬 Family trees for classes. Dog IS-A Animal; ElectricCar IS-A Car IS-A Vehicle. `super()` chains parent setup.",
+      "sortOrder": 4,
+      "lessons": [
+        {
+          "slug": "family-trees",
+          "title": "Family trees for classes",
+          "content": "# 🧬 Inheritance — classes can have parents\n\nWhen you adopt a dog, the dog already knows how to **eat, sleep, breathe** — those are *general animal* skills. Different breeds add their *own* extra skills on top.\n\nThat's exactly how **inheritance** works in code:\n\n```python\nclass Animal:        # parent\n    def eat(self): print(\"munch\")\n\nclass Dog(Animal):   # child — gets eat() automatically\n    pass\n```\n\nA `Dog` is an `Animal` (is-a relationship). It gets all of `Animal`'s methods for free. Then we can add Dog-specific things like `bark()`.\n\nYou'll see the same pattern in real code:\n\n- 🚗 `Vehicle` → `Car`, `Motorbike`, `Truck`\n- 🎮 `Character` → `Player`, `NPC`, `Boss`\n- 📱 `Widget` → `Button`, `Slider`, `TextField`\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Inheritance 🧬: a child class gets all the parent's methods for free. `class Dog(Animal):` — Dog is-a Animal and can eat, sleep, breathe automatically.",
+          "steps": [
+            {
+              "title": "Parent class with one method",
+              "instructions": "`Animal` has `eat()`. Create an Animal and call eat.",
+              "starterCode": "class Animal:\n    def eat(self):\n        print(\"munch munch\")\n\na = Animal()\na.eat()\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Parent class with one method",
+              "instructions": "`Animal` has `eat()`. Create an Animal and call eat.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Child class — Dog inherits",
+              "instructions": "Dog inherits from Animal. It can eat() without writing the method itself.",
+              "starterCode": "class Animal:\n    def eat(self): print(\"munch munch\")\n\nclass Dog(Animal):\n    pass\n\nrex = Dog()\nrex.eat()\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Child class — Dog inherits",
+              "instructions": "Dog inherits from Animal. It can eat() without writing the method itself.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch munch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add Dog-specific behaviour",
+              "instructions": "Add a `bark()` method to Dog. Cat won't have it.",
+              "starterCode": "class Animal:\n    def eat(self): print(\"munch\")\n\nclass Dog(Animal):\n    def bark(self): print(\"Woof!\")\n\nclass Cat(Animal):\n    pass\n\nDog().eat()\nDog().bark()\nCat().eat()\n",
+              "expectedOutput": "munch\nWoof!\nmunch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add Dog-specific behaviour",
+              "instructions": "Add a `bark()` method to Dog. Cat won't have it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "munch\nWoof!\nmunch",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "isinstance check",
+              "instructions": "Python lets you ask 'is this object a Dog?' or 'is this object an Animal?'.",
+              "starterCode": "class Animal: pass\nclass Dog(Animal): pass\n\nrex = Dog()\nprint(isinstance(rex, Dog))\nprint(isinstance(rex, Animal))\n",
+              "expectedOutput": "True\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: isinstance check",
+              "instructions": "Python lets you ask 'is this object a Dog?' or 'is this object an Animal?'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "True\nTrue",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "overriding",
+          "title": "Adding and overriding methods",
+          "content": "# 🎭 Override the parent\n\nA child class can:\n\n- **Add** new methods the parent doesn't have (`bark()` on Dog).\n- **Override** a parent method — replace it with its own version.\n\nOverriding is super useful when each kind of child should behave a little differently for the *same* method. Every animal has a `speak()` method, but a Dog's speak is \"Woof!\" and a Cat's speak is \"Meow!\".\n\nThis is the seed of **polymorphism** — same method name, different behaviour. We'll meet that whole topic in Module 5.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Override 🎭: child class redefines a method to behave its own way. Animal.speak says 'sound', Dog.speak says 'Woof!', Cat.speak says 'Meow!'.",
+          "steps": [
+            {
+              "title": "Parent has a default speak()",
+              "instructions": "Animal.speak returns 'some animal sound'.",
+              "starterCode": "class Animal:\n    def speak(self):\n        return \"some animal sound\"\n\nprint(Animal().speak())\n",
+              "expectedOutput": "some animal sound",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Parent has a default speak()",
+              "instructions": "Animal.speak returns 'some animal sound'.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Dog overrides speak()",
+              "instructions": "Dog defines its own `speak` — Python uses Dog's version when you call it on a Dog.",
+              "starterCode": "class Animal:\n    def speak(self): return \"some animal sound\"\n\nclass Dog(Animal):\n    def speak(self): return \"Woof!\"\n\nprint(Animal().speak())\nprint(Dog().speak())\n",
+              "expectedOutput": "some animal sound\nWoof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Dog overrides speak()",
+              "instructions": "Dog defines its own `speak` — Python uses Dog's version when you call it on a Dog.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound\nWoof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Cat overrides too",
+              "instructions": "Two siblings, two different speak()s.",
+              "starterCode": "class Animal:\n    def speak(self): return \"some animal sound\"\nclass Dog(Animal):\n    def speak(self): return \"Woof!\"\nclass Cat(Animal):\n    def speak(self): return \"Meow!\"\n\nfor a in [Animal(), Dog(), Cat()]:\n    print(a.speak())\n",
+              "expectedOutput": "some animal sound\nWoof!\nMeow!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Cat overrides too",
+              "instructions": "Two siblings, two different speak()s.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "some animal sound\nWoof!\nMeow!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Inherited attributes too",
+              "instructions": "Attributes work the same way. Animal has a `name`; Dog inherits the attribute, adds bark.",
+              "starterCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def bark(self):\n        print(self.name + \" says Woof!\")\n\nrex = Dog(\"Rex\")\nprint(rex.name)\nrex.bark()\n",
+              "expectedOutput": "Rex\nRex says Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Inherited attributes too",
+              "instructions": "Attributes work the same way. Animal has a `name`; Dog inherits the attribute, adds bark.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Rex\nRex says Woof!",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "super-call",
+          "title": "super() — calling the parent",
+          "content": "# 🪜 `super()` — let the parent do its job\n\nSometimes the child class wants to *add* extra setup on top of what the parent does — not replace it. That's what `super()` is for: *\"call the parent's version of this method first, then I'll add my bit.\"*\n\n```python\nclass Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4)        # let Vehicle set wheels=4\n        self.fuel = fuel           # then add my own\n```\n\nThis is how real codebases stack behaviour: `ElectricCar` builds on `Car` which builds on `Vehicle`. Each level adds a little.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "`super()` 🪜 calls the parent's version of a method. Use it in __init__ to let the parent set up first, then add your own bits.",
+          "steps": [
+            {
+              "title": "Vehicle parent",
+              "instructions": "Vehicle stores wheels.",
+              "starterCode": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nv = Vehicle(2)\nprint(v.wheels)\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Vehicle parent",
+              "instructions": "Vehicle stores wheels.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Car uses super().__init__()",
+              "instructions": "Car calls Vehicle's __init__ with wheels=4, then adds its own `fuel`.",
+              "starterCode": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4)\n        self.fuel = fuel\n\nc = Car(\"petrol\")\nprint(c.wheels, c.fuel)\n",
+              "expectedOutput": "4 petrol",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Car uses super().__init__()",
+              "instructions": "Car calls Vehicle's __init__ with wheels=4, then adds its own `fuel`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4 petrol",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Override + call super",
+              "instructions": "Override a method but still use the parent's result.",
+              "starterCode": "class Animal:\n    def describe(self):\n        return \"I am an animal\"\n\nclass Dog(Animal):\n    def describe(self):\n        return super().describe() + \" (a dog)\"\n\nprint(Dog().describe())\n",
+              "expectedOutput": "I am an animal (a dog)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Override + call super",
+              "instructions": "Override a method but still use the parent's result.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "I am an animal (a dog)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Three-level chain",
+              "instructions": "ElectricCar inherits Car inherits Vehicle.",
+              "starterCode": "class Vehicle:\n    def __init__(self, wheels): self.wheels = wheels\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4); self.fuel = fuel\nclass ElectricCar(Car):\n    def __init__(self, battery_kwh):\n        super().__init__(\"electric\")\n        self.battery_kwh = battery_kwh\n\ntesla = ElectricCar(75)\nprint(tesla.wheels, tesla.fuel, tesla.battery_kwh)\n",
+              "expectedOutput": "4 electric 75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Three-level chain",
+              "instructions": "ElectricCar inherits Car inherits Vehicle.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "4 electric 75",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "employee-salaries",
+          "title": "Employee Salaries",
+          "description": "# Employee Salaries\n\nA `Manager` is an `Employee` whose pay is their base **plus a 50% bonus** (use integer division: base + base/2). Each entry is `[\"base\", n]` or `[\"manager\", n]`. Return the list of pays.\n\n**Examples:**\n- `salaries([[\"base\", 1000], [\"manager\", 1000]])` → `[1000, 1500]`\n- `salaries([[\"manager\", 200]])` → `[300]`\n- `salaries([[\"base\", 50], [\"base\", 60]])` → `[50, 60]`\n\n_Implement the function `salaries` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def salaries(emps):\n    # Manager pay = base + base // 2; others = base.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    1000
+                  ],
+                  [
+                    "manager",
+                    1000
+                  ]
+                ]
+              ],
+              "expected": [
+                1000,
+                1500
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    200
+                  ]
+                ]
+              ],
+              "expected": [
+                300
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "base",
+                    50
+                  ],
+                  [
+                    "base",
+                    60
+                  ]
+                ]
+              ],
+              "expected": [
+                50,
+                60
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "manager",
+                    1000
+                  ],
+                  [
+                    "base",
+                    800
+                  ],
+                  [
+                    "manager",
+                    400
+                  ]
+                ]
+              ],
+              "expected": [
+                1500,
+                800,
+                600
+              ],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "salaries",
+          "visibleTestCount": 3,
+          "topic": "inheritance",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Apply a price rule",
+            "intro": "The challenge pays **managers** a bonus. Here's the same type-based formula for **sale** prices (half off). 👇",
+            "summary": "**The idea:** choose a formula **per item type**.\n\n1. Read each item's type and amount.\n2. Apply the matching formula (a sale is half off; others stay).\n3. Collect the results.\n\nThe diagram shows each item transformed. Different types just mean different branches and formulas.",
+            "segments": [
+              {
+                "code": "def prices(items):",
+                "explanation": "Defines the function, taking a list of `items`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "prices",
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "shape": "[[\"sale\",1000],…]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "list of prices"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for item in items:\n        kind, n = item[0], item[1]\n        if kind == \"sale\":\n            result.append(n - n // 2)\n        else:\n            result.append(n)",
+                "explanation": "For each item, read its kind and amount; a `sale` is half off, others stay.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "regular",
+                    "sale"
+                  ],
+                  "label": "check each item type"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the list of prices.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "sale 1000",
+                  "to": "500",
+                  "title": "half off"
+                }
+              }
+            ],
+            "description": "Given items `[\"regular\"|\"sale\", n]`, return each price (a sale is half off). e.g. `[[\"regular\",1000],[\"sale\",1000]]` → `[1000, 500]`."
+          }
+        }
+      ],
+      "quickReference": "# 🧬 Inheritance — Quick Reference\n\nBuild new classes on top of existing ones so you don't repeat yourself.\n\n---\n\n## 💡 The idea\n\nA child class **inherits** all the attributes and methods of its parent class for free. You only write what's new or different. Real examples:\n\n- 🐕 Animal → Dog, Cat\n- 🚗 Vehicle → Car → ElectricCar\n- 🎮 Character → Player, NPC, Boss\n- 📱 Widget → Button, TextField, Slider\n\n---\n\n## 🪧 Defining a child class\n\nPut the parent in parentheses:\n\n```python\nclass Animal:\n    def eat(self):\n        print(\"munch munch\")\n\nclass Dog(Animal):     # Dog inherits from Animal\n    pass\n\nrex = Dog()\nrex.eat()              # works — inherited from Animal!\n```\n\n`Dog` got `eat` for free because it inherits from `Animal`.\n\n---\n\n## ➕ Adding methods\n\nA child class can add brand-new methods the parent doesn't have:\n\n```python\nclass Animal:\n    def eat(self):\n        print(\"munch munch\")\n\nclass Dog(Animal):\n    def bark(self):\n        print(\"Woof!\")\n\nclass Cat(Animal):\n    def purr(self):\n        print(\"Prrr\")\n\nDog().bark()           # works\nCat().purr()           # works\nDog().purr()           # 💥 AttributeError — Dog doesn't have purr\n```\n\n---\n\n## 🎭 Overriding methods\n\nA child can **replace** a parent method with its own version:\n\n```python\nclass Animal:\n    def speak(self):\n        return \"some animal sound\"\n\nclass Dog(Animal):\n    def speak(self):           # overrides Animal.speak\n        return \"Woof!\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow!\"\n\nfor a in [Animal(), Dog(), Cat()]:\n    print(a.speak())           # prints each version\n```\n\nPython picks the **most specific** version: if a Dog has `speak`, that's the one used; otherwise it falls back to Animal's.\n\n---\n\n## 🪜 `super()` — call the parent's version\n\nSometimes you want to *extend* the parent's behaviour rather than replace it. Call `super().method()` to invoke the parent's version, then add your bit:\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def describe(self):\n        return f\"I am {self.name}\"\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)      # let Animal set name\n        self.breed = breed          # then add my own\n    def describe(self):\n        return super().describe() + f\" (a {self.breed})\"\n\nprint(Dog(\"Rex\", \"Labrador\").describe())\n# I am Rex (a Labrador)\n```\n\n`super()` is most commonly used inside `__init__` and overridden methods.\n\n---\n\n## 🪜 Multi-level inheritance\n\nA chain works exactly like you'd expect:\n\n```python\nclass Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\nclass Car(Vehicle):\n    def __init__(self, fuel):\n        super().__init__(4)\n        self.fuel = fuel\n\nclass ElectricCar(Car):\n    def __init__(self, battery_kwh):\n        super().__init__(\"electric\")\n        self.battery_kwh = battery_kwh\n\ntesla = ElectricCar(75)\nprint(tesla.wheels, tesla.fuel, tesla.battery_kwh)\n# 4 electric 75\n```\n\nEach `super().__init__(...)` walks up one level — and each level adds a little.\n\n---\n\n## 🔍 `isinstance` and `issubclass`\n\nAsk whether an object belongs to a class:\n\n```python\nclass Animal: pass\nclass Dog(Animal): pass\n\nrex = Dog()\nprint(isinstance(rex, Dog))      # True\nprint(isinstance(rex, Animal))   # True (Dog IS an Animal)\nprint(issubclass(Dog, Animal))   # True\n```\n\nPrefer `isinstance` over `type(x) == Dog` — `isinstance` understands inheritance, raw `type` doesn't.\n\n---\n\n## 🧬 Multiple inheritance (use sparingly)\n\nPython lets a class inherit from more than one parent:\n\n```python\nclass Swimmer:\n    def swim(self): print(\"splash\")\nclass Runner:\n    def run(self): print(\"zoom\")\n\nclass Triathlete(Swimmer, Runner):\n    pass\n\nt = Triathlete()\nt.swim()\nt.run()\n```\n\nPowerful but tricky — different parents might define the same method, and Python has to pick one. The order it follows is called the **Method Resolution Order (MRO)**.\n\n```python\nprint(Triathlete.__mro__)\n# (<class 'Triathlete'>, <class 'Swimmer'>, <class 'Runner'>, <class 'object'>)\n```\n\nRule of thumb: avoid multiple inheritance unless you really need it. **Composition** (next module) is often clearer.\n\n---\n\n## 🪞 `object` — the ultimate parent\n\nEvery Python class inherits from `object` automatically (even if you don't say so). That's where `__str__`, `__repr__`, `__eq__`, etc. come from.\n\n```python\nclass A: pass\nprint(A.__mro__)        # (<class 'A'>, <class 'object'>)\n```\n\n---\n\n## 🛑 Abstract base classes — \"you MUST override this\"\n\nIf you want subclasses to be **forced** to implement a method, use `abc`:\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * self.side\n\nprint(Square(4).area())  # 16\nShape()                  # 💥 TypeError: can't instantiate abstract class\n```\n\nThis is *enforced* — Python refuses to make a `Shape` directly, and refuses to make any subclass that hasn't overridden `area`.\n\n---\n\n## 🪤 Common gotchas\n\n- **Forgetting `super().__init__()`** in the child's `__init__` — the parent's setup never runs and the parent's attributes don't exist.\n- **Overriding with a different signature** (different parameters) — works but can surprise callers expecting the parent's shape.\n- **Inheriting \"just because\"** — if it's not really an *is-a* relationship, use composition (HAS-A) instead.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Child class | `class Dog(Animal):` |\n| Call parent's method | `super().method(…)` |\n| Override parent's method | redefine it on the child |\n| Check is-a | `isinstance(rex, Animal)` |\n| Force subclasses to implement | `abc.ABC` + `@abstractmethod` |\n| See lookup chain | `Class.__mro__` |\n"
+    },
+    {
+      "slug": "polymorphism",
+      "title": "Module 5: Polymorphism",
+      "description": "🎭 Same method call, different behaviour. Mixed shape list calling .area(); a media player that plays songs, videos and podcasts.",
+      "sortOrder": 5,
+      "lessons": [
+        {
+          "slug": "same-call-different-behaviour",
+          "title": "Same call, different behaviour",
+          "content": "# 🎭 Polymorphism — \"many forms\"\n\nImagine a list of mixed shapes — circles, squares, triangles — and you want to print each one's area. With polymorphism, you don't care what each shape *is*. You just call `.area()` on each and the right code runs.\n\n```python\nfor shape in shapes:\n    print(shape.area())     # works for circles, squares, triangles…\n```\n\nThis is huge. You can add a new shape (Hexagon!) without changing any code that uses shapes — as long as it has an `area()` method, it slots straight in. That's the **open/closed principle** at work.\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Polymorphism 🎭: same method call works on many types. Loop over mixed shapes calling .area() and each runs its own code. Magic!",
+          "steps": [
+            {
+              "title": "Two shapes with area()",
+              "instructions": "Circle and Square — each has an `area()` method.",
+              "starterCode": "class Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return round(3.14159 * self.r * self.r, 2)\n\nclass Square:\n    def __init__(self, side): self.side = side\n    def area(self): return self.side * self.side\n\nprint(Circle(5).area())\nprint(Square(4).area())\n",
+              "expectedOutput": "78.54\n16",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Two shapes with area()",
+              "instructions": "Circle and Square — each has an `area()` method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "78.54\n16",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Loop over a mixed list",
+              "instructions": "Call `.area()` on each. Python figures out which class's method to use.",
+              "starterCode": "class Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return round(3.14159 * self.r * self.r, 2)\nclass Square:\n    def __init__(self, side): self.side = side\n    def area(self): return self.side * self.side\n\nshapes = [Circle(2), Square(3), Circle(1)]\nfor s in shapes:\n    print(s.area())\n",
+              "expectedOutput": "12.57\n9\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Loop over a mixed list",
+              "instructions": "Call `.area()` on each. Python figures out which class's method to use.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57\n9\n3.14",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add a new shape — it just works",
+              "instructions": "Drop in a Triangle. Nothing else changes.",
+              "starterCode": "class Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return round(3.14159 * self.r * self.r, 2)\nclass Square:\n    def __init__(self, s): self.s = s\n    def area(self): return self.s * self.s\nclass Triangle:\n    def __init__(self, base, height): self.base = base; self.height = height\n    def area(self): return 0.5 * self.base * self.height\n\nshapes = [Circle(2), Square(3), Triangle(4, 6)]\nfor s in shapes:\n    print(s.area())\n",
+              "expectedOutput": "12.57\n9\n12.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add a new shape — it just works",
+              "instructions": "Drop in a Triangle. Nothing else changes.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "12.57\n9\n12.0",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Total area of mixed shapes",
+              "instructions": "Sum all the areas in one line.",
+              "starterCode": "class Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return round(3.14159 * self.r * self.r, 2)\nclass Square:\n    def __init__(self, s): self.s = s\n    def area(self): return self.s * self.s\n\nshapes = [Circle(1), Square(2), Square(3), Circle(2)]\nprint(sum(s.area() for s in shapes))\n",
+              "expectedOutput": "29.71",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Total area of mixed shapes",
+              "instructions": "Sum all the areas in one line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "29.71",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "duck-typing",
+          "title": "Duck typing",
+          "content": "# 🦆 If it quacks like a duck…\n\nThere's a famous saying in Python:\n\n> *\"If it walks like a duck and quacks like a duck, it must be a duck.\"*\n\nThis is **duck typing**: don't ask \"is this object a Duck class?\" — just ask \"does it have a `quack()` method?\" If it does, treat it like one.\n\nReal-world: a USB stick, a printer, and a webcam all have a \"plug me in and I work\" interface. Your computer doesn't care what they ARE, only that they can do the USB thing.\n\nIn Python you can use `hasattr(obj, 'method_name')` to check before calling — or just call it and handle the error.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "Duck typing 🦆: don't ask the object's CLASS — just call the method. If it acts like a duck, it IS a duck (as far as your code cares).",
+          "steps": [
+            {
+              "title": "Duck and Person both quack",
+              "instructions": "Totally unrelated classes — both define `quack()`. Call them both.",
+              "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\n\nclass PersonImitatingDuck:\n    def quack(self): return \"I'm a duck, I guess?\"\n\nfor x in [Duck(), PersonImitatingDuck()]:\n    print(x.quack())\n",
+              "expectedOutput": "Quack!\nI'm a duck, I guess?",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Duck and Person both quack",
+              "instructions": "Totally unrelated classes — both define `quack()`. Call them both.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nI'm a duck, I guess?",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A function that takes anything quacky",
+              "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.",
+              "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Frog:\n    def quack(self): return \"Ribbit (pretending to quack)\"\n\ndef make_it_quack(thing):\n    return thing.quack()\n\nprint(make_it_quack(Duck()))\nprint(make_it_quack(Frog()))\n",
+              "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A function that takes anything quacky",
+              "instructions": "Don't check the type — just call `.quack()`. Duck typing in action.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nRibbit (pretending to quack)",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Check before calling — hasattr",
+              "instructions": "If you're not sure the object has the method, use `hasattr` first.",
+              "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Rock:\n    pass\n\nfor x in [Duck(), Rock()]:\n    if hasattr(x, \"quack\"):\n        print(x.quack())\n    else:\n        print(\"can't quack\")\n",
+              "expectedOutput": "Quack!\ncan't quack",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Check before calling — hasattr",
+              "instructions": "If you're not sure the object has the method, use `hasattr` first.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\ncan't quack",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "try/except — the EAFP way",
+              "instructions": "Python style: 'Easier to Ask Forgiveness than Permission'. Just try, catch errors.",
+              "starterCode": "class Duck:\n    def quack(self): return \"Quack!\"\nclass Rock:\n    pass\n\nfor x in [Duck(), Rock()]:\n    try:\n        print(x.quack())\n    except AttributeError:\n        print(\"nope\")\n",
+              "expectedOutput": "Quack!\nnope",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: try/except — the EAFP way",
+              "instructions": "Python style: 'Easier to Ask Forgiveness than Permission'. Just try, catch errors.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Quack!\nnope",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "media-player",
+          "title": "Polymorphism in action — Media Player",
+          "content": "# 🎵 Media Player\n\nReal-world polymorphism: a playlist app holds **songs, videos, podcasts** — all completely different inside but all playable. The user just clicks \"play next\" and the right thing happens.\n\nThis is the perfect job for polymorphism: every media item has a `play()` method that does its own thing. The playlist just loops and calls `play()` on each.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "Media player 🎵 — every kind of media (song, video, podcast) has its own `play()`. Playlist just loops and calls `.play()`. Add a new type — no other code changes!",
+          "steps": [
+            {
+              "title": "Song, Video, Podcast",
+              "instructions": "Each class has a `play()` method that prints its own message.",
+              "starterCode": "class Song:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎵 Playing song:\", self.name)\n\nclass Video:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"📺 Playing video:\", self.name)\n\nclass Podcast:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎙️  Playing podcast:\", self.name)\n\nSong(\"Espresso\").play()\nVideo(\"Cat falls off table\").play()\nPodcast(\"Tech Talk\").play()\n",
+              "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Song, Video, Podcast",
+              "instructions": "Each class has a `play()` method that prints its own message.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Playing song: Espresso\n📺 Playing video: Cat falls off table\n🎙️  Playing podcast: Tech Talk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A mixed playlist",
+              "instructions": "Put them in one list and loop.",
+              "starterCode": "class Song:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎵\", self.n)\nclass Video:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"📺\", self.n)\nclass Podcast:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎙️ \", self.n)\n\nplaylist = [Song(\"Track A\"), Video(\"Clip B\"), Podcast(\"Ep C\"), Song(\"Track D\")]\nfor item in playlist:\n    item.play()\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A mixed playlist",
+              "instructions": "Put them in one list and loop.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\n🎙️  Ep C\n🎵 Track D",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Add a new media type — no other code changes",
+              "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.",
+              "starterCode": "class Song:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🎵\", self.n)\nclass Video:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"📺\", self.n)\nclass LiveStream:\n    def __init__(self, n): self.n = n\n    def play(self): print(\"🔴 LIVE:\", self.n)\n\nplaylist = [Song(\"A\"), LiveStream(\"Big match\"), Video(\"B\")]\nfor item in playlist:\n    item.play()\n",
+              "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Add a new media type — no other code changes",
+              "instructions": "Add `LiveStream`. The playlist loop doesn't change a bit.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 A\n🔴 LIVE: Big match\n📺 B",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Inheritance + polymorphism",
+              "instructions": "All three could inherit from a common `Media` base — both worlds combined.",
+              "starterCode": "class Media:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"Playing\", self.name)\n\nclass Song(Media):\n    def play(self): print(\"🎵\", self.name)\nclass Video(Media):\n    def play(self): print(\"📺\", self.name)\n\nfor m in [Song(\"Track A\"), Video(\"Clip B\"), Media(\"Mystery file\")]:\n    m.play()\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Inheritance + polymorphism",
+              "instructions": "All three could inherit from a common `Media` base — both worlds combined.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "🎵 Track A\n📺 Clip B\nPlaying Mystery file",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "animal-sounds",
+          "title": "Animal Sounds",
+          "description": "# Animal Sounds\n\nSame call, different behaviour. For each animal name, return its sound: dog→`Woof`, cat→`Meow`, cow→`Moo`, duck→`Quack`. Anything else→`...`. Return the list of sounds.\n\n**Examples:**\n- `makeSounds([\"dog\", \"cat\", \"cow\"])` → `[\"Woof\", \"Meow\", \"Moo\"]`\n- `makeSounds([\"duck\", \"dog\"])` → `[\"Quack\", \"Woof\"]`\n- `makeSounds([\"fox\"])` → `[\"...\"]`\n\n_Implement the function `makeSounds` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def makeSounds(animals):\n    # Map each animal to its sound.\n    return []\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  "dog",
+                  "cat",
+                  "cow"
+                ]
+              ],
+              "expected": [
+                "Woof",
+                "Meow",
+                "Moo"
+              ],
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  "duck",
+                  "dog"
+                ]
+              ],
+              "expected": [
+                "Quack",
+                "Woof"
+              ],
+              "label": "example 2"
+            },
+            {
+              "args": [
+                [
+                  "fox"
+                ]
+              ],
+              "expected": [
+                "..."
+              ],
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  "cow",
+                  "cow",
+                  "duck"
+                ]
+              ],
+              "expected": [
+                "Moo",
+                "Moo",
+                "Quack"
+              ],
+              "label": "example 4"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [],
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "makeSounds",
+          "visibleTestCount": 3,
+          "topic": "polymorphism",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Look up an action",
+            "intro": "The challenge maps **animals → sounds**. Here's the same lookup-with-default for **traffic lights → actions**. 👇",
+            "summary": "**The idea:** a **lookup map** turns inputs into outputs, with a default.\n\n1. Keep a map from input → output.\n2. For each input, use its mapped value, or a default if it is missing.\n3. Collect the results.\n\nThe diagram shows the map. Same-call / different-result problems are all lookups.",
+            "segments": [
+              {
+                "code": "def trafficActions(colors):",
+                "explanation": "Defines the function, taking a list of `colors`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "trafficActions",
+                  "inputs": [
+                    {
+                      "name": "colors",
+                      "shape": "[\"red\",\"green\"]",
+                      "type": "list"
+                    }
+                  ],
+                  "output": "list of actions"
+                }
+              },
+              {
+                "code": "    actions = {\"red\": \"Stop\", \"yellow\": \"Slow\", \"green\": \"Go\"}",
+                "explanation": "A lookup map from colour → action.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "lookup",
+                  "to": "{red:Stop, …}",
+                  "title": "colour → action map"
+                }
+              },
+              {
+                "code": "    result = []",
+                "explanation": "Start an empty result list.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[ ]",
+                  "title": "start empty"
+                }
+              },
+              {
+                "code": "    for c in colors:\n        if c in actions:\n            result.append(actions[c])\n        else:\n            result.append(\"?\")",
+                "explanation": "For each colour, use its mapped action, or `\"?\"` if it isn't in the map.",
+                "visual": {
+                  "kind": "sequence",
+                  "items": [
+                    "red",
+                    "green"
+                  ],
+                  "label": "look up each colour"
+                }
+              },
+              {
+                "code": "    return result",
+                "explanation": "Return the list of actions.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "result",
+                  "to": "[\"Stop\",\"Go\"]",
+                  "title": "actions"
+                }
+              }
+            ],
+            "description": "Given a list of colours, return each one's action — `red`→`Stop`, `yellow`→`Slow`, `green`→`Go`, anything else→`?`. e.g. `[\"red\",\"green\"]` → `[\"Stop\",\"Go\"]`."
+          }
+        }
+      ],
+      "quickReference": "# 🎭 Polymorphism — Quick Reference\n\n\"Many forms\" — the same method call doing different things depending on the object.\n\n---\n\n## 💡 The idea\n\nYou have a list of mixed shapes. You loop through and call `.area()` on each one. Python figures out *which class's* `area` to run for each object. You don't write any `if isinstance(...)` — that's polymorphism.\n\n```python\nfor shape in shapes:\n    print(shape.area())     # works for Circle, Square, Triangle, …\n```\n\n---\n\n## 🪞 Polymorphism via inheritance\n\nDefine a common method on a parent, override it on each child:\n\n```python\nclass Animal:\n    def speak(self):\n        return \"some sound\"\n\nclass Dog(Animal):\n    def speak(self): return \"Woof!\"\n\nclass Cat(Animal):\n    def speak(self): return \"Meow!\"\n\nfor a in [Dog(), Cat(), Animal()]:\n    print(a.speak())\n# Woof!\n# Meow!\n# some sound\n```\n\nThe looping code didn't change when you added Cat. **Add a new animal — no other code is touched.** That's the magic.\n\n---\n\n## 🪞 Polymorphism without inheritance — duck typing\n\n> \"If it walks like a duck and quacks like a duck, treat it like a duck.\"\n\nPython doesn't care about the *type*. It cares whether the object **has the method you're calling**.\n\n```python\nclass Duck:\n    def quack(self):\n        return \"Quack!\"\n\nclass Person:\n    def quack(self):\n        return \"I'm a duck, I guess?\"\n\ndef make_it_quack(thing):\n    return thing.quack()\n\nprint(make_it_quack(Duck()))\nprint(make_it_quack(Person()))\n```\n\nNeither class inherits from the other. They just happen to both define `quack`. Python is fine with that — and it's a defining feature of the language.\n\n---\n\n## 🛡️ Safe duck typing — `hasattr` and `try / except`\n\nIf you're not sure the object has the method:\n\n```python\nclass Rock: pass\nclass Duck:\n    def quack(self): return \"Quack!\"\n\n# Option A — ask first\nfor x in [Duck(), Rock()]:\n    if hasattr(x, \"quack\"):\n        print(x.quack())\n    else:\n        print(\"can't quack\")\n\n# Option B — Pythonic \"easier to ask forgiveness than permission\"\nfor x in [Duck(), Rock()]:\n    try:\n        print(x.quack())\n    except AttributeError:\n        print(\"not a quacker\")\n```\n\nOption B is the more Pythonic style.\n\n---\n\n## 🪞 A real example — media player\n\nEvery media kind has its own `play()`. The playlist just loops:\n\n```python\nclass Song:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎵\", self.name)\n\nclass Video:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"📺\", self.name)\n\nclass Podcast:\n    def __init__(self, name): self.name = name\n    def play(self): print(\"🎙️ \", self.name)\n\nplaylist = [Song(\"Espresso\"), Video(\"Cat clip\"), Podcast(\"Tech Talk\")]\nfor item in playlist:\n    item.play()\n```\n\nAdd a new media type? Just give it a `play` method. The playlist loop never changes. This is the **Open/Closed Principle** at work — code is *open to extension, closed to modification*.\n\n---\n\n## ➕ Operator overloading — polymorphism on built-in operators\n\nPython's operators (`+`, `==`, `<`, `len`) call special methods on your object. Define them to make your objects work with the operators:\n\n```python\nclass Money:\n    def __init__(self, amount):\n        self.amount = amount\n    def __add__(self, other):                # enables Money + Money\n        return Money(self.amount + other.amount)\n    def __eq__(self, other):                 # enables ==\n        return self.amount == other.amount\n    def __lt__(self, other):                 # enables <\n        return self.amount < other.amount\n    def __repr__(self):\n        return f\"Money({self.amount})\"\n\na = Money(50); b = Money(30)\nprint(a + b)                # Money(80)\nprint(a == Money(50))       # True\nprint(sorted([a, b]))       # [Money(30), Money(50)]\n```\n\nCommon operator dunders:\n\n| Operator | Dunder |\n|---|---|\n| `+` | `__add__` |\n| `-` | `__sub__` |\n| `*` | `__mul__` |\n| `==` | `__eq__` |\n| `<` | `__lt__` |\n| `>` | `__gt__` |\n| `len(x)` | `__len__` |\n| `x[i]` | `__getitem__` |\n| `in` | `__contains__` |\n| `x()` (callable) | `__call__` |\n\n---\n\n## 🛑 Abstract methods — force a polymorphic contract\n\nWhen you want a parent to *insist* every child implement `speak` (or whatever):\n\n```python\nfrom abc import ABC, abstractmethod\n\nclass Animal(ABC):\n    @abstractmethod\n    def speak(self): ...\n\nclass Dog(Animal):\n    def speak(self): return \"Woof\"\n\nAnimal()    # 💥 — can't instantiate abstract class\n```\n\nThis is useful for libraries / large codebases where you want to **enforce** a polymorphic interface.\n\n---\n\n## 🪤 Common gotchas\n\n- **Inconsistent return types**: if one `speak` returns a string and another prints directly, callers can't rely on polymorphism. Pick one shape.\n- **Confusing duck typing with inheritance** — both let you call the same method on different types; duck typing just doesn't need a shared parent.\n- **Calling `isinstance` everywhere defeats polymorphism**. Trust the method.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Need… | Use |\n|---|---|\n| Same method, different behaviour | override in each child |\n| No need for shared parent | duck typing — just define the method |\n| Safely call a method that might not exist | `hasattr` or `try / except AttributeError` |\n| Make `==`, `+`, `len()`, etc. work | operator dunders (`__eq__`, `__add__`, `__len__`, …) |\n| Force every subclass to implement a method | `abc.ABC` + `@abstractmethod` |\n"
+    },
+    {
+      "slug": "composition",
+      "title": "Module 6: Composition",
+      "description": "🧩 Has-a, not is-a. Car HAS-A Engine, Computer HAS-A CPU+RAM+Disk, School HAS classrooms with students. Often more flexible than inheritance.",
+      "sortOrder": 6,
+      "lessons": [
+        {
+          "slug": "has-a-vs-is-a",
+          "title": "Has-a vs Is-a",
+          "content": "# 🧩 Composition — has-a, not is-a\n\nInheritance says `Dog` **is-a** `Animal`. **Composition** says `Car` **has-a** `Engine`. Both are useful, but they're for different relationships.\n\n| Question | Use… |\n|---|---|\n| \"X is a kind of Y\" | inheritance (`class X(Y)`) |\n| \"X has a Y inside it\" | composition (Y stored as an attribute of X) |\n\nA Car *isn't* an Engine — it *contains* one. The engine can even be swapped out (replace petrol with electric) without re-designing the whole Car.\n\nComposition is often **more flexible** than inheritance. The advice \"prefer composition over inheritance\" is a real coding rule. 💡\n",
+          "starterCode": null,
+          "sortOrder": 1,
+          "coachTip": "Has-a not is-a 🧩. Car HAS-A Engine. Dog IS-A Animal. Composition keeps parts swappable; inheritance is for true family ties.",
+          "steps": [
+            {
+              "title": "An Engine class",
+              "instructions": "Engine knows its horsepower.",
+              "starterCode": "class Engine:\n    def __init__(self, hp):\n        self.horsepower = hp\n\ne = Engine(200)\nprint(e.horsepower)\n",
+              "expectedOutput": "200",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: An Engine class",
+              "instructions": "Engine knows its horsepower.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "200",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A Car HAS an Engine",
+              "instructions": "Car stores an Engine object as an attribute.",
+              "starterCode": "class Engine:\n    def __init__(self, hp): self.horsepower = hp\n\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name\n        self.engine = engine     # composition!\n\nmy_car = Car(\"Mini\", Engine(150))\nprint(my_car.name, \"—\", my_car.engine.horsepower, \"HP\")\n",
+              "expectedOutput": "Mini — 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A Car HAS an Engine",
+              "instructions": "Car stores an Engine object as an attribute.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Mini — 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "Method that uses the contained part",
+              "instructions": "A Car method that asks its engine for power.",
+              "starterCode": "class Engine:\n    def __init__(self, hp): self.horsepower = hp\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name; self.engine = engine\n    def describe(self):\n        return self.name + \" with \" + str(self.engine.horsepower) + \" HP\"\n\nprint(Car(\"Mini\", Engine(150)).describe())\n",
+              "expectedOutput": "Mini with 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: Method that uses the contained part",
+              "instructions": "A Car method that asks its engine for power.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Mini with 150 HP",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Swap the engine!",
+              "instructions": "Composition's superpower: replace a part without rebuilding the whole.",
+              "starterCode": "class Engine:\n    def __init__(self, hp, kind=\"petrol\"):\n        self.horsepower = hp; self.kind = kind\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name; self.engine = engine\n\nmy_car = Car(\"Mini\", Engine(150, \"petrol\"))\nmy_car.engine = Engine(250, \"electric\")   # 🔋 upgrade!\nprint(my_car.engine.kind, my_car.engine.horsepower)\n",
+              "expectedOutput": "electric 250",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Swap the engine!",
+              "instructions": "Composition's superpower: replace a part without rebuilding the whole.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "electric 250",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "composing-complex",
+          "title": "Composing complex objects — a Computer",
+          "content": "# 💻 Build a Computer from parts\n\nA computer isn't just one thing — it's a CPU, RAM, a Disk, all working together. **Composition** is the natural way to model it: a `Computer` HAS a CPU, HAS RAM, HAS a Disk.\n\nThis is exactly how object code in real apps grows: small focused classes plugged together. Each part can be developed, tested, and improved on its own.\n",
+          "starterCode": null,
+          "sortOrder": 2,
+          "coachTip": "A computer 💻 HAS a CPU, RAM and Disk — natural composition. Small classes plugged together, each easy to change on its own.",
+          "steps": [
+            {
+              "title": "Three small classes",
+              "instructions": "CPU, RAM, Disk — each knows one thing.",
+              "starterCode": "class CPU:\n    def __init__(self, ghz): self.ghz = ghz\nclass RAM:\n    def __init__(self, gb): self.gb = gb\nclass Disk:\n    def __init__(self, gb): self.gb = gb\n\nprint(CPU(3.2).ghz, RAM(16).gb, Disk(512).gb)\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Three small classes",
+              "instructions": "CPU, RAM, Disk — each knows one thing.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "A Computer holds them all",
+              "instructions": "Computer composes CPU + RAM + Disk.",
+              "starterCode": "class CPU:\n    def __init__(self, ghz): self.ghz = ghz\nclass RAM:\n    def __init__(self, gb): self.gb = gb\nclass Disk:\n    def __init__(self, gb): self.gb = gb\n\nclass Computer:\n    def __init__(self, cpu, ram, disk):\n        self.cpu = cpu; self.ram = ram; self.disk = disk\n\npc = Computer(CPU(3.2), RAM(16), Disk(512))\nprint(pc.cpu.ghz, pc.ram.gb, pc.disk.gb)\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: A Computer holds them all",
+              "instructions": "Computer composes CPU + RAM + Disk.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2 16 512",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "A method that uses all parts",
+              "instructions": "`describe()` builds a string from all the parts.",
+              "starterCode": "class CPU:\n    def __init__(self, ghz): self.ghz = ghz\nclass RAM:\n    def __init__(self, gb): self.gb = gb\nclass Disk:\n    def __init__(self, gb): self.gb = gb\n\nclass Computer:\n    def __init__(self, cpu, ram, disk):\n        self.cpu = cpu; self.ram = ram; self.disk = disk\n    def describe(self):\n        return f\"{self.cpu.ghz}GHz, {self.ram.gb}GB RAM, {self.disk.gb}GB disk\"\n\nprint(Computer(CPU(3.2), RAM(16), Disk(512)).describe())\n",
+              "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: A method that uses all parts",
+              "instructions": "`describe()` builds a string from all the parts.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "3.2GHz, 16GB RAM, 512GB disk",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Build two configs from the same parts",
+              "instructions": "Same classes, different configurations. That's the power of composition.",
+              "starterCode": "class CPU:\n    def __init__(self, ghz): self.ghz = ghz\nclass RAM:\n    def __init__(self, gb): self.gb = gb\nclass Disk:\n    def __init__(self, gb): self.gb = gb\nclass Computer:\n    def __init__(self, cpu, ram, disk):\n        self.cpu = cpu; self.ram = ram; self.disk = disk\n    def describe(self):\n        return f\"{self.cpu.ghz}GHz / {self.ram.gb}GB / {self.disk.gb}GB\"\n\nbudget = Computer(CPU(2.5), RAM(8), Disk(256))\ngaming = Computer(CPU(4.5), RAM(32), Disk(2048))\nprint(budget.describe())\nprint(gaming.describe())\n",
+              "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Build two configs from the same parts",
+              "instructions": "Same classes, different configurations. That's the power of composition.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "2.5GHz / 8GB / 256GB\n4.5GHz / 32GB / 2048GB",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        },
+        {
+          "slug": "school-example",
+          "title": "A School example — composition all the way down",
+          "content": "# 🏫 A School example\n\nA `School` HAS classrooms. A `Classroom` HAS students. A `Student` HAS a name and a grade. Composition all the way down!\n\nReal apps work this way: small classes glued together by larger classes. Each level adds a bit of behaviour — a Student knows its own grade, a Classroom can compute its average, a School can count all students across every classroom.\n",
+          "starterCode": null,
+          "sortOrder": 3,
+          "coachTip": "A School 🏫 HAS Classrooms HAS Students — composition all the way down. Each class does its own small job, the bigger ones glue them.",
+          "steps": [
+            {
+              "title": "Student class",
+              "instructions": "Student with name and grade.",
+              "starterCode": "class Student:\n    def __init__(self, name, grade):\n        self.name = name; self.grade = grade\n\ns = Student(\"Sam\", 88)\nprint(s.name, s.grade)\n",
+              "expectedOutput": "Sam 88",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 1
+            },
+            {
+              "title": "🎯 Your turn: Student class",
+              "instructions": "Student with name and grade.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Sam 88",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 2,
+              "sortOrder": 2
+            },
+            {
+              "title": "Classroom holds students",
+              "instructions": "Classroom has a list of Students.",
+              "starterCode": "class Student:\n    def __init__(self, name, grade):\n        self.name = name; self.grade = grade\n\nclass Classroom:\n    def __init__(self, room):\n        self.room = room\n        self.students = []\n    def add(self, student):\n        self.students.append(student)\n\nc = Classroom(\"A-101\")\nc.add(Student(\"Sam\", 88))\nc.add(Student(\"Lila\", 92))\nprint(c.room, \"has\", len(c.students), \"students\")\n",
+              "expectedOutput": "A-101 has 2 students",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 3
+            },
+            {
+              "title": "🎯 Your turn: Classroom holds students",
+              "instructions": "Classroom has a list of Students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "A-101 has 2 students",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 4,
+              "sortOrder": 4
+            },
+            {
+              "title": "School holds classrooms",
+              "instructions": "School with a list of Classroom objects.",
+              "starterCode": "class Student:\n    def __init__(self, n, g): self.name = n; self.grade = g\nclass Classroom:\n    def __init__(self, r): self.room = r; self.students = []\n    def add(self, s): self.students.append(s)\nclass School:\n    def __init__(self, name): self.name = name; self.classrooms = []\n    def add(self, c): self.classrooms.append(c)\n\nsch = School(\"Applity Academy\")\nc1 = Classroom(\"A-101\"); c1.add(Student(\"Sam\", 88))\nc2 = Classroom(\"B-202\"); c2.add(Student(\"Lila\", 92)); c2.add(Student(\"Theo\", 75))\nsch.add(c1); sch.add(c2)\nprint(sch.name, \"—\", len(sch.classrooms), \"classrooms\")\n",
+              "expectedOutput": "Applity Academy — 2 classrooms",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 5
+            },
+            {
+              "title": "🎯 Your turn: School holds classrooms",
+              "instructions": "School with a list of Classroom objects.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Applity Academy — 2 classrooms",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 6,
+              "sortOrder": 6
+            },
+            {
+              "title": "Count all students across the whole school",
+              "instructions": "Method on School that loops through classrooms and totals students.",
+              "starterCode": "class Student:\n    def __init__(self, n, g): self.name = n; self.grade = g\nclass Classroom:\n    def __init__(self, r): self.room = r; self.students = []\n    def add(self, s): self.students.append(s)\nclass School:\n    def __init__(self, name): self.name = name; self.classrooms = []\n    def add(self, c): self.classrooms.append(c)\n    def total_students(self):\n        return sum(len(c.students) for c in self.classrooms)\n\nsch = School(\"Applity Academy\")\nfor room in [\"A-101\", \"B-202\", \"C-303\"]:\n    c = Classroom(room)\n    for n in [\"Sam\", \"Lila\", \"Theo\"]: c.add(Student(n, 90))\n    sch.add(c)\nprint(\"Total students:\", sch.total_students())\n",
+              "expectedOutput": "Total students: 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 7
+            },
+            {
+              "title": "🎯 Your turn: Count all students across the whole school",
+              "instructions": "Method on School that loops through classrooms and totals students.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+              "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+              "expectedOutput": "Total students: 9",
+              "hint": null,
+              "codeCheck": null,
+              "xp": 10,
+              "sortOrder": 8
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "slug": "computer-price",
+          "title": "Computer Price",
+          "description": "# Computer Price\n\nA computer **has** parts. Each part is `[\"name\", price]`. Return the total price of all parts.\n\n**Examples:**\n- `computerPrice([[\"cpu\", 200], [\"gpu\", 500]])` → `700`\n- `computerPrice([[\"ram\", 80], [\"ram\", 80], [\"ssd\", 120]])` → `280`\n- `computerPrice([])` → `0`\n\n_Implement the function `computerPrice` in **Python**. Return the right value — don't print it._",
+          "difficulty": "MEDIUM",
+          "starterCode": "def computerPrice(parts):\n    # Total the part prices.\n    return 0\n",
+          "testCases": [
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    200
+                  ],
+                  [
+                    "gpu",
+                    500
+                  ]
+                ]
+              ],
+              "expected": 700,
+              "label": "example 1"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ram",
+                    80
+                  ],
+                  [
+                    "ssd",
+                    120
+                  ]
+                ]
+              ],
+              "expected": 280,
+              "label": "example 2"
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0,
+              "label": "example 3"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "case",
+                    60
+                  ]
+                ]
+              ],
+              "expected": 60,
+              "label": "example 4"
+            },
+            {
+              "args": [
+                [
+                  [
+                    "cpu",
+                    150
+                  ],
+                  [
+                    "gpu",
+                    0
+                  ],
+                  [
+                    "psu",
+                    90
+                  ]
+                ]
+              ],
+              "expected": 240,
+              "label": "example 5"
+            }
+          ],
+          "maxScore": 100,
+          "language": "python",
+          "functionName": "computerPrice",
+          "visibleTestCount": 3,
+          "topic": "composition",
+          "sortOrder": 1,
+          "minAge": 12,
+          "training": {
+            "title": "Count expensive parts",
+            "intro": "The challenge **totals** a computer's part prices. Here's the same loop **counting** the expensive parts instead. 👇",
+            "summary": "**The idea:** read a field out of each record and **count by a condition**.\n\n1. Start a counter at 0.\n2. For each record, look at the field (here, the price).\n3. Count the ones over the threshold.\n\nThe highlighted cell in the diagram passed the test. Add the prices instead of counting to get a total.",
+            "segments": [
+              {
+                "code": "def countExpensive(parts, threshold):",
+                "explanation": "Defines the function, taking a list of `parts` and a `threshold`.",
+                "visual": {
+                  "kind": "function",
+                  "name": "countExpensive",
+                  "inputs": [
+                    {
+                      "name": "parts",
+                      "shape": "[[\"cpu\",200],…]",
+                      "type": "list"
+                    },
+                    {
+                      "name": "threshold",
+                      "shape": "300",
+                      "type": "number"
+                    }
+                  ],
+                  "output": "count"
+                }
+              },
+              {
+                "code": "    count = 0",
+                "explanation": "A counter starting at 0.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "0",
+                  "label": "start at 0"
+                }
+              },
+              {
+                "code": "    for part in parts:\n        price = part[1]\n        if price > threshold:\n            count += 1",
+                "explanation": "For each part, read its price; if it's above the threshold, count it.",
+                "visual": {
+                  "kind": "scan",
+                  "items": [
+                    "200",
+                    "500",
+                    "120"
+                  ],
+                  "highlight": [
+                    1
+                  ],
+                  "counter": "over 300: just 500"
+                }
+              },
+              {
+                "code": "    return count",
+                "explanation": "Return the count.",
+                "visual": {
+                  "kind": "transform",
+                  "from": "count",
+                  "to": "1",
+                  "title": "how many over 300"
+                }
+              }
+            ],
+            "description": "Given parts `[name, price]` and a `threshold`, return how many cost more than the threshold. e.g. `([[\"cpu\",200],[\"gpu\",500]], 300)` → `1`."
+          }
+        }
+      ],
+      "quickReference": "# 🧩 Composition — Quick Reference\n\n\"Has-a\" relationships — building complex things from smaller things.\n\n---\n\n## 💡 The idea\n\nInheritance is **is-a**: a Dog IS-AN Animal. **Composition** is **has-a**: a Car HAS-AN Engine, a Computer HAS-A CPU + RAM + Disk, a School HAS Classrooms.\n\nYou build a bigger object by *storing other objects inside it as attributes*. No inheritance, no complicated class hierarchy.\n\n---\n\n## 🪧 The simplest example\n\n```python\nclass Engine:\n    def __init__(self, hp):\n        self.horsepower = hp\n\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name\n        self.engine = engine           # composition!\n\nmini = Car(\"Mini\", Engine(150))\nprint(mini.engine.horsepower)         # 150\n```\n\nThe Car HAS an Engine. It doesn't inherit from Engine (a Car is not a kind of Engine). The Engine is just *stored* as an attribute.\n\n---\n\n## ⚖️ Composition vs inheritance — which to use?\n\n| Question | Use |\n|---|---|\n| Is X a *kind of* Y? | inheritance |\n| Does X *contain* a Y? | composition |\n| Could X swap its Y for a different one later? | composition |\n| Do you only need a few methods from Y? | composition |\n\nThere's a famous coding rule: **\"prefer composition over inheritance\"**. Inheritance is rigid (you can't easily swap a parent at runtime); composition is flexible (just swap the inner object).\n\n---\n\n## 🔄 The \"swap the engine\" benefit\n\nComposition lets you replace a part without rebuilding the whole:\n\n```python\nclass Engine:\n    def __init__(self, hp, kind=\"petrol\"):\n        self.hp = hp; self.kind = kind\n\nclass Car:\n    def __init__(self, name, engine):\n        self.name = name; self.engine = engine\n\nmy_car = Car(\"Mini\", Engine(150, \"petrol\"))\nmy_car.engine = Engine(250, \"electric\")    # 🔋 instant upgrade\nprint(my_car.engine.kind, my_car.engine.hp)\n```\n\nTry doing that with inheritance — you can't reasonably change a parent class at runtime.\n\n---\n\n## 🏗️ Composing complex objects\n\nA real example — a computer is built from parts:\n\n```python\nclass CPU:\n    def __init__(self, ghz): self.ghz = ghz\nclass RAM:\n    def __init__(self, gb):  self.gb = gb\nclass Disk:\n    def __init__(self, gb):  self.gb = gb\n\nclass Computer:\n    def __init__(self, cpu, ram, disk):\n        self.cpu = cpu\n        self.ram = ram\n        self.disk = disk\n    def describe(self):\n        return f\"{self.cpu.ghz}GHz / {self.ram.gb}GB / {self.disk.gb}GB\"\n\nprint(Computer(CPU(3.2), RAM(16), Disk(512)).describe())\n# 3.2GHz / 16GB / 512GB\n```\n\nEach part is its own little class. The big class just holds them and uses them.\n\n---\n\n## 🏫 Composition all the way down\n\n```python\nclass Student:\n    def __init__(self, name, grade):\n        self.name = name; self.grade = grade\n\nclass Classroom:\n    def __init__(self, room):\n        self.room = room\n        self.students = []\n    def add(self, student):\n        self.students.append(student)\n\nclass School:\n    def __init__(self, name):\n        self.name = name\n        self.classrooms = []\n    def add(self, classroom):\n        self.classrooms.append(classroom)\n    def total_students(self):\n        return sum(len(c.students) for c in self.classrooms)\n```\n\n`School` → `Classroom` → `Student`. Three small classes, each does one thing. The big behaviour (count every student across the school) lives in the level that needs it.\n\n---\n\n## 🧺 Composition vs aggregation\n\nTwo flavours:\n\n- **Composition** — the parts can't exist without the whole. Killing the Car kills its Engine.\n- **Aggregation** — the parts are independent. A School \"has\" Students, but Students exist outside the School too.\n\nIn Python both look the same in code — it's a *design distinction*. Mostly people just say \"composition.\"\n\n---\n\n## 💉 Dependency injection — pass dependencies in\n\nInstead of a class creating its own dependencies, pass them in. That's **dependency injection**, and it's a sibling of composition.\n\n```python\n# ❌ harder to test — the Car can ONLY ever have this exact engine\nclass Car:\n    def __init__(self):\n        self.engine = Engine(150)   # creates its own\n\n# ✅ flexible — caller decides which engine\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine        # accepts what's passed in\n```\n\nThe second version is easier to test (pass a fake engine!) and easier to extend (any engine works).\n\n---\n\n## 🪞 Composition + polymorphism = real power\n\n```python\nclass GasEngine:\n    def start(self): return \"vroom\"\nclass ElectricEngine:\n    def start(self): return \"hum\"\n\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine\n    def go(self):\n        print(self.engine.start())\n\nCar(GasEngine()).go()       # vroom\nCar(ElectricEngine()).go()  # hum\n```\n\nThe Car doesn't know which kind of engine it has — and doesn't need to. Both engines have a `start` method (duck typing!), so the Car just calls it. Polymorphism is the *interface*, composition is the *structure*.\n\n---\n\n## 🪤 Common gotchas\n\n- **Over-engineering** — don't break trivial classes into 5 pieces just because you can.\n- **Tight coupling** — if the bigger object pokes deep into its inner objects (`car.engine.cylinders.firstone.size`), that's a smell. Add a method on Engine or a property to keep the API clean.\n- **Hidden composition** — passing strings/dicts and converting them inside is composition in disguise but messier. If you find yourself doing it, make a real class.\n\n---\n\n## ✅ Mini-cheat-sheet\n\n| Concept | What |\n|---|---|\n| Composition | object HAS another object as an attribute |\n| Aggregation | composition where the part has independent life |\n| Dependency injection | pass dependencies in, don't construct them inside |\n| When to use vs inheritance | when \"has-a\" fits and you want flexibility |\n| When to combine with polymorphism | when the inner part has variants (gas vs electric engine) |\n| Famous rule | \"Prefer composition over inheritance\" |\n"
+    }
+  ],
+  "minAge": 12
+}

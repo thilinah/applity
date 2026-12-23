@@ -1,0 +1,9 @@
+{
+  "uid": "zr_462952ad52296ba784a5",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 5: Set operations and destructuring",
+  "slug": "php-common-functions/sets-and-destructuring",
+  "description": "PHP has no Set type — arrays do the job with array_unique, array_intersect, array_diff. Plus list destructuring.",
+  "quickReference": "# 🎯 Sets & Destructuring — Quick Reference\n\n```php\narray_unique($a), in_array($x, $a), array_count_values($a)\narray_intersect($a, $b), array_diff($a, $b)\narray_values(array_unique(array_merge($a, $b)))  // union\n[$x, $y] = [10, 20], [$a, $b] = [$b, $a]\nfunction f() { return [1, 2]; }\n```",
+  "sortOrder": 5
+}

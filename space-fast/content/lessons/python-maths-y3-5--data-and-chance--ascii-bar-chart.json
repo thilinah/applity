@@ -1,0 +1,56 @@
+{
+  "uid": "zr_666cab1608ab02711f69",
+  "moduleId": "zr_cd29fecd87126fbc0221",
+  "title": "Make a bar chart",
+  "slug": "python-maths-y3-5/data-and-chance/ascii-bar-chart",
+  "content": "# 📈 ASCII bar chart\n\nYou don't need fancy graphing tools to make a bar chart — Python can draw one with just `*` characters!\n\nA bar that represents the value **7** is just 7 stars in a row:\n\n```python\nprint(\"*\" * 7)     # *******\n```\n\nLoop through a list of values and print one bar per value. Add labels and you've got a real chart your maths teacher would put on the fridge.\n",
+  "starterCode": "",
+  "coachTip": "Bar charts with just stars! 📈 One * per unit, loop through your data, done. Real graphing in 3 lines of code.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "One bar",
+      "instructions": "Print a bar of 7 stars.",
+      "starterCode": "count = 7\n# print \"*\" * count\n",
+      "expectedOutput": "*******",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Multiple bars",
+      "instructions": "Loop through a list of counts, print one bar each.",
+      "starterCode": "counts = [3, 7, 5, 2]\n# for c in counts:\n#     print(\"*\" * c)\n",
+      "expectedOutput": "***\n*******\n*****\n**",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Bars with day labels",
+      "instructions": "Print each weekday with its bar and the number.",
+      "starterCode": "labels = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\ncounts = [3, 7, 5, 2, 8]\n# for i in range(len(labels)):\n#     print(labels[i], \"|\", \"*\" * counts[i], counts[i])\n",
+      "expectedOutput": "Mon | *** 3\nTue | ******* 7\nWed | ***** 5\nThu | ** 2\nFri | ******** 8",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Which day was biggest?",
+      "instructions": "Use `max` to find the highest count and `.index()` to find which day.",
+      "starterCode": "labels = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\ncounts = [3, 7, 5, 2, 8]\nbiggest = max(counts)\nbest_day = labels[counts.index(biggest)]\n# print \"Best day:\", best_day, \"with\", biggest\n",
+      "expectedOutput": "Best day: Fri with 8",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

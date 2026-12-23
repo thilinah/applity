@@ -1,0 +1,359 @@
+{
+  "uid": "zr_7d7b850122fdbadcad68",
+  "moduleId": "zr_ca18b620b6f787678021",
+  "title": "Types & Conversion",
+  "slug": "php-zero-to-algorithms/data-types-operators/types-and-conversion",
+  "content": "# 🏷️ Types & Conversion — Telling apples from oranges\n\n## 🍎🍊 Every value has a type\n\n`5` and `\"5\"` look the same on paper, but to PHP they're completely different:\n\n- `5` is an **int** (integer = whole number) — you can do math.\n- `\"5\"` is a **string** — text, not a number.\n\nYou can ask PHP what type something is:\n\n```php\necho gettype(5);      // integer\necho gettype(5.0);    // double  (PHP's name for \"float\")\necho gettype(\"5\");    // string\necho gettype(true);   // boolean\necho gettype(null);   // NULL\n```\n\nThe five types you'll meet most:\n\n| Type | What it is | Examples |\n|---|---|---|\n| `integer` | whole number | `5`, `0`, `-42` |\n| `double` | decimal | `3.14`, `0.5`, `-2.0` |\n| `string` | text | `\"hi\"`, `\"123\"`, `\"\"` |\n| `boolean` | yes/no | `true`, `false` |\n| `NULL` | nothing | `null` |\n\n---\n\n## 🔀 Type matters in operations\n\nSame operator can mean different things. The big trap in PHP:\n\n| Expression | Result | Why |\n|---|---|---|\n| `5 + 3` | `8` | math (int + int) |\n| `\"5\" + \"3\"` | `8` 😲 | PHP secretly converts strings to numbers! |\n| `\"5\" + 3` | `8` 😲 | same — PHP is lenient |\n| `\"5\" . \"3\"` | `\"53\"` | concatenate (the `.` glues strings) |\n\n> ⚠️ **PHP is \"lenient\" with types.** It often converts behind your back. That can be friendly OR sneaky — use strict comparison `===` to avoid surprises.\n\n---\n\n## 🪄 Conversion functions — the translators\n\nWhen you want to convert on purpose:\n\n| Function | Turns into | Example |\n|---|---|---|\n| `(int)$x` or `intval($x)`    | integer | `(int) \"42\"` → `42` |\n| `(float)$x` or `floatval($x)` | float   | `(float) \"3.14\"` → `3.14` |\n| `(string)$x` or `strval($x)`  | string  | `(string) 7` → `\"7\"` |\n| `(bool)$x` or `boolval($x)`   | boolean | `(bool) 0` → `false` |\n\n```php\necho (int) \"42\";        // 42\necho (string) 7;        // \"7\"\necho (int) 3.9;         // 3   (chops off decimal — doesn't round!)\n```\n\nTo round properly, use `round`, `floor`, or `ceil`:\n\n| You write | Answer |\n|---|---|\n| `round(3.5)` | `4` |\n| `floor(3.9)` | `3` (always rounds down) |\n| `ceil(3.1)`  | `4` (always rounds up) |\n\n---\n\n## ⚠️ When conversion fails\n\n```php\necho (int) \"hello\";    // 0  (silently!)\necho (int) \"42abc\";    // 42 (eats the numbers from the start)\n```\n\nPHP doesn't crash here — it just gives you the best it could read. Useful, but means typos can hide. Be careful.\n\n---\n\n## 🧪 Quick predictions\n\n| You write | Result |\n|---|---|\n| `echo (int) 3.9;` | `3` |\n| `echo round(3.9);` | `4` |\n| `echo (float) 5;` | `5` |\n| `echo (string) true;` | `\"1\"` |\n| `var_dump((bool) 0);` | `bool(false)` |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🏷️ Use `gettype()` and `var_dump()` to see what type values are.\n- 🔀 Convert between int, float, string with casts.\n- ⚠️ Practise `===` to avoid type surprises.\n- 🚀 Final step: build a tiny calculator. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Every value has a type 🏷️. `5` is a number; `\"5\"` is text — totally different! Use the converter functions when you need to switch between them.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Type of a number",
+      "instructions": "Use `gettype()` to echo the type of `7`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "integer",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "gettype",
+          "7"
+        ],
+        "message": "gettype(7) is \"integer\"."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Type of a decimal and text",
+      "instructions": "Echo `gettype(3.5)` then `gettype(\"hi\")` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "double\nstring",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "gettype"
+        ],
+        "message": "PHP calls a float \"double\"."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Type of a boolean",
+      "instructions": "Use `gettype()` to echo the type of `true`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "boolean",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "gettype",
+          "true"
+        ],
+        "message": "gettype(true) is \"boolean\"."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Text to int",
+      "instructions": "Cast `\"12\"` to an int with `(int)`, add 1, and echo.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "13",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "+"
+        ],
+        "exclude": [
+          "13"
+        ],
+        "message": "Use (int)\"12\" + 1."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "int truncates",
+      "instructions": "Echo `(int)3.9` (casting to int chops the decimal).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "3.9"
+        ],
+        "message": "Use (int)3.9."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Round instead",
+      "instructions": "Echo `round(3.9)` (this one rounds up).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "round",
+          "3.9"
+        ],
+        "message": "Use round(3.9)."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Text to float",
+      "instructions": "Cast `\"9.5\"` to a float with `(float)` and echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "9.5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(float)"
+        ],
+        "message": "Use (float)\"9.5\"."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number into text",
+      "instructions": "`$n = 42;`. Echo `(string)$n . \"!\"` to get **42!**.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "42!",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(string)"
+        ],
+        "message": "Cast with (string)."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "is_int",
+      "instructions": "Use `var_export(is_int(7))` to show whether 7 is an int.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "is_int",
+          "var_export"
+        ],
+        "message": "Use is_int."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "is_string",
+      "instructions": "Use `var_export(is_string(\"hi\"))`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "is_string"
+        ],
+        "message": "Use is_string."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "intval",
+      "instructions": "Echo `intval(\"100\") + 5`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "105",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "intval"
+        ],
+        "exclude": [
+          "105"
+        ],
+        "message": "Use intval(\"100\")."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "floatval",
+      "instructions": "Echo `floatval(\"3.14\")`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "floatval"
+        ],
+        "message": "Use floatval(\"3.14\")."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Concatenate a number",
+      "instructions": "Echo `\"Score: \" . 99` (PHP converts the number automatically).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          ".",
+          "99"
+        ],
+        "message": "Concatenate text and 99."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Bool of zero",
+      "instructions": "Use `var_export((bool)0)` to show the truthiness of 0.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "false",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(bool)",
+          "var_export"
+        ],
+        "message": "Use (bool)0."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: age next year",
+      "instructions": "`$age = \"16\";` (text). Cast to int, add 1, echo next year's age.",
+      "starterCode": "$age = \"16\";\n// convert and add 1\n",
+      "expectedOutput": "17",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "+"
+        ],
+        "exclude": [
+          "17"
+        ],
+        "message": "(int)$age + 1."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: price label",
+      "instructions": "`$price = 25;`. Echo `Price: $25` by concatenating with `.`.",
+      "starterCode": "$price = 25;\n// echo \"Price: $25\"\n",
+      "expectedOutput": "Price: $25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "."
+        ],
+        "message": "Concatenate \"Price: $\" with $price."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: sum two texts",
+      "instructions": "`$a = \"30\";` and `$b = \"12\";` (text). Echo their numeric sum.",
+      "starterCode": "$a = \"30\";\n$b = \"12\";\n// echo the numeric sum\n",
+      "expectedOutput": "42",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "+"
+        ],
+        "exclude": [
+          "42"
+        ],
+        "message": "Cast both with (int)."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: half of a value",
+      "instructions": "Cast `\"10\"` to an int and echo half of it.",
+      "starterCode": "// convert \"10\" and halve it\n",
+      "expectedOutput": "5",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "/"
+        ],
+        "message": "(int)\"10\" / 2."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: type detective",
+      "instructions": "Echo `gettype(42)` then `gettype(\"42\")` (two lines).",
+      "starterCode": "// two gettype lines\n",
+      "expectedOutput": "integer\nstring",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "gettype"
+        ],
+        "message": "Two gettype calls."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: total from text",
+      "instructions": "Text values `\"4\"`, `\"9\"`, `\"2\"`. Cast each and echo the total.",
+      "starterCode": "// convert and total\n",
+      "expectedOutput": "15",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "(int)",
+          "+"
+        ],
+        "exclude": [
+          "15"
+        ],
+        "message": "Cast each value with (int)."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

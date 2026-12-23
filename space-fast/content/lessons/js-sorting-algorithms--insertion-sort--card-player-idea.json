@@ -1,0 +1,45 @@
+{
+  "uid": "zr_29d7fdde47ce206f0700",
+  "moduleId": "zr_53d6af87e366500052cb",
+  "title": "The card player's idea",
+  "slug": "js-sorting-algorithms/insertion-sort/card-player-idea",
+  "content": "# ✋ The card player's idea\n\nPicture someone dealing you cards one at a time. As each card arrives, you slide it into the right place among the cards already in your hand. The \"hand\" stays sorted the whole time.\n\nThat's **insertion sort**. We treat the start of the array as our \"sorted hand\" and slot the rest in, one at a time.\n\nThis lesson practises *inserting into an already-sorted array* — the core trick.\n",
+  "starterCode": "",
+  "coachTip": "Insertion sort = sorting cards in your hand ✋. Slide each new card into the right place among the sorted ones.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert a card into a 1-card hand",
+      "instructions": "Your hand has just `[5]`. A `2` arrives. Insert so it stays sorted.",
+      "starterCode": "const hand = [5];\nconst newCard = 2;\n// insert newCard so hand stays sorted, then console.log(JSON.stringify(hand))\n",
+      "expectedOutput": "[2,5]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Insert into a 3-card hand",
+      "instructions": "Sorted hand `[1, 4, 7]`, new `5`. Use `hand.splice(index, 0, value)` to place it.",
+      "starterCode": "const hand = [1, 4, 7];\nconst newCard = 5;\n// Tip: find the right index, then hand.splice(index, 0, newCard)\nconsole.log(JSON.stringify(hand));\n",
+      "expectedOutput": "[1,4,5,7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Where does it go?",
+      "instructions": "Print the index where `5` should land in `[1, 4, 7, 9]`. (Hint: count how many items are < 5.)",
+      "starterCode": "const hand = [1, 4, 7, 9];\nconst newCard = 5;\n// print the index where newCard belongs\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

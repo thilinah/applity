@@ -1,0 +1,117 @@
+{
+  "uid": "zr_0b66ee327ec1d2b85c83",
+  "moduleId": null,
+  "title": "Zip two arrays (JS)",
+  "slug": "standalone/a12-js-zip",
+  "description": "Return an array of `[a[i], b[i]]` pairs for as long as BOTH arrays have an item.\n\n**Examples:**\n- `zip([1,2,3],[\"a\",\"b\",\"c\"]) → [[1,\"a\"],[2,\"b\"],[3,\"c\"]]`\n\n_Implement the function `zip` in **JavaScript**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function zip(a, b) {\n  return [];\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "a"
+        ],
+        [
+          2,
+          "b"
+        ],
+        [
+          3,
+          "c"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          "a"
+        ],
+        [
+          2,
+          "b"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          true,
+          false
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          true,
+          1
+        ],
+        [
+          false,
+          0
+        ]
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 77,
+  "language": "javascript",
+  "minAge": 12,
+  "functionName": "zip",
+  "visibleTestCount": 3,
+  "topic": "arrays"
+}

@@ -1,0 +1,82 @@
+{
+  "uid": "zr_a14d95a3ede81000bec9",
+  "moduleId": null,
+  "title": "Min and max",
+  "slug": "standalone/a11-minmax",
+  "description": "Return a list `[smallest, largest]` from `nums`. The list is never empty.\n\n**Examples:**\n- `min_max([3,1,5,2]) → [1, 5]`\n\n_Implement the function `min_max` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def min_max(nums):\n    return [0, 0]\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          5,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7,
+        7
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          -5,
+          -2
+        ]
+      ],
+      "expected": [
+        -5,
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          100,
+          50,
+          200
+        ]
+      ],
+      "expected": [
+        50,
+        200
+      ]
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 56,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "min_max",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

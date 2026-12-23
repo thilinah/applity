@@ -1,0 +1,375 @@
+{
+  "uid": "zr_a008e5893026b580009b",
+  "moduleId": "zr_15b3edd478583fedeeb9",
+  "title": "elif & Nesting",
+  "slug": "python-adventures-kids/conditionals-2/elif-and-nesting",
+  "content": "# 🪜 elif & Nesting — More than two roads\n\n## 🛣️ `if` / `else` had only 2 roads. We need more.\n\nLast module, your programs chose between **two** outcomes: even or odd, kid or teen. But what if there are three or more? Like grading a test:\n\n- 90+ → A 🏆\n- 80–89 → B 🥈\n- 70–79 → C 🥉\n- below 70 → try again 💪\n\n`if` / `else` alone isn't enough. You need **`elif`** (\"else if\"), which lets you stack more conditions in a ladder.\n\n```python\nscore = 82\nif score >= 90:\n    print(\"A 🏆\")\nelif score >= 80:\n    print(\"B 🥈\")\nelif score >= 70:\n    print(\"C 🥉\")\nelse:\n    print(\"Try again 💪\")\n```\n\nPython reads top-to-bottom, **stops at the first True**, runs that block, and skips the rest. Since 82 isn't ≥ 90 but IS ≥ 80, it prints `B 🥈` and ignores the lower branches.\n\n---\n\n## 🔁 Why order matters\n\nWatch what happens if you put the conditions in the wrong order:\n\n```python\n# 🚫 BUG: every score ≥ 70 will print \"C\"\nif score >= 70:\n    print(\"C\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 90:\n    print(\"A\")\n```\n\nA score of 95 is ≥ 70, so Python prints \"C\" and stops. Oops. **General rule:** check from the strictest condition first (highest grade) and work down.\n\n> 🪜 **Think of an elif ladder as a staircase:** the tallest steps go at the top. You climb up looking for the first one that's true.\n\n---\n\n## 🪆 Nesting — `if` inside `if`\n\nSometimes you need to ask a second question only after the first is answered. That's called **nesting**.\n\n```python\nage = 14\nhas_ticket = True\n\nif age >= 13:\n    if has_ticket:\n        print(\"Enjoy the movie 🍿\")\n    else:\n        print(\"Sorry, you need a ticket 🎟️\")\nelse:\n    print(\"Too young for this film 🚫\")\n```\n\nThe second `if` is **indented deeper** (8 spaces, two levels). That tells Python, *\"only ask this if the first if was true.\"*\n\nOutput for our values: `Enjoy the movie 🍿`.\n\n---\n\n## ⚖️ When to use `elif` vs nesting\n\n| Situation | Use |\n|---|---|\n| Many *parallel* options, only one runs | `elif` ladder |\n| One question depends on another | nested `if` |\n\nFor the grade example, parallel options → `elif`. For the cinema example, \"do you have a ticket\" only matters if you're old enough → nested.\n\n---\n\n## 🧪 Read-and-predict\n\nWhat does this print? Try it before peeking:\n\n```python\nn = 0\nif n > 0:\n    print(\"positive\")\nelif n < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")\n```\n\n…\n\nAnswer: `zero`. The first two checks are False, so the `else` runs.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🪜 Use `elif` to choose between more than two options.\n- 🪆 Nest `if` statements to ask follow-up questions.\n- 🎯 Build a small grade-band program and a \"what should I wear?\" decision tree.\n- 🚀 Final step: a tic-tac-toe-style \"did this player win?\" check. Solving it unlocks the next lesson!\n\n> 💡 If your code keeps printing the wrong branch, the bug is almost always the **order** of your conditions. Move the strictest one to the top and re-run.\n",
+  "starterCode": "",
+  "coachTip": "More than two roads? Stack `else if` (or `elif`) like a ladder 🪜. Check the strictest condition first — the first true branch wins, the rest are skipped.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Three-way grade",
+      "instructions": "Create `score = 75`. Print `A` if >=90, `B` if >=70, else `C`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "B",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Time of day",
+      "instructions": "Create `hour = 14`. Print `morning` if <12, `afternoon` if <18, else `evening`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "afternoon",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "<"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sign of a number",
+      "instructions": "Create `n = -3`. Print `positive` if >0, `zero` if ==0, else `negative`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "negative",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Traffic light",
+      "instructions": "Create `light = \"red\"`. Print `stop` if red, `slow` if `\"amber\"`, else `go`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "stop",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "=="
+        ],
+        "message": "Use if / elif / else with ==."
+      },
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Nested check",
+      "instructions": "Create `age = 20` and `member = True`. If age>=18, then if member print `welcome member`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "welcome member",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">="
+        ],
+        "message": "Nest an if inside an if."
+      },
+      "xp": 4,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "First true wins",
+      "instructions": "Create `n = 5`. Print `positive` if >0, else `big` if >3.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "positive",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif"
+        ],
+        "message": "Use if / elif."
+      },
+      "xp": 4,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Band of three",
+      "instructions": "Create `temp = 5`. Print `freezing` if <=0, `cold` if <10, else `warm`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "cold",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Coin value",
+      "instructions": "Create `coin = \"dime\"`. Print `10` if dime, `5` if `\"nickel\"`, else `1`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "=="
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Number size",
+      "instructions": "Create `n = 500`. Print `small` if <100, `medium` if <1000, else `large`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "medium",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 4,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Fizz or number",
+      "instructions": "Create `n = 9`. Print `Fizz` if divisible by 3, else the number.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Fizz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "%"
+        ],
+        "message": "Use % to test divisibility."
+      },
+      "xp": 4,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "FizzBuzz for one",
+      "instructions": "Create `n = 15`. Print `FizzBuzz` if divisible by 3 and 5, else `Fizz` if by 3, else `Buzz` if by 5, else the number.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "FizzBuzz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "%"
+        ],
+        "message": "Check 15 first, then 3, then 5."
+      },
+      "xp": 4,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Full grade scale",
+      "instructions": "Create `score = 65`. Bands: >=90 A, >=80 B, >=70 C, >=60 D, else F. Print the letter.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "D",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "elif",
+          ">="
+        ],
+        "message": "Chain several elif branches."
+      },
+      "xp": 4,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Nested discount",
+      "instructions": "Create `member = True` and `total = 120`. If member, then if total>100 print `big member discount`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "big member discount",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          ">"
+        ],
+        "message": "Nest the second if inside the first."
+      },
+      "xp": 4,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Category by length",
+      "instructions": "Create `name = \"Sam\"`. Print `short` if len<4, `medium` if len<8, else `long`.",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "short",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "len"
+        ],
+        "message": "Use len(name) in the conditions."
+      },
+      "xp": 4,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: grade bands",
+      "instructions": "Set `score = 82`. Print `A`/`B`/`C`/`D`/`F` using the bands 90/80/70/60.",
+      "starterCode": "score = 82\n# print the letter grade\n",
+      "expectedOutput": "B",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else"
+        ],
+        "message": "Chain elif branches."
+      },
+      "xp": 6,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: FizzBuzz number",
+      "instructions": "Set `n = 12`. Print `FizzBuzz`/`Fizz`/`Buzz`/number using the rules.",
+      "starterCode": "n = 12\n# FizzBuzz logic\n",
+      "expectedOutput": "Fizz",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "%"
+        ],
+        "message": "Check 15 first."
+      },
+      "xp": 6,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: ticket price",
+      "instructions": "Set `age = 65`. Print `Child` if <13, `Adult` if <65, else `Senior`.",
+      "starterCode": "age = 65\n# print the category\n",
+      "expectedOutput": "Senior",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "<"
+        ],
+        "message": "Use if / elif / else."
+      },
+      "xp": 6,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: number bands",
+      "instructions": "Set `n = 25`. Print `low` if <18, `normal` if <25, else `high`.",
+      "starterCode": "n = 25\n# print the band\n",
+      "expectedOutput": "high",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "elif",
+          "else",
+          "<"
+        ],
+        "message": "25 is not < 25."
+      },
+      "xp": 6,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: nested login",
+      "instructions": "Set `user = \"admin\"` and `password = \"1234\"`. If user is `\"admin\"`, then if password is `\"1234\"` print `granted`, else `wrong password`.",
+      "starterCode": "user = \"admin\"\npassword = \"1234\"\n# nested check\n",
+      "expectedOutput": "granted",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "=="
+        ],
+        "message": "Nest the password check."
+      },
+      "xp": 6,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: who wins",
+      "instructions": "Set `a = \"rock\"` and `b = \"scissors\"`. If a is rock AND b is scissors print `A wins`, else `other`.",
+      "starterCode": "a = \"rock\"\nb = \"scissors\"\n# print the result\n",
+      "expectedOutput": "A wins",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "else",
+          "and"
+        ],
+        "message": "Combine with and."
+      },
+      "xp": 6,
+      "sortOrder": 20
+    }
+  ]
+}

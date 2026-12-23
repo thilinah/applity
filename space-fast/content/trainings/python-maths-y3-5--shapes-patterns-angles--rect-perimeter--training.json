@@ -1,0 +1,44 @@
+{
+  "uid": "zr_7638b318ca542aeff84d",
+  "challengeId": "zr_c27d210f6ec8326c1ebc",
+  "title": "Rectangle area",
+  "slug": "python-maths-y3-5/shapes-patterns-angles/rect-perimeter/training",
+  "language": "python",
+  "description": "Return the area of a rectangle with width `w` and height `h`. e.g. `rectangleArea(3, 4)` → `12`.",
+  "intro": "The challenge finds the **perimeter**. Here's the **area** — the other rectangle formula. 👇",
+  "summary": "**The idea:** apply the right **formula** to the inputs.\n\n1. Multiply width by height.\n\nOne formula, one return. The perimeter is a different formula on the same inputs.",
+  "segments": [
+    {
+      "code": "def rectangleArea(w, h):",
+      "explanation": "Defines `rectangleArea`, taking width and height.",
+      "visual": {
+        "kind": "function",
+        "name": "rectangleArea",
+        "inputs": [
+          {
+            "name": "w",
+            "shape": "3",
+            "type": "number"
+          },
+          {
+            "name": "h",
+            "shape": "4",
+            "type": "number"
+          }
+        ],
+        "output": "area"
+      }
+    },
+    {
+      "code": "    return w * h",
+      "explanation": "Multiply them to get the area.",
+      "visual": {
+        "kind": "transform",
+        "from": "w × h",
+        "to": "12",
+        "label": "area"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

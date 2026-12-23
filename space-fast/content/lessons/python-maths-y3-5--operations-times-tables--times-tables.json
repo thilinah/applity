@@ -1,0 +1,56 @@
+{
+  "uid": "zr_ef6f09a24c6be171ee37",
+  "moduleId": "zr_cb84802c03ffee1516b1",
+  "title": "Times tables",
+  "slug": "python-maths-y3-5/operations-times-tables/times-tables",
+  "content": "# ✖️ Times tables\n\nKnowing your times tables is a maths superpower. Python can print any one for you in two seconds with a `for` loop.\n\nThe trick is to **multiply the loop variable**:\n\n```python\nfor i in range(1, 6):\n    print(3, \"x\", i, \"=\", 3 * i)\n```\n\nThat prints the 3-times table up to 3 × 5. Change the `3` to any number you like — it's a \"times table machine\"!\n",
+  "starterCode": "",
+  "coachTip": "Times tables in 3 lines of code 🚀. Change one number to print any table you want!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "3 times 4",
+      "instructions": "Just multiply once. Print `3 * 4`.",
+      "starterCode": "# print 3 * 4\n",
+      "expectedOutput": "12",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Print the 3-times table",
+      "instructions": "Print 3 × 1 through 3 × 5, each on its own line, in the format `3 x 1 = 3`.",
+      "starterCode": "# for i in range(1, 6):\n#     print(3, \"x\", i, \"=\", 3 * i)\n",
+      "expectedOutput": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Try the 7-times table",
+      "instructions": "Same loop, just change 3 to 7. Up to 7 × 5.",
+      "starterCode": "# for i in range(1, 6):\n#     print(7, \"x\", i, \"=\", 7 * i)\n",
+      "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "A times-table machine",
+      "instructions": "Set `n = 8` then print the 8-times table up to 8 × 5.",
+      "starterCode": "n = 8\n# for i in range(1, 6):\n#     print(n, \"x\", i, \"=\", n * i)\n",
+      "expectedOutput": "8 x 1 = 8\n8 x 2 = 16\n8 x 3 = 24\n8 x 4 = 32\n8 x 5 = 40",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

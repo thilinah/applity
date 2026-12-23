@@ -1,0 +1,100 @@
+{
+  "uid": "zr_5d5f7175ab1d6d7a75f9",
+  "moduleId": "zr_699083a1ee3317b7bd80",
+  "title": "A real example — BankAccount",
+  "slug": "python-object-oriented/attributes-and-methods/bank-account",
+  "content": "# 💳 BankAccount\n\nLet's apply everything: build a small `BankAccount` class with:\n\n- An attribute `balance` (starts at 0).\n- A method `deposit(amount)` — adds to balance.\n- A method `withdraw(amount)` — subtracts, but only if there's enough.\n\nA BankAccount is just an object that **knows** its balance and **can** deposit / withdraw. This pattern is used in every banking app you've ever opened.\n",
+  "starterCode": "",
+  "coachTip": "Time for a real example — BankAccount 💳. State = balance; methods = deposit / withdraw. Same pattern every banking app uses.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Create the class",
+      "instructions": "BankAccount with a balance starting at 0.",
+      "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n\nacct = BankAccount()\nprint(acct.balance)\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Create the class",
+      "instructions": "BankAccount with a balance starting at 0.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add deposit()",
+      "instructions": "Method to deposit money — adds to balance.",
+      "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\n\nacct = BankAccount()\nacct.deposit(50)\nacct.deposit(30)\nprint(acct.balance)\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Add deposit()",
+      "instructions": "Method to deposit money — adds to balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "80",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add withdraw() with a check",
+      "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.",
+      "starterCode": "class BankAccount:\n    def __init__(self): self.balance = 0\n    def deposit(self, a): self.balance += a\n    def withdraw(self, a):\n        if a > self.balance:\n            print(\"Insufficient funds\")\n            return\n        self.balance -= a\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(40)\nprint(acct.balance)\nacct.withdraw(200)\nprint(acct.balance)\n",
+      "expectedOutput": "60\nInsufficient funds\n60",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Add withdraw() with a check",
+      "instructions": "Withdraw only if enough money — otherwise print 'Insufficient funds' and don't change the balance.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "60\nInsufficient funds\n60",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Transaction history",
+      "instructions": "Add a `history` list. Every deposit and withdraw appends a record.",
+      "starterCode": "class BankAccount:\n    def __init__(self):\n        self.balance = 0; self.history = []\n    def deposit(self, a):\n        self.balance += a\n        self.history.append((\"deposit\", a))\n    def withdraw(self, a):\n        if a > self.balance: return\n        self.balance -= a\n        self.history.append((\"withdraw\", a))\n\nacct = BankAccount()\nacct.deposit(100)\nacct.withdraw(30)\nacct.deposit(50)\nprint(acct.balance)\nprint(acct.history)\n",
+      "expectedOutput": "120\n[('deposit', 100), ('withdraw', 30), ('deposit', 50)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Transaction history",
+      "instructions": "Add a `history` list. Every deposit and withdraw appends a record.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "120\n[('deposit', 100), ('withdraw', 30), ('deposit', 50)]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

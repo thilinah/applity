@@ -1,0 +1,56 @@
+{
+  "uid": "zr_4b80cc3f01e94ad3a93a",
+  "moduleId": "zr_3b6281a4902c41e03d94",
+  "title": "Build a Graph class",
+  "slug": "php-data-structures/graphs/graph-class",
+  "content": "# 🏗️ A clean Graph API\n\nSame idea as before: wrap the array in a class so the moves have names — `addPerson`, `addFriendship`, `friendsOf`.\n\nBonus: `addFriendship` should add the edge in **both directions** automatically so we don't forget. (For follower graphs you'd skip that — those are *directed* graphs where A→B doesn't mean B→A.)\n",
+  "starterCode": "",
+  "coachTip": "Wrap the array in a Graph class 🏗️ so `addFriendship` handles both directions automatically. No more one-sided friendships!",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Graph class",
+      "instructions": "Class with an internal `people` array mapping name → array of friends.",
+      "starterCode": "<?php\nclass Graph {\n    public array $people = [];\n\n    public function addPerson(string $name): void {\n        if (!array_key_exists($name, $this->people)) {\n            $this->people[$name] = [];\n        }\n    }\n}\n\n$g = new Graph();\n$g->addPerson(\"Alex\");\necho json_encode($g->people);\n",
+      "expectedOutput": "{\"Alex\":[]}",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "addFriendship works both ways",
+      "instructions": "Add an edge from a → b AND b → a.",
+      "starterCode": "<?php\nclass Graph {\n    public array $people = [];\n    public function addPerson(string $name): void {\n        if (!array_key_exists($name, $this->people)) $this->people[$name] = [];\n    }\n    public function addFriendship(string $a, string $b): void {\n        $this->addPerson($a);\n        $this->addPerson($b);\n        if (!in_array($b, $this->people[$a], true)) $this->people[$a][] = $b;\n        if (!in_array($a, $this->people[$b], true)) $this->people[$b][] = $a;\n    }\n}\n\n$g = new Graph();\n$g->addFriendship(\"Alex\", \"Sam\");\necho json_encode($g->people[\"Alex\"]) . \"\\n\";\necho json_encode($g->people[\"Sam\"]);\n",
+      "expectedOutput": "[\"Sam\"]\n[\"Alex\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "friendsOf helper",
+      "instructions": "Method to get someone's friend array.",
+      "starterCode": "<?php\nclass Graph {\n    public array $people = [];\n    public function addPerson(string $n): void {\n        if (!array_key_exists($n, $this->people)) $this->people[$n] = [];\n    }\n    public function addFriendship(string $a, string $b): void {\n        $this->addPerson($a); $this->addPerson($b);\n        if (!in_array($b, $this->people[$a], true)) $this->people[$a][] = $b;\n        if (!in_array($a, $this->people[$b], true)) $this->people[$b][] = $a;\n    }\n    public function friendsOf(string $name): array {\n        return $this->people[$name] ?? [];\n    }\n}\n\n$g = new Graph();\n$g->addFriendship(\"Alex\", \"Sam\");\n$g->addFriendship(\"Alex\", \"Mia\");\n$g->addFriendship(\"Sam\", \"Theo\");\necho json_encode($g->friendsOf(\"Alex\")) . \"\\n\";\necho json_encode($g->friendsOf(\"Sam\"));\n",
+      "expectedOutput": "[\"Sam\",\"Mia\"]\n[\"Alex\",\"Theo\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count of mutual friends",
+      "instructions": "How many people are friends with BOTH Alex and Sam?",
+      "starterCode": "<?php\nclass Graph {\n    public array $people = [];\n    public function addPerson(string $n): void {\n        if (!array_key_exists($n, $this->people)) $this->people[$n] = [];\n    }\n    public function addFriendship(string $a, string $b): void {\n        $this->addPerson($a); $this->addPerson($b);\n        if (!in_array($b, $this->people[$a], true)) $this->people[$a][] = $b;\n        if (!in_array($a, $this->people[$b], true)) $this->people[$b][] = $a;\n    }\n    public function friendsOf(string $n): array { return $this->people[$n] ?? []; }\n}\n\n$g = new Graph();\n$g->addFriendship(\"Alex\", \"Mia\");\n$g->addFriendship(\"Alex\", \"Theo\");\n$g->addFriendship(\"Sam\", \"Mia\");\n$g->addFriendship(\"Sam\", \"Lila\");\n$mutual = array_values(array_intersect($g->friendsOf(\"Alex\"), $g->friendsOf(\"Sam\")));\nsort($mutual);\necho json_encode($mutual);\n",
+      "expectedOutput": "[\"Mia\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

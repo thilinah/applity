@@ -1,0 +1,59 @@
+{
+  "uid": "zr_04fcd564a2d019ce832a",
+  "challengeId": "zr_6f9276f1dee8aa647373",
+  "title": "Valid octet (0–255)?",
+  "slug": "standalone/a15-valid-ipv4/training",
+  "language": "python",
+  "description": "Return `True` if `s` is a valid IPv4 octet (digits, no leading zero, 0–255). e.g. `validOctet(\"255\")` → `True`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** validate one piece against **all its rules**, rejecting early.\n\n1. It must be all digits.\n2. No leading zero (unless it's just \"0\").\n3. Its value must be 0–255.\n\nEach rule bails out as soon as it fails. A full IPv4 check splits the string on \".\" into exactly **four** parts and runs this octet test on each.",
+  "segments": [
+    {
+      "code": "def validOctet(s):",
+      "explanation": "Defines the function, taking one octet string.",
+      "visual": {
+        "kind": "function",
+        "name": "validOctet",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"255\"",
+            "type": "text"
+          }
+        ],
+        "output": "true / false"
+      }
+    },
+    {
+      "code": "    if not s.isdigit():\n        return False",
+      "explanation": "Must be all digits.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"25a\"",
+        "to": "not digits",
+        "label": "reject"
+      }
+    },
+    {
+      "code": "    if len(s) > 1 and s[0] == \"0\":\n        return False",
+      "explanation": "No leading zero (except \"0\").",
+      "visual": {
+        "kind": "transform",
+        "from": "\"01\"",
+        "to": "leading zero",
+        "label": "reject"
+      }
+    },
+    {
+      "code": "    return 0 <= int(s) <= 255",
+      "explanation": "Value must be 0–255.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"255\"",
+        "to": "0–255 ✓",
+        "label": "valid"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

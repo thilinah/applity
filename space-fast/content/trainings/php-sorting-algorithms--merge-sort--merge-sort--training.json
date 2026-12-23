@@ -1,0 +1,81 @@
+{
+  "uid": "zr_f7097563e36c130cd7ed",
+  "challengeId": "zr_63662ee52240874ccffe",
+  "title": "Merge sort",
+  "slug": "php-sorting-algorithms/merge-sort/merge-sort/training",
+  "language": "php",
+  "description": "Sort `nums` largest-first using merge sort. e.g. `[5, 2, 9]` → `[9, 5, 2]`.",
+  "intro": "The challenge is **merge sort** (ascending). Here's the same split-sort-merge producing **descending** order. 👇",
+  "summary": "**The idea:** **merge sort** = split, sort each half, then merge.\n\n1. Base case: a 0/1-item list is already sorted.\n2. Split in half and recursively sort each.\n3. Merge by repeatedly taking the better of the two fronts.\n\nThe diagram shows the split and merge. Flip the merge comparison to choose the sort direction.",
+  "segments": [
+    {
+      "code": "function mergeSortDesc($nums) {",
+      "explanation": "Defines the function, taking `nums`.",
+      "visual": {
+        "kind": "function",
+        "name": "mergeSortDesc",
+        "inputs": [
+          {
+            "name": "nums",
+            "shape": "[5, 2, 9, 1, 5, 6]",
+            "type": "list"
+          }
+        ],
+        "output": "high → low"
+      }
+    },
+    {
+      "code": "  if (count($nums) <= 1) {\n    return $nums;\n  }",
+      "explanation": "**Base case**: a list of 0 or 1 items is already sorted.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "len ≤ 1?",
+        "label": "base case"
+      }
+    },
+    {
+      "code": "  $mid = intdiv(count($nums), 2);\n  $left = mergeSortDesc(array_slice($nums, 0, $mid));\n  $right = mergeSortDesc(array_slice($nums, $mid));",
+      "explanation": "Split in half and **recursively** sort each half.",
+      "visual": {
+        "kind": "transform",
+        "from": "[5, 2, 9, 1]",
+        "to": "[5, 2] + [9, 1]",
+        "label": "split & recurse"
+      }
+    },
+    {
+      "code": "  $result = [];\n  $i = 0; $j = 0;",
+      "explanation": "Prepare an empty result and two pointers.",
+      "visual": {
+        "kind": "transform",
+        "from": "result",
+        "to": "[ ]",
+        "label": "merge into result"
+      }
+    },
+    {
+      "code": "  while ($i < count($left) && $j < count($right)) {\n    if ($left[$i] >= $right[$j]) {\n      $result[] = $left[$i];\n      $i++;\n    } else {\n      $result[] = $right[$j];\n      $j++;\n    }\n  }",
+      "explanation": "Merge: repeatedly take the **bigger** of the two front items.",
+      "visual": {
+        "kind": "compare",
+        "left": "left[i]",
+        "right": "right[j]",
+        "op": "≥",
+        "win": "left",
+        "result": "take the bigger first"
+      }
+    },
+    {
+      "code": "  return array_merge($result, array_slice($left, $i), array_slice($right, $j));\n}",
+      "explanation": "Add any leftovers and return the merged list.",
+      "visual": {
+        "kind": "transform",
+        "from": "merged",
+        "to": "[9, 5, 2, 1]",
+        "label": "sorted high→low"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

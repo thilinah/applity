@@ -1,0 +1,100 @@
+{
+  "uid": "zr_b5d404d5b9ff86021df4",
+  "moduleId": "zr_4781c9f3a7892d33f04d",
+  "title": "Getters and setters — the clean way",
+  "slug": "js-object-oriented/encapsulation/properties",
+  "content": "# ✨ Getters and setters\n\nWriting `acct.getBalance()` everywhere is ugly. JavaScript has a neat trick: `get` and `set` let a **method look like a property**.\n\n```js\nclass BankAccount {\n  #balance = 0;\n  get balance() { return this.#balance; }\n  set balance(value) {\n    if (value < 0) return;\n    this.#balance = value;\n  }\n}\n```\n\nNow `acct.balance` *calls the getter* and `acct.balance = 50` *calls the setter*. Cleaner to read, and you keep all the protection of encapsulation.\n",
+  "starterCode": "",
+  "coachTip": "`get` and `set` make methods look like properties ✨. Read `acct.balance` cleanly — but a method runs behind the scenes to protect the data.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A read-only getter",
+      "instructions": "Use `get balance()` so `acct.balance` reads like a property but actually runs the method.",
+      "starterCode": "class BankAccount {\n  #balance = 0;\n  deposit(a) { this.#balance += a; }\n\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst acct = new BankAccount();\nacct.deposit(75);\nconsole.log(acct.balance);   // no brackets!\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: A read-only getter",
+      "instructions": "Use `get balance()` so `acct.balance` reads like a property but actually runs the method.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "75",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A setter with validation",
+      "instructions": "Add `set balance(v)` that rejects negative values.",
+      "starterCode": "class BankAccount {\n  #balance = 0;\n\n  get balance() { return this.#balance; }\n\n  set balance(value) {\n    if (value < 0) {\n      console.log(\"Rejected\");\n      return;\n    }\n    this.#balance = value;\n  }\n}\n\nconst acct = new BankAccount();\nacct.balance = 50;    // uses setter\nacct.balance = -10;   // rejected\nconsole.log(acct.balance);\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: A setter with validation",
+      "instructions": "Add `set balance(v)` that rejects negative values.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rejected\n50",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "A computed getter",
+      "instructions": "`fullName` is computed from first + last each time it's read.",
+      "starterCode": "class Person {\n  constructor(first, last) {\n    this.first = first;\n    this.last = last;\n  }\n\n  get fullName() {\n    return this.first + \" \" + this.last;\n  }\n}\n\nconst p = new Person(\"Sam\", \"Lee\");\nconsole.log(p.fullName);\np.last = \"Park\";\nconsole.log(p.fullName);\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: A computed getter",
+      "instructions": "`fullName` is computed from first + last each time it's read.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Sam Lee\nSam Park",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "A getter for area",
+      "instructions": "A `Circle` with a getter `area` — call it like a property, no brackets.",
+      "starterCode": "class Circle {\n  constructor(radius) {\n    this.radius = radius;\n  }\n\n  get area() {\n    return 3.14159 * this.radius * this.radius;\n  }\n}\n\nconst c = new Circle(5);\nconsole.log(c.area.toFixed(2));\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: A getter for area",
+      "instructions": "A `Circle` with a getter `area` — call it like a property, no brackets.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "78.54",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

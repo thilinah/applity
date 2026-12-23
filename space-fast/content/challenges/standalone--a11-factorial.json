@@ -1,0 +1,48 @@
+{
+  "uid": "zr_a844153d4f460cc62296",
+  "moduleId": null,
+  "title": "Factorial",
+  "slug": "standalone/a11-factorial",
+  "description": "Return n! = n * (n-1) * (n-2) * ... * 1. Note: 0! = 1.\n\n**Examples:**\n- `factorial(5) → 120`\n\n_Implement the function `factorial` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def factorial(n):\n    return 1\n",
+  "testCases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 120
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 5040
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 3628800
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 45,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "factorial",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

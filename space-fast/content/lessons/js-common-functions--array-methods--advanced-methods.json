@@ -1,0 +1,140 @@
+{
+  "uid": "zr_9eafeefaef6888f36e15",
+  "moduleId": "zr_2b94892aa990bc9a3cce",
+  "title": "Combining methods",
+  "slug": "js-common-functions/array-methods/advanced-methods",
+  "content": "# Chaining and building\n\nFlatten nested arrays, chain transforms, and build objects with reduce.",
+  "starterCode": "",
+  "coachTip": "Methods chain: `arr.filter(...).map(...)` reads left to right.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Flatten",
+      "instructions": "Print `JSON.stringify(nested.flat())`.\n\n**Expected output:**\n```\n[1,2,3,4]\n```",
+      "starterCode": "const nested = [[1, 2], [3, 4]];\n// Write your code here\n",
+      "expectedOutput": "[1,2,3,4]",
+      "hint": "nested.flat()",
+      "codeCheck": {
+        "include": [
+          ".flat("
+        ],
+        "message": "Make sure your code actually uses `flat` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "flatMap",
+      "instructions": "Print `JSON.stringify(nums.flatMap(n => [n, n]))`.\n\n**Expected output:**\n```\n[1,1,2,2,3,3]\n```",
+      "starterCode": "const nums = [1, 2, 3];\n// Write your code here\n",
+      "expectedOutput": "[1,1,2,2,3,3]",
+      "hint": "nums.flatMap(n => [n, n])",
+      "codeCheck": {
+        "include": [
+          ".flatMap("
+        ],
+        "message": "Make sure your code actually uses `flatMap` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Filter then map",
+      "instructions": "Print the squares of only the even numbers in `nums`, as JSON.\n\n**Expected output:**\n```\n[4,16,36]\n```",
+      "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "[4,16,36]",
+      "hint": "nums.filter(...).map(...)",
+      "codeCheck": {
+        "include": [
+          ".filter("
+        ],
+        "message": "Make sure your code actually uses `filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Build a count object",
+      "instructions": "Tally `votes` into an object with `reduce`, then print it as JSON.\n\n**Expected output:**\n```\n{\"a\":3,\"b\":1}\n```",
+      "starterCode": "const votes = [\"a\", \"b\", \"a\", \"a\"];\n// Write your code here\n",
+      "expectedOutput": "{\"a\":3,\"b\":1}",
+      "hint": "acc[v] = (acc[v] || 0) + 1",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Sort objects by field",
+      "instructions": "Print `people` sorted by `age` ascending, as JSON.\n\n**Expected output:**\n```\n[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]\n```",
+      "starterCode": "const people = [{ n: \"a\", age: 30 }, { n: \"b\", age: 18 }];\n// Write your code here\n",
+      "expectedOutput": "[{\"n\":\"b\",\"age\":18},{\"n\":\"a\",\"age\":30}]",
+      "hint": "sort((a, b) => a.age - b.age)",
+      "codeCheck": {
+        "include": [
+          ".sort("
+        ],
+        "message": "Make sure your code actually uses `sort` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Reduce to max",
+      "instructions": "Print the largest number in `nums` using `reduce`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "const nums = [4, 9, 1, 7];\n// Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "reduce((m, n) => Math.max(m, n))",
+      "codeCheck": {
+        "include": [
+          ".reduce("
+        ],
+        "message": "Make sure your code actually uses `reduce` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Count matches",
+      "instructions": "Print how many numbers in `nums` are even using `filter` and `.length`.\n\n**Expected output:**\n```\n3\n```",
+      "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "nums.filter(...).length",
+      "codeCheck": {
+        "include": [
+          ".filter("
+        ],
+        "message": "Make sure your code actually uses `filter` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Sum with zip-like map",
+      "instructions": "Given `a` and `b`, print position-wise sums as JSON using `map` with the index.\n\n**Expected output:**\n```\n[11,22,33]\n```",
+      "starterCode": "const a = [1, 2, 3];\nconst b = [10, 20, 30];\n// Write your code here\n",
+      "expectedOutput": "[11,22,33]",
+      "hint": "a.map((x, i) => x + b[i])",
+      "codeCheck": {
+        "include": [
+          ".map("
+        ],
+        "message": "Make sure your code actually uses `map` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

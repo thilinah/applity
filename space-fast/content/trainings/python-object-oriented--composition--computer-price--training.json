@@ -1,0 +1,70 @@
+{
+  "uid": "zr_161e5e7b505e8c2ea6ad",
+  "challengeId": "zr_6f5be38ffe73cad16f1c",
+  "title": "Count expensive parts",
+  "slug": "python-object-oriented/composition/computer-price/training",
+  "language": "python",
+  "description": "Given parts `[name, price]` and a `threshold`, return how many cost more than the threshold. e.g. `([[\"cpu\",200],[\"gpu\",500]], 300)` → `1`.",
+  "intro": "The challenge **totals** a computer's part prices. Here's the same loop **counting** the expensive parts instead. 👇",
+  "summary": "**The idea:** read a field out of each record and **count by a condition**.\n\n1. Start a counter at 0.\n2. For each record, look at the field (here, the price).\n3. Count the ones over the threshold.\n\nThe highlighted cell in the diagram passed the test. Add the prices instead of counting to get a total.",
+  "segments": [
+    {
+      "code": "def countExpensive(parts, threshold):",
+      "explanation": "Defines the function, taking a list of `parts` and a `threshold`.",
+      "visual": {
+        "kind": "function",
+        "name": "countExpensive",
+        "inputs": [
+          {
+            "name": "parts",
+            "shape": "[[\"cpu\",200],…]",
+            "type": "list"
+          },
+          {
+            "name": "threshold",
+            "shape": "300",
+            "type": "number"
+          }
+        ],
+        "output": "count"
+      }
+    },
+    {
+      "code": "    count = 0",
+      "explanation": "A counter starting at 0.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "0",
+        "label": "start at 0"
+      }
+    },
+    {
+      "code": "    for part in parts:\n        price = part[1]\n        if price > threshold:\n            count += 1",
+      "explanation": "For each part, read its price; if it's above the threshold, count it.",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "200",
+          "500",
+          "120"
+        ],
+        "highlight": [
+          1
+        ],
+        "counter": "over 300: just 500"
+      }
+    },
+    {
+      "code": "    return count",
+      "explanation": "Return the count.",
+      "visual": {
+        "kind": "transform",
+        "from": "count",
+        "to": "1",
+        "title": "how many over 300"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

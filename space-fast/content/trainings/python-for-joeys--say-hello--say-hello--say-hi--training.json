@@ -1,0 +1,40 @@
+{
+  "uid": "zr_d65f6d5c53d0c35fabbb",
+  "challengeId": "zr_88c0dfe978a6b19f7b74",
+  "title": "Cheer for a name",
+  "slug": "python-for-joeys/say-hello/say-hello/say-hi/training",
+  "language": "python",
+  "description": "Return a cheer `\"Go, <name>!\"`. e.g. `cheer(\"Joey\")` → `\"Go, Joey!\"`.",
+  "intro": "Joey's challenge wants `greet`. Here's a **cheer** instead — same f-string trick. 👇",
+  "summary": "**The idea:** *fill in a template* with an f-string.\n\n1. Drop the name into the fixed phrase.\n2. Return the text.\n\nThe diagram shows the name sliding in. Change the words to make any greeting or message.",
+  "segments": [
+    {
+      "code": "def cheer(name):",
+      "explanation": "Defines `cheer`, taking a `name`.",
+      "visual": {
+        "kind": "function",
+        "name": "cheer",
+        "inputs": [
+          {
+            "name": "name",
+            "shape": "\"Joey\"",
+            "type": "text"
+          }
+        ],
+        "output": "\"Go, Joey!\""
+      }
+    },
+    {
+      "code": "    return f\"Go, {name}!\"",
+      "explanation": "An f-string drops `{name}` into the text and returns it.",
+      "visual": {
+        "kind": "transform",
+        "from": "f\"Go, {name}!\"",
+        "to": "\"Go, Joey!\"",
+        "label": "name=\"Joey\"",
+        "title": "fill the slot"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

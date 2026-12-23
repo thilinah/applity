@@ -1,0 +1,39 @@
+{
+  "uid": "zr_bb2e5ac5745a5a859b8f",
+  "challengeId": "zr_2a2dc8467f9e3be6f002",
+  "title": "Swap the case",
+  "slug": "standalone/a7-shout/training",
+  "language": "python",
+  "description": "Return the string with every letter's case flipped. e.g. `swapCase(\"Hi\")` → `\"hI\"`.",
+  "intro": "The challenge **UPPERCASES**. Here's a **swap-case** (flip each letter's case). 👇",
+  "summary": "**The idea:** reach for a built-in **string method**.\n\n1. Flip every letter's case with one call.\n\nOther single-call transforms (upper, lower, capitalize) solve similar tasks.",
+  "segments": [
+    {
+      "code": "def swapCase(s):",
+      "explanation": "Defines `swapCase`, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "swapCase",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"Hi\"",
+            "type": "text"
+          }
+        ],
+        "output": "cASE-swapped"
+      }
+    },
+    {
+      "code": "    return s.swapcase()",
+      "explanation": "`.swapcase()` turns upper→lower and lower→upper.",
+      "visual": {
+        "kind": "transform",
+        "from": "\"Hi\".swapcase()",
+        "to": "\"hI\"",
+        "label": "flip the cases"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

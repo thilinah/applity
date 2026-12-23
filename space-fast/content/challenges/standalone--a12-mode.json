@@ -1,0 +1,74 @@
+{
+  "uid": "zr_4f951cf7cbde54540d32",
+  "moduleId": null,
+  "title": "Most common",
+  "slug": "standalone/a12-mode",
+  "description": "Return the most frequent item in `items`. If multiple items tie, return the one that appears FIRST.\n\n**Examples:**\n- `mode([1,2,2,3,3,3]) → 3`\n\n_Implement the function `mode` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def mode(items):\n    return items[0]\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "a",
+          "c",
+          "b",
+          "a"
+        ]
+      ],
+      "expected": "a"
+    },
+    {
+      "args": [
+        [
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "expected": 7
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 85,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "mode",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

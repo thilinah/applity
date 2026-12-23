@@ -1,0 +1,45 @@
+{
+  "uid": "zr_4268d0d6a79e145dddad",
+  "moduleId": "zr_009fa08894f15fbd5f92",
+  "title": "The full selection sort",
+  "slug": "js-sorting-algorithms/selection-sort/selection-sort-full",
+  "content": "# 🏆 Build the full selection sort\n\nYou already have all the pieces! Now we wrap them in a function. Bonus: a tiny tweak lets you sort **descending** by flipping the comparison from `<` to `>`.\n",
+  "starterCode": "",
+  "coachTip": "All the pieces are ready — wrap them in `selectionSort()` 📦. Flip `<` to `>` and you've got descending sort for free.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Write selectionSort()",
+      "instructions": "Bundle the algorithm into a function and return the sorted array.",
+      "starterCode": "function selectionSort(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let smallestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] < nums[smallestPos]) smallestPos = i;\n    }\n    [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSort([7, 3, 1, 5, 2])));\n",
+      "expectedOutput": "[1,2,3,5,7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Test on a longer list",
+      "instructions": "Same function, longer array.",
+      "starterCode": "function selectionSort(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let smallestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] < nums[smallestPos]) smallestPos = i;\n    }\n    [nums[start], nums[smallestPos]] = [nums[smallestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSort([6, 1, 8, 3, 9, 2, 7, 4, 5])));\n",
+      "expectedOutput": "[1,2,3,4,5,6,7,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort descending",
+      "instructions": "Flip the comparison from `<` to `>` to pick the LARGEST each round.",
+      "starterCode": "function selectionSortDesc(nums) {\n  const n = nums.length;\n  for (let start = 0; start < n; start++) {\n    let largestPos = start;\n    for (let i = start + 1; i < n; i++) {\n      if (nums[i] > nums[largestPos]) largestPos = i;\n    }\n    [nums[start], nums[largestPos]] = [nums[largestPos], nums[start]];\n  }\n  return nums;\n}\n\nconsole.log(JSON.stringify(selectionSortDesc([7, 3, 1, 5, 2])));\n",
+      "expectedOutput": "[7,5,3,2,1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 3
+    }
+  ]
+}

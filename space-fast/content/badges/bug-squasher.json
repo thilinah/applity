@@ -1,0 +1,10 @@
+{
+  "uid": "zr_770ebbfd22d0781aa0d4",
+  "name": "Bug Squasher",
+  "description": "Pass your first challenge",
+  "icon": "bug",
+  "criteria": {
+    "type": "challenges_passed",
+    "count": 1
+  }
+}

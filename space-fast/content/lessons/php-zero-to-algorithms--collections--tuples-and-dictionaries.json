@@ -1,0 +1,342 @@
+{
+  "uid": "zr_3c4f2434c5b609f38161",
+  "moduleId": "zr_9f3ddb0d47bcb378ac78",
+  "title": "Tuples & Associative Arrays",
+  "slug": "php-zero-to-algorithms/collections/tuples-and-dictionaries",
+  "content": "# 🗂️ Tuples & Associative Arrays — Organising data\n\n## 🔒 \"Tuples\" in PHP\n\nPHP doesn't have true *tuples* like Python — but it does have **list-like arrays you treat as fixed**. The classic example: a coordinate pair.\n\n```php\n$point = [3, 4];\necho $point[0];    // 3\necho $point[1];    // 4\n\n// You CAN edit it, but by convention, treat it as fixed:\n```\n\nYou can also **destructure** (unpack) an array into separate variables:\n\n```php\n[$x, $y] = [3, 4];\necho $x;    // 3\necho $y;    // 4\n```\n\nThat's perfect for returning multiple values from a function:\n\n```php\nfunction minmax($a, $b) {\n    return [min($a, $b), max($a, $b)];\n}\n[$small, $big] = minmax(7, 3);\necho $small;    // 3\necho $big;      // 7\n```\n\n---\n\n## 🗺️ Associative arrays — labelled boxes\n\nThe PHP equivalent of a \"dict\" is an **associative array** — values stored under **string keys** you pick.\n\n```php\n$person = [\n    \"name\" => \"Sam\",\n    \"age\" => 12,\n    \"favourite_colour\" => \"purple\",\n];\n\necho $person[\"name\"];              // Sam\necho $person[\"age\"];               // 12\necho $person[\"favourite_colour\"];  // purple\n```\n\nThe arrow `=>` says, *\"this key points to this value.\"* Keys are strings; values can be anything.\n\n> 📓 **Think of an associative array like a phonebook.** Look up by **name** (the key), get the **phone number** (the value).\n\n---\n\n## ✏️ Adding and changing\n\n```php\n$person = [\"name\" => \"Sam\", \"age\" => 12];\n$person[\"age\"] = 13;          // change a value\n$person[\"pet\"] = \"cat 🐱\";    // add a new key\nprint_r($person);\n// Array ( [name] => Sam [age] => 13 [pet] => cat 🐱 )\n```\n\nDelete a key:\n\n```php\nunset($person[\"pet\"]);\n```\n\n---\n\n## 🚫 Missing keys\n\nAsking for a missing key gives a **warning** and `null`:\n\n```php\necho $person[\"hobby\"];    // Notice: Undefined array key\n```\n\nSafe ways:\n\n```php\n$hobby = $person[\"hobby\"] ?? \"none yet\";    // null coalescing\necho $hobby;     // none yet\n```\n\nThe `??` operator says: *\"if the left is set and not null, use it; otherwise use the right.\"* Super useful.\n\n---\n\n## 🔁 Looping over an associative array\n\nDefault is values:\n\n```php\nforeach ($person as $value) {\n    echo \"$value\\n\";\n}\n```\n\nWith keys too:\n\n```php\nforeach ($person as $key => $value) {\n    echo \"$key → $value\\n\";\n}\n```\n\nOutput:\n```\nname → Sam\nage → 13\n```\n\n---\n\n## 🧪 When to pick what\n\n| You have… | Use |\n|---|---|\n| A list of similar things | indexed array |\n| A fixed pair/triple | indexed array (treat as fixed) |\n| Labelled fields (\"name\", \"age\", …) | associative array |\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🔒 Use destructuring to unpack arrays.\n- 🗺️ Build an associative array.\n- ✏️ Add, change, safely read with `??`.\n- 🔁 Loop with `as $key => $value`.\n- 🚀 Final step: build a \"student card\" and print its fields. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Two tools 🗂️: small indexed arrays (destructure with `[$a, $b] = $pair`) and *associative arrays* with `=>` keys. Use `??` for a default.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Pair access",
+      "instructions": "Create `$point = [3, 4];`. Echo `$point[0]` then `$point[1]` (two lines).",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3\n4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "[0]",
+          "[1]"
+        ],
+        "message": "Index the array."
+      },
+      "xp": 8,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Unpack a pair",
+      "instructions": "Destructure `[\"Sam\", 90]` into `$name, $score`. Echo name then score.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Sam\n90",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$name",
+          "$score"
+        ],
+        "message": "Use [$name, $score] = [...]."
+      },
+      "xp": 8,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Associative lookup",
+      "instructions": "Create `$ages = [\"Sam\" => 15, \"Ana\" => 16];`. Echo Ana's age.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "16",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$ages",
+          "Ana"
+        ],
+        "message": "Look up $ages[\"Ana\"]."
+      },
+      "xp": 8,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Key exists",
+      "instructions": "Create `$d = [\"a\" => 1, \"b\" => 2];`. Show `array_key_exists(\"a\", $d)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_key_exists"
+        ],
+        "message": "Use array_key_exists."
+      },
+      "xp": 8,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Add a key",
+      "instructions": "Create `$d = [\"x\" => 1];`. Add `$d[\"y\"] = 2;`, then echo `$d[\"y\"]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$d"
+        ],
+        "message": "Assign $d[\"y\"] = 2."
+      },
+      "xp": 8,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Iterate keys",
+      "instructions": "Create `$scores = [\"math\" => 90, \"sci\" => 85];`. Loop with `as $k => $v` and echo `$k $v`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "math 90\nsci 85",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "=>"
+        ],
+        "message": "Loop key => value."
+      },
+      "xp": 8,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Value lookup",
+      "instructions": "Create `$prices = [\"pen\" => 3];`. Echo `$prices[\"pen\"]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$prices"
+        ],
+        "message": "Look up the key."
+      },
+      "xp": 8,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Length of a dict",
+      "instructions": "Create `$d = [\"a\" => 1, \"b\" => 2, \"c\" => 3];`. Echo `count($d)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use count($d)."
+      },
+      "xp": 8,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Nested array",
+      "instructions": "Create `$pairs = [[\"a\", 1], [\"b\", 2]];`. Echo `$pairs[1][0]`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "b",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "pairs"
+        ],
+        "message": "Index twice: [1][0]."
+      },
+      "xp": 8,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Update a value",
+      "instructions": "Create `$stock = [\"apples\" => 5];`. Set `$stock[\"apples\"] = 10;`, then echo it.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "10",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "stock"
+        ],
+        "message": "Reassign the key."
+      },
+      "xp": 8,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Swap with a pair",
+      "instructions": "Create `$a = 1;` and `$b = 2;`. Swap with `[$a, $b] = [$b, $a];`. Echo a then b.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$b, $a"
+        ],
+        "message": "Use [$a, $b] = [$b, $a]."
+      },
+      "xp": 8,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Sum dict values",
+      "instructions": "Create `$d = [\"a\" => 1, \"b\" => 2, \"c\" => 3];`. Echo `array_sum($d)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_sum"
+        ],
+        "message": "Use array_sum."
+      },
+      "xp": 8,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Check then echo",
+      "instructions": "Create `$caps = [\"France\" => \"Paris\"];`. If `array_key_exists(\"France\", $caps)`, echo its capital.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "Paris",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "if",
+          "array_key_exists"
+        ],
+        "message": "Guard the lookup with an if."
+      },
+      "xp": 8,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Pair length",
+      "instructions": "Create `$t = [5, 6, 7, 8];`. Echo `count($t)`.",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "count"
+        ],
+        "message": "Use count($t)."
+      },
+      "xp": 8,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: phone book",
+      "instructions": "Create `$book = [\"Sam\" => \"123\", \"Ana\" => \"456\"];`. Echo Sam's number then Ana's (two lines).",
+      "starterCode": "$book = [\"Sam\" => \"123\", \"Ana\" => \"456\"];\n// echo Sam then Ana\n",
+      "expectedOutput": "123\n456",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "$book"
+        ],
+        "message": "Look up each name."
+      },
+      "xp": 10,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: word count",
+      "instructions": "`$words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"];`. Build a counts array, sort keys with `ksort`, then echo `key count` for each.",
+      "starterCode": "$words = [\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"];\n$counts = [];\n// count, then ksort and echo\n",
+      "expectedOutput": "blue 2\ngreen 1\nred 3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "counts",
+          "ksort"
+        ],
+        "message": "Build a counts array, ksort, then loop."
+      },
+      "xp": 10,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: total inventory",
+      "instructions": "`$stock = [\"pen\" => 4, \"book\" => 2, \"bag\" => 1];`. Echo the total of all values.",
+      "starterCode": "$stock = [\"pen\" => 4, \"book\" => 2, \"bag\" => 1];\n// echo total items\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "array_sum"
+        ],
+        "message": "Sum the values."
+      },
+      "xp": 10,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: unpack pairs",
+      "instructions": "`$pairs = [[\"Sam\", 90], [\"Ana\", 80]];`. Loop and echo `name scored score` (use list destructuring in foreach).",
+      "starterCode": "$pairs = [[\"Sam\", 90], [\"Ana\", 80]];\n// echo \"<name> scored <score>\"\n",
+      "expectedOutput": "Sam scored 90\nAna scored 80",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "$name",
+          "$score"
+        ],
+        "message": "Destructure each pair in the loop."
+      },
+      "xp": 10,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: build a dict",
+      "instructions": "Start `$d = [];`. Add `\"a\" => 1`, `\"b\" => 2`, `\"c\" => 3`. Echo `key=value` for each line.",
+      "starterCode": "$d = [];\n// add a, b, c then echo each \"key=value\"\n",
+      "expectedOutput": "a=1\nb=2\nc=3",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "foreach",
+          "=>"
+        ],
+        "message": "Assign keys, then loop key => value."
+      },
+      "xp": 10,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: lookup with default",
+      "instructions": "Create `$prices = [\"pen\" => 3];`. Echo `$prices[\"eraser\"] ?? 0` (missing key returns the default).",
+      "starterCode": "$prices = [\"pen\" => 3];\n// echo \"eraser\" price with default 0\n",
+      "expectedOutput": "0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "??"
+        ],
+        "message": "Use the ?? operator."
+      },
+      "xp": 10,
+      "sortOrder": 20
+    }
+  ]
+}

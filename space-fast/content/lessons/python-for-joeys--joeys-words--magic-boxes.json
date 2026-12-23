@@ -1,0 +1,76 @@
+{
+  "uid": "zr_3e7c6db277ebec6712e0",
+  "moduleId": "zr_38907a376564133cd6c3",
+  "title": "Magic boxes 📦",
+  "slug": "python-for-joeys/joeys-words/magic-boxes",
+  "content": "# 📦 Magic boxes (variables)\n\nA **variable** is a box with a name. You put something in it, then use it later!\n\n```python\nname = \"Joey\"\nprint(name)\n```",
+  "starterCode": "",
+  "coachTip": "Make a box with =, then print the box's name to see inside it. 📦",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Joey in a box",
+      "instructions": "Make a box called `name` holding **Joey**, then print it.\n\n```python\nname = \"Joey\"\nprint(name)\n```\n\n**Python should show:**\n```\nJoey\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Joey",
+      "hint": "name = \"Joey\"  then  print(name)",
+      "codeCheck": {
+        "include": [
+          "name"
+        ],
+        "message": "Use `name` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "How old?",
+      "instructions": "Make a box called `age` holding the number **6**, then print it.\n\n**Python should show:**\n```\n6\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "6",
+      "hint": "age = 6  then  print(age)",
+      "codeCheck": {
+        "include": [
+          "age"
+        ],
+        "message": "Use `age` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A greeting box",
+      "instructions": "Make a box called `word` holding **Hi**, then print it.\n\n**Python should show:**\n```\nHi\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Hi",
+      "hint": "word = \"Hi\"  then  print(word)",
+      "codeCheck": {
+        "include": [
+          "word"
+        ],
+        "message": "Use `word` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Two boxes",
+      "instructions": "Make a box `a` holding **Joey** and a box `b` holding **hops**. Print `a`, then print `b`.\n\n**Python should show:**\n```\nJoey\nhops\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "Joey\nhops",
+      "hint": "Make both boxes, then print(a) and print(b).",
+      "codeCheck": {
+        "include": [
+          "print"
+        ],
+        "message": "Use `print` in your code! 🦘"
+      },
+      "xp": 2,
+      "sortOrder": 4
+    }
+  ]
+}

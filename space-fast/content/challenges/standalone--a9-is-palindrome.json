@@ -1,0 +1,48 @@
+{
+  "uid": "zr_fbaa328b429ccc9b8b2a",
+  "moduleId": null,
+  "title": "Is it a palindrome?",
+  "slug": "standalone/a9-is-palindrome",
+  "description": "Return `True` if `s` reads the same backwards as forwards.\n\n**Examples:**\n- `is_palindrome(\"noon\") → True`\n\n_Implement the function `is_palindrome` in **Python**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "def is_palindrome(s):\n    return False\n",
+  "testCases": [
+    {
+      "args": [
+        "noon"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "racecar"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 38,
+  "sortOrder": 28,
+  "language": "python",
+  "minAge": 9,
+  "functionName": "is_palindrome",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

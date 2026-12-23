@@ -1,0 +1,71 @@
+{
+  "uid": "zr_9ac839c3a1a2a4736eb5",
+  "challengeId": "zr_42dc4cac86ee7179cdc8",
+  "title": "Last matching index",
+  "slug": "standalone/a11-first-index/training",
+  "language": "python",
+  "description": "Return the index of the LAST time `target` appears in `items` (or -1). e.g. `lastIndex([10,20,20], 20)` → `2`.",
+  "intro": "The challenge returns the **first** matching index. Here's the **last** one. 👇",
+  "summary": "**The idea:** scan, remembering the **last** match.\n\n1. Default to −1 (not found).\n2. Update on every match, so it ends on the last one.\n\nReturn on the first match instead to find the first index.",
+  "segments": [
+    {
+      "code": "def lastIndex(items, target):",
+      "explanation": "Defines the function, taking a list and a target.",
+      "visual": {
+        "kind": "function",
+        "name": "lastIndex",
+        "inputs": [
+          {
+            "name": "items",
+            "shape": "[10, 20, 20]",
+            "type": "list"
+          },
+          {
+            "name": "target",
+            "shape": "20",
+            "type": "number"
+          }
+        ],
+        "output": "index or -1"
+      }
+    },
+    {
+      "code": "    found = -1",
+      "explanation": "Default to -1 (not found).",
+      "visual": {
+        "kind": "transform",
+        "from": "found",
+        "to": "-1",
+        "title": "not found yet"
+      }
+    },
+    {
+      "code": "    for i in range(len(items)):\n        if items[i] == target:\n            found = i",
+      "explanation": "Each match updates `found` (so it ends on the last).",
+      "visual": {
+        "kind": "scan",
+        "items": [
+          "10",
+          "20",
+          "20"
+        ],
+        "highlight": [
+          1,
+          2
+        ],
+        "counter": "matches at 1, 2"
+      }
+    },
+    {
+      "code": "    return found",
+      "explanation": "Return the last match (or -1).",
+      "visual": {
+        "kind": "transform",
+        "from": "found",
+        "to": "2",
+        "title": "last index"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

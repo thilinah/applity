@@ -1,0 +1,39 @@
+{
+  "uid": "zr_3fc27f6e985ba9db0ffc",
+  "challengeId": "zr_5ff89146f0b56348424f",
+  "title": "Binary string to int",
+  "slug": "standalone/a15-hex-to-int/training",
+  "language": "python",
+  "description": "Parse a binary string into its integer value. e.g. `binToInt(\"101\")` → `5`.",
+  "intro": "The challenge parses a **hex** string. Here's parsing a **binary** string. 👇",
+  "summary": "**The idea:** parse a string in a given **base**.\n\n1. Read the text as base 2.\n\nUse base 16 to parse hex, base 8 for octal, and so on.",
+  "segments": [
+    {
+      "code": "def binToInt(s):",
+      "explanation": "Defines the function, taking a binary string.",
+      "visual": {
+        "kind": "function",
+        "name": "binToInt",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"101\"",
+            "type": "text"
+          }
+        ],
+        "output": "an integer"
+      }
+    },
+    {
+      "code": "    return int(s, 2)",
+      "explanation": "`int(s, 2)` reads the string as base 2.",
+      "visual": {
+        "kind": "transform",
+        "from": "int(\"101\", 2)",
+        "to": "5",
+        "label": "binary → int"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

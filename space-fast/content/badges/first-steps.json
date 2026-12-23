@@ -1,0 +1,10 @@
+{
+  "uid": "zr_6e1fb28d870b3b125d98",
+  "name": "First Steps",
+  "description": "Complete your first lesson",
+  "icon": "rocket",
+  "criteria": {
+    "type": "lessons_completed",
+    "count": 1
+  }
+}

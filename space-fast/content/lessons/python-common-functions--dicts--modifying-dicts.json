@@ -1,0 +1,140 @@
+{
+  "uid": "zr_545010065ba05169dbf2",
+  "moduleId": "zr_1ebbb2f2453c70b4b992",
+  "title": "Modifying dictionaries",
+  "slug": "python-common-functions/dicts/modifying-dicts",
+  "content": "# Updating a dict\n\nAssign to add or overwrite; a few methods cover the rest.",
+  "starterCode": "",
+  "coachTip": "Assigning a new key inserts it; an existing key overwrites it.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Add a key",
+      "instructions": "Add the key `\"jo\"` with value `5` to `scores`, then print the dict.\n\n**Expected output:**\n```\n{'sam': 1, 'jo': 5}\n```",
+      "starterCode": "scores = {\"sam\": 1}\n# Write your code here\n",
+      "expectedOutput": "{'sam': 1, 'jo': 5}",
+      "hint": "scores[\"jo\"] = 5",
+      "codeCheck": {
+        "include": [
+          "scores["
+        ],
+        "message": "Make sure your code actually uses `scores[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Overwrite a key",
+      "instructions": "Change `scores[\"sam\"]` to `2`, then print the dict.\n\n**Expected output:**\n```\n{'sam': 2}\n```",
+      "starterCode": "scores = {\"sam\": 1}\n# Write your code here\n",
+      "expectedOutput": "{'sam': 2}",
+      "hint": "scores[\"sam\"] = 2",
+      "codeCheck": {
+        "include": [
+          "scores["
+        ],
+        "message": "Make sure your code actually uses `scores[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Merge with update",
+      "instructions": "Merge `{\"b\": 2}` into `base` with `update`, then print it.\n\n**Expected output:**\n```\n{'a': 1, 'b': 2}\n```",
+      "starterCode": "base = {\"a\": 1}\n# Write your code here\n",
+      "expectedOutput": "{'a': 1, 'b': 2}",
+      "hint": "base.update({\"b\": 2})",
+      "codeCheck": {
+        "include": [
+          ".update("
+        ],
+        "message": "Make sure your code actually uses `update` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Remove with pop",
+      "instructions": "Pop the `\"age\"` key from `user` and print the popped value.\n\n**Expected output:**\n```\n36\n```",
+      "starterCode": "user = {\"name\": \"Ada\", \"age\": 36}\n# Write your code here\n",
+      "expectedOutput": "36",
+      "hint": "user.pop(\"age\") removes and returns the value.",
+      "codeCheck": {
+        "include": [
+          ".pop("
+        ],
+        "message": "Make sure your code actually uses `pop` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Delete a key",
+      "instructions": "Delete the `\"y\"` key from `d` with `del`, then print the dict.\n\n**Expected output:**\n```\n{'x': 1}\n```",
+      "starterCode": "d = {\"x\": 1, \"y\": 2}\n# Write your code here\n",
+      "expectedOutput": "{'x': 1}",
+      "hint": "del d[\"y\"]",
+      "codeCheck": {
+        "include": [
+          "del "
+        ],
+        "message": "Make sure your code actually uses `del` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Get-or-insert",
+      "instructions": "Use `setdefault(\"a\", 0)` then add 1 to `counts[\"a\"]`, and print the dict.\n\n**Expected output:**\n```\n{'a': 1}\n```",
+      "starterCode": "counts = {}\n# Write your code here\n",
+      "expectedOutput": "{'a': 1}",
+      "hint": "setdefault inserts the default only if the key is new.",
+      "codeCheck": {
+        "include": [
+          ".setdefault("
+        ],
+        "message": "Make sure your code actually uses `setdefault` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Build in a loop",
+      "instructions": "Build a dict mapping each name in `names` to its length, and print it.\n\n**Expected output:**\n```\n{'Mo': 2, 'Ada': 3}\n```",
+      "starterCode": "names = [\"Mo\", \"Ada\"]\n# Write your code here\n",
+      "expectedOutput": "{'Mo': 2, 'Ada': 3}",
+      "hint": "lengths[name] = len(name)",
+      "codeCheck": {
+        "include": [
+          "len("
+        ],
+        "message": "Make sure your code actually uses `len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Dict comprehension",
+      "instructions": "Build `{n: n*n for n in nums}` and print it.\n\n**Expected output:**\n```\n{1: 1, 2: 4, 3: 9}\n```",
+      "starterCode": "nums = [1, 2, 3]\n# Write your code here\n",
+      "expectedOutput": "{1: 1, 2: 4, 3: 9}",
+      "hint": "{n: n * n for n in nums}",
+      "codeCheck": {
+        "include": [
+          "for "
+        ],
+        "message": "Make sure your code actually uses `for` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

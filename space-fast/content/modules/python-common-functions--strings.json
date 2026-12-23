@@ -1,0 +1,9 @@
+{
+  "uid": "zr_b997ecf08409581957ff",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 1: Strings",
+  "slug": "python-common-functions/strings",
+  "description": "Text is everywhere — names, messages, file paths. Master the everyday string tools.",
+  "quickReference": "# 🔤 Strings — Quick Reference\n\n```python\nlen(s)                 # length\nf\"{name} is {age}\"     # f-string\n\"a\" + \"b\", \"ab\" * 3    # concat / repeat\ns[0], s[-1], s[1:4]    # index / slice\ns.lower() / s.upper() / s.title()\ns.strip(), s.replace(a, b), s.count(x)\nx in s, s.find(x)\ns.split(\",\"), \",\".join(parts)\ns.startswith(p), s.endswith(q)\n```",
+  "sortOrder": 1
+}

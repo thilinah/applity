@@ -1,0 +1,140 @@
+{
+  "uid": "zr_85c4ab01c3a6af7a9275",
+  "moduleId": "zr_99ddb0696f50fac466f8",
+  "title": "Converting and rounding",
+  "slug": "php-common-functions/numbers/converting-numbers",
+  "content": "# Converting numbers\n\nParse strings into numbers and round results.",
+  "starterCode": "",
+  "coachTip": "`round($x, $n)` rounds to n decimal places.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Text to int",
+      "instructions": "Use `intval(\"42\")` and print it doubled.\n\n**Expected output:**\n```\n84\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "84",
+      "hint": "intval(\"42\") is 42.",
+      "codeCheck": {
+        "include": [
+          "intval("
+        ],
+        "message": "Make sure your code actually uses `intval` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Text to float",
+      "instructions": "Print `floatval(\"3.14\")`.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "floatval(\"3.14\")",
+      "codeCheck": {
+        "include": [
+          "floatval("
+        ],
+        "message": "Make sure your code actually uses `floatval` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Round to whole",
+      "instructions": "Print `round(3.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "round(3.7) -> 4",
+      "codeCheck": {
+        "include": [
+          "round("
+        ],
+        "message": "Make sure your code actually uses `round` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Round to 2 decimals",
+      "instructions": "Print `round(3.14159, 2)`.\n\n**Expected output:**\n```\n3.14\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "3.14",
+      "hint": "round(3.14159, 2)",
+      "codeCheck": {
+        "include": [
+          "round("
+        ],
+        "message": "Make sure your code actually uses `round` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Absolute value",
+      "instructions": "Print `abs(-8)`.\n\n**Expected output:**\n```\n8\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "8",
+      "hint": "abs(-8) -> 8",
+      "codeCheck": {
+        "include": [
+          "abs("
+        ],
+        "message": "Make sure your code actually uses `abs` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Truncate via cast",
+      "instructions": "Print `(int) 5.9` — casting to int chops the decimals.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "(int) 5.9 -> 5",
+      "codeCheck": {
+        "include": [
+          "(int)"
+        ],
+        "message": "Make sure your code actually uses `(int)` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Number to string",
+      "instructions": "Print `\"Score: \" . strval($score)`.\n\n**Expected output:**\n```\nScore: 99\n```",
+      "starterCode": "$score = 99;\n// Write your code here\n",
+      "expectedOutput": "Score: 99",
+      "hint": "strval($score) makes the number a string.",
+      "codeCheck": {
+        "include": [
+          "strval("
+        ],
+        "message": "Make sure your code actually uses `strval` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Float remainder",
+      "instructions": "Print `fmod(17.5, 5)`.\n\n**Expected output:**\n```\n2.5\n```",
+      "starterCode": "// Write your code here\n",
+      "expectedOutput": "2.5",
+      "hint": "fmod is % for floats.",
+      "codeCheck": {
+        "include": [
+          "fmod("
+        ],
+        "message": "Make sure your code actually uses `fmod` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

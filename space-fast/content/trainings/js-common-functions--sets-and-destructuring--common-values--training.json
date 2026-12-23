@@ -1,0 +1,65 @@
+{
+  "uid": "zr_01f17b9101fe764b724a",
+  "challengeId": "zr_04b97be8e0e10e55ad61",
+  "title": "In the first list only",
+  "slug": "js-common-functions/sets-and-destructuring/common-values/training",
+  "language": "javascript",
+  "description": "Return the sorted values that appear in `a` but not in `b` (no duplicates). e.g. `onlyInFirst([1,2,3], [2,3,4])` → `[1]`.",
+  "intro": "The challenge finds values in **both** lists. Here's the mirror — values in the **first list only**. 👇",
+  "summary": "**The idea:** **set operations** compare two collections.\n\n1. Treat each list as a set.\n2. Keep the values in the first that are not in the second (a difference).\n3. Sort the result.\n\nThe diagram shows the difference. Use the intersection instead for values in both.",
+  "segments": [
+    {
+      "code": "function onlyInFirst(a, b) {",
+      "explanation": "Defines the function, taking two lists.",
+      "visual": {
+        "kind": "function",
+        "name": "onlyInFirst",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "[1, 2, 3]",
+            "type": "list"
+          },
+          {
+            "name": "b",
+            "shape": "[2, 3, 4]",
+            "type": "list"
+          }
+        ],
+        "output": "sorted list"
+      }
+    },
+    {
+      "code": "  const setB = new Set(b);",
+      "explanation": "Put `b` into a Set for fast 'is it in b?' checks.",
+      "visual": {
+        "kind": "transform",
+        "from": "b",
+        "to": "Set(b)",
+        "title": "for fast lookup"
+      }
+    },
+    {
+      "code": "  const result = [...new Set(a)].filter(x => !setB.has(x));",
+      "explanation": "Keep the distinct values of `a` that are NOT in b.",
+      "visual": {
+        "kind": "transform",
+        "from": "a",
+        "to": "[1]",
+        "label": "drop anything in b",
+        "title": "keep a-only"
+      }
+    },
+    {
+      "code": "  return result.sort((x, y) => x - y);\n}",
+      "explanation": "Sort ascending and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "[1]",
+        "to": "[1]",
+        "title": "sort ascending"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

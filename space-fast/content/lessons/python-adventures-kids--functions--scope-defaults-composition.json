@@ -1,0 +1,369 @@
+{
+  "uid": "zr_49e0a8d073c2c5a59067",
+  "moduleId": "zr_e2f63cfd8ad72b9044ad",
+  "title": "Scope, Defaults & Composition",
+  "slug": "python-adventures-kids/functions/scope-defaults-composition",
+  "content": "# 🧱 Scope, Defaults & Composition — Functions, level 2\n\n## 🏠 Scope — \"where can I see this variable?\"\n\nVariables created **inside** a function live there only. The outside world can't see them. That's called **scope**.\n\n```python\ndef doubler(n):\n    result = n * 2\n    return result\n\nprint(doubler(5))     # 10\nprint(result)         # 💥 NameError: result is not defined\n```\n\nWhy? `result` was born inside the function, so it dies when the function ends. The outside doesn't know about it. Use `return` to ship the value out.\n\n> 🚪 **Mental picture:** each function is a separate room. Variables inside the room aren't visible from outside.\n\n---\n\n## 🪟 Reading from outside\n\nA function **can read** outside variables, but it usually shouldn't — it makes the function less independent.\n\n```python\ngreeting = \"Hello\"\n\ndef shout(name):\n    print(greeting + \", \" + name + \"!\")\n\nshout(\"Sam\")      # Hello, Sam!\n```\n\nThat works, but `shout` now secretly depends on `greeting`. If someone deletes `greeting`, `shout` breaks. Better to pass it in:\n\n```python\ndef shout(greeting, name):\n    print(greeting + \", \" + name + \"!\")\n```\n\nNow `shout` works no matter where it's called.\n\n---\n\n## 🎁 Default values\n\nWhat if a parameter has a value you usually want? Give it a **default**.\n\n```python\ndef greet(name, greeting=\"Hi\"):\n    print(f\"{greeting}, {name}!\")\n\ngreet(\"Sam\")              # Hi, Sam!\ngreet(\"Sam\", \"Hello\")     # Hello, Sam!\ngreet(\"Sam\", \"Howdy\")     # Howdy, Sam!\n```\n\nIf you skip the argument, the default kicks in. If you provide one, it overrides the default.\n\n> 🛡️ **Rule:** put defaults at the **end** of the parameter list. `def f(a, b=10):` works. `def f(a=10, b):` is a SyntaxError.\n\n---\n\n## 🪢 Composition — functions calling functions\n\nThe real power: one function can use another. You build big tools out of small ones.\n\n```python\ndef square(n):\n    return n * n\n\ndef sum_of_squares(a, b):\n    return square(a) + square(b)\n\nprint(sum_of_squares(3, 4))    # 25  (9 + 16)\n```\n\n`sum_of_squares` doesn't repeat the squaring logic — it asks `square` for help. If you later improve `square` (maybe to handle decimals), `sum_of_squares` improves automatically too.\n\n> 🪜 **Lego rule:** small blocks → bigger blocks → whole castles. Programs grow the same way.\n\n---\n\n## 🔄 Pure vs side-effect functions\n\nA **pure** function:\n\n- Takes inputs, returns an output.\n- Doesn't change anything outside itself.\n- Same inputs → same output, every time.\n\nA function with **side effects**:\n\n- Might `print`, modify a global, change a file…\n- Useful but harder to test and trust.\n\n| Pure ✨ | Side-effect 💥 |\n|---|---|\n| `def add(a, b): return a + b` | `def add_and_log(a, b): print(a+b)` |\n| Same answer always | \"Prints to screen\" is a side effect |\n\nAim for **pure** functions when you can — they're easier to reason about.\n\n---\n\n## 📋 What you'll do in this lesson\n\n- 🏠 See how variables stay inside a function.\n- 🎁 Add default values to make functions more flexible.\n- 🪢 Build new functions by composing old ones.\n- 🚀 Final step: build a small \"stats helper\" with two or three small functions that call each other. Solving it unlocks the next lesson!\n",
+  "starterCode": "",
+  "coachTip": "Variables inside a function stay there 🏠 — use `return` to ship them out. Small functions calling smaller functions = clean, Lego-style code.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Compose functions",
+      "instructions": "Define `square(n)` returning n*n and `sum_squares(a, b)` returning square(a)+square(b). Print `sum_squares(3, 4)`.",
+      "starterCode": "# define both, print sum_squares(3, 4)\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Call square inside sum_squares."
+      },
+      "xp": 6,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Default argument",
+      "instructions": "Define `greet(name, greeting=\"Hello\")` returning greeting + \", \" + name. Print `greet(\"Sam\")`.",
+      "starterCode": "# default greeting\n",
+      "expectedOutput": "Hello, Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "="
+        ],
+        "message": "Give greeting a default value."
+      },
+      "xp": 6,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Override the default",
+      "instructions": "Using the same `greet`, print `greet(\"Sam\", \"Hi\")`.",
+      "starterCode": "# call with a custom greeting\n",
+      "expectedOutput": "Hi, Sam",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return"
+        ],
+        "message": "Pass the second argument."
+      },
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Early return",
+      "instructions": "Define `sign(n)` returning \"positive\"/\"negative\"/\"zero\". Print `sign(-5)`.",
+      "starterCode": "# define sign(n) with early returns\n",
+      "expectedOutput": "negative",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "if"
+        ],
+        "message": "Return early for each case."
+      },
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "print vs return",
+      "instructions": "Define `f(x)` that prints x*2 (no return). Store `f(3)` in `result` and print result (it is None).",
+      "starterCode": "# observe print vs return\n",
+      "expectedOutput": "6\nNone",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "result"
+        ],
+        "message": "A function with no return gives None."
+      },
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "is_prime",
+      "instructions": "Define `is_prime(n)` (False if <2, else check divisors). Print `is_prime(7)`.",
+      "starterCode": "# define is_prime, print is_prime(7)\n",
+      "expectedOutput": "True",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "for"
+        ],
+        "message": "Loop through possible divisors."
+      },
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Local variable",
+      "instructions": "Define `add(a, b)` that makes a local `total = a + b` and returns it. Print `add(4, 5)`.",
+      "starterCode": "# use a local variable inside the function\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "total"
+        ],
+        "message": "Create total inside the function."
+      },
+      "xp": 6,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Default count",
+      "instructions": "Define `repeat(word, times=2)` returning word * times. Print `repeat(\"ab\")`.",
+      "starterCode": "# default times=2\n",
+      "expectedOutput": "abab",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "*"
+        ],
+        "message": "Give times a default of 2."
+      },
+      "xp": 6,
+      "sortOrder": 8
+    },
+    {
+      "key": "step-9",
+      "title": "Compose with print",
+      "instructions": "Define `double(n)` returning n*2 and `show(n)` that prints double(n). Call `show(10)`.",
+      "starterCode": "# show() uses double()\n",
+      "expectedOutput": "20",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def"
+        ],
+        "message": "show prints double(n)."
+      },
+      "xp": 6,
+      "sortOrder": 9
+    },
+    {
+      "key": "step-10",
+      "title": "Return a boolean",
+      "instructions": "Define `is_positive(n)` returning n > 0. Print `is_positive(-3)`.",
+      "starterCode": "# define is_positive\n",
+      "expectedOutput": "False",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          ">"
+        ],
+        "message": "Return the comparison."
+      },
+      "xp": 6,
+      "sortOrder": 10
+    },
+    {
+      "key": "step-11",
+      "title": "Chained calls",
+      "instructions": "Define `inc(n)` returning n + 1. Print `inc(inc(5))`.",
+      "starterCode": "# define inc, print inc(inc(5))\n",
+      "expectedOutput": "7",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "+"
+        ],
+        "message": "Call inc on the result of inc."
+      },
+      "xp": 6,
+      "sortOrder": 11
+    },
+    {
+      "key": "step-12",
+      "title": "Default name",
+      "instructions": "Define `welcome(name=\"guest\")` returning \"Welcome \" + name. Print `welcome()`.",
+      "starterCode": "# default name\n",
+      "expectedOutput": "Welcome guest",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "="
+        ],
+        "message": "Give name a default."
+      },
+      "xp": 6,
+      "sortOrder": 12
+    },
+    {
+      "key": "step-13",
+      "title": "Grade helper",
+      "instructions": "Define `grade(score)` returning \"A\" if >=90, \"B\" if >=80, else \"C\". Print `grade(85)`.",
+      "starterCode": "# define grade(score)\n",
+      "expectedOutput": "B",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "if"
+        ],
+        "message": "Return a letter per band."
+      },
+      "xp": 6,
+      "sortOrder": 13
+    },
+    {
+      "key": "step-14",
+      "title": "Use return in math",
+      "instructions": "Define `square(n)` returning n*n. Print `square(3) + square(4)`.",
+      "starterCode": "# define square, print square(3) + square(4)\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "+"
+        ],
+        "message": "Add the two returned values."
+      },
+      "xp": 6,
+      "sortOrder": 14
+    },
+    {
+      "key": "step-15",
+      "title": "Write: max_of_three",
+      "instructions": "Define `max_of_three(a, b, c)` returning the largest (no `max()`). Print `max_of_three(4, 9, 7)`.",
+      "starterCode": "def max_of_three(a, b, c):\n    \n\nprint(max_of_three(4, 9, 7))\n",
+      "expectedOutput": "9",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "if"
+        ],
+        "exclude": [
+          "max("
+        ],
+        "message": "Compare with if statements — no max()."
+      },
+      "xp": 8,
+      "sortOrder": 15
+    },
+    {
+      "key": "step-16",
+      "title": "Write: primes in a list",
+      "instructions": "Define `is_prime(n)`, then print whether each of 2, 9, 17 is prime (three lines).",
+      "starterCode": "# define is_prime, test 2, 9, 17\n",
+      "expectedOutput": "True\nFalse\nTrue",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "for"
+        ],
+        "message": "Loop and call is_prime on each."
+      },
+      "xp": 8,
+      "sortOrder": 16
+    },
+    {
+      "key": "step-17",
+      "title": "Write: greet with default",
+      "instructions": "Define `greet(name, greeting=\"Hello\")` returning greeting + \", \" + name. Print `greet(\"Zoe\")` then `greet(\"Zoe\", \"Hi\")`.",
+      "starterCode": "# default greeting, two calls\n",
+      "expectedOutput": "Hello, Zoe\nHi, Zoe",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "="
+        ],
+        "message": "Use a default and override it."
+      },
+      "xp": 8,
+      "sortOrder": 17
+    },
+    {
+      "key": "step-18",
+      "title": "Write: countdown function",
+      "instructions": "Define `countdown(n)` that prints n, n-1 ... 1 using a loop. Call `countdown(4)`.",
+      "starterCode": "# define countdown(n)\n",
+      "expectedOutput": "4\n3\n2\n1",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "for"
+        ],
+        "message": "Loop with a step of -1."
+      },
+      "xp": 8,
+      "sortOrder": 18
+    },
+    {
+      "key": "step-19",
+      "title": "Write: average function",
+      "instructions": "Define `average(a, b, c)` returning (a+b+c)/3. Print `average(6, 10, 8)`.",
+      "starterCode": "# define average\n",
+      "expectedOutput": "8.0",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "/"
+        ],
+        "message": "Return the sum divided by 3."
+      },
+      "xp": 8,
+      "sortOrder": 19
+    },
+    {
+      "key": "step-20",
+      "title": "Write: grade report",
+      "instructions": "Define `grade(score)` returning A/B/C (>=90 / >=80 / else). Print `grade(95)`, `grade(82)`, `grade(70)` (three lines).",
+      "starterCode": "# define grade, print for 95, 82, 70\n",
+      "expectedOutput": "A\nB\nC",
+      "hint": "",
+      "codeCheck": {
+        "include": [
+          "def",
+          "return",
+          "if"
+        ],
+        "message": "Return a letter, then call it three times."
+      },
+      "xp": 8,
+      "sortOrder": 20
+    }
+  ]
+}

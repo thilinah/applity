@@ -1,0 +1,56 @@
+{
+  "uid": "zr_4052b06ffd0829843462",
+  "moduleId": "zr_2752e52c74be7b7fffc0",
+  "title": "Working with arrays",
+  "slug": "php-data-structures/lists/working-with-lists",
+  "content": "# 🛠️ Arrays are flexible\n\nArrays give you a whole toolbox for managing ordered data:\n\n| Operation | What it does |\n|---|---|\n| `$arr[] = $x;` | add to the end |\n| `array_unshift($arr, $x);` | add to the front |\n| `array_splice($arr, $i, 1);` | remove 1 item at position `i` |\n| `array_pop($arr);` | remove and return the last item |\n| `array_slice($arr, $a, $b - $a);` | a *slice* — gets items `a` through `b-1` |\n\nThink of a Spotify playlist again: `$arr[] = $x` is \"add to bottom,\" `array_unshift` is \"make this the next song,\" `array_splice` is \"delete from playlist.\"\n",
+  "starterCode": "",
+  "coachTip": "Arrays shine for ordered data 🎯. push, unshift, splice, slice — your everyday toolkit.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Insert at the top",
+      "instructions": "Use `array_unshift($playlist, \"New Song\")` to put it at position 0 (the new top track).",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\"];\n// array_unshift \"New Song\", then echo json_encode($playlist)\n",
+      "expectedOutput": "[\"New Song\",\"Espresso\",\"Cruel Summer\",\"Flowers\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Remove a song by name",
+      "instructions": "Find the index with `array_search(\"Flowers\", $playlist)` then `array_splice($playlist, $i, 1)`. Print the result as JSON.",
+      "starterCode": "<?php\n$playlist = [\"Espresso\", \"Cruel Summer\", \"Flowers\", \"As It Was\"];\n// remove \"Flowers\", then echo json_encode($playlist)\n",
+      "expectedOutput": "[\"Espresso\",\"Cruel Summer\",\"As It Was\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Get a slice",
+      "instructions": "Print the middle three songs (indexes 1, 2, 3) using `array_slice($playlist, 1, 3)`.",
+      "starterCode": "<?php\n$playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// echo json_encode(array_slice($playlist, 1, 3))\n",
+      "expectedOutput": "[\"B\",\"C\",\"D\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse the playlist",
+      "instructions": "Use `array_reverse($playlist)` to flip the order, then print as JSON.",
+      "starterCode": "<?php\n$playlist = [\"A\", \"B\", \"C\", \"D\", \"E\"];\n// reverse it, then echo as JSON\n",
+      "expectedOutput": "[\"E\",\"D\",\"C\",\"B\",\"A\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

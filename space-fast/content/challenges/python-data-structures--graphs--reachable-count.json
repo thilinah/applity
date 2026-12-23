@@ -1,0 +1,80 @@
+{
+  "uid": "zr_a1f44ff07303fae7b099",
+  "moduleId": "zr_3de7f133bf714d01ecb9",
+  "title": "Reachable Nodes",
+  "slug": "python-data-structures/graphs/reachable-count",
+  "description": "# Reachable Nodes\n\nA graph is an object mapping each node to a list of neighbours. Use **BFS** from `start` and return how many nodes are reachable (including `start`).\n\n**Examples:**\n- `reachableCount({\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [], \"d\": []}, \"a\")` → `4`\n- `reachableCount({\"a\": [\"b\"], \"b\": [\"a\"]}, \"a\")` → `2`\n- `reachableCount({\"x\": []}, \"x\")` → `1`\n\n_Implement the function `reachableCount` in **Python**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def reachableCount(adj, start):\n    # BFS; return how many nodes are reachable.\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        {
+          "a": [
+            "b",
+            "c"
+          ],
+          "b": [
+            "d"
+          ],
+          "c": [],
+          "d": []
+        },
+        "a"
+      ],
+      "expected": 4,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "a"
+          ]
+        },
+        "a"
+      ],
+      "expected": 2,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        {
+          "x": []
+        },
+        "x"
+      ],
+      "expected": 1,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        {
+          "a": [
+            "b"
+          ],
+          "b": [
+            "c"
+          ],
+          "c": [
+            "a"
+          ],
+          "d": []
+        },
+        "a"
+      ],
+      "expected": 3,
+      "label": "example 4"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "reachableCount",
+  "visibleTestCount": 3,
+  "topic": "graphs"
+}

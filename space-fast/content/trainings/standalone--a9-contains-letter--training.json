@@ -1,0 +1,46 @@
+{
+  "uid": "zr_8e4d61f975fe308acb2b",
+  "challengeId": "zr_0589e2bd2dd5ead3f357",
+  "title": "Starts with a letter?",
+  "slug": "standalone/a9-contains-letter/training",
+  "language": "python",
+  "description": "Return `True` if the string `s` starts with the character `c`. e.g. `startsWith(\"apple\", \"a\")` → `True`.",
+  "intro": "The challenge checks if a char is **anywhere** in the string. Here's checking just the **start**. 👇",
+  "summary": "**The idea:** **index** the first character and compare.\n\n1. Make sure the string is not empty.\n2. Check whether its first character matches.\n\nChecking membership anywhere answers \"does it contain …?\".",
+  "segments": [
+    {
+      "code": "def startsWith(s, c):",
+      "explanation": "Defines the function, taking a string and a character.",
+      "visual": {
+        "kind": "function",
+        "name": "startsWith",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"apple\"",
+            "type": "text"
+          },
+          {
+            "name": "c",
+            "shape": "\"a\"",
+            "type": "text"
+          }
+        ],
+        "output": "True / False"
+      }
+    },
+    {
+      "code": "    return len(s) > 0 and s[0] == c",
+      "explanation": "Non-empty and first character equals `c`.",
+      "visual": {
+        "kind": "compare",
+        "left": "s[0]",
+        "right": "c",
+        "op": "==",
+        "win": "left",
+        "result": "first char matches?"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

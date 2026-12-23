@@ -1,0 +1,56 @@
+{
+  "uid": "zr_1ede70dbe674fe990170",
+  "moduleId": "zr_64feaa46753187216cbc",
+  "title": "The binary tree idea",
+  "slug": "php-data-structures/binary-trees/binary-tree-idea",
+  "content": "# 🏆 Binary trees — exactly two children\n\nA **binary tree** is a tree where every node has at most **two** children, usually called `left` and `right`.\n\nYou see binary trees everywhere:\n\n- 🏆 **Tournament brackets** — each match has 2 earlier matches feeding into it.\n- 🤔 **\"20 Questions\"** — each yes/no answer takes you left or right.\n- 📂 **Decision flowcharts** — every choice has two paths.\n\nWe'll build a tiny binary tree node first, then turn it into something *really* useful: a **Binary Search Tree** in the next lesson.\n",
+  "starterCode": "",
+  "coachTip": "A binary tree gives each node at most 2 children: left and right 🏆. Tournament brackets and 20-Questions are binary trees in disguise!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A BinaryNode class",
+      "instructions": "Each node has a value, a left, and a right (both start as `null`).",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($value) {\n        $this->value = $value;\n    }\n}\n\n$root = new BinaryNode(10);\necho $root->value . \" \";\necho ($root->left === null ? \"null\" : \"?\") . \" \";\necho $root->right === null ? \"null\" : \"?\";\n",
+      "expectedOutput": "10 null null",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add two children",
+      "instructions": "Set `$root->left` and `$root->right` to new nodes.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\n$root = new BinaryNode(10);\n$root->left = new BinaryNode(5);\n$root->right = new BinaryNode(15);\necho $root->left->value . \" \" . $root->right->value;\n",
+      "expectedOutput": "5 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Three-level tree",
+      "instructions": "Build a small tree of 7 nodes and print the root's grandchildren values.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\n$root = new BinaryNode(1);\n$root->left = new BinaryNode(2); $root->right = new BinaryNode(3);\n$root->left->left = new BinaryNode(4); $root->left->right = new BinaryNode(5);\n$root->right->left = new BinaryNode(6); $root->right->right = new BinaryNode(7);\necho $root->left->left->value . \" \" . $root->right->right->value;\n",
+      "expectedOutput": "4 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count nodes recursively",
+      "instructions": "Same recursion pattern as last module — but with `left` and `right` instead of a list.",
+      "starterCode": "<?php\nclass BinaryNode {\n    public $value;\n    public ?BinaryNode $left = null;\n    public ?BinaryNode $right = null;\n    public function __construct($v) { $this->value = $v; }\n}\n\nfunction countNodes(?BinaryNode $node): int {\n    if ($node === null) return 0;\n    return 1 + countNodes($node->left) + countNodes($node->right);\n}\n\n$root = new BinaryNode(1);\n$root->left = new BinaryNode(2); $root->right = new BinaryNode(3);\n$root->left->left = new BinaryNode(4);\necho countNodes($root);\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

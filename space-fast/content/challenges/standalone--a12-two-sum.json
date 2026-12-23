@@ -1,0 +1,89 @@
+{
+  "uid": "zr_a023707dec6e1c472fd4",
+  "moduleId": null,
+  "title": "Two sum",
+  "slug": "standalone/a12-two-sum",
+  "description": "Return the indices `[i, j]` (i < j) of the two numbers in `nums` that add up to `target`. Exactly one such pair exists.\n\n**Examples:**\n- `two_sum([2,7,11,15], 9) → [0, 1]`\n\n_Implement the function `two_sum` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def two_sum(nums, target):\n    return [0, 0]\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          2,
+          7,
+          11,
+          15
+        ],
+        9
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          2,
+          4
+        ],
+        6
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3
+        ],
+        6
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          4,
+          9,
+          7
+        ],
+        8
+      ],
+      "expected": [
+        0,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          -1,
+          0,
+          1
+        ],
+        0
+      ],
+      "expected": [
+        0,
+        2
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 84,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "two_sum",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

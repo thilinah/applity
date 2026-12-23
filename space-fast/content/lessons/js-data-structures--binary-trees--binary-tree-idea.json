@@ -1,0 +1,56 @@
+{
+  "uid": "zr_32206e901134b2d41302",
+  "moduleId": "zr_1df064a8395dbb9fbc27",
+  "title": "The binary tree idea",
+  "slug": "js-data-structures/binary-trees/binary-tree-idea",
+  "content": "# 🏆 Binary trees — exactly two children\n\nA **binary tree** is a tree where every node has at most **two** children, usually called `left` and `right`.\n\nYou see binary trees everywhere:\n\n- 🏆 **Tournament brackets** — each match has 2 earlier matches feeding into it.\n- 🤔 **\"20 Questions\"** — each yes/no answer takes you left or right.\n- 📂 **Decision flowcharts** — every choice has two paths.\n\nWe'll build a tiny binary tree node first, then turn it into something *really* useful: a **Binary Search Tree** in the next lesson.\n",
+  "starterCode": "",
+  "coachTip": "A binary tree gives each node at most 2 children: left and right 🏆. Tournament brackets and 20-Questions are binary trees in disguise!",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A BinaryNode class",
+      "instructions": "Each node has a value, a left, and a right (both start as `null`).",
+      "starterCode": "class BinaryNode {\n  constructor(value) {\n    this.value = value;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nconst root = new BinaryNode(10);\nconsole.log(root.value, root.left, root.right);\n",
+      "expectedOutput": "10 null null",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add two children",
+      "instructions": "Set `root.left` and `root.right` to new nodes.",
+      "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nconst root = new BinaryNode(10);\nroot.left = new BinaryNode(5);\nroot.right = new BinaryNode(15);\nconsole.log(root.left.value, root.right.value);\n",
+      "expectedOutput": "5 15",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Three-level tree",
+      "instructions": "Build a small tree of 7 nodes and print the root's grandchildren values.",
+      "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nconst root = new BinaryNode(1);\nroot.left = new BinaryNode(2); root.right = new BinaryNode(3);\nroot.left.left = new BinaryNode(4); root.left.right = new BinaryNode(5);\nroot.right.left = new BinaryNode(6); root.right.right = new BinaryNode(7);\nconsole.log(root.left.left.value, root.right.right.value);\n",
+      "expectedOutput": "4 7",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Count nodes recursively",
+      "instructions": "Same recursion pattern as last module — but with `left` and `right` instead of an array.",
+      "starterCode": "class BinaryNode {\n  constructor(v) { this.value = v; this.left = null; this.right = null; }\n}\n\nfunction count(node) {\n  if (node === null) return 0;\n  return 1 + count(node.left) + count(node.right);\n}\n\nconst root = new BinaryNode(1);\nroot.left = new BinaryNode(2); root.right = new BinaryNode(3);\nroot.left.left = new BinaryNode(4);\nconsole.log(count(root));\n",
+      "expectedOutput": "4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

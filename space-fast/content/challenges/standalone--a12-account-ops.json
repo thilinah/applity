@@ -1,0 +1,92 @@
+{
+  "uid": "zr_ca3f0dcad0aff2b791d2",
+  "moduleId": null,
+  "title": "Bank account ledger",
+  "slug": "standalone/a12-account-ops",
+  "description": "Process a list of ops on a starting balance of 0. Each op is `[\"deposit\", amount]` or `[\"withdraw\", amount]`. Withdrawals that exceed the balance are IGNORED. Return the final balance.\n\n**Examples:**\n- `process_ops([[\"deposit\",100],[\"withdraw\",30]]) → 70`\n\n_Implement the function `process_ops` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def process_ops(ops):\n    return 0\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            100
+          ],
+          [
+            "withdraw",
+            30
+          ]
+        ]
+      ],
+      "expected": 70
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          [
+            "withdraw",
+            50
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            50
+          ],
+          [
+            "deposit",
+            50
+          ],
+          [
+            "withdraw",
+            200
+          ]
+        ]
+      ],
+      "expected": 100
+    },
+    {
+      "args": [
+        [
+          [
+            "deposit",
+            200
+          ],
+          [
+            "withdraw",
+            50
+          ],
+          [
+            "withdraw",
+            50
+          ],
+          [
+            "withdraw",
+            50
+          ]
+        ]
+      ],
+      "expected": 50
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 71,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "process_ops",
+  "visibleTestCount": 3,
+  "topic": "OOP"
+}

@@ -1,0 +1,56 @@
+{
+  "uid": "zr_8919437799379652721b",
+  "moduleId": "zr_e073de7114c42e08874a",
+  "title": "Build a Stack class",
+  "slug": "php-data-structures/stacks/building-stack-class",
+  "content": "# 🏗️ Wrap it in a class\n\nUsing an array directly works, but real codebases wrap data structures in **classes** so the operations have proper names — `push`, `pop`, `peek`, `isEmpty`.\n\nThis way nobody using your Stack can accidentally do weird array things like `$stack[5]` or `array_unshift($stack, $x)` that break the LIFO rule.\n",
+  "starterCode": "",
+  "coachTip": "Wrap the array in a class 🏗️ so the API is clean: push, pop, peek, isEmpty. No funny business with random indexes.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Empty Stack class",
+      "instructions": "Make a class with an empty `items` array and a method `isEmpty()` that returns whether the stack is empty.",
+      "starterCode": "<?php\nclass Stack {\n    private array $items = [];\n\n    public function isEmpty(): bool {\n        return count($this->items) === 0;\n    }\n}\n\n$s = new Stack();\necho $s->isEmpty() ? \"true\" : \"false\";\n",
+      "expectedOutput": "true",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Add push() and peek()",
+      "instructions": "Add methods to push a value to the top and peek at the top without removing.",
+      "starterCode": "<?php\nclass Stack {\n    private array $items = [];\n    public function isEmpty(): bool { return count($this->items) === 0; }\n    public function push($x): void { $this->items[] = $x; }\n    public function peek() { return end($this->items); }\n}\n\n$s = new Stack();\n$s->push(\"🥞\"); $s->push(\"🧀\");\necho $s->peek();\n",
+      "expectedOutput": "🧀",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Add pop()",
+      "instructions": "Add a `pop()` method that removes and returns the top item.",
+      "starterCode": "<?php\nclass Stack {\n    private array $items = [];\n    public function push($x): void { $this->items[] = $x; }\n    public function peek() { return end($this->items); }\n    public function pop() { return array_pop($this->items); }\n    public function isEmpty(): bool { return count($this->items) === 0; }\n}\n\n$s = new Stack();\n$s->push(1); $s->push(2); $s->push(3);\necho $s->pop() . \"\\n\";\necho $s->pop();\n",
+      "expectedOutput": "3\n2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Use it as an Undo stack",
+      "instructions": "Use the Stack to record edits, then \"undo\" twice.",
+      "starterCode": "<?php\nclass Stack {\n    private array $items = [];\n    public function push($x): void { $this->items[] = $x; }\n    public function pop() { return array_pop($this->items); }\n}\n\n$undo = new Stack();\n$undo->push(\"typed 'hello'\");\n$undo->push(\"typed ' world'\");\n$undo->push(\"typed '!'\");\necho \"Undo: \" . $undo->pop() . \"\\n\";\necho \"Undo: \" . $undo->pop();\n",
+      "expectedOutput": "Undo: typed '!'\nUndo: typed ' world'",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

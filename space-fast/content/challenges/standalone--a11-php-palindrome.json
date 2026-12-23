@@ -1,0 +1,48 @@
+{
+  "uid": "zr_f048fbc4485c6b4c62bc",
+  "moduleId": null,
+  "title": "Palindrome (PHP)",
+  "slug": "standalone/a11-php-palindrome",
+  "description": "Return `true` if `$s` reads the same forwards as backwards.\n\n**Examples:**\n- `isPalindrome(\"noon\") → true`\n\n_Implement the function `isPalindrome` in **PHP**. Return the right value — don't print._",
+  "difficulty": "EASY",
+  "starterCode": "function isPalindrome(string $s): bool {\n    return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        "noon"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "racecar"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": true
+    }
+  ],
+  "maxScore": 42,
+  "sortOrder": 55,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "isPalindrome",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

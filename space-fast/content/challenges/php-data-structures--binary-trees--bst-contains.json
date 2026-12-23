@@ -1,0 +1,79 @@
+{
+  "uid": "zr_c717f1b132ea3fc32340",
+  "moduleId": "zr_64feaa46753187216cbc",
+  "title": "Search a BST",
+  "slug": "php-data-structures/binary-trees/bst-contains",
+  "description": "# Search a BST\n\nAn in-order BST traversal yields a **sorted** list. Given that sorted list `values` and a `target`, use **binary search** to return `true` if the target is present, else `false`.\n\n**Examples:**\n- `bstContains([1, 3, 5, 7, 9], 7)` → `true`\n- `bstContains([1, 3, 5, 7, 9], 4)` → `false`\n- `bstContains([], 5)` → `false`\n\n_Implement the function `bstContains` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "MEDIUM",
+  "starterCode": "function bstContains($values, $target) {\n  // Binary search; return true/false.\n  return false;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        7
+      ],
+      "expected": true,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        4
+      ],
+      "expected": false,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "expected": false,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        2
+      ],
+      "expected": true,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        6
+      ],
+      "expected": true,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 11,
+  "functionName": "bstContains",
+  "visibleTestCount": 3,
+  "topic": "binary-trees"
+}

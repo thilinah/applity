@@ -1,0 +1,9 @@
+{
+  "uid": "zr_1ebbb2f2453c70b4b992",
+  "courseId": "zr_d9efe371b780b9383050",
+  "title": "Module 3: Dictionaries",
+  "slug": "python-common-functions/dicts",
+  "description": "Key-value lookups. Dicts model anything with named fields — a user, a config, a tally.",
+  "quickReference": "# 🗂️ Dictionaries — Quick Reference\n\n```python\nd[key], d.get(key, default), key in d\nd[k] = v, d.update(other), d.pop(k), del d[k]\nd.setdefault(k, 0)\nd.keys(), d.values(), d.items()\nsum(d.values()), {k: expr for ...}\n```",
+  "sortOrder": 3
+}

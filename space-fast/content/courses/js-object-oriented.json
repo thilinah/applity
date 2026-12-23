@@ -1,0 +1,13 @@
+{
+  "uid": "zr_f5e8e94b35c10152dd3b",
+  "title": "JavaScript: Object-Oriented Programming",
+  "slug": "js-object-oriented",
+  "description": "Learn the four pillars of OOP in JavaScript — classes & objects, encapsulation, inheritance, polymorphism — plus composition. Every concept is tied to something you already know: cookie cutters, dogs, bank accounts, cars and engines, media players, schools and classrooms.",
+  "coverImage": null,
+  "language": "javascript",
+  "lockLessons": false,
+  "isPublished": true,
+  "minAge": 12,
+  "sortOrder": 22,
+  "difficulty": "INTERMEDIATE"
+}

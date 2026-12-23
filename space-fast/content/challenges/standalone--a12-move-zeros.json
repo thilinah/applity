@@ -1,0 +1,90 @@
+{
+  "uid": "zr_b9ad274ab661daf07ac5",
+  "moduleId": null,
+  "title": "Move zeros to the end",
+  "slug": "standalone/a12-move-zeros",
+  "description": "Return a list with the same items as `nums` but all zeros moved to the end. Non-zero items keep their relative order.\n\n**Examples:**\n- `move_zeros([0,1,0,3,12]) → [1,3,12,0,0]`\n\n_Implement the function `move_zeros` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def move_zeros(nums):\n    return list(nums)\n",
+  "testCases": [
+    {
+      "args": [
+        [
+          0,
+          1,
+          0,
+          3,
+          12
+        ]
+      ],
+      "expected": [
+        1,
+        3,
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          2,
+          0,
+          3,
+          0
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "maxScore": 76,
+  "sortOrder": 87,
+  "language": "python",
+  "minAge": 12,
+  "functionName": "move_zeros",
+  "visibleTestCount": 3,
+  "topic": "lists"
+}

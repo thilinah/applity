@@ -1,0 +1,53 @@
+{
+  "uid": "zr_b8569234322d8176910b",
+  "moduleId": "zr_99ddb0696f50fac466f8",
+  "title": "Digit Sum",
+  "slug": "php-common-functions/numbers/digit-sum",
+  "description": "# Digit Sum\n\nReturn the sum of the digits of a non-negative number `n`.\n\n**Examples:**\n- `digitSum(123)` → `6`\n- `digitSum(49)` → `13`\n- `digitSum(1000)` → `1`\n\n_Implement the function `digitSum` in **PHP**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function digitSum($n) {\n  // Add up the digits of n.\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        123
+      ],
+      "expected": 6,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        49
+      ],
+      "expected": 13,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "expected": 1,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 7,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        99999
+      ],
+      "expected": 45,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "php",
+  "minAge": 14,
+  "functionName": "digitSum",
+  "visibleTestCount": 3,
+  "topic": "numbers"
+}

@@ -1,0 +1,53 @@
+{
+  "uid": "zr_935a9ad21881298326d0",
+  "moduleId": "zr_6e0ad03ad743cd6bc160",
+  "title": "Factorial",
+  "slug": "js-zero-to-algorithms/reading-code-recursion/factorial",
+  "description": "# Factorial\n\nReturn `n!` (n factorial) using **recursion**. `factorial(0)` is 1.\n\n**Examples:**\n- `factorial(5)` → `120`\n- `factorial(0)` → `1`\n- `factorial(1)` → `1`\n\n_Implement the function `factorial` in **JavaScript**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "function factorial(n) {\n  return 0;\n}\n",
+  "testCases": [
+    {
+      "args": [
+        5
+      ],
+      "expected": 120,
+      "label": "example 1"
+    },
+    {
+      "args": [
+        0
+      ],
+      "expected": 1,
+      "label": "example 2"
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "label": "example 3"
+    },
+    {
+      "args": [
+        6
+      ],
+      "expected": 720,
+      "label": "example 4"
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 6,
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "javascript",
+  "minAge": 10,
+  "functionName": "factorial",
+  "visibleTestCount": 3,
+  "topic": "recursion"
+}

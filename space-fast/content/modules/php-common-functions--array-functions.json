@@ -1,0 +1,9 @@
+{
+  "uid": "zr_8e349e64f60e486641d3",
+  "courseId": "zr_bd966039040950bf8705",
+  "title": "Module 6: Powerful array functions",
+  "slug": "php-common-functions/array-functions",
+  "description": "PHP's array_* functions are a deep toolbox — map, filter, reduce and friends.",
+  "quickReference": "# 🛠️ Array Functions — Quick Reference\n\n```php\narray_map(fn, $a), array_filter($a, fn), array_column($rows, \"k\")\narray_combine($keys, $vals), array_search($x, $a)\narray_reduce($a, fn, init), usort($a, fn), range(1, 5)\narray_reverse($a), array_sum($a), in_array(true, $a, true)\n```",
+  "sortOrder": 6
+}

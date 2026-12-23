@@ -1,0 +1,64 @@
+{
+  "uid": "zr_60c65d83af7cd3aad044",
+  "challengeId": "zr_3e5c67b9143dff0cc9b8",
+  "title": "In the first list only",
+  "slug": "php-common-functions/sets-and-destructuring/common-values/training",
+  "language": "php",
+  "description": "Return the sorted values that appear in `a` but not in `b` (no duplicates). e.g. `onlyInFirst([1,2,3], [2,3,4])` → `[1]`.",
+  "intro": "The challenge finds values in **both** lists. Here's the mirror — values in the **first list only**. 👇",
+  "summary": "**The idea:** **set operations** compare two collections.\n\n1. Treat each list as a set.\n2. Keep the values in the first that are not in the second (a difference).\n3. Sort the result.\n\nThe diagram shows the difference. Use the intersection instead for values in both.",
+  "segments": [
+    {
+      "code": "function onlyInFirst($a, $b) {",
+      "explanation": "Defines the function, taking two lists.",
+      "visual": {
+        "kind": "function",
+        "name": "onlyInFirst",
+        "inputs": [
+          {
+            "name": "a",
+            "shape": "[1, 2, 3]",
+            "type": "list"
+          },
+          {
+            "name": "b",
+            "shape": "[2, 3, 4]",
+            "type": "list"
+          }
+        ],
+        "output": "sorted list"
+      }
+    },
+    {
+      "code": "  $result = array_unique(array_diff($a, $b));",
+      "explanation": "`array_diff` keeps values of `a` not in `b`; `array_unique` drops repeats.",
+      "visual": {
+        "kind": "transform",
+        "from": "array_diff(a, b)",
+        "to": "[1]",
+        "label": "in a, not in b"
+      }
+    },
+    {
+      "code": "  sort($result);",
+      "explanation": "Sort the values.",
+      "visual": {
+        "kind": "transform",
+        "from": "[1]",
+        "to": "[1]",
+        "title": "sort"
+      }
+    },
+    {
+      "code": "  return array_values($result);\n}",
+      "explanation": "Re-index the keys and return.",
+      "visual": {
+        "kind": "transform",
+        "from": "[1]",
+        "to": "[1]",
+        "title": "re-index keys"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

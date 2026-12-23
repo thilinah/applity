@@ -1,0 +1,56 @@
+{
+  "uid": "zr_343a9fcb5347318bd5ef",
+  "moduleId": "zr_fe7007c36dbc92516021",
+  "title": "Move and repeat",
+  "slug": "php-sorting-algorithms/selection-sort/move-and-repeat",
+  "content": "# 🔁 Move and repeat\n\nNow we put it together. Round 1: find the smallest, swap it to position 0. Round 2: find the smallest of what's *left* (from position 1 onwards), swap it to position 1. Round 3: ... and so on.\n\nAfter n rounds the list is sorted!\n",
+  "starterCode": "",
+  "coachTip": "Find the smallest, swap it to the front, then repeat for the rest 🔁. After n rounds, the list is sorted.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Round 1: smallest to position 0",
+      "instructions": "Find smallest, swap with index 0, print.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$smallestPos = 0;\nfor ($i = 1; $i < count($nums); $i++) {\n    if ($nums[$i] < $nums[$smallestPos]) $smallestPos = $i;\n}\n[$nums[0], $nums[$smallestPos]] = [$nums[$smallestPos], $nums[0]];\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 2, 8, 5, 9, 3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Round 2: smallest of rest to position 1",
+      "instructions": "After round 1 the list is `1, 2, 8, 5, 9, 3`. Find smallest from index 1 onwards, swap with index 1.",
+      "starterCode": "$nums = [1, 2, 8, 5, 9, 3];\n$start = 1;\n$smallestPos = $start;\nfor ($i = $start + 1; $i < count($nums); $i++) {\n    if ($nums[$i] < $nums[$smallestPos]) $smallestPos = $i;\n}\n[$nums[$start], $nums[$smallestPos]] = [$nums[$smallestPos], $nums[$start]];\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 2, 8, 5, 9, 3",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Round 3 — see the pattern",
+      "instructions": "Now from index 2. Notice the same code with `$start = 2`.",
+      "starterCode": "$nums = [1, 2, 8, 5, 9, 3];\n$start = 2;\n$smallestPos = $start;\nfor ($i = $start + 1; $i < count($nums); $i++) {\n    if ($nums[$i] < $nums[$smallestPos]) $smallestPos = $i;\n}\n[$nums[$start], $nums[$smallestPos]] = [$nums[$smallestPos], $nums[$start]];\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 2, 3, 5, 9, 8",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Wrap rounds in a loop",
+      "instructions": "The `$start` value goes 0, 1, 2, ... — a `for` loop! Run the whole thing.",
+      "starterCode": "$nums = [5, 2, 8, 1, 9, 3];\n$n = count($nums);\nfor ($start = 0; $start < $n; $start++) {\n    $smallestPos = $start;\n    for ($i = $start + 1; $i < $n; $i++) {\n        if ($nums[$i] < $nums[$smallestPos]) $smallestPos = $i;\n    }\n    [$nums[$start], $nums[$smallestPos]] = [$nums[$smallestPos], $nums[$start]];\n}\necho implode(\", \", $nums);\n",
+      "expectedOutput": "1, 2, 3, 5, 8, 9",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

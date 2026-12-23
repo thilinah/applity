@@ -1,0 +1,62 @@
+{
+  "uid": "zr_98135cb579795a89213e",
+  "challengeId": "zr_ad6d62465438740bd941",
+  "title": "Add up the numerals",
+  "slug": "standalone/a12-roman-to-int/training",
+  "language": "python",
+  "description": "Add up Roman-numeral letter values (`I`=1, `V`=5, …), ignoring the subtraction rule. e.g. `sumLetters(\"XII\")` → `12`.",
+  "intro": "Here's a **similar** problem that uses the same technique. Click any line, and read \"How to approach it\" below.",
+  "summary": "**The idea:** a **lookup map** turns each symbol into a value, then you accumulate.\n\n1. Map each letter to its value.\n2. Add every letter's value to a total.\n3. Return the total.\n\nThe diagram shows the running total. A real Roman numeral **subtracts** when a smaller numeral sits before a larger one (IV = 4) — compare each letter to the next as you go.",
+  "segments": [
+    {
+      "code": "def sumLetters(s):",
+      "explanation": "Defines the function, taking a string.",
+      "visual": {
+        "kind": "function",
+        "name": "sumLetters",
+        "inputs": [
+          {
+            "name": "s",
+            "shape": "\"XII\"",
+            "type": "text"
+          }
+        ],
+        "output": "an integer"
+      }
+    },
+    {
+      "code": "    vals = {\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}",
+      "explanation": "A lookup from symbol → value.",
+      "visual": {
+        "kind": "transform",
+        "from": "lookup",
+        "to": "{I:1, V:5, …}",
+        "title": "symbol → value"
+      }
+    },
+    {
+      "code": "    total = 0\n    for ch in s:\n        total += vals[ch]",
+      "explanation": "Add each letter's value to the total.",
+      "visual": {
+        "kind": "sequence",
+        "items": [
+          "X=10",
+          "I=1",
+          "I=1"
+        ],
+        "label": "add each"
+      }
+    },
+    {
+      "code": "    return total",
+      "explanation": "Return the total.",
+      "visual": {
+        "kind": "transform",
+        "from": "total",
+        "to": "12",
+        "title": "sum"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

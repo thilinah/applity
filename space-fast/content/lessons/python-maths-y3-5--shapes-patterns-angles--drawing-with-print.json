@@ -1,0 +1,56 @@
+{
+  "uid": "zr_b8772cb2bf6b116d6d58",
+  "moduleId": "zr_62a5ebb334a8235b5b9e",
+  "title": "Drawing with print",
+  "slug": "python-maths-y3-5/shapes-patterns-angles/drawing-with-print",
+  "content": "# 🎨 Drawing with print\n\nYou can draw shapes using just `print` and the `*` character. A line of stars is just `*` repeated!\n\n```python\nprint(\"*\" * 5)        # *****\n```\n\nA square is **many lines** of stars — that's a **`for` loop**:\n\n```python\nfor i in range(4):\n    print(\"*\" * 4)\n```\n\nNow you're drawing!\n",
+  "starterCode": "",
+  "coachTip": "Draw with code! 🎨 `\"*\" * 5` makes a line; a loop makes many lines. Squares, rectangles, triangles — all yours.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "A line of 5 stars",
+      "instructions": "Print 5 stars in a row.",
+      "starterCode": "# print \"*\" * 5\n",
+      "expectedOutput": "*****",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "A 4 by 4 square",
+      "instructions": "Loop 4 times, each time printing a line of 4 stars.",
+      "starterCode": "# for i in range(4):\n#     print(\"*\" * 4)\n",
+      "expectedOutput": "****\n****\n****\n****",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "A growing triangle",
+      "instructions": "Each line has one more star than the last: 1, 2, 3, 4, 5.",
+      "starterCode": "# for i in range(1, 6):\n#     print(\"*\" * i)\n",
+      "expectedOutput": "*\n**\n***\n****\n*****",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "A rectangle (6 wide, 3 tall)",
+      "instructions": "Set width and height, then loop.",
+      "starterCode": "w = 6\nh = 3\n# for i in range(h):\n#     print(\"*\" * w)\n",
+      "expectedOutput": "******\n******\n******",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

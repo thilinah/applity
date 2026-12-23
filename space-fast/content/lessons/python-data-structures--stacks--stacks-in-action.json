@@ -1,0 +1,78 @@
+{
+  "uid": "zr_3336348529bdbd9beff6",
+  "moduleId": "zr_98f3bfbbb63d14ba8a1b",
+  "title": "Stacks in action",
+  "slug": "python-data-structures/stacks/stacks-in-action",
+  "content": "# 🎬 Stacks in action\n\nTwo famous things stacks are perfect for:\n\n1. **Reverse a string** — push every letter, then pop them off (LIFO gives you the reverse).\n2. **Check matched brackets** like `((()))` vs `((())` — push every `(`, pop on every `)`. If you ever try to pop empty, or end with stuff left, it's unbalanced.\n\nThe bracket checker is the classic stack interview question. You're going to write it!\n",
+  "starterCode": "",
+  "coachTip": "Famous stack tricks: reverse a string with push/pop 🔁 and check matching brackets 🧩. Once you see them you spot stacks everywhere.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Reverse a string with a stack",
+      "instructions": "Push every letter, then pop them off and join into the reversed string.",
+      "starterCode": "stack = []\nfor ch in \"applity\":\n    stack.append(ch)\n\nreversed_text = \"\"\nwhile stack:\n    reversed_text += stack.pop()\nprint(reversed_text)\n",
+      "expectedOutput": "ytilppa",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Reverse a string with a stack",
+      "instructions": "Push every letter, then pop them off and join into the reversed string.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "stack = []\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "ytilppa",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Are these brackets balanced?",
+      "instructions": "Push every `(`. On every `)`, pop one off. If you try to pop an empty stack or end with stuff left, unbalanced.",
+      "starterCode": "def balanced(s):\n    stack = []\n    for ch in s:\n        if ch == \"(\":\n            stack.append(ch)\n        elif ch == \")\":\n            if not stack:\n                return False\n            stack.pop()\n    return len(stack) == 0\n\nprint(balanced(\"((()))\"))\nprint(balanced(\"(()))\"))\n",
+      "expectedOutput": "True\nFalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Are these brackets balanced?",
+      "instructions": "Push every `(`. On every `)`, pop one off. If you try to pop an empty stack or end with stuff left, unbalanced.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True\nFalse",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Try the bracket checker on tricky inputs",
+      "instructions": "Test it on a few cases.",
+      "starterCode": "def balanced(s):\n    stack = []\n    for ch in s:\n        if ch == \"(\":\n            stack.append(ch)\n        elif ch == \")\":\n            if not stack: return False\n            stack.pop()\n    return len(stack) == 0\n\nprint(balanced(\"()()()\"))\nprint(balanced(\")(\"))\nprint(balanced(\"\"))\n",
+      "expectedOutput": "True\nFalse\nTrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Try the bracket checker on tricky inputs",
+      "instructions": "Test it on a few cases.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "True\nFalse\nTrue",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 6
+    }
+  ]
+}

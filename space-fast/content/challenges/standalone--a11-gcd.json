@@ -1,0 +1,53 @@
+{
+  "uid": "zr_ea45baa7a15a51e1ffec",
+  "moduleId": null,
+  "title": "Greatest common divisor",
+  "slug": "standalone/a11-gcd",
+  "description": "Return the greatest common divisor of `a` and `b` (both positive integers).\n\n**Examples:**\n- `gcd(12, 18) → 6`\n\n_Implement the function `gcd` in **Python**. Return the right value — don't print._",
+  "difficulty": "MEDIUM",
+  "starterCode": "def gcd(a, b):\n    return 1\n",
+  "testCases": [
+    {
+      "args": [
+        12,
+        18
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        7,
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        100,
+        75
+      ],
+      "expected": 25
+    },
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        48,
+        36
+      ],
+      "expected": 12
+    }
+  ],
+  "maxScore": 73,
+  "sortOrder": 47,
+  "language": "python",
+  "minAge": 11,
+  "functionName": "gcd",
+  "visibleTestCount": 3,
+  "topic": "math"
+}

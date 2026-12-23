@@ -1,0 +1,100 @@
+{
+  "uid": "zr_34e06a7a25eb5e28e592",
+  "moduleId": "zr_ce3baf5d67a2fa076c6b",
+  "title": "Divide and conquer",
+  "slug": "python-sorting-algorithms/merge-sort/divide-and-conquer",
+  "content": "# ⚔️ Divide and conquer\n\nBubble, selection, insertion — they all compare next-door items. Merge sort uses a completely different idea: **break the problem in half, sort each half, then merge them back together.**\n\nThis trick is called **divide and conquer** and it's *much* faster on big lists. The first step is just splitting. Sounds easy — and it is!\n",
+  "starterCode": "",
+  "coachTip": "Merge sort splits the list in half, sorts each half, then merges them back ⚔️. Step 1: just split.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Split in half",
+      "instructions": "Use slicing and `//` to find the midpoint. Print left then right on separate lines.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nmid = len(nums) // 2\nleft = nums[:mid]\nright = nums[mid:]\nprint(left)\nprint(right)\n",
+      "expectedOutput": "[5, 2, 8]\n[1, 9, 3]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Split in half",
+      "instructions": "Use slicing and `//` to find the midpoint. Print left then right on separate lines.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3]\nmid = len(nums) // 2\nleft = nums[:mid]\nright = nums[mid:]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[5, 2, 8]\n[1, 9, 3]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Split an odd-length list",
+      "instructions": "What happens with 7 items? `//` rounds down, so right is one bigger.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3, 7]\nmid = len(nums) // 2\nprint(nums[:mid])\nprint(nums[mid:])\n",
+      "expectedOutput": "[5, 2, 8]\n[1, 9, 3, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Split an odd-length list",
+      "instructions": "What happens with 7 items? `//` rounds down, so right is one bigger.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1, 9, 3, 7]\nmid = len(nums) // 2\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[5, 2, 8]\n[1, 9, 3, 7]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Split again — and again",
+      "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.",
+      "starterCode": "nums = [5, 2, 8, 1]\nmid = len(nums) // 2\nleft, right = nums[:mid], nums[mid:]\nprint(left[:1], left[1:], right[:1], right[1:])\n",
+      "expectedOutput": "[5] [2] [8] [1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Split again — and again",
+      "instructions": "Split each half in half. After 2 levels we have 4 tiny pieces.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "nums = [5, 2, 8, 1]\nmid = len(nums) // 2\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[5] [2] [8] [1]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "When can we stop splitting?",
+      "instructions": "A list of length 1 is *already sorted*! That's where the splitting stops. Print which lists in `[[5], [2], [8], [1]]` are already sorted.",
+      "starterCode": "pieces = [[5], [2], [8], [1]]\nfor p in pieces:\n    print(p, \"sorted?\", len(p) <= 1)\n",
+      "expectedOutput": "[5] sorted? True\n[2] sorted? True\n[8] sorted? True\n[1] sorted? True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: When can we stop splitting?",
+      "instructions": "A list of length 1 is *already sorted*! That's where the splitting stops. Print which lists in `[[5], [2], [8], [1]]` are already sorted.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "pieces = [[5], [2], [8], [1]]\n# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "[5] sorted? True\n[2] sorted? True\n[8] sorted? True\n[1] sorted? True",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

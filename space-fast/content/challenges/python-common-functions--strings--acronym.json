@@ -1,0 +1,53 @@
+{
+  "uid": "zr_1aac1b9c10cae9152e4b",
+  "moduleId": "zr_b997ecf08409581957ff",
+  "title": "Make an Acronym",
+  "slug": "python-common-functions/strings/acronym",
+  "description": "# Make an Acronym\n\nReturn the **acronym** of a phrase: the uppercase first letter of each word, joined together.\n\n**Examples:**\n- `acronym(\"hyper text markup language\")` → `\"HTML\"`\n- `acronym(\"portable document format\")` → `\"PDF\"`\n- `acronym(\"self contained underwater breathing apparatus\")` → `\"SCUBA\"`\n\n_Implement the function `acronym` in **Python**. Return the right value — don't print it._",
+  "difficulty": "EASY",
+  "starterCode": "def acronym(s):\n    # Return the uppercase first letter of each word, joined.\n    return \"\"\n",
+  "testCases": [
+    {
+      "args": [
+        "hyper text markup language"
+      ],
+      "expected": "HTML",
+      "label": "example 1"
+    },
+    {
+      "args": [
+        "portable document format"
+      ],
+      "expected": "PDF",
+      "label": "example 2"
+    },
+    {
+      "args": [
+        "self contained underwater breathing apparatus"
+      ],
+      "expected": "SCUBA",
+      "label": "example 3"
+    },
+    {
+      "args": [
+        "a b c d"
+      ],
+      "expected": "ABCD",
+      "label": "example 4"
+    },
+    {
+      "args": [
+        "solo"
+      ],
+      "expected": "S",
+      "label": "example 5"
+    }
+  ],
+  "maxScore": 100,
+  "sortOrder": 1,
+  "language": "python",
+  "minAge": 14,
+  "functionName": "acronym",
+  "visibleTestCount": 3,
+  "topic": "strings"
+}

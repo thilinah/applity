@@ -1,0 +1,140 @@
+{
+  "uid": "zr_f4a63309fe71bff9bafd",
+  "moduleId": "zr_b997ecf08409581957ff",
+  "title": "Building and measuring strings",
+  "slug": "python-common-functions/strings/building-strings",
+  "content": "# Strings\n\nBuild strings, measure them, and pull pieces out by position.",
+  "starterCode": "",
+  "coachTip": "Indexes start at 0; `s[-1]` is the last character.",
+  "sortOrder": 1,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Length of a string",
+      "instructions": "Print the number of characters in `name`.\n\n**Expected output:**\n```\n12\n```",
+      "starterCode": "name = \"Ada Lovelace\"\n# Write your code here\n",
+      "expectedOutput": "12",
+      "hint": "len(name) counts every character, spaces included.",
+      "codeCheck": {
+        "include": [
+          "len"
+        ],
+        "message": "Make sure your code actually uses `len` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Build a sentence with an f-string",
+      "instructions": "Use an f-string to print `sam scored 42 points` using the variables.\n\n**Expected output:**\n```\nsam scored 42 points\n```",
+      "starterCode": "user = \"sam\"\nscore = 42\n# Write your code here\n",
+      "expectedOutput": "sam scored 42 points",
+      "hint": "f\"{user} scored {score} points\"",
+      "codeCheck": {
+        "include": [
+          "f\""
+        ],
+        "message": "Make sure your code actually uses `f\"` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Join strings with +",
+      "instructions": "Concatenate `first` and `last` with a space between them.\n\n**Expected output:**\n```\nGrace Hopper\n```",
+      "starterCode": "first = \"Grace\"\nlast = \"Hopper\"\n# Write your code here\n",
+      "expectedOutput": "Grace Hopper",
+      "hint": "Use + to glue strings: first + \" \" + last.",
+      "codeCheck": {
+        "include": [
+          "+"
+        ],
+        "message": "Make sure your code actually uses `+` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Repeat a string with *",
+      "instructions": "Print `\"ab\"` repeated 5 times.\n\n**Expected output:**\n```\nababababab\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "ababababab",
+      "hint": "\"ab\" * 5",
+      "codeCheck": {
+        "include": [
+          "*"
+        ],
+        "message": "Make sure your code actually uses `*` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "First character",
+      "instructions": "Print the first character of `word`.\n\n**Expected output:**\n```\nP\n```",
+      "starterCode": "word = \"Python\"\n# Write your code here\n",
+      "expectedOutput": "P",
+      "hint": "word[0] is the first character.",
+      "codeCheck": {
+        "include": [
+          "word["
+        ],
+        "message": "Make sure your code actually uses `word[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Last character",
+      "instructions": "Print the last character of `word` using a negative index.\n\n**Expected output:**\n```\nn\n```",
+      "starterCode": "word = \"Python\"\n# Write your code here\n",
+      "expectedOutput": "n",
+      "hint": "word[-1] reads from the end.",
+      "codeCheck": {
+        "include": [
+          "[-1]"
+        ],
+        "message": "Make sure your code actually uses `[-1]` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Slice a substring",
+      "instructions": "Print characters 0 up to (not including) 4 of `code` — the year.\n\n**Expected output:**\n```\n2026\n```",
+      "starterCode": "code = \"2026-05-31\"\n# Write your code here\n",
+      "expectedOutput": "2026",
+      "hint": "code[0:4] takes characters 0,1,2,3.",
+      "codeCheck": {
+        "include": [
+          "code["
+        ],
+        "message": "Make sure your code actually uses `code[` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Number into a string",
+      "instructions": "Use `str()` to turn `n` into text and concatenate it after `\"Level \"`.\n\n**Expected output:**\n```\nLevel 7\n```",
+      "starterCode": "n = 7\n# Write your code here\n",
+      "expectedOutput": "Level 7",
+      "hint": "You cannot add a number to a string — convert with str(n) first.",
+      "codeCheck": {
+        "include": [
+          "str("
+        ],
+        "message": "Make sure your code actually uses `str` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

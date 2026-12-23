@@ -1,0 +1,56 @@
+{
+  "uid": "zr_6fc5172e7546ac6e3b29",
+  "moduleId": "zr_174bcffd66a9063fb9e2",
+  "title": "JavaScript's sort tools",
+  "slug": "js-sorting-algorithms/why-sort/python-sort-tools",
+  "content": "# 🪄 JavaScript's sort tools\n\nJS gives you a few ways to sort, plus tricks to sort by anything you like.\n\n| Tool | What it does |\n|---|---|\n| `arr.sort(cmp)` | sorts in place (changes the original) and returns it |\n| `[...arr].sort(cmp)` | spread first to keep the original untouched |\n| `arr.sort((a, b) => f(a) - f(b))` | sort by anything — length, age, etc |\n\nUse `.sort()` when you're done with the original. Spread (`[...arr]`) when you want to keep both.\n\n⚠️ Without a compare function, JS sorts as strings — `[10, 2, 1].sort()` gives `[1, 10, 2]`! Always pass `(a, b) => a - b` for numbers.\n",
+  "starterCode": "",
+  "coachTip": "Two flavours of sort 🧊: `.sort()` changes the array, `[...arr].sort()` gives you a copy. Pass a compare function to sort by *anything* you like.",
+  "sortOrder": 2,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Spread to keep the original",
+      "instructions": "Print the original first, then the sorted copy. Notice the original doesn't change.",
+      "starterCode": "const nums = [5, 2, 8, 1, 9, 3];\nconst sortedNums = [...nums].sort((a, b) => a - b);\n// print nums on one line, sortedNums on the next (use JSON.stringify)\n",
+      "expectedOutput": "[5,2,8,1,9,3]\n[1,2,3,5,8,9]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Sort by length",
+      "instructions": "Pass `(a, b) => a.length - b.length` to sort the words by length instead of alphabetically.",
+      "starterCode": "const words = [\"sun\", \"octopus\", \"cat\", \"tomato\"];\n// sort by length, then print as JSON.stringify\n",
+      "expectedOutput": "[\"sun\",\"cat\",\"tomato\",\"octopus\"]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Sort pairs by the second item",
+      "instructions": "Each item is a `[name, age]` pair. Sort by age (the index-1 item).",
+      "starterCode": "const people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// sort by p[1], then print as JSON.stringify\n// Tip: (a, b) => a[1] - b[1]\n",
+      "expectedOutput": "[[\"Lila\",9],[\"Sam\",12],[\"Theo\",15]]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Reverse-sort the same pairs",
+      "instructions": "Same compare trick, but flip it to `b[1] - a[1]` for oldest first.",
+      "starterCode": "const people = [[\"Sam\", 12], [\"Lila\", 9], [\"Theo\", 15]];\n// sort by age, oldest first, then print as JSON.stringify\n",
+      "expectedOutput": "[[\"Theo\",15],[\"Sam\",12],[\"Lila\",9]]",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 4
+    }
+  ]
+}

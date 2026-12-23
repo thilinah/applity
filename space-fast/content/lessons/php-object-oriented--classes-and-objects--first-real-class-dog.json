@@ -1,0 +1,100 @@
+{
+  "uid": "zr_97a968ae986175ff31e7",
+  "moduleId": "zr_7beb3966504f80c7651a",
+  "title": "A first real class — Dog",
+  "slug": "php-object-oriented/classes-and-objects/first-real-class-dog",
+  "content": "# 🐕 First real class: Dog\n\nLet's leave the cookies behind and build something more interesting: a `Dog` class. Every dog has a **name** and an **age**. Different dogs are different objects with the same properties.\n\nThis is the shape of *every* class you'll write for the rest of your life: a `__construct` that sets up properties, plus useful things you can do with them (those come next module).\n",
+  "starterCode": "",
+  "coachTip": "Time for a real class 🐕! A Dog has a name and an age — those are its properties. Each dog you make is a separate object.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Define the Dog class",
+      "instructions": "Use constructor promotion for `$name` and `$age`.",
+      "starterCode": "class Dog {\n    public function __construct(\n        public string $name,\n        public int $age\n    ) {}\n}\n\n$rex = new Dog(\"Rex\", 4);\necho $rex->name, \" is \", $rex->age;\n",
+      "expectedOutput": "Rex is 4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: Define the Dog class",
+      "instructions": "Use constructor promotion for `$name` and `$age`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex is 4",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Two different dogs",
+      "instructions": "Make Rex (4) and Bella (2). Print each on its own line.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name, public int $age) {}\n}\n\n$rex = new Dog(\"Rex\", 4);\n$bella = new Dog(\"Bella\", 2);\necho $rex->name, \" \", $rex->age, \"\\n\";\necho $bella->name, \" \", $bella->age;\n",
+      "expectedOutput": "Rex 4\nBella 2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Two different dogs",
+      "instructions": "Make Rex (4) and Bella (2). Print each on its own line.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex 4\nBella 2",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Loop through an array of dogs",
+      "instructions": "Build a kennel array with 3 dogs and print each name.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name, public int $age) {}\n}\n\n$kennel = [new Dog(\"Rex\", 4), new Dog(\"Bella\", 2), new Dog(\"Milo\", 7)];\nforeach ($kennel as $d) {\n    echo $d->name, \"\\n\";\n}\n",
+      "expectedOutput": "Rex\nBella\nMilo\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Loop through an array of dogs",
+      "instructions": "Build a kennel array with 3 dogs and print each name.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex\nBella\nMilo\n",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Use the property in a calculation",
+      "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.",
+      "starterCode": "class Dog {\n    public function __construct(public string $name, public int $age) {}\n}\n\n$rex = new Dog(\"Rex\", 4);\necho $rex->name, \" is \", $rex->age * 7, \" in dog years\";\n",
+      "expectedOutput": "Rex is 28 in dog years",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Use the property in a calculation",
+      "instructions": "Dog years ≈ human years × 7. Print Rex's age in dog years.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "// 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Rex is 28 in dog years",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}

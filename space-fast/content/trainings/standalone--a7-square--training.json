@@ -1,0 +1,39 @@
+{
+  "uid": "zr_8a0762d56cc3f4b1cc40",
+  "challengeId": "zr_2fe98b11ca4068713c8f",
+  "title": "Cube a number",
+  "slug": "standalone/a7-square/training",
+  "language": "python",
+  "description": "Return `n` cubed (`n × n × n`). e.g. `cube(3)` → `27`.",
+  "intro": "The challenge **squares** (n×n). Here's the **cube** (n×n×n). 👇",
+  "summary": "**The idea:** multiply a number by itself a few times.\n\n1. Return n × n × n.\n\nOne fewer multiply gives the square.",
+  "segments": [
+    {
+      "code": "def cube(n):",
+      "explanation": "Defines `cube`, taking one number.",
+      "visual": {
+        "kind": "function",
+        "name": "cube",
+        "inputs": [
+          {
+            "name": "n",
+            "shape": "3",
+            "type": "number"
+          }
+        ],
+        "output": "n × n × n"
+      }
+    },
+    {
+      "code": "    return n * n * n",
+      "explanation": "Multiply n by itself three times.",
+      "visual": {
+        "kind": "transform",
+        "from": "n × n × n",
+        "to": "27",
+        "label": "cube"
+      }
+    }
+  ],
+  "sortOrder": 1
+}

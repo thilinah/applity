@@ -1,0 +1,140 @@
+{
+  "uid": "zr_056d010fa781bc069b41",
+  "moduleId": "zr_d83897843407fbc27d2f",
+  "title": "Built-ins and the math module",
+  "slug": "python-common-functions/numbers/math-builtins",
+  "content": "# Number tools\n\nThese summarise collections of numbers or unlock advanced maths.",
+  "starterCode": "",
+  "coachTip": "You must `import math` before using `math.sqrt`, `math.pi`, etc.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "Smallest",
+      "instructions": "Print the smallest number in `nums`.\n\n**Expected output:**\n```\n9\n```",
+      "starterCode": "nums = [14, 9, 21, 17]\n# Write your code here\n",
+      "expectedOutput": "9",
+      "hint": "min(nums)",
+      "codeCheck": {
+        "include": [
+          "min("
+        ],
+        "message": "Make sure your code actually uses `min` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "Largest",
+      "instructions": "Print the largest number in `nums`.\n\n**Expected output:**\n```\n21\n```",
+      "starterCode": "nums = [14, 9, 21, 17]\n# Write your code here\n",
+      "expectedOutput": "21",
+      "hint": "max(nums)",
+      "codeCheck": {
+        "include": [
+          "max("
+        ],
+        "message": "Make sure your code actually uses `max` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Total",
+      "instructions": "Print the sum of `nums`.\n\n**Expected output:**\n```\n61\n```",
+      "starterCode": "nums = [14, 9, 21, 17]\n# Write your code here\n",
+      "expectedOutput": "61",
+      "hint": "sum(nums)",
+      "codeCheck": {
+        "include": [
+          "sum("
+        ],
+        "message": "Make sure your code actually uses `sum` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "Power with pow",
+      "instructions": "Print `pow(2, 8)`.\n\n**Expected output:**\n```\n256\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "256",
+      "hint": "pow(2, 8) is 2 ** 8.",
+      "codeCheck": {
+        "include": [
+          "pow("
+        ],
+        "message": "Make sure your code actually uses `pow` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Square root",
+      "instructions": "Import math and print the square root of 144.\n\n**Expected output:**\n```\n12.0\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "12.0",
+      "hint": "Remember import math at the top.",
+      "codeCheck": {
+        "include": [
+          "math.sqrt"
+        ],
+        "message": "Make sure your code actually uses `math.sqrt` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "Round down",
+      "instructions": "Import math and print `math.floor(4.7)`.\n\n**Expected output:**\n```\n4\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "4",
+      "hint": "floor always rounds down.",
+      "codeCheck": {
+        "include": [
+          "math.floor"
+        ],
+        "message": "Make sure your code actually uses `math.floor` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Round up",
+      "instructions": "Import math and print `math.ceil(4.1)`.\n\n**Expected output:**\n```\n5\n```",
+      "starterCode": "# Write your code here\n",
+      "expectedOutput": "5",
+      "hint": "ceil always rounds up.",
+      "codeCheck": {
+        "include": [
+          "math.ceil"
+        ],
+        "message": "Make sure your code actually uses `math.ceil` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "Circle area",
+      "instructions": "Import math and print the area of a circle with radius `r`, rounded to 2 decimals.\n\n**Expected output:**\n```\n12.57\n```",
+      "starterCode": "r = 2\n# Write your code here\n",
+      "expectedOutput": "12.57",
+      "hint": "area = math.pi * r ** 2",
+      "codeCheck": {
+        "include": [
+          "math.pi"
+        ],
+        "message": "Make sure your code actually uses `math.pi` — don't just print the answer."
+      },
+      "xp": 2,
+      "sortOrder": 8
+    }
+  ]
+}

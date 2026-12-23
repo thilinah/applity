@@ -1,0 +1,100 @@
+{
+  "uid": "zr_185c284f29def3ea30ef",
+  "moduleId": "zr_c6102f3043a7edbece4c",
+  "title": "Putting it all together — Temperature",
+  "slug": "python-object-oriented/encapsulation/temperature-class",
+  "content": "# 🌡️ Temperature class — encapsulation in action\n\nA Temperature should never go below absolute zero (-273.15 °C). Also, the user might want to read or set it in Celsius **or** Fahrenheit — but we only store ONE value internally to keep things consistent.\n\nThis is *the* classic encapsulation example:\n\n- Store `_celsius` privately.\n- Property `celsius` reads/writes with validation.\n- Property `fahrenheit` is *computed* from `_celsius`.\n\nSet in Fahrenheit, read in Celsius — magic!\n",
+  "starterCode": "",
+  "coachTip": "Encapsulation in action 🌡️: keep ONE value internally, expose Celsius AND Fahrenheit as properties. No way to set a temperature below absolute zero.",
+  "sortOrder": 3,
+  "steps": [
+    {
+      "key": "step-1",
+      "title": "The Temperature shell",
+      "instructions": "Store `_celsius` internally; expose it via a property.",
+      "starterCode": "class Temperature:\n    def __init__(self, c):\n        self._celsius = c\n\n    @property\n    def celsius(self):\n        return self._celsius\n\nt = Temperature(25)\nprint(t.celsius)\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 1
+    },
+    {
+      "key": "step-2",
+      "title": "🎯 Your turn: The Temperature shell",
+      "instructions": "Store `_celsius` internally; expose it via a property.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "25",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 2,
+      "sortOrder": 2
+    },
+    {
+      "key": "step-3",
+      "title": "Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).",
+      "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n\n    @celsius.setter\n    def celsius(self, value):\n        if value < -273.15:\n            print(\"Below absolute zero — rejected\")\n            return\n        self._celsius = value\n\nt = Temperature(25)\nt.celsius = 100\nt.celsius = -500   # rejected\nprint(t.celsius)\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 3
+    },
+    {
+      "key": "step-4",
+      "title": "🎯 Your turn: Validate the setter",
+      "instructions": "Setter rejects anything below -273.15 (absolute zero).\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "Below absolute zero — rejected\n100",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 4,
+      "sortOrder": 4
+    },
+    {
+      "key": "step-5",
+      "title": "Computed Fahrenheit",
+      "instructions": "Property `fahrenheit` derives from `_celsius`.",
+      "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32\n\nt = Temperature(100)\nprint(t.fahrenheit)\n",
+      "expectedOutput": "212.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 5
+    },
+    {
+      "key": "step-6",
+      "title": "🎯 Your turn: Computed Fahrenheit",
+      "instructions": "Property `fahrenheit` derives from `_celsius`.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "212.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 6,
+      "sortOrder": 6
+    },
+    {
+      "key": "step-7",
+      "title": "Set via Fahrenheit, read via Celsius",
+      "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.",
+      "starterCode": "class Temperature:\n    def __init__(self, c): self._celsius = c\n\n    @property\n    def celsius(self): return self._celsius\n    @celsius.setter\n    def celsius(self, v):\n        if v < -273.15: return\n        self._celsius = v\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32\n    @fahrenheit.setter\n    def fahrenheit(self, f):\n        self.celsius = (f - 32) * 5 / 9\n\nt = Temperature(0)\nt.fahrenheit = 212\nprint(t.celsius)\n",
+      "expectedOutput": "100.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 7
+    },
+    {
+      "key": "step-8",
+      "title": "🎯 Your turn: Set via Fahrenheit, read via Celsius",
+      "instructions": "Add a setter for `fahrenheit` that converts to °C and stores it.\n\n**Your turn!** Write the code yourself this time. If you get stuck, scroll back to the previous step for the worked example.",
+      "starterCode": "# 🎯 Write the code yourself! Look back at the previous step if you get stuck.\n",
+      "expectedOutput": "100.0",
+      "hint": "",
+      "codeCheck": null,
+      "xp": 10,
+      "sortOrder": 8
+    }
+  ]
+}
