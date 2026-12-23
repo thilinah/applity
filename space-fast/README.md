@@ -4,6 +4,23 @@ The Applity course platform as a Spacefast full-stack app. It replaces the
 WordPress plugin (`wp/applity`) and theme (`wp/applity-theme`): Spacefast does
 not run uploaded PHP, so the backend is TypeScript under `sp/`.
 
+## Deploy your own
+
+You need Node 22.19 or newer and a [Spacefast](https://spacefast.com) account.
+
+```bash
+npm install && npm --prefix frontend install
+npx spacefast login     # opens the browser to sign in
+npm run deploy          # builds everything and publishes
+```
+
+The first deploy creates a new Space in your account and prints its live URL.
+Later deploys update that Space: the link is kept in `.spacefast/`, which is
+not committed. Add `-- --team <team>` to publish into a specific team.
+
+A new Space is private. Open it with `npx spacefast open`, and change who can
+see it in the Space's Share settings.
+
 ## Layout
 
 | Path | What it holds |

@@ -1,6 +1,60 @@
-# Applity — WordPress Port
+# Applity
 
-A WordPress theme + plugin that runs the Applity learn-to-code app inside WordPress, powered by `@wordpress/env` (Docker). The React SPA from `../client` lives inside the theme; the Express backend from `../server` is reimplemented as a WP plugin (CPTs, custom tables, REST API).
+Applity is an open-source learn-to-code platform for kids and beginners. Students type real Python, JavaScript and PHP in the browser, work through step-by-step lessons, solve challenges, follow guided walkthroughs and earn XP. Teachers invite a class and follow its progress.
+
+It ships with 17 courses, 331 lessons, 219 challenges and 219 guided trainings.
+
+## Run it on Spacefast (recommended)
+
+[Spacefast](https://spacefast.com) is the quickest way to get your own Applity online. One command publishes the app with its database, sign-in and all course content. There is no server, Docker or database to set up.
+
+**You need:** Node 22.19 or newer, and a Spacefast account. [Create one at spacefast.com](https://spacefast.com).
+
+```bash
+git clone https://github.com/thilinah/applity.git
+cd applity/space-fast
+
+npm install                    # Spacefast CLI and compiler
+npm --prefix frontend install  # the React app's dependencies
+
+npx spacefast login            # opens the browser to sign in
+npm run deploy                 # builds everything and publishes
+```
+
+The first `npm run deploy` creates a new Space in your account and prints its live URL. Later runs update the same Space. To publish into a specific team, run `npm run deploy -- --team <team>`.
+
+Then:
+
+1. **Open it.** Run `npx spacefast open`, or visit the live URL while signed in to Spacefast.
+2. **Sign in to the app** with the **Sign in to start coding** button. Accounts are Sign in with Spacefast, so there are no passwords to manage.
+3. **Invite learners.** A new Space is private to you and your team. Change who can open it in the Space's Share settings on Spacefast.
+
+Courses are already there: the first request after a publish imports every course, lesson, challenge and training from `space-fast/content/`.
+
+### Make it yours
+
+| To change | Edit | Then run (in `space-fast/`) |
+| --- | --- | --- |
+| Courses, lessons, challenges | `seeds/` | `npm run deploy` |
+| The app's screens | `frontend/src/` | `npm run deploy` |
+| Tables or server logic | `sp/schema.ts`, `sp/api/` | `npm run check`, then `npm run deploy` |
+
+To try changes before publishing, `npm run dev` starts a local copy and prints its address.
+
+[`space-fast/README.md`](space-fast/README.md) covers the project layout, how migrations and seed data work, and every server operation. For the platform itself, see the [Spacefast docs](https://spacefast.com/docs/).
+
+### Why Spacefast
+
+- **One command to go live.** The database tables, migrations and seed data are created from the project on publish.
+- **Sign-in is built in.** Students and teachers use Sign in with Spacefast.
+- **Private by default.** You decide when to share your Space and with whom.
+- **Managed hosting.** Nothing to patch or keep running.
+
+---
+
+# Run it on WordPress (self-hosted)
+
+Applity also runs as a WordPress theme + plugin, powered by `@wordpress/env` (Docker). Choose this if you want to host it yourself. The React app lives inside the theme, and the backend is a WordPress plugin (custom post types, custom tables, REST API). This version keeps username and password accounts and server-side Rust, which the Spacefast version does not have.
 
 ```
 package.json              ← root: proxies every command into wp/ and wp/applity-theme/
