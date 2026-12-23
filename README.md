@@ -4,9 +4,11 @@ Applity is an open-source learn-to-code platform for kids and beginners. Student
 
 It ships with 17 courses, 331 lessons, 219 challenges and 219 guided trainings.
 
+**Live demo: [applity.com](https://applity.com)**, hosted on [Spacefast](https://spacefast.com).
+
 ## Run it on Spacefast (recommended)
 
-[Spacefast](https://spacefast.com) is the quickest way to get your own Applity online. One command publishes the app with its database, sign-in and all course content. There is no server, Docker or database to set up.
+[Spacefast](https://spacefast.com) is the quickest way to get your own Applity online, and it is what runs the demo at [applity.com](https://applity.com). One command publishes the app with its database, sign-in and all course content. There is no server, Docker or database to set up.
 
 **You need:** Node 22.19 or newer, and a Spacefast account. [Create one at spacefast.com](https://spacefast.com).
 

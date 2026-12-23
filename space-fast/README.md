@@ -4,6 +4,8 @@ The Applity course platform as a Spacefast full-stack app. It replaces the
 WordPress plugin (`wp/applity`) and theme (`wp/applity-theme`): Spacefast does
 not run uploaded PHP, so the backend is TypeScript under `sp/`.
 
+The demo at [applity.com](https://applity.com) runs this app on Spacefast.
+
 ## Deploy your own
 
 You need Node 22.19 or newer and a [Spacefast](https://spacefast.com) account.
