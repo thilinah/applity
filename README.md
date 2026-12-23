@@ -1,5 +1,7 @@
 # Applity
 
+<img width="2048" height="906" alt="Applity home page" src="https://github.com/user-attachments/assets/60d555a6-7980-40aa-90d3-a6c5434085b3" />
+
 Applity is an open-source learn-to-code platform for kids and beginners. Students type real Python, JavaScript and PHP in the browser, work through step-by-step lessons, solve challenges, follow guided walkthroughs and earn XP. Teachers invite a class and follow its progress.
 
 It ships with 17 courses, 331 lessons, 219 challenges and 219 guided trainings.
